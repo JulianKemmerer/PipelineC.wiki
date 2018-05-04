@@ -7,9 +7,10 @@ Hardware modules have input ports. Input ports are modeled as function arguments
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
 Here is the PipelineC code that multiplies two floating point numbers.
-`
+
+```
 float main(float x, float y)
 {
    return x * y;
 }
-`
+```
