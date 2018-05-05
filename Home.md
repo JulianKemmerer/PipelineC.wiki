@@ -1,4 +1,6 @@
-**PipelineC**
+# PipelineC
+
+**Intro**
 
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
@@ -14,3 +16,22 @@ float main(float x, float y)
    return x * y;
 }
 ```
+
+A hardware pipeline for almost any operating frequency can be synthesized - by increasing the depth / latency of the pipeline.
+
+All functions (including a floating operations) are broken down into subpipelines and thus the number of possible  
+
+Any function that follows these rules should work - only the most basic C stuff works.
+1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
+2. No pointers. *Fundamentally non existent feature.
+3. No arrays. *For now... is complicated because kinda implies pointers.
+3. No loops. *Yet, will be implemented via unrolling
+4. No case statements, only IFs. . *Will implement in time
+5. No sizeof(). *Will implement as compile time constant replacement.
+6. No mod/% function. *Will implement similar to division in time
+7. No augmented assignment, ex. += . *Will implement in time
+8. No bool operators since no bool types. Use bitwise operators on uint1_t. *Can implement in time
+9. No conditional evaluation,use IFs for now. *Can implement like IFs
+10. No increment or decrement operators. *Will implement in time
+11. No casting operation. *Can implement - if needed?
+
