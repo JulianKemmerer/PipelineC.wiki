@@ -21,7 +21,7 @@ A hardware pipeline for almost any operating frequency can be synthesized by inc
 
 All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
-Any function that follows these rules should work - only the most basic C stuff works:
+Any function that follows these rules should work - only the most basic C stuff works for now:
 1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
 2. No pointers. *Fundamentally non existent feature - implies a memory model.
 3. No arrays. *For now... is complicated because kinda implies pointers.
@@ -42,7 +42,7 @@ Pretty much only function calls, simple binary operations, local variables, glob
 
 Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
 
-Here is the PipelineC code that will either multiply or divide two floating point numbers depending on what a toggling select value says.
+Here is the PipelineC code that will either multiply or divide two floating point numbers depending on what a toggling global select variable.
 
 ```
 uint1_t select;
@@ -81,3 +81,5 @@ Take a look at these rules for globals:
 1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your pipeline and should be made as simple as possible.
 2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C).
 3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this
+
+
