@@ -35,8 +35,12 @@ Any function that follows these rules should work - only the most basic C stuff 
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 
-Pretty much only local variables, global variables, and IF statements are available right now.
+Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
 
 **Woah, global variables how do they work?**
 
-Well, they just barely started working and are kinda where I hope some magic happens.
+Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
+
+TODO
+
+
