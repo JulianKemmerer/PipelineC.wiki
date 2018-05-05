@@ -21,22 +21,22 @@ A hardware pipeline for almost any operating frequency can be synthesized - by i
 
 All functions (including a floating operations) are broken down into subpipelines and thus allowing for fine grained control of synthesized hardware.
 
-Any function that follows these rules should work - only the most basic C stuff works.
+Any function that follows these rules should work - only the most basic C stuff works:
 1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
-2. No pointers. *Fundamentally non existent feature.
+2. No pointers. *Fundamentally non existent feature - implies a memory model.
 3. No arrays. *For now... is complicated because kinda implies pointers.
 3. No loops. *Yet, will be implemented via unrolling
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
-6. No mod/% function. *Will implement similar to division in time
+6. No mod,% function. *Will implement similar to division in time
 7. No augmented assignment, ex. += . *Will implement in time
 8. No bool operators since no bool types. Use bitwise operators on uint1_t. *Can implement in time
-9. No conditional evaluation,use IFs for now. *Can implement like IFs
+9. No conditional evaluation, ex. ? : , use IFs for now. *Can implement like IFs
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 
-Pretty much only local variables, global variables, and IFs are available right now.
+Pretty much only local variables, global variables, and IF statements are available right now.
 
-**Woah, global variables how do they work.**
+**Woah, global variables how do they work?**
 
-Well, they just barely started working and is kinda where I hope some magic happens.
+Well, they just barely started working and are kinda where I hope some magic happens.
