@@ -8,7 +8,7 @@ Hardware modules have input ports. Input ports are modeled as function arguments
 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
-Here is the PipelineC code that multiplies two floating point numbers.
+Here is the PipelineC code that describes a pipelined floating point multiplier.
 
 ```
 float main(float x, float y)
@@ -17,9 +17,9 @@ float main(float x, float y)
 }
 ```
 
-A hardware pipeline for almost any operating frequency can be synthesized - by increasing the depth / latency of the pipeline.
+A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline.
 
-All functions (including a floating operations) are broken down into subpipelines and thus allowing for fine grained control of synthesized hardware.
+All functions (including a floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
 Any function that follows these rules should work - only the most basic C stuff works:
 1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
@@ -34,6 +34,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 9. No conditional evaluation, ex. ? : , use IFs for now. *Can implement like IFs
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
+12. Only a single return statement per function. *Will fix in time
 
 Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
 
@@ -41,6 +42,42 @@ Pretty much only function calls, simple binary operations, local variables, glob
 
 Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
 
-TODO
+Here is the PipelineC code that will either multiply or divide two floating point numbers depending on what a toggling select value says.
 
+```
+uint1_t select;
+uint1_t toggle_select()
+{
+   if(select)
+   {
+      select = 0;
+   }
+   else
+   {
+     select = 1;
+   }
+   return select;
+}
 
+float main(float x, float y)
+{
+   uint1_t select_local;
+   select_local = toggle_select();
+   float rv;  
+   if(select_local)
+   {
+       rv = x * y;
+   }
+   else
+   {
+       rv = x / y;
+   }
+   return rv;
+}
+```
+
+But whats the deal with 'select_local' and putting the toggle in a separate function?
+Take a look at these rules for globals:
+1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your pipeline and should be made as simple as possible.
+2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C).
+3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this
