@@ -42,7 +42,7 @@ Pretty much only function calls, simple binary operations, local variables, glob
 
 Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
 
-Here is the PipelineC code that will either multiply or divide two floating point numbers depending on a toggling select global variable.
+Here is the PipelineC code that will either multiply or divide two floating point numbers depending on a toggling select global variable. This global variable is modeled as a single hardware register in addition to the pipeline registers for the main function.
 
 ```
 uint1_t select;
