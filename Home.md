@@ -82,4 +82,8 @@ Take a look at these rules for globals:
 2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C).
 3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this
 
+**Wait, wait, wait, what hardware does this actually implement?**
+The above example implements two separate floating point modules - one for the divide, one for the multiply.
+The two operations are performed in parallel and their results muxed to get the return value.
 
+Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
