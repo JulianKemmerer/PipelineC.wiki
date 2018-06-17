@@ -17,9 +17,7 @@ float main(float x, float y)
 }
 ```
 
-A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline.
-
-All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
+A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
 Any function that follows these rules should work - only the most basic C stuff works for now:
 1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
