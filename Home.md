@@ -40,7 +40,7 @@ Pretty much only function calls, simple binary operations, local variables, glob
 
 Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
 
-Here is the PipelineC code that will either multiply or divide two floating point numbers depending on a toggling select global variable. This global variable is modeled as a single hardware register in addition to the pipeline registers for the main function.
+Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. This global variable is modeled as a single hardware register in addition to the pipeline registers for the main function.
 
 ```
 uint1_t select;
@@ -77,8 +77,8 @@ float main(float x, float y)
 But whats the deal with 'select_local' and putting the toggle in a separate function?
 Take a look at these rules for globals:
 1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your pipeline and should be made as simple as possible.
-2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C).
-3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this
+2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C - want to fix).
+3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this... but is really difficult
 
 **Wait, wait, wait, what hardware does this actually implement?**
 The above example implements two separate floating point modules - one for the divide, one for the multiply.
