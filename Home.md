@@ -159,3 +159,7 @@ axis32_t transmit(...)
   return payload_axis;
 }
 ```
+
+**So what does this example project do?**
+I'll tell you when I'm done.
+
