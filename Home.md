@@ -143,3 +143,19 @@ typedef struct axis32_t
 	uint4_t keep;
 } axis32_t;
 ```
+So receiving a packet can look like:
+```
+... receive(axis32_t payload_axis)
+{
+
+}
+```
+And transmitting a packet can look like:
+```
+axis32_t transmit(...)
+{
+  axis32_t payload_axis;
+  ...
+  return payload_axis;
+}
+```
