@@ -96,11 +96,11 @@ I am working on a basic 100Mb/s networking (eth/ip/udp) implementation.
 The example uses a Digilent Arty Artix-35T board.
 https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/
 
-It uses a 32 bit AXIS (Advanced eXtensible Interface 4 Streaming) interface. 
+It uses a 32 bit AXIS (Advanced eXtensible Interface 4 Streaming) interface from the Xilinx Tri-Mode Ethernet MAC.
 
-**Don't put too much weight behind the name 'AXIS' - its really simple**
+**Don't put too much weight behind the name 'AXIS' - its really simple:**
 
-Say I want to send you 7 bytes. I can send it over in one chunk of 7 bytes or maybe I'll use 32b AXIS to do it 4 bytes at a time.
+Say I want to send you 7 bytes. I can send it over in one chunk of 7 bytes or maybe I'll use 32b AXIS to do it in chunks of 4 bytes.
 ```
 uint32_t data;
 ```
@@ -115,7 +115,7 @@ uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
 uint1_t last; // Last 4 bytes flag
 ```
-But wait - two chunks of 4 bytes is 8 bytes total! Well don't keep all 4 bytes of the last chunk.
+But wait - two chunks of 4 bytes is 8 bytes total not 7! Well, only keep 3 bytes of the last chunk.
 ```
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
@@ -127,9 +127,19 @@ Ok so sending 7 bytes would look like this over time:
 // 0+ iterations with valid=0
 [... valid = 0; ...]
 // The first chunk of 4 bytes
-[data = byte0; valid = 1; last = 0; keep=15]
+[data = (byte3, byte2, byte1, byte0); valid = 1; last = 0; keep=15]
 // 0+ iterations with valid=0
 [... valid = 0; ...]
 // The last chunk of 3 bytes
-[data = byte1; valid = 1; last = 1; keep=7]
-
+[data = (<invalid>, byte6, byte5, byte4); valid = 1; last = 0; keep=7]
+```
+You can use AXIS to send any length byte array.
+```
+typedef struct axis32_t
+{
+	uint32_t data;
+	uint1_t valid;
+	uint1_t last;
+	uint4_t keep;
+} axis32_t;
+```
