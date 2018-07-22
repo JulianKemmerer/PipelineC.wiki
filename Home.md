@@ -90,6 +90,7 @@ The two operations are performed in parallel and their results muxed to get the 
 Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
 
 **More example code?**
+
 I am working on a basic 100Mb/s networking (eth/ip/udp) implementation.
 
 The example uses a Digilent Arty Artix-35T board.
@@ -98,6 +99,7 @@ https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-
 It uses a 32 bit AXIS (Advanced eXtensible Interface 4 Streaming) interface. 
 
 **Don't put too much weight behind the name 'AXIS' - its really simple**
+
 Say I want to send you 7 bytes. I can send it over in one chunk of 7 bytes or maybe I'll use 32b AXIS to do it 4 bytes at a time.
 ```
 uint32_t data;
