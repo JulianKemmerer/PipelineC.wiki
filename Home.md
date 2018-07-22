@@ -17,6 +17,8 @@ float main(float x, float y)
 }
 ```
 
+You can think of the above function as executing over and over again in a loop, each time getting new inputs.
+
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
 Any function that follows these rules should work - only the most basic C stuff works for now:
@@ -33,6 +35,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 12. Only a single return statement per function. *Will fix in time
+13. Don't put a bunch of stuff in a single line of code since I haven't implemented column numbers yet in tagging code locations.
 
 Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
 
@@ -87,4 +90,44 @@ The two operations are performed in parallel and their results muxed to get the 
 Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
 
 **More example code?**
-I am working on a basic 100Mb/s networking (eth/ip/udp) implementation. AXIS based if you care to know.
+I am working on a basic 100Mb/s networking (eth/ip/udp) implementation.
+
+The example uses a Digilent Arty Artix-35T board.
+https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/
+
+It uses a 32 bit AXIS (Advanced eXtensible Interface 4 Streaming) interface. 
+
+**Don't put too much weight behind the name 'AXIS' - its really simple**
+Say I want to send you 7 bytes. I can send it over in one chunk of 7 bytes or maybe I'll use 32b AXIS to do it 4 bytes at a time.
+```
+uint32_t data;
+```
+If you think of the main function as being run in a loop then AXIS is how you receive a byte array over time. Sometimes in this loop you may have a valid set of 4 bytes to receive and sometimes not.
+```
+uint32_t data;
+uint1_t valid; // The data is valid right now - do something with it
+```
+How will I know when I have received all the bytes? Tell me when I get the last bytes.
+```
+uint32_t data;
+uint1_t valid; // The data is valid right now - do something with it
+uint1_t last; // Last 4 bytes flag
+```
+But wait - two chunks of 4 bytes is 8 bytes total! Well don't keep all 4 bytes of the last chunk.
+```
+uint32_t data;
+uint1_t valid; // The data is valid right now - do something with it
+uint1_t last; // Last 4 bytes flag
+uint4_t keep; // A bit for each byte in data (ex. keep = 7 (binary 0111) means keep only the first 3 bytes of data)
+```
+Ok so sending 7 bytes would look like this over time:
+```
+// 0+ iterations with valid=0
+[... valid = 0; ...]
+// The first chunk of 4 bytes
+[data = byte0; valid = 1; last = 0; keep=15]
+// 0+ iterations with valid=0
+[... valid = 0; ...]
+// The last chunk of 3 bytes
+[data = byte1; valid = 1; last = 1; keep=7]
+
