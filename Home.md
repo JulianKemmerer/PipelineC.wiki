@@ -161,5 +161,6 @@ axis32_t transmit(...)
 ```
 
 **So what does this example project do?**
+
 I'll tell you when I'm done.
 
