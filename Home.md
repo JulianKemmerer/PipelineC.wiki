@@ -96,7 +96,7 @@ I am working on a basic 100Mb/s networking (eth/ip/udp) implementation.
 The example uses a Digilent Arty Artix-35T board.
 https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/
 
-It uses a 32 bit AXIS (Advanced eXtensible Interface 4 Streaming) interface from the Xilinx Tri-Mode Ethernet MAC.
+It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from a Xilinx Tri-Mode Ethernet MAC.
 
 **Don't put too much weight behind the name 'AXIS' - its really simple:**
 
