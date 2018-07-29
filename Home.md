@@ -90,5 +90,6 @@ The two operations are performed in parallel and their results muxed to get the 
 Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
 
 **This is cool and all but what am I supposed to do with this limited version of C?**
+
 Check out this example with UDP packets for something more fun.
 https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example
