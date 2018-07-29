@@ -1,10 +1,10 @@
 
-I am working on a basic 100Mb/s networking (eth/ip/udp) implementation.
+I am working on a basic networking (ethernet/ip/udp) implementation.
 
-The example uses a Digilent Arty Artix-35T board.
+The hardware I am using is a Digilent Arty Artix-35T board.
 https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/
 
-It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from a Xilinx Tri-Mode Ethernet MAC. You might need to obtain an additional free license for the TEMAC - yeah, super annoying.
+It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from a Xilinx Tri-Mode Ethernet MAC. You might need to obtain an additional free license for the TEMAC - yeah, super annoying. My license might run out in a few weeks or so, so fuck me right.
 
 **Don't put too much weight behind the name 'AXIS' - its really simple:**
 
@@ -70,5 +70,8 @@ axis32_t transmit(...)
 
 **So what does this example project do?**
 
-I'll tell you when I'm done.
+Right now it receives two numbers in a UDP packet and sends another UDP packet with their sum. You should be able to replace 'two numbers' with anything and 'their sum' with some other work and make something at least mildly useful.
+
+Here is the source code:
+
 
