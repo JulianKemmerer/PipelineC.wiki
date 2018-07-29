@@ -8,16 +8,16 @@ It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from
 
 **Don't put too much weight behind the name 'AXIS' - its really simple:**
 
-Say I want to send you 7 bytes. I can send it over in one chunk of 7 bytes or maybe I'll use 32b AXIS to do it in chunks of 4 bytes.
+Say I want to send you 7 bytes of data. I can send it in one chunk of 7 bytes, chunks of 2 bytes, or maybe I'll use 32b AXIS to do it in chunks of 4 bytes.
 ```
 uint32_t data;
 ```
-If you think of the main function as being run in a loop then AXIS is how you receive a byte array over time. Sometimes in this loop you may have a valid set of 4 bytes to receive and sometimes not.
+If you think of functions as being run in a loop then AXIS is how you receive a byte array over time. Sometimes in this loop you may have a valid set of 4 bytes to receive and sometimes not.
 ```
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
 ```
-How will I know when I have received all the bytes? Tell me when I get the last bytes.
+How will I know when I have received all the bytes? Tell me when I get the last chunk.
 ```
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
@@ -39,7 +39,7 @@ Ok so sending 7 bytes would look like this over time:
 // 0+ iterations with valid=0
 [... valid = 0; ...]
 // The last chunk of 3 bytes
-[data = (<invalid>, byte6, byte5, byte4); valid = 1; last = 0; keep=7]
+[data = (<invalid>, byte6, byte5, byte4); valid = 1; last = 1; keep=7]
 ```
 You can use AXIS to send any length byte array.
 ```
