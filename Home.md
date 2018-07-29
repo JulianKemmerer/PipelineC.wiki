@@ -80,8 +80,8 @@ float main(float x, float y)
 But whats the deal with 'select_local' and putting the toggle in a separate function?
 Take a look at these rules for globals:
 1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your pipeline and should be made as simple as possible.
-2. Functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C - want to fix).
-3. Functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this... but is really difficult
+2. Functions that use global variables or call other functions that use global variables can only be called once. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C - want to fix).
+3. Functions that use global variables or call other functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this... but is really difficult
 
 **Wait, wait, wait, what hardware does this actually implement?**
 The above example implements two separate floating point modules - one for the divide, one for the multiply.
