@@ -38,7 +38,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 12. Only a single return statement per function. *Will fix in time
 13. No variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
 13. Don't put a bunch of stuff in a single line of code since I haven't implemented column numbers yet in tagging code locations.
-14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only.
+14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
 15. Only global variables are initialized to zero. Local variables must be initialized. *Will fix in time
 
 Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
