@@ -22,6 +22,7 @@ You can think of the above function as executing over and over again in a loop, 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
 Any function that follows these rules should work - only the most basic C stuff works for now:
+(as you go down the list this becomes a 'known issues' section rather than permanent rules)
 1. Only u/intN_t types, float, and structs are supported. (I mean any N - ex. uint13_t is OK).
 2. No pointers. *Fundamentally non existent feature - implies a memory model.
 3. No arrays. *For now... is complicated because kinda implies pointers.
@@ -35,8 +36,10 @@ Any function that follows these rules should work - only the most basic C stuff 
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 12. Only a single return statement per function. *Will fix in time
+13. No variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
 13. Don't put a bunch of stuff in a single line of code since I haven't implemented column numbers yet in tagging code locations.
 14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only.
+15. Only global variables are initialized to zero. Local variables must be initialized. *Will fix in time
 
 Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
 
