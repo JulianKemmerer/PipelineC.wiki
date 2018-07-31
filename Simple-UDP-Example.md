@@ -1,3 +1,6 @@
+# Here's and FPGA in a drawer? Is that enough?
+## Or "Welcome to The Lab!"
+![THE LAB](https://i.imgur.com/Uanh2up.jpg)
 
 I am working on a basic networking (ethernet/ip/udp) implementation.
 
