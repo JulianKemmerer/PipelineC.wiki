@@ -77,7 +77,7 @@ Right now it receives two numbers in a UDP packet and sends another UDP packet w
 
 Here is the source code (main at bottom):
 
-`
+```
 // These are pipeline C modules I have already written
 #include "eth_32.c"
 #include "ip_32.c"
@@ -324,4 +324,4 @@ axis32_t main(axis32_t mac_axis_rx)
 	return mac_axis_tx;
 }
 
-`
+```
