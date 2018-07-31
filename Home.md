@@ -4,7 +4,7 @@
 
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
-Hardware modules have input ports. Input ports are modeled as function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel.
+Hardware modules have input ports. Input ports are are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel.
 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
