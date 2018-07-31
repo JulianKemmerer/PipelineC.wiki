@@ -45,9 +45,10 @@ Pretty much only function calls, simple binary operations, local variables, glob
 
 **Woah, global variables how do they work?**
 
-Well, they just barely started working and are kinda where I hope some magic happens. I am looking for feedback on how this interpretation of global variables resonates with software developers.
+Well, they just barely started working and are kinda where I hope some magic happens.
+They maintain state between function calls... like you would expect in C. I am looking for feedback on how this interpretation of global variables resonates with software developers.
 
-Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. This global variable is modeled as a single hardware register in addition to the pipeline registers for the main function.
+Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. This global variable is a single hardware register in addition to the pipeline registers for the main function.
 
 ```
 uint1_t select;
