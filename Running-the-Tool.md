@@ -16,3 +16,4 @@
 5. Click on the "Hierarchy" tab of the "Sources" window. Right click on the design and "Refresh Hierarchy".
 6. Wait a few seconds for Xilinx to ask you to "Refresh Changed Modules" again.
 7. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
+(yes yes yes, want to script this)
