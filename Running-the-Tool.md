@@ -4,7 +4,7 @@
 3. If you plan to do Modelsim debugging, edit the MODELSIM_PATH constant defined at the top of src/MODELSIM.py
 
 # Generate VHDL
-1. Edit main.c as desired.
+1. Edit `main.c` as desired.
 2. Run the tool. `python ./src/main.py`
 3. The output of the tool is a set of TCL commands that will get Vivado to include the generated VHDL in the current project. 
 
