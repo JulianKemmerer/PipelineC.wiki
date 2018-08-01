@@ -10,7 +10,7 @@
 
 # Generate Bitstream
 1. Paste those TCL commands into Vivado.
-2. Open the VHDL package for the main function (named like main_*CLK_*_pkg.pkg.vhd}) and copy the package name (main_*CLK_*_pkg).
+2. Open the VHDL package for the main function (named like `main_*CLK_*_pkg.pkg.vhd`}) and copy the package name (`main_*CLK_*_pkg`).
 3. Edit main_top_slv.vhd file in the example project. Replace the main package include (~line 5) with your copied package name.
 4. Click "Refresh Changed Modules" any time Vivado asks you to.
 5. Click on the "Hierarchy" tab of the "Sources" window. Right click on the design and "Refresh Hierarchy".
