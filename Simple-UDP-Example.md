@@ -4,7 +4,7 @@
 
 I am working on a basic networking (ethernet/ip/udp) implementation.
 
-The hardware I am using is a [Digilent Arty Artix-35T board](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/)
+The hardware I am using is a [Digilent Arty Artix-35T board](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/).
 
 It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from a Xilinx Tri-Mode Ethernet MAC. You might need to obtain an additional free license for the TEMAC - yeah, super annoying. My license might run out in a few weeks or so, so fuck me right.
 
