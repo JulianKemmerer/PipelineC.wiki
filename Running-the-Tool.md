@@ -1,11 +1,11 @@
 # Setup
 1. Install Xilinx Vivado. Edit the `VIVADO_PATH` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
-2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of `src/SYN.py` (default: in your home dir)
-3. If you plan to do Modelsim debugging, edit the `MODELSIM_PATH` constant defined at the top of `src/MODELSIM.py`
+2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir)
+3. If you plan to do Modelsim debugging, edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
 
 # Generate VHDL
-1. Edit `main.c` for the functionality you desire.
-2. Set the target operating frequency `mhz` by editing the top of `src/main.py`
+1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
+2. Set the target operating frequency `mhz` by editing the top of [main.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/main.py)
 2. Run the tool. `python ./src/main.py`
 3. The output of the tool is a set of TCL commands that will get Vivado to include the generated VHDL in the current project.
 
