@@ -85,4 +85,4 @@ Want to give it a try?
 
 Once you have the output from the tool (a bitstream) you can load the FPGA and try some of the minimal test code.
 
-[HW.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/HW.py) has some simple functions that send raw Ethernet frames. This doesn't use higher level sockets because there is no logic on the FPGA side to do ARPs and stuff.
+[HW.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/HW.py) has some simple functions that send raw Ethernet frames. This doesn't use higher level sockets because there is no logic on the FPGA side to do ARPs and stuff. Run HW.py and [Wireshark](https://www.wireshark.org/) at the same time to see the sent packet and response back.
