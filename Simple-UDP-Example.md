@@ -80,4 +80,9 @@ Right now the most annoying part of changing the code is rewriting the de/serial
 The source code for this is currently the checked in main.c (main function at bottom):
 [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c)
 
-Want to give it a try? [Run the tool.](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
+Want to give it a try?
+[Run the tool.](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
+
+Once you have the output from the tool (a bitstream) you can load the FPGA and try some of the minimal test code.
+
+[HW.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/HW.py) has some simple functions that send raw Ethernet frames. This doesn't use higher level sockets because there is no logic on the FPGA side to do ARPs and stuff.
