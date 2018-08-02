@@ -79,3 +79,5 @@ Right now the most annoying part of changing the code is rewriting the de/serial
 
 The source code for this is currently the checked in main.c (main function at bottom):
 [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c)
+
+Want to give it a try? [Run the tool.](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
