@@ -43,7 +43,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 
 Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
 
-**Woah, global variables how do they work?**
+**Woah, global variables, how do they work?**
 
 Well, they just barely started working and are kinda where I hope some magic happens.
 They maintain state between function calls... like you would expect in C. I am looking for feedback on how this interpretation of global variables resonates with software developers.
