@@ -1,7 +1,7 @@
 # Setup
 1. Install Xilinx Vivado. Edit the `VIVADO_PATH` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
 2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir)
-3. If you plan to do Modelsim debugging, edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
+3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
 
 # Generate VHDL
 1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
