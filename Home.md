@@ -25,7 +25,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
 1. Only u/intN_t types, float, enums, and structs are supported. (I mean any N - ex. uint13_t is OK).
 2. No pointers. *Fundamentally non existent feature - implies a memory model.
-3. No arrays. *For now... is complicated because kinda implies pointers.
+3. Only integer constant array access. Ex. x=array[3]; NOT array[i]; *For now... is complicated because kinda implies pointers.
 3. No loops. *Yet, will be implemented via unrolling
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
