@@ -78,7 +78,7 @@ Right now the most annoying part of changing the code is rewriting the de/serial
 
 The PipelineC source code for this is [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/udp_add_two_floats.c) (main function at bottom)
 
-The Vivado files are checked in as [a zip file].(https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty2018.2_nofc.zip).
+The Vivado files are checked in as [a zip file](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty2018.2_nofc.zip).
 
 Want to give it a try?
 [Run the tool.](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
