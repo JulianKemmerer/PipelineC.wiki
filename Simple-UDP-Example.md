@@ -76,8 +76,7 @@ Right now it receives two numbers in a UDP packet and sends another UDP packet w
 
 Right now the most annoying part of changing the code is rewriting the de/serialization functions.
 
-The PipelineC source code for this is currently the checked in main.c (main function at bottom):
-[main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c)
+The PipelineC source code for this is [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/udp_add_two_floats.c) (main function at bottom)
 
 The Vivado files are checked in as [a zip file].(https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty2018.2_nofc.zip).
 
