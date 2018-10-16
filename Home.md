@@ -21,7 +21,8 @@ float main(float x, float y)
 Here is the PipelineC code that describes a binary tree sum of 8 values:
 
 ```
-float main(float x, float y)
+float main(float x0, float x1, float x2, float x3,
+           float x4, float x5, float x6, float x7)
 {
    // First layer of 4 sums in parallel
    float sum0;
