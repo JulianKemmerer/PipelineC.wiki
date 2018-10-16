@@ -58,9 +58,8 @@ A hardware pipeline for almost any operating frequency can be synthesized by inc
 Any function that follows these rules should work - only the most basic C stuff works for now:
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
 1. Only u/intN_t types, float, enums, structs, and arrays are supported. (I mean any N - ex. uint13_t is OK).
-2. No pointers / dynamic memory. *Fundamentally non existent feature - implies a memory model.
-3. Only integer constant array access. Ex. x=array[3]; NOT array[i]; *For now... is complicated because kinda implies pointers.
-3. No loops. *Yet, will be implemented via unrolling
+2. No dynamic memory allocation. *Fundamentally non existent feature - implies a memory model.
+3. Only simple for-loops that can be unrolled (no while loops or other unbounded behavior).
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
 6. No mod,% function. *Will implement similar to division in time
@@ -69,7 +68,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 9. No conditional evaluation, ex. ? : , use IFs for now. *Can implement like IFs
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
-12. Only a single return statement per function. *Will fix in time
+12. Only a single return statement per function. *Will fix in time - maybe?
 13. No variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
 13. Don't put a bunch of stuff in a single line of code since. The C parser is a little loose with its accuracy on column numbers in tagging code locations. *Will try to fix in time
 14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
