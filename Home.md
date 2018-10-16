@@ -18,7 +18,7 @@ float main(float x, float y)
 ```
 
 
-Here is the PipelineC code that describes a binary tree sum of 8 values:
+Here is the PipelineC code that describes a binary tree sum of 8 values using 7 floating point adders:
 
 ```
 float main(float x0, float x1, float x2, float x3,
@@ -44,10 +44,9 @@ float main(float x0, float x1, float x2, float x3,
    float sum6;
    sum6 = sum4 + sum5;
    
-   return sum7;
+   return sum6;
 }
 ```
-The above code instantiates 7 floating point adders.
 
 
 
