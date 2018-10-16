@@ -8,14 +8,46 @@ Hardware modules have input ports. Input ports are function arguments. Function 
 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
-Here is the PipelineC code that describes a pipelined floating point multiplier.
+Here is the PipelineC code that describes a pipelined floating point adder:
 
 ```
 float main(float x, float y)
 {
-   return x * y;
+   return x + y;
 }
 ```
+
+
+Here is the PipelineC code that describes a binary tree sum of 8 values:
+
+```
+float main(float x, float y)
+{
+   // First layer of 4 sums in parallel
+   float sum0;
+   float sum1;
+   float sum2;
+   float sum3;
+   sum0 = x0 + x1;
+   sum1 = x2 + x3;
+   sum2 = x4 + x5;
+   sum3 = x6 + x7;
+   
+   // Next layer of two sums in parallel
+   float sum5;
+   float sum6;
+   sum5 = sum0 + sum1;
+   sum6 = sum2 + sum3;
+   
+   // Final layer of a single sum
+   float sum7;
+   sum7 = sum5 + sum6;
+   
+   return sum7;
+}
+```
+
+
 
 You can think of the above function as executing over and over again in a loop, each time getting new inputs.
 
