@@ -50,7 +50,7 @@ float main(float x0, float x1, float x2, float x3,
 
 
 
-You can think of the above functions as executing over and over again in a loop, each time getting new inputs.
+You can think of the above functions as executing over and over again in a loop, each time getting new inputs. The code essentially reads like a data flow graph.
 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
@@ -73,7 +73,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
 15. Only global variables are initialized to zero. Local variables must be initialized or shit hits the fan. *Will fix in time
 
-Pretty much only function calls, simple binary operations, local variables, global variables, and IF statements are available right now.
+Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now.
 
 **Woah, global variables, how do they work?**
 
@@ -116,7 +116,7 @@ float main(float x, float y)
 
 But whats the deal with 'select_local' and putting the toggle in a separate function?
 Take a look at these rules for globals:
-1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your pipeline and should be made as simple as possible.
+1. Any function using a global variable cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your design and should be made as simple as possible.
 2. Functions that use global variables or call other functions that use global variables can only be called once per iteration of the main function. *Currently a second invocation of the function would act like a separate instance (ex. duplicates the 'select' global/register - not like regular C - want to fix).
 3. Functions that use global variables or call other functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this... but is really difficult
 
