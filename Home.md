@@ -35,22 +35,23 @@ float main(float x0, float x1, float x2, float x3,
    sum3 = x6 + x7;
    
    // Next layer of two sums in parallel
+   float sum4;
    float sum5;
-   float sum6;
-   sum5 = sum0 + sum1;
-   sum6 = sum2 + sum3;
+   sum4 = sum0 + sum1;
+   sum5 = sum2 + sum3;
    
    // Final layer of a single sum
-   float sum7;
-   sum7 = sum5 + sum6;
+   float sum6;
+   sum6 = sum4 + sum5;
    
    return sum7;
 }
 ```
+The above code instantiates 7 floating point adders.
 
 
 
-You can think of the above function as executing over and over again in a loop, each time getting new inputs.
+You can think of the above functions as executing over and over again in a loop, each time getting new inputs.
 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
