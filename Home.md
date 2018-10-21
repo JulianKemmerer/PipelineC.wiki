@@ -17,8 +17,7 @@ float main(float x, float y)
 }
 ```  
 <img align="right" width="300" height="300" src="https://i.imgur.com/p0hx8vd.jpg">  
-  
-<br>
+<br/>
 
 
 
@@ -56,7 +55,7 @@ float main(float x0, float x1, float x2, float x3,
 ```  
 <img align="right" width="300" height="300" src="https://i.imgur.com/HC3MRa7.jpg">  
 
-
+<br/>
 
 
 
