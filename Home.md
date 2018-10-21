@@ -16,7 +16,7 @@ float main(float x, float y)
    return x + y;
 }
 ```  
-<img align="right" width="300" height="300" src="https://i.imgur.com/p0hx8vd.jpg">
+<img align="right" width="300" height="300" src="https://i.imgur.com/p0hx8vd.jpg">  
   
 
 
