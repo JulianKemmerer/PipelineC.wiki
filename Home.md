@@ -17,7 +17,7 @@ float main(float x, float y)
 }
 ```
 
-<img align="right" width="100" height="100" src="https://i.imgur.com/p0hx8vd.jpg">
+<img align="right" width="300" height="300" src="https://i.imgur.com/p0hx8vd.jpg">
 
 
 Here is the PipelineC code that describes a pipelined binary tree summation of 8 values by instantiating 7 floating point adders:
