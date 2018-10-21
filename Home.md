@@ -18,7 +18,7 @@ float main(float x, float y)
 ```
 
 
-***
+---
 
 
 Here is the PipelineC code that describes a pipelined binary tree summation of 8 values by instantiating 7 floating point adders:
@@ -53,7 +53,7 @@ float main(float x0, float x1, float x2, float x3,
 }
 ```
 
-***
+---
 
 
 You can think of the above functions as executing over and over again in a loop, each time getting new inputs. The body of the function is essentially a data flow graph.
