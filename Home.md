@@ -15,7 +15,7 @@ float main(float x, float y)
 {
    return x + y;
 }
-```
+```  
 
 
 ---
@@ -51,7 +51,7 @@ float main(float x0, float x1, float x2, float x3,
    
    return sum6;
 }
-```
+```  
 
 ---
 
