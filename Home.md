@@ -51,7 +51,7 @@ float main(float x0, float x1, float x2, float x3,
 ```
 
 
-<img align="right" src="https://i.imgur.com/HC3MRa7.jpg">
+<img align="right" width="300" height="300" src="https://i.imgur.com/HC3MRa7.jpg">
 
 You can think of the above functions as executing over and over again in a loop, each time getting new inputs. The body of the function is essentially a data flow graph.
 
