@@ -127,6 +127,10 @@ Take a look at these rules for globals:
 3. Functions that use global variables or call other functions that use global variables cannot be called conditionally, ex. can't be inside IF. *Really want to fix this... but is really difficult
 
 **Wait, wait, wait, what hardware does this actually implement?**
+
+![diagram3](https://i.imgur.com/t2SJZCn.jpg)
+
+
 The above example implements two separate floating point modules - one for the divide, one for the multiply.
 The two operations are performed in parallel and their results muxed to get the return value.
 
