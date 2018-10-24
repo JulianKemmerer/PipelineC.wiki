@@ -26,9 +26,9 @@ A hardware pipeline for almost any operating frequency can be synthesized by inc
 
 Any function that follows these rules should work - only the most basic C stuff works for now:
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
-1. Only u/intN_t types, float, enums, structs, and arrays are supported. (I mean any N - ex. uint13_t is OK).
-2. No dynamic memory allocation. *Fundamentally non existent feature - implies a memory model.
-3. Only simple for-loops that can be unrolled (no while loops or other unbounded behavior).
+1. **Only u/intN_t types, float, enums, structs, and arrays are supported.** (I mean any N - ex. uint13_t is OK).
+2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model.
+3. **Only simple for-loops that can be unrolled** (no while loops or other unbounded behavior).
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
 6. No mod,% function. *Will implement similar to division in time
