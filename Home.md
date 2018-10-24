@@ -8,9 +8,19 @@ Hardware modules have input ports. Input ports are function arguments. Function 
 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers. See some example code with diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams).
 
+```
+// Simple example with math
+float main(float x1, float x2, float y1, float y2)
+{
+   float x_sum;
+   x_sum = x1 + x2;
+   float y_sum;
+   y_sum = y1 + y2;
+   return x_sum + y_sum;
+}
+```
 
-
-You can think of the above functions as executing over and over again in a loop, each time getting new inputs. The body of the function is essentially a data flow graph.
+You can think of the PipelineC main function as executing over and over again in a loop, each time getting new inputs. The body of the function is essentially a data flow graph.
 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
