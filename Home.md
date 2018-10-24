@@ -20,7 +20,7 @@ float main(float x1, float x2, float y1, float y2)
 }
 ```
 
-You can think of the PipelineC main function as executing over and over again in a loop, each time getting new inputs. The body of the function is essentially a data flow graph.
+You can think of the PipelineC main function as executing over and over again in a loop, each time getting new inputs. The body of PipelineC functions are data flow graphs.
 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
