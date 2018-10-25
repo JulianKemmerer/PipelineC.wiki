@@ -102,5 +102,4 @@ Aw, wow, no resource sharing? Well ok, advanced user, the floating point operato
 
 **This is cool and all but what am I supposed to do with this limited version of C?**
 
-Check out this example with UDP packets for something more fun.
-https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example
+Check out [this example with UDP packets](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example) for something more fun.
