@@ -9,7 +9,7 @@ Hardware modules have input ports. Input ports are function arguments. Function 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers. See some example code with diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams).
 
 ```
-// Simple example with math
+// Simple example of math pipeline
 float main(float x1, float x2, float y1, float y2)
 {
    float x_sum;
@@ -22,7 +22,7 @@ float main(float x1, float x2, float y1, float y2)
 
 You can think of the PipelineC main function as executing over and over again in a loop, each time getting new inputs. The body of PipelineC functions are data flow graphs.
 
-A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
+A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating point operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
 Any function that follows these rules should work - only the most basic C stuff works for now:
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
