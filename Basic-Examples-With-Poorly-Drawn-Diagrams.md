@@ -87,3 +87,4 @@ an_array_t main(float mat1[N][N], float mat2[N][N])
     return res;
 }
 ```
+![diagram3](https://i.imgur.com/WKVQrbS.jpg)
