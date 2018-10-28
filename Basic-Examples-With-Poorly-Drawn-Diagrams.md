@@ -54,8 +54,8 @@ This code instantiates:
 // Resource usage grows O(N^3)
 
 #include "uintN_t.h"
-#define float_array_sumN float_array_sum2
 #define N 2
+#define float_array_sumN float_array_sum2
 #define iter_t uint1_t
 
 typedef struct an_array_t
@@ -79,8 +79,8 @@ an_array_t main(float mat1[N][N], float mat2[N][N])
             for (k = 0; k < N; k = k + 1)
             {
                 res_k[k] = mat1[i][k] * mat2[k][j]; 
-			}
-			res.a[i][j] =  float_array_sumN(res_k);
+            }
+	    res.a[i][j] =  float_array_sumN(res_k);
         } 
     }
     
