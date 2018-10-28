@@ -45,7 +45,7 @@ float main(float x0, float x1, float x2, float x3,
 ![diagram2](https://i.imgur.com/HC3MRa7.jpg)
 
 # Low latency, high resource usage matrix multiply 
-This code instantiates:
+This code describes a pipelined floating point matrix multiplier by instantiating::
 * N^3 floating point multipliers
 * N^2 binary tree summations of N elements ('float_array_sumN') (of which each is is 2^(log2(N)+1)-1 floating point adders )
 
