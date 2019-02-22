@@ -28,7 +28,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
 1. **Only u/intN_t types, float, enums, structs, and arrays are supported.** (I mean any N - ex. uint13_t is OK).
 2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model.
-3. **Only simple for-loops that can be unrolled** (no while loops or other unbounded behavior).
+3. **Only simple for-loops that can be unrolled** (need to manually code up unbounded behavior for now).
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
 6. No mod,% function. *Will implement similar to division in time
@@ -38,17 +38,17 @@ Any function that follows these rules should work - only the most basic C stuff 
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 12. Only a single return statement per function. *Will fix in time - maybe?
-13. No variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
-13. Don't put a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Will try to fix in time
-14. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
-15. Only global variables are initialized to zero. Local variables must be initialized or shit hits the fan. *Will fix in time
+13. No local variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
+14. Only global variables are able be initialized when declared. Defaults to zero if not specified. Local variables must be initialized or shit hits the fan. *Will fix in time
+15. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Will try to fix in time
+16. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
+
 
 Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now.
 
 **Woah, global variables, how do they work?**
 
-Well, they just barely started working and are kinda where I hope some magic happens.
-They maintain state between function calls... like you would expect in C. I am looking for feedback on how this interpretation of global variables resonates with software developers.
+Well, they just barely started working and are kinda where I hope some magic happens. They maintain state between function calls... like you would expect in C. I am looking for feedback on how this interpretation of global variables resonates with software developers. Hardware designers can treat these like registers.
 
 Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. This global variable is a single hardware register in addition to the pipeline registers for the main function.
 
