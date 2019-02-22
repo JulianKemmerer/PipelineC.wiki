@@ -2,7 +2,7 @@ PipelineC is synthesized into hardware so we can't avoid talking hardware for lo
 
 Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel.
 
-The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers. See some basic example code with diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams). A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example).
+The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
 ```
 // Simple example of math pipeline
@@ -15,6 +15,8 @@ float main(float x1, float x2, float y1, float y2)
    return x_sum + y_sum;
 }
 ```
+
+See some basic example code with diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams). A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example).
 
 You can think of the PipelineC main function as executing over and over again in a loop, each time getting new inputs. The body of PipelineC functions are data flow graphs.
 
