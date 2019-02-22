@@ -45,17 +45,6 @@ Any function that follows these rules should work - only the most basic C stuff 
 Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now.
 
 **Woah, global variables, how do they work?**
-
-**Wait, wait, wait, what hardware does this actually implement?**
-
-![diagram3](https://i.imgur.com/19kEiwQ.jpg)
-
-
-The above example implements two separate floating point modules - one for the divide, one for the multiply.
-The two operations are performed in parallel and their results muxed to get the return value.
-
-Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
-
-**This is cool and all but what am I supposed to do with this limited version of C?**
+[Well they barely started working](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables)
 
 Check out [this example with UDP packets](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example) for something more fun.
