@@ -2,7 +2,7 @@
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
 1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
-2.No dynamic memory. No pointers.
+2. No dynamic memory. No pointers.
 3. Only simple for-loops that can be unrolled.
 4. One return statement per function.
 5. Global variables can only be used in one function. Each time you call a global function you get a different global variable state / instance of the function. These functions limit pipeline throughput - avoid using for complex logic.
