@@ -1,12 +1,13 @@
 # PipelineC
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. No dynamic memory. No pointers.
-2. Only simple for-loops that can be unrolled.
-3. One return statement per function.
-4. Global variables can only be used in one function. Functions with global variables can only be called once. These functions limit pipeline throughput - avoid using for complex logic.
-5. Volatile global variables do not limit pipeline throughput but add latency. Volatile global variables change over time. (see docs for how to maintain volatile state)
-6. No standard libraries.
+1. If it can execute in parallel, it will be done as parallel hardware. Can explicitly code sequentially as needed. 
+2.No dynamic memory. No pointers.
+3. Only simple for-loops that can be unrolled.
+4. One return statement per function.
+5. Global variables can only be used in one function. Each time you call a global function you get a different global variable state / instance of the function. These functions limit pipeline throughput - avoid using for complex logic.
+6. Volatile global variables are just like regular global variables except A) they do not limit pipeline throughput but add latency and B) Volatile global variables change over time. (see docs for how to maintain volatile state)
+7. No standard libraries.
 
 Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) for more details. 
 
