@@ -1,7 +1,7 @@
 # PipelineC
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. If it can execute in parallel, it will be done as parallel hardware. Can explicitly code sequentially as needed. 
+1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 2.No dynamic memory. No pointers.
 3. Only simple for-loops that can be unrolled.
 4. One return statement per function.
