@@ -38,3 +38,5 @@ result_t main(uint128_t increment)
 }
 ```
 
+
+**What hardware does that actually implement?**
