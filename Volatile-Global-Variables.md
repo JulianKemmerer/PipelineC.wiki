@@ -30,9 +30,9 @@ result_t main(uint128_t increment)
     // Only increment volatile global if volatiles are valid
     if(valid)
     {
-		sum = sum + increment; // Addition will be pipelined
-		rv.accumulated_sum = sum; // Return the result
-		rv.did_accumulate = 1;
+	sum = sum + increment; // Addition will be pipelined
+	rv.accumulated_sum = sum; // Return the result
+	rv.did_accumulate = 1;
     }
     return rv;
 }
