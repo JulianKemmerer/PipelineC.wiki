@@ -1,14 +1,40 @@
-In C, a volatile global is one whose state can be changed by something other than the currently running code. In PipelineC it specifically means that the value of all global variables associated with a function change to 0 for some >=0 number of iterations. During this time writes to the global variable are invalid and cause malfunctions + incorrect behavior. After some >= 0 number of iterations the real value of the variable is available for reading. Writes to the global variable in that iteration can be read back as needed. The value for that write will show up after some >=0 number of iterations.
+In C, a volatile global is one whose state can be changed by something other than the currently running code. In PipelineC it specifically means that the globals associated with a function change to having a zero value for some >=0 number of iterations. During this time writes to the global variable are invalid and cause malfunctions / incorrect behavior. After some >=0 number of iterations the real values of the globals are available for reading. Writes to the global variables in that iteration can be read back as needed during that iteration. The values written to globals will show up again after some >=0 number of iterations. The number of invalid iterations increases based on the complexity of the computation done in the volatile global function.
 
-That sounds complicated. But in practice it just means keeping some 'valid' indicator around.
+So volatile global variables are just like [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) except that they do not limit the pipeline throughput but instead increase latency.
+
+That sounds complicated. But in practice it just means keeping some 'valid' indicator around and only doing stuff to volatiles when that == 1.
 
 ```
+// Accumulating into a 128 bit global variable would be slow if not pipelined
+// Allow pipelining by using volatiles
 volatile global uint128_t sum;
-volatile global uint1_t valid;
+volatile global uint1_t valid = 1; // Read only, volatile behavior changes value
 
-uint128_t main(uint128_t increment
+// Return value indicating the accumulated sum 
+// and if an increment occurred during this iteration.
+// The logic calling main would be in charge of supplying a
+// new 'increment' value only after main 'did_accumulate'
+typedef struct result_t
+{
+    uint128_t accumulated_sum;
+    uint1_t did_accumulate;
+} result_t;
 
-
+result_t main(uint128_t increment)
+{
+    result rv;
+    // By default we dont know if volatile global sum is valid
+    rv.accumulated_sum = 0;
+    // Assume we did not accumulate
+    rv.did_accumulate = 0;
+    // Only increment volatile global if volatiles are valid
+    if(valid)
+    {
+		sum = sum + increment; // Addition will be pipelined
+		rv.accumulated_sum = sum; // Return the result
+		rv.did_accumulate = 1;
+	}
+    return rv;
+}
 ```
 
-Volatile global variables are just like [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) except that they A) do not limit the pipeline throughput but B) 
