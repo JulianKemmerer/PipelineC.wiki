@@ -13,7 +13,7 @@ volatile uint1_t valid = 1; // Read only, volatile behavior changes value
 // Return value indicating the accumulated sum 
 // and if an increment occurred during this iteration.
 // The logic calling main would be in charge of supplying a
-// new 'increment' value only after main 'did_accumulate'
+// new 'increment' value after main returns 'did_accumulate=1'
 typedef struct result_t
 {
     uint128_t accumulated_sum;
