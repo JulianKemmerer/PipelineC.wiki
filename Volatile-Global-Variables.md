@@ -33,7 +33,7 @@ result_t main(uint128_t increment)
 		sum = sum + increment; // Addition will be pipelined
 		rv.accumulated_sum = sum; // Return the result
 		rv.did_accumulate = 1;
-	}
+    }
     return rv;
 }
 ```
