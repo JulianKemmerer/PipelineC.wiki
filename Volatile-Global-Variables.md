@@ -11,4 +11,4 @@ uint128_t main(uint128_t increment
 
 ```
 
-Volatile global variables are just like [https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables](global variables) except that they A) do not limit the pipeline throughput but B) 
+Volatile global variables are just like [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) except that they A) do not limit the pipeline throughput but B) 
