@@ -7,8 +7,8 @@ That sounds complicated. But in practice it just means keeping some 'valid' indi
 ```
 // Accumulating into a 128 bit global variable would be slow if not pipelined
 // Allow pipelining by using volatiles
-volatile global uint128_t sum;
-volatile global uint1_t valid = 1; // Read only, volatile behavior changes value
+volatile uint128_t sum;
+volatile uint1_t valid = 1; // Read only, volatile behavior changes value
 
 // Return value indicating the accumulated sum 
 // and if an increment occurred during this iteration.
