@@ -139,7 +139,7 @@ result_array_t main(
 	 uint1_t start,
 	 float mat1[N][N], float mat2[N][N])
 {   
-	// Assume not yet done with the multiply yet
+    // Assume not yet done with the multiply yet
     result.done = 0;
     
     // Reset everything if this is the start
