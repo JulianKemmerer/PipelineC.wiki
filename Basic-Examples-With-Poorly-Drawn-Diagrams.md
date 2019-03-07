@@ -92,7 +92,7 @@ The diagram I tried to hand draw for this was embarrassing. Use your imagination
 
 
 # High latency, low resource usage matrix multiply 
-This code describes two floating point units, a multiplier and an adder. The multiply+add computation take M total clock cycles. Every M clock cycles the i,j,k iterators are incremented. Latency = N^3 * M. 
+This code describes two floating point units, a multiplier and an adder. The multiply+add computation takes M total clock cycles. Every M clock cycles the i,j,k iterators are incremented to unroll the loop. Latency = N^3 * M.
 
 ```
 // High latency, low resource usage matrix multiply
@@ -134,17 +134,17 @@ for (i = 0; i < N; i++)
 // Signal the start of the operation with 'start'
 // return value '.done' signals the completion of the operation
 // Both input matrices are assumed to have data from start->done
-// ~N^3 iterations after 'start' the result 'done'
+// ~N^3 volatile iterations after 'start' the result 'done'
 result_array_t main(
 	 uint1_t start,
 	 float mat1[N][N], float mat2[N][N])
-{   
-    // Assume not yet done with the multiply yet
-    result.done = 0;
-    
+{       
     // Reset everything if this is the start
     if(start)
     {
+		// Validate the volatiles as being reset to 0
+		volatiles_valid = 1;
+		// Clear the result array
 		i = 0;
 		j = 0;
 		k = 0;
@@ -155,9 +155,11 @@ result_array_t main(
 				result.a[i][j] = 0;
 			}
 		}
-		// Validate the volatiles as being reset to 0
-		volatiles_valid = 1;
 	}
+	
+	// Default return accumulated result
+	result_array_t rv;
+	rv = result;
 
     // Accumulate into volatile global result
     // (only if the volatile globals have valid data)
@@ -180,7 +182,10 @@ result_array_t main(
 			// End of i loop, reset
 			i = 0;
 			// Multiply is done now
-			result.done = 1;
+			rv = result;
+			rv.done = 1;
+			// Clear done flag to start over
+			result.done = 0;
 			// Invalidate state, wait for start again
 			volatiles_valid = 0;
 		}
