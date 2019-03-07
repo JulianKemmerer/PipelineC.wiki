@@ -92,7 +92,7 @@ The diagram I tried to hand draw for this was embarrassing. Use your imagination
 
 
 # High latency, low resource usage matrix multiply 
-
+This code describes two floating point units, a multiplier and an adder. The multiply+add computation take M total clock cycles. Every M clock cycles the i,j,k iterators are incremented. Latency = N^3 * M. 
 
 ```
 // High latency, low resource usage matrix multiply
