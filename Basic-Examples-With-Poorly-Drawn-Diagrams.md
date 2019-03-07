@@ -155,7 +155,7 @@ result_array_t main(
 				result.a[i][j] = 0;
 			}
 		}
-	}
+    }
 	
 	// Default return accumulated result
 	result_array_t rv;
@@ -210,7 +210,7 @@ result_array_t main(
 			// Increment k
 			k = k + 1;
 		}			
-	}
+     }
 
     return result;
 }
