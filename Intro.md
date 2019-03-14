@@ -15,10 +15,9 @@ float main(float x1, float x2, float y1, float y2)
    return x_sum + y_sum;
 }
 ```
+You can think of the PipelineC main function as executing over and over again in a loop, each time getting a new set of inputs. The body of PipelineC functions are data flow graphs. The above example instantiates 3 floating point adders. Two in parallel, and a third for the return.
 
-See some basic example code with diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams). A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example).
-
-You can think of the PipelineC main function as executing over and over again in a loop, each time getting a new set of inputs. The body of PipelineC functions are data flow graphs.
+See additional example code with (poorly hand drawn) diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams). A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example).
 
 A hardware pipeline for almost any operating frequency can be synthesized by increasing the depth/latency of the pipeline. All functions (ex. including floating point operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
@@ -32,15 +31,14 @@ Any function that follows these rules should work - only the most basic C stuff 
 6. No mod,% function. *Will implement similar to division in time
 7. No augmented assignment, ex. += . *Will implement in time
 8. No bool operators since no bool types. Use bitwise operators on uint1_t. *Can implement in time
-9. No conditional evaluation, ex. ? : , use IFs for now. *Can implement like IFs
+9. No conditional evaluation, ex. ? : , use IFs for now. *Will implement like IFs
 10. No increment or decrement operators. *Will implement in time
 11. No casting operation. *Can implement - if needed?
 12. Only a single return statement per function. *Will fix in time - maybe?
 13. No local variable declaration and initialization on same line. (ex. int x = 0;) *Will fix in time
-14. Only global variables are able be initialized when declared. Defaults to zero if not specified. Local variables must be initialized or shit hits the fan. *Will fix in time
-15. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Will try to fix in time
+14. Only global variables can be initialized when declared. Defaults to zero if not specified. Local variables must be initialized or shit hits the fan. *Will fix in time
+15. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 16. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
-
 
 Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now.
 
