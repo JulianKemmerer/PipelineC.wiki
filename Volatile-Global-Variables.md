@@ -25,7 +25,7 @@ result_t main(uint128_t increment)
     result rv;
     // By default we dont know if volatile global sum is valid
     rv.accumulated_sum = 0;
-    // Assume we did not accumulate
+    // Assume we will not accumulate
     rv.did_accumulate = 0;
     // Only increment volatile global if volatiles are valid
     if(valid)
