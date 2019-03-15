@@ -92,7 +92,7 @@ The diagram I tried to hand draw for this was embarrassing. Use your imagination
 
 
 # High latency, low resource usage matrix multiply 
-This code describes two floating point units, a multiplier and an adder. The multiply+add computation takes M total clock cycles. Every M clock cycles the i,j,k iterators are incremented to unroll the loop. Latency = N^3 * M iterations of the main function.
+This code describes two floating point units, a multiplier and an adder. The multiply+add computation takes M total clock cycles. Every M clock cycles the i,j,k iterators are incremented to unroll the loop. Latency = N^3 * M clock cycles.
 
 ```
 // High latency, low resource usage matrix multiply
@@ -134,7 +134,6 @@ for (i = 0; i < N; i++)
 // Signal the start of the operation with 'start'
 // return value '.done' signals the completion of the operation
 // Both input matrices are assumed to have data from start->done
-// N^3 iterations after 'start' the result 'done'
 result_matrix_t main(
 	 uint1_t start,
 	 float mat1[N][N], float mat2[N][N])
