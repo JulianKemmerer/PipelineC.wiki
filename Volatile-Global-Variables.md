@@ -40,3 +40,4 @@ result_t main(uint128_t increment)
 
 
 **What hardware does that actually implement?**
+This implements a pipelined adder followed by a mux driven by the valid indicator, and registers for the global variables.
