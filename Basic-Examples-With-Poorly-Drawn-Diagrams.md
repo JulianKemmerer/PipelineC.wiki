@@ -55,7 +55,7 @@ This code describes a pipelined floating point matrix multiplier by instantiatin
 
 #include "uintN_t.h"
 #define N 2
-#define float_array_sumN float_array_sum2
+#define float_array_sumN float_array_sum2 // Built in function
 #define iter_t uint1_t
 
 typedef struct an_array_t
