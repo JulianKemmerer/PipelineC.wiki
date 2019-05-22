@@ -1,5 +1,11 @@
 # PipelineC
 
+Functions = pipelines (a single C function describes an N>=0 clock pipeline)
+
+Global variables = registers. Use a register and N=0, function using that global now describes combinatorial logic, think processes in HDL
+
+Volatile global variables = registers attached to regular N>0 clock pipeline logic
+
 Here is the short list of rules for writing PipelineC. It's regular C except...
 1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 2. No dynamic memory. No pointers.
