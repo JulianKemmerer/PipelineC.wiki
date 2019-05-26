@@ -1,8 +1,8 @@
 ##### Table of Contents  
 * [Floating Point Adder](#fpa)  
-   
-## Headers
-
+* [Binary Adder Tree](#bt)
+* [Low latency, high resource usage matrix multiply](#llhrmm)
+* [High latency, low resource usage matrix multiply](#hllrmm)
 
 <a name="fpa"/>
 
@@ -18,6 +18,7 @@ float main(float x, float y)
 ```
 ![diagram1](https://i.imgur.com/p0hx8vd.jpg)
 
+<a name="bat"/>
 
 # Binary Adder Tree 
 Here is the PipelineC code that describes a pipelined binary tree summation of 8 values by instantiating 7 floating point adders:
@@ -52,6 +53,8 @@ float main(float x0, float x1, float x2, float x3,
 ```  
 
 ![diagram2](https://i.imgur.com/HC3MRa7.jpg)
+
+<a name="llhrmm"/>
 
 # Low latency, high resource usage matrix multiply 
 This code describes a pipelined floating point matrix multiplier by instantiating::
@@ -98,7 +101,7 @@ an_array_t main(float mat1[N][N], float mat2[N][N])
 ```
 The diagram I tried to hand draw for this was embarrassing. Use your imagination for now.
 
-
+<a name="hllrmm"/>
 
 # High latency, low resource usage matrix multiply 
 This code describes two floating point units, a multiplier and an adder. The multiply+add computation takes M total clock cycles. Every M clock cycles the i,j,k iterators are incremented to unroll the loop. Latency = N^3 * M clock cycles.
