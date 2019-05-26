@@ -12,6 +12,6 @@ With that said, some concepts just beg to be implemented with template types and
 # Bit Manipulation
 Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types.
 * Bit select
- * TODO
+  * TODO
 
 
