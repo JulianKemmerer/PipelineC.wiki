@@ -1,4 +1,11 @@
+##### Table of Contents  
+* [Floating Point Adder](#fpa)  
+   
+## Headers
+
+<a name="fpa"/>
 # Floating Point Adder
+
 Here is the PipelineC code that describes a pipelined floating point adder:
 
 ```
