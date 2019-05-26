@@ -1,6 +1,6 @@
 ##### Table of Contents  
 * [Floating Point Adder](#fpa)  
-* [Binary Adder Tree](#bt)
+* [Binary Adder Tree](#bat)
 * [Low latency, high resource usage matrix multiply](#llhrmm)
 * [High latency, low resource usage matrix multiply](#hllrmm)
 
