@@ -85,4 +85,11 @@ Little helper functions for common 'math' operations.
 # Hardware primitives/macros/IP cores
 Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are support. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
 * RAMs
-* 
+  * Described as a global variable array with a unit of data and a number of elements
+  * Ex. struct_t the_ram[128];
+  * Access to the RAM takes the form of global functions acting on that storage data
+    * elem_t <var_name>_<RAM_type>(address, write_data, write_enable)
+    * RAM types:
+      * SP_RF_0: Single port, read first, 0 clock
+      * SP_RF_2: Single port, read first, 2 clock (in and out registers)
+    * Ex. struct_t the_ram_SP_RF_2(uint7_t address, struct_t write_data, uint1_1 write_enable); // Reads and writes are completed/returned on the second iteration/call of the function.
