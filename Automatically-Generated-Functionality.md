@@ -8,7 +8,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
 * [Bit Math](#bitmath) 
-* [Hardware primitives/macros/IP cores] (#prim)
+* [Hardware primitives\macros\IP cores](#prim)
 
 <a name="uintn"/>
 
