@@ -8,6 +8,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
 * [Bit Math](#bitmath) 
+* [Hardware primitives/macros/IP cores] (#prim)
 
 <a name="uintn"/>
 
@@ -77,3 +78,11 @@ Little helper functions for common 'math' operations.
   * <output_type> <type_prefix>_<operation>N(input0, input1, ... inputN);
   * Ex. uint5_t uint3_sum3(uint3_t input0, uint3_t input1, uint3_t input2); uint3 max = 7, 7*3 = 21, stored in uint5_t
   * Arrays are supported as well: Ex. uint5_t uint3_array_sum3(uint3_t input[3]);
+
+
+<a name="prim"/>
+
+# Hardware primitives/macros/IP cores
+Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are support. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
+* RAMs
+* 
