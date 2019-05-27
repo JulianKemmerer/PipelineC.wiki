@@ -33,4 +33,22 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
   * base_t <base_type_prefix>_<assignment_type_prefix>_X(<base>, <assignment>)
   * Assign data at bit position X in the base value. Result width is same as base.
   * Ex. uint64_t uint64_uint16_2(uint64_t in, uint16_t x); // in[17:2] = x
+* Float SEM construction 
+  * Only 32b float supported right now, can easily add other widths
+  * float float_<sign_bits>_<exponent_bits>_<mantissa_bits>(sign, exponent, mantissa)
+  * Ex. float float_1_8_23(uint1_t sign, uint8_t exponent, uint23_t mantissa);
+* Float uint32_t construction
+  * Interpret uint32_t as a 32b float
+  * float float_uint32(uint32_t data);
+* Byte swap
+  * Swap the byte ordering of an unsigned value
+  * uintN_t bswap_<bit_width>(input)
+  * Ex. uint32_t bswap_32(uint32_t input);
+* Array to unsigned
+  * Concatenate elements of an array to form a single value
+  * Byte ordering is either big endian or little endian
+  * uintY_t uintX_arrayN_[be|le](uintX_t input[N])
+  * Result width is N times input width
+  * Ex. uint64_t uint8_array8_be/le(uint8_t x[8]);
+
 
