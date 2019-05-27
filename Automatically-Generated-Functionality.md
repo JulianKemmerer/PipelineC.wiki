@@ -76,7 +76,8 @@ Little helper functions for common 'math' operations.
   * Only AND, OR, SUM(add) supported right now
   * Only float and u/intN_t types supported. 
   * <output_type> <type_prefix>_<operation>N(input0, input1, ... inputN);
-  * Ex. uint5_t uint3_sum3(uint3_t input0, uint3_t input1, uint3_t input2); uint3 max = 7, 7*3 = 21, stored in uint5_t
+  * Ex. uint5_t uint3_sum3(uint3_t input0, uint3_t input1, uint3_t input2);
+    * uint3 max = 7, 7*3 = 21, stored in uint5_t
   * Arrays are supported as well: Ex. uint5_t uint3_array_sum3(uint3_t input[3]);
 
 
