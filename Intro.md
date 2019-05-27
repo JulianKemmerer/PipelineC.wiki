@@ -40,7 +40,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 15. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 16. Haven't implemented hex integer literals yet (ex. 0xABCD) - decimal only. *Will fix in time
 
-Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now.
+Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now. Additionally, some functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
 **Woah, global variables, how do they work?**
 [Well they barely started working.](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables)
