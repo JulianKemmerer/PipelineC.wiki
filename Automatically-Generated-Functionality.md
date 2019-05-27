@@ -4,8 +4,14 @@ I want PipelineC code to compatible with regular C compilers for easy functional
 
 With that said, some concepts just beg to be implemented with template types and so really benefit from being implemented as auto generated C code.
 
-##### Table of Contents  
+##### Table of Contents
+* [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
+
+<a name="uintn"/>
+
+# u/intN_t Types
+* TODO
 
 <a name="bitmanip"/>
 
