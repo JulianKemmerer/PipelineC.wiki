@@ -19,7 +19,15 @@ With that said, some concepts just beg to be implemented with template types and
 # Bit Manipulation
 Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types.
 * Bit select
-  * uint<Y-X+1>-t <type_prefix>_Y_X(<type>)
-  * Ex. uint16_t uintX_15_0(uintX_t data)
-
+  * uint<Y-X+1>_t <type_prefix>_Y_X(<type>)
+  * Ex. uint16_t uintX_15_0(uintX_t data); // select bits 15 down to 0 
+* Bit concatenation
+  * uintX_t <type_prefix_0>_<type_prefix_1>(<type0>, <type1>)
+  * Result size X is sum of input sizes
+  * Ex. uint16_t uint14_uint4(uint14_t x, uint4_t y); // Upper 14 bits and lower 4 bits of a uint16_t
+* Bit duplication
+  * uint<Y>_t <type_prefix>_X(<type>)
+  * Result width is X times the input width
+  * Ex. uint16_t uint4_4(uint4_t x); // Repeat a uint4_t 4 times to form uint16_t
+* Bit assignment
 
