@@ -7,6 +7,7 @@ With that said, some concepts just beg to be implemented with template types and
 ##### Table of Contents
 * [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
+* [Bit Math](#bitmath) 
 
 <a name="uintn"/>
 
@@ -51,4 +52,19 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
   * Result width is N times input width
   * Ex. uint64_t uint8_array8_be/le(uint8_t x[8]);
 
+
+<a name="bitmath"/>
+
+# Bit Math
+Little helper functions for common 'math' operations.
+* Negate
+  * intN_t <type_prefix>_negate(uintN_t input)
+  * Ex. int32_t uint31_negate(uint31_t input); // Negate adds sign bit to 31b bit unsigned value
+* Absolute value
+  * uintN_t <type_prefix>_negate(intN_t input)
+  * Ex. uint32_t int32_abs(int32_t input); // Absolute value removes sign bit
+* N Mux
+  * Binary tree of multiplexers selecting a single value from N values
+  * <type> <type_prefix>_muxN(select, input0, input1, ... inputN);
+  * Ex.
 
