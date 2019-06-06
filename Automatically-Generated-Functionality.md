@@ -57,7 +57,7 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
 <a name="bitmath"/>
 
 # Bit Math
-Little helper functions for common 'math' operations.
+Little helper functions for common 'math' operations. These functions are implemented in PipelineC.
 * Negate
   * intN_t <type_prefix>_negate(uintN_t input)
   * Ex. int32_t uint31_negate(uint31_t input); // Negate adds sign bit to 31b bit unsigned value
