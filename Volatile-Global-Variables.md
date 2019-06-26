@@ -1,8 +1,10 @@
-In C, a volatile global is one whose state can be changed by something other than the currently running code. In PipelineC it specifically means that the globals associated with a function change to having a zero value for some >=0 number of iterations. During this time writes to the global variable are invalid and cause malfunctions / incorrect behavior. After some >=0 number of iterations the real values of the globals are available for reading. Writes to the global variables in that iteration can be read back as needed during that iteration. The values written to globals will show up again, and again, in cycles of some >=0 number of iterations. The number of invalid iterations in this cycle increases based on the complexity of the computation done in the volatile global function. Thus, the more complicated the volatile function the less often it can read/modify/write it's global variables.
+In C, a volatile global is one whose state can be changed by something other than the currently running code. In PipelineC it specifically means that the globals associated with a function change to having a zero value for some >=0 number of iterations. During this time writes to the global variable are invalid and cause malfunctions / incorrect behavior. After some >=0 number of iterations the real values of the globals are available for reading. Writes to the global variables in that iteration can be read back as needed during that iteration. The values written to globals will show up again, and again, in cycles of some >=0 number of iterations. If no valid value is cycling through around during those iterations then you can write to the volatile during any iteration and begin the cycles again.
+
+The number of invalid iterations in this cycle increases based on the complexity of the computation done in the volatile global function. Thus, the more complicated the volatile function the less often it can read/modify/write it's global variables.
 
 So volatile global variables are like [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) except that they do not limit the pipeline throughput but instead increase latency.
 
-**That sounds complicated.** But in practice it just means keeping some 'valid' indicator around and only doing stuff to volatiles when that == 1.
+**That sounds complicated.** But most of the time it just means keeping some 'valid' indicator around and only doing stuff to volatiles when that == 1.
 
 ```
 // Accumulating into a 128 bit global variable would be slow if not pipelined
