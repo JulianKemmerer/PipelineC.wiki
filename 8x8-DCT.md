@@ -60,7 +60,9 @@ dct_t dctTransform(dct_pixel_t matrix[DCT_M][DCT_N])
     }
     
     return dct; 
-}```
+}
+```
+
 What does this synthesize to?
 
 Alot of the above code becomes constant when the loops are unrolled. So all that really remains, in time order, is:
