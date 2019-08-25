@@ -19,7 +19,7 @@ With that said, some concepts just beg to be implemented with template types and
 <a name="bitmanip"/>
 
 # Bit Manipulation
-Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types.
+Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types. These functions are implemented as raw VHDL.
 * Bit select
   * uint<Y-X+1>_t <type_prefix>_Y_X(<type>)
   * Ex. uint16_t uintX_15_0(uintX_t data); // data[15:0], select bits 15 down to 0 
@@ -86,13 +86,13 @@ Little helper functions for common 'math' operations. These functions are implem
 # Hardware primitives/macros/IP cores
 Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are supported. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
 * RAMs
-  * Described as a global variable array with a unit of data and a number of elements
-  * Ex. elem_t the_ram[128];
+  * Described as a global variable array with an element type and dimensions
+  * Ex. elem_t the_ram[8][8][8][8]; // 4096 elements
   * Access to the RAM takes the form of global functions acting on that storage data
-    * elem_t <var_name>_<RAM_type>(address, write_data, write_enable)
+    * elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)
     * Input is read/write information and output is read data
     * RAM types:
       * SP_RF_0: Single port, read first, 0 clock
       * SP_RF_2: Single port, read first, 2 clock (in and out registers)
-    * Ex. struct_t the_ram_SP_RF_2(uint7_t address, struct_t write_data, uint1_1 write_enable);
+    * Ex. elem_t the_ram_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_1 write_enable);
       * Reads and writes are completed/returned on the second iteration/call of the function.
