@@ -82,9 +82,7 @@ Results will be more useful for what I am currently working on: the opposite end
 
 ***
 
-Hi folks,
-
-I wanted to get back with some results for something that actually synthesizes on my home machine. Unlike the massive example I showed last time, where resources were highly utilized, this opposite end of the spectrum example uses much fewer resources at the cost of a much higher latency.
+This opposite end of the spectrum example uses much fewer resources at the cost of a much higher latency.
 
 The below code hides the logic for block RAMs in the function 'dct_lookup_increment'. The entire code is on [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/dct/dct_serial.c). You may want to read about s](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) too.
 
