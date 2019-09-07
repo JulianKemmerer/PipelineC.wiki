@@ -201,7 +201,7 @@ That pipeline takes some fixed number of clock cycles N. That means every N cloc
 (You'll notice that no DSPs are used. For now all floating point operations are implemented in fabric.)
 
 Here are results for various operating frequencies:
-
+```
 Device:	xc7a35ticsg324-1L						
 Pipeline Latency N (clocks)	Freq (Mhz)	Total  Latency (us)	CARRY4	Total LUTs	Registers	Total MUXs	SRL16E
 1	24.54	166.91	250	6181	4863	96	0
@@ -214,4 +214,5 @@ Pipeline Latency N (clocks)	Freq (Mhz)	Total  Latency (us)	CARRY4	Total LUTs	Reg
 8	138.08	237.31	257	4055	5714	64	2123
 9	152.00	242.53	257	4045	6132	96	2171
 10	144.89	282.71	285	4147	5751	24	2163
+```
 
