@@ -51,4 +51,4 @@ The two operations are performed in parallel and their results muxed to get the 
 Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours.
 
 
-**What if I need global state but don't want to limit the throughput of my design?** Well, you can use [volatile global variables.](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables)
+**What if I need global state but don't want to limit the operating frequency of my design?** Well, you can use [volatile global variables.](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables)
