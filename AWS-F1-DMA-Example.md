@@ -81,3 +81,11 @@ reset;
 cd /home/centos/src/project_data/PipelineC/examples/aws-fpga-dma
 reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./test
 ```
+
+# How does the example work?
+
+The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality.
+* Write an input buffer of fixed size N bytes to address 0
+** This acts as the input to the FPGA hardware
+* Read those same N bytes from address 0
+** This is the output from the FPGA hardware
