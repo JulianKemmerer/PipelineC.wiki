@@ -85,7 +85,17 @@ reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./t
 # How does the example work?
 
 The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality.
-* Write an input buffer of fixed size N bytes to address 0
+* Write a small input buffer of fixed size N bytes to address 0
     * This acts as the input to the FPGA hardware
 * Read those same N bytes from address 0
     * This is the output from the FPGA hardware
+* No other addresses or buffer sizes are supported
+
+# Input and output byte representation
+DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
+
+# The FPGA 'work()' function
+This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of the `work()` function, its inputs (N floating point values), and outputs (a single floating point value).
+
+# Software driver/tester
+
