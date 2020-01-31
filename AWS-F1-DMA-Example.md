@@ -94,8 +94,8 @@ The original AWS DMA example allows you to write and read sections of memory on 
 # Input and output byte representation
 DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
 
-# The FPGA 'work()' function
-This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of the `work()` function, its inputs (N floating point values), and outputs (a single floating point value).
+# The FPGA 'output = work(input)' function
+This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of `output = work(input)`: the function, its inputs (N floating point values), and outputs (a single floating point value).
 
 # Software driver/tester
-`test.` describes the standard test of do work on the CPU, do work on the FPGA, and see if there was a speed up. It includes helper functions to easily swap out what the input values are and how the output values are compared. The CPU and FPGA both use the same `work()` function source code so this isn't the best possible CPU implementation to compare against for this particular example.
+`test.c` describes the standard test of do work on the CPU, do work on the FPGA, and see if there was a speed up. It includes helper functions to easily swap out what the input values are and how the output values are compared. The CPU and FPGA both use the same `work()` function source code so this isn't the best possible CPU implementation to compare against for this particular example.
