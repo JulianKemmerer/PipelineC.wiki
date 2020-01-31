@@ -6,7 +6,7 @@ This FPGA design is based off of AWS's own DMA example. Please refer to [their d
 
 # Run the example
 
-Use these steps to run the example:
+In your AWS PipelineC AMI instance use these steps to run the example:
 1. Update to the latest PipelineC code
 ```
 cd ~/src/project_data/PipelineC/;
