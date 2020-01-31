@@ -8,18 +8,21 @@ This FPGA design is based off of AWS's own DMA example. Please refer to [their d
 
 Use these steps to run the example:
 1. Update to the latest PipelineC code
-
-    cd ~/src/project_data/PipelineC/;
-    git pull;`
-
+```
+cd ~/src/project_data/PipelineC/;
+git pull;`
+```
 2. Run the AWS environment setup scripts
-    cd $AWS_FPGA_REPO_DIR
-    source hdk_setup.sh
-    source sdk_setup.sh
-    cd $HDK_DIR/cl/examples/cl_dram_dma
-    export CL_DIR=$(pwd)
-
+```
+cd $AWS_FPGA_REPO_DIR
+source hdk_setup.sh
+source sdk_setup.sh
+cd $HDK_DIR/cl/examples/cl_dram_dma
+export CL_DIR=$(pwd)
+```
 3. Run the PipelineC tool
-    cd ~/src/project_data/PipelineC/;
-    rm -r /home/centos/pipelinec_syn_output; 
-    python -u ./src/main.py 2>&1 | tee out.log`
+```
+cd ~/src/project_data/PipelineC/;
+rm -r /home/centos/pipelinec_syn_output; 
+python -u ./src/main.py 2>&1 | tee out.log`
+```
