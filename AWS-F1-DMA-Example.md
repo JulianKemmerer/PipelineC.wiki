@@ -26,3 +26,47 @@ cd ~/src/project_data/PipelineC/;
 rm -r /home/centos/pipelinec_syn_output; 
 python -u ./src/main.py 2>&1 | tee out.log`
 ```
+4. Build Vivado checkpoint that will be turned into an Amazon FPGA Image (AFI)
+```
+cd $CL_DIR/build/scripts
+./aws_build_dcp_from_cl.sh
+```
+5. Wait for vivado to finish and put checkpoint file in $CL_DIR/build/checkpoints/to_aws/
+```
+ls -lt $CL_DIR/build/checkpoints/to_aws/ | grep .tar | head -n 1
+# Set these environment variables based on your output
+export TARTIMESTAMP=20_01_13-193024
+export TARFILENAME=$TARTIMESTAMP.Developer_CL.tar
+```
+6. Copy checkpoint to Amazon S3 for Amazon to do their magic.
+```
+# Set environment vars needed 
+export REGION=us-east-1
+export S3BUCKET=pipelinec
+export S3DCPDIRNAME=dcps
+export S3LOGSDIRNAME=logs
+aws s3 mb s3://$S3BUCKET --region $REGION  # Create an S3 bucket (choose a unique bucket name)
+aws s3 mb s3://$S3BUCKET/$S3DCPDIRNAME/   # Create folder for your tarball files
+aws s3 cp $CL_DIR/build/checkpoints/to_aws/$TARFILENAME s3://$S3BUCKET/$S3DCPDIRNAME/    # Upload the file to S3
+# Make room for Amazon's log file on S3
+aws s3 mb s3://$S3BUCKET/$S3LOGSDIRNAME/  # Create a folder to keep your logs
+touch LOGS_FILES_GO_HERE.txt                     # Create a temp file
+aws s3 cp LOGS_FILES_GO_HERE.txt s3://$S3BUCKET/$S3LOGSDIRNAME/   #Which creates the folder on S3
+```
+7. Tell Amazon to generate an AFI using those S3 files
+```
+export AFI_NAME=pipelinec
+export AFI_DESC=fpmult16
+aws ec2 create-fpga-image --region $REGION --name $AFI_NAME --description $AFI_DESC --input-storage-location Bucket=$S3BUCKET,Key=$S3DCPDIRNAME/$TARFILENAME --logs-storage-location Bucket=$S3BUCKET,Key=$S3LOGSDIRNAME
+# Set these environment variables based on your output
+export AFIID=afi-075ea4945e985aa7c
+export AGFIID=agfi-0eee2e70791e149b7
+```
+8. Wait for Amazon to say your AFI is 'available'
+```
+aws ec2 describe-fpga-images --fpga-image-ids $AFIID | grep "Code" 
+```
+9. Start working with real FPGA hardware (must be on F1 instance)
+```
+
+```
