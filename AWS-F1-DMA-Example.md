@@ -68,5 +68,16 @@ aws ec2 describe-fpga-images --fpga-image-ids $AFIID | grep "Code"
 ```
 9. Start working with real FPGA hardware (must be on F1 instance)
 ```
-
+# Clear FPGA (30s)
+sudo fpga-clear-local-image  -S 0
+# Load FPGA (30s)
+sudo fpga-load-local-image -S 0 -I $AGFIID
+# Reset (pcie reset)
+sudo fpga-describe-local-image -S 0 -R -H
+```
+10. Do test (rebuild, reset fpga again, run ./test)
+```
+reset;
+cd /home/centos/src/project_data/PipelineC/examples/aws-fpga-dma
+reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./test
 ```
