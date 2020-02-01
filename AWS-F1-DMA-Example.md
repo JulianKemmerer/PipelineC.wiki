@@ -6,7 +6,7 @@ This FPGA design is based off of AWS's own DMA example. Please refer to [their d
 
 # Run the example
 
-In your AWS PipelineC AMI instance use these steps to run the example:
+In your AWS PipelineC AMI instance (doesn't need to be an F1 instance yet) use these steps to run the example:
 1. Update to the latest PipelineC code
 ```
 cd ~/src/project_data/PipelineC/;
@@ -66,7 +66,7 @@ export AGFIID=agfi-0eee2e70791e149b7
 ```
 aws ec2 describe-fpga-images --fpga-image-ids $AFIID | grep "Code" 
 ```
-9. Start working with real FPGA hardware (must be on F1 instance)
+9. Start working with real FPGA hardware (must be on F1 instance now)
 ```
 # Clear FPGA (30s)
 sudo fpga-clear-local-image  -S 0
