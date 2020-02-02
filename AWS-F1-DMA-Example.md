@@ -62,7 +62,7 @@ aws ec2 create-fpga-image --region $REGION --name $AFI_NAME --description $AFI_D
 export AFIID=afi-075ea4945e985aa7c
 export AGFIID=agfi-0eee2e70791e149b7
 ```
-8. Wait for Amazon to say your AFI is 'available'
+8. Wait for Amazon to say your AFI is 'available' (~ few hours)
 ```
 aws ec2 describe-fpga-images --fpga-image-ids $AFIID | grep "Code" 
 ```
