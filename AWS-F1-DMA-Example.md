@@ -84,14 +84,14 @@ reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./t
 
 # How does the example work?
 
-The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality.
+The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality:
 * Write a small input buffer 'message' of fixed size N bytes to address 0
     * This acts as the input to the FPGA hardware
 * Read those same N bytes 'message' from address 0
     * This is the output from the FPGA hardware
 * No other addresses or buffer sizes are supported
 * A single write must be followed by a single read
-The code describing this conversion between the AWS DMA AXI4 bus and this simple 'message' abstraction is in files `dma_msg.h`, `dma_msg_hw.c` , and `dma_msg_sw.c`.
+The code describing the conversion between AWS DMA interfaces and this simple 'message' abstraction is in files `dma_msg.h`, `dma_msg_hw.c` , and `dma_msg_sw.c`.
 
 # Input and output byte representation
 DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
