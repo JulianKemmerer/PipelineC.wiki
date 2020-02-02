@@ -20,13 +20,13 @@ source sdk_setup.sh
 cd $HDK_DIR/cl/examples/cl_dram_dma
 export CL_DIR=$(pwd)
 ```
-3. Run the PipelineC tool
+3. Run the PipelineC tool (~ minutes to several hours)
 ```
 cd ~/src/project_data/PipelineC/;
 rm -r /home/centos/pipelinec_syn_output; 
 python -u ./src/main.py 2>&1 | tee out.log`
 ```
-4. Build Vivado checkpoint that will be turned into an Amazon FPGA Image (AFI)
+4. Build Vivado checkpoint that will be turned into an Amazon FPGA Image (AFI)  (~ several hours)
 ```
 cd $CL_DIR/build/scripts
 ./aws_build_dcp_from_cl.sh
