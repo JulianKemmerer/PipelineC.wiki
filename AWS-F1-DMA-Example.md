@@ -10,7 +10,7 @@ In your AWS PipelineC AMI instance (doesn't need to be an F1 instance yet) use t
 1. Update to the latest PipelineC code
 ```
 cd ~/src/project_data/PipelineC/;
-git pull;`
+git pull;
 ```
 2. Run the AWS environment setup scripts
 ```
