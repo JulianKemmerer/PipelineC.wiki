@@ -4,6 +4,7 @@
 * [Input and output byte representation](#bytes)
 * [The FPGA 'output = work(input)' function](#work)
 * [Software driver/tester](#test)
+* [Run the example](#run)
 
 <a name="intro"/>
 
@@ -12,6 +13,43 @@ This example uses the PipelineC Amazon Machine Image (AMI). It is based on [Amaz
 Start an F1 instance of the PipelineC AMI. [Instructions for starting an F1 instance](https://github.com/aws/aws-fpga/blob/master/README.md#gettingstarted) are provided by Amazon.
 
 This FPGA design is based off of AWS's own DMA example. Please refer to [their documentation](https://github.com/aws/aws-fpga/tree/master/hdk/cl/examples/cl_dram_dma) for non PipelineC questions.
+
+
+<a name="how"/>
+
+# How does the example work?
+
+The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality:
+* Write a small input buffer 'message' of fixed size N bytes to address 0
+    * This acts as the input to the FPGA hardware
+* Read those same N bytes 'message' from address 0
+    * This is the output from the FPGA hardware
+* No other addresses or buffer sizes are supported
+* A single write must be followed by a single read
+The code describing the conversion between AWS DMA interfaces and this simple 'message' abstraction is in files `dma_msg.h`, `dma_msg_hw.c` , and `dma_msg_sw.c`.
+
+## Software
+Amazon provides a simple read+write interface to the FPGA through user space file IO and a kernel driver. This example writes+read 'message' byte arrays to/from file - relatively simple code.
+
+## Hardware
+Amazon uses an AXI4 bus in their DMA example. This hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays as the work() pipeline inputs.
+
+<a name="bytes"/>
+
+# Input and output byte representation
+DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
+
+<a name="work"/>
+
+# The FPGA 'output = work(input)' function
+This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of `output = work(input)`: the function, its inputs (N floating point values), and outputs (a single floating point value).
+
+<a name="test"/>
+
+# Software driver/tester
+`test.c` describes the standard test of 'do work on the CPU', 'do work on the FPGA', and see if there was a speed up. It includes helper functions to easily swap out what the input values are and how the output values are compared. In this example the CPU and FPGA both use the same `work()` function source code so this isn't the best possible CPU implementation to compare against.
+
+<a name="run"/>
 
 # Run the example
 
@@ -90,37 +128,3 @@ reset;
 cd /home/centos/src/project_data/PipelineC/examples/aws-fpga-dma
 reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./test
 ```
-
-<a name="how"/>
-
-# How does the example work?
-
-The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality:
-* Write a small input buffer 'message' of fixed size N bytes to address 0
-    * This acts as the input to the FPGA hardware
-* Read those same N bytes 'message' from address 0
-    * This is the output from the FPGA hardware
-* No other addresses or buffer sizes are supported
-* A single write must be followed by a single read
-The code describing the conversion between AWS DMA interfaces and this simple 'message' abstraction is in files `dma_msg.h`, `dma_msg_hw.c` , and `dma_msg_sw.c`.
-
-## Software
-Amazon provides a simple read+write interface to the FPGA through user space file IO and a kernel driver. This example writes+read 'message' byte arrays to/from file - relatively simple code.
-
-## Hardware
-Amazon uses an AXI4 bus in their DMA example. This hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays as the work() pipeline inputs.
-
-<a name="bytes"/>
-
-# Input and output byte representation
-DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
-
-<a name="work"/>
-
-# The FPGA 'output = work(input)' function
-This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of `output = work(input)`: the function, its inputs (N floating point values), and outputs (a single floating point value).
-
-<a name="test"/>
-
-# Software driver/tester
-`test.c` describes the standard test of 'do work on the CPU', 'do work on the FPGA', and see if there was a speed up. It includes helper functions to easily swap out what the input values are and how the output values are compared. In this example the CPU and FPGA both use the same `work()` function source code so this isn't the best possible CPU implementation to compare against.
