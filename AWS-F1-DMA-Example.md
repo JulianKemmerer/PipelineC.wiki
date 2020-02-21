@@ -1,6 +1,6 @@
 ##### Table of Contents  
 * [Intro](#intro)  
-* [How does the example work?](#how)
+* [How does this example work?](#how)
 * [Input and output byte representation](#bytes)
 * [The FPGA 'output = work(input)' function](#work)
 * [Software driver/tester](#test)
@@ -17,7 +17,7 @@ This FPGA design is based off of AWS's own DMA example. Please refer to [their d
 
 <a name="how"/>
 
-# How does the example work?
+# How does this example work?
 
 The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality:
 * Write a small input buffer 'message' of fixed size N bytes to address 0
