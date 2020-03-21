@@ -33,7 +33,7 @@ The code describing the conversion between AWS DMA interfaces and this simple 'm
 Amazon provides a simple read+write interface to the FPGA through user space file IO and a kernel driver. This example writes+reads 'message' byte arrays to/from file - relatively simple code.
 
 ## Hardware
-Amazon uses an AXI4 bus in their DMA example. This hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays as the work() pipeline inputs.
+Amazon uses an AXI4 bus in their DMA example. This example hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays as the work() pipeline inputs.
 
 <a name="bytes"/>
 
