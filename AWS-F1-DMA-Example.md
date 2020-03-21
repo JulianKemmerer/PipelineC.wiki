@@ -14,6 +14,7 @@ Start an F1 instance of the PipelineC AMI. [Instructions for starting an F1 inst
 
 This FPGA design is based off of AWS's own DMA example. Please refer to [their documentation](https://github.com/aws/aws-fpga/tree/master/hdk/cl/examples/cl_dram_dma) for non PipelineC questions.
 
+The files mentioned below are all [in the example directory](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aws-fpga-dma).
 
 <a name="how"/>
 
