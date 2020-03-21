@@ -57,6 +57,7 @@ This example sums N floating point values using a binary tree of adders. The `wo
 In your AWS PipelineC AMI instance (doesn't need to be an F1 FPGA instance yet) use these steps to run the example:
 
 _These steps require 16+ GB of RAM for your instance:_
+
 1. Update to the latest PipelineC code
 ```
 cd ~/src/project_data/PipelineC/;
@@ -77,6 +78,7 @@ rm -r /home/centos/pipelinec_syn_output;
 python -u ./src/main.py 2>&1 | tee out.log`
 ```
 _These steps require 32+ GB of RAM for your instance:_
+
 4. Build Vivado checkpoint that will be turned into an Amazon FPGA Image (AFI)  (~ several hours)
 ```
 cd $CL_DIR/build/scripts
@@ -90,7 +92,8 @@ export TARTIMESTAMP=20_03_20-103330
 export TARFILENAME=$TARTIMESTAMP.Developer_CL.tar
 ```
 
-_These steps require very little RAM for your instance:_
+_These steps require very little RAM:_
+
 6. Copy checkpoint to Amazon S3 for Amazon to do their magic.
 ```
 # Set environment vars needed 
@@ -119,7 +122,8 @@ export AGFIID=agfi-0eee2e70791e149b7
 ```
 aws ec2 describe-fpga-images --fpga-image-ids $AFIID | grep "Code" 
 ```
-_These steps require an F1 FPGA instance_
+_These steps require an F1 FPGA instance:_
+
 9. Start working with real FPGA hardware (must be on F1 instance now)
 ```
 # Clear FPGA (30s)
