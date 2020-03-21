@@ -112,11 +112,11 @@ aws s3 cp LOGS_FILES_GO_HERE.txt s3://$S3BUCKET/$S3LOGSDIRNAME/   #Which creates
 7. Tell Amazon to generate an AFI using those S3 files
 ```
 export AFI_NAME=pipelinec
-export AFI_DESC=fpmult16
+export AFI_DESC=float1024sum
 aws ec2 create-fpga-image --region $REGION --name $AFI_NAME --description $AFI_DESC --input-storage-location Bucket=$S3BUCKET,Key=$S3DCPDIRNAME/$TARFILENAME --logs-storage-location Bucket=$S3BUCKET,Key=$S3LOGSDIRNAME
 # Set these environment variables based on your output
-export AFIID=afi-075ea4945e985aa7c
-export AGFIID=agfi-0eee2e70791e149b7
+export AFIID=afi-0a418ee223c9a814c
+export AGFIID=agfi-0148fb8a218d50b49
 ```
 8. Wait for Amazon to say your AFI is 'available' (~ few hours)
 ```
@@ -135,7 +135,6 @@ sudo fpga-describe-local-image -S 0 -R -H
 ```
 10. Do test (rebuild, reset fpga again, run ./test)
 ```
-reset;
 cd /home/centos/src/project_data/PipelineC/examples/aws-fpga-dma
 reset; make clean; make && sudo fpga-describe-local-image -S 0 -R -H && sudo ./test
 ```
