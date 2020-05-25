@@ -8,7 +8,7 @@
 
 <a name="intro"/>
 
-This example uses the PipelineC Amazon Machine Image (AMI). It is based on [Amazon's FPGA Developer AMI](https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-FPGA-Developer-AMI/B06VVYBLZZ). This is the fastest way to run both the PipelineC tool and the AWS F1 build process. However, the [PipelineC tool can also be run locally](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and its outputs copied to the AWS instance.
+This example uses [Amazon's FPGA Developer AMI](https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-FPGA-Developer-AMI/B06VVYBLZZ). This is the fastest way to run both the PipelineC tool and the AWS F1 build process. However, the [PipelineC tool can also be run locally](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and its outputs copied to the AWS instance.
 
 Start an F1 instance of the PipelineC AMI. [Instructions for starting an F1 instance](https://github.com/aws/aws-fpga/blob/master/README.md#gettingstarted) are provided by Amazon.
 
@@ -58,10 +58,15 @@ In your AWS PipelineC AMI instance (doesn't need to be an F1 FPGA instance yet) 
 
 _These steps require 16+ GB of RAM for your instance:_
 
-1. Update to the latest PipelineC code
+1. Update and install the latest PipelineC repo
 ```
-cd ~/src/project_data/PipelineC/;
+cd ~/src/project_data/;
+git clone https://github.com/JulianKemmerer/PipelineC.git; # Fine to fail if exists
+cd PipelineC;
 git pull;
+cd examples/aws-fpga-dma;
+chmod +x install.sh
+./install.sh;
 ```
 2. Run the AWS environment setup scripts
 ```
@@ -94,7 +99,7 @@ export TARFILENAME=$TARTIMESTAMP.Developer_CL.tar
 
 _These steps require very little RAM:_
 
-6. Copy checkpoint to Amazon S3 for Amazon to do their magic.
+6. Copy checkpoint to Amazon S3 for Amazon to do their magic. (requires AWS credentials to be setup)
 ```
 # Set environment vars needed 
 export REGION=us-east-1
@@ -112,7 +117,7 @@ aws s3 cp LOGS_FILES_GO_HERE.txt s3://$S3BUCKET/$S3LOGSDIRNAME/   #Which creates
 7. Tell Amazon to generate an AFI using those S3 files
 ```
 export AFI_NAME=pipelinec
-export AFI_DESC=float1024sum
+export AFI_DESC=aws_example
 aws ec2 create-fpga-image --region $REGION --name $AFI_NAME --description $AFI_DESC --input-storage-location Bucket=$S3BUCKET,Key=$S3DCPDIRNAME/$TARFILENAME --logs-storage-location Bucket=$S3BUCKET,Key=$S3LOGSDIRNAME
 # Set these environment variables based on your output
 export AFIID=afi-0a418ee223c9a814c
