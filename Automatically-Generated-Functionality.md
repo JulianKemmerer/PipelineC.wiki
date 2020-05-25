@@ -7,7 +7,8 @@ With that said, some concepts just beg to be implemented with template types and
 ##### Table of Contents
 * [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
-* [Bit Math](#bitmath) 
+* [Bit Math](#bitmath)
+* [Fixed Size Arrays](#arrays)
 * [Hardware primitives\macros\IP cores](#prim)
 
 <a name="uintn"/>
@@ -80,6 +81,24 @@ Little helper functions for common 'math' operations. These functions are implem
     * uint3 max = 7, 7*3 = 21, stored in uint5_t
   * Arrays are supported as well: Ex. uint5_t uint3_array_sum3(uint3_t input[3]);
 
+<a name="arrays"/>
+
+# Fixed Size Array Types
+Any type can be generated into fixed size arrays of that type by including a specific header file. This is mostly to support returning fixed sized arrays from C functions.
+Ex.
+```
+typedef struct point
+{
+  uint8_t x;
+  uint8_t y;
+} point;
+#include "point_array_N_t.h"
+// Types like this are generated for you
+typedef struct point_array_3_t
+{
+  point data[3];
+} point_array_3_t;
+```
 
 <a name="prim"/>
 
