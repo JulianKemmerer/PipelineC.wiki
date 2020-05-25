@@ -8,6 +8,7 @@ Ex. Consider two functions:
 2. fast() running R times the rate of slow(), ex. R=3 fast running at 300 MHz
 
 Clock crossings are unidirectional and are described by a global variable, a READ function, and a WRITE function. This example showing sending data both directions from fast to slow and vice versa.
+
 Ex. slow to fast
 ```
 volatile uint32_t slow_to_fast;
@@ -43,10 +44,10 @@ slow()
 In the 'fast()' domain, only single units of data, uint32_t are used. In the slow domain, R times much more bandwidth is needed and thus the 'slow()' domain functions use uint32_t[R] arrays of data. The elements of these arrays cross to and from the 'fast()' domain as single units of data.
 
 # Volatile Clock Crossings
-Above, the global variable representing the clock crossing is defined as 'volatile' because the clock crossing is between two different clocks. R is rounded to the next nearest integer. For example, slow@100Mhz, fast@120Mhz, R=1.2. R is rounded to 2 and 'volatile' zeros are inserted into the data as needed.
+Above, the global variable representing the clock crossing is defined as 'volatile' because the clock crossing is between two different clocks. R is rounded to the next nearest integer. For example, slow@100Mhz, fast@120Mhz, R=1.2. R is rounded to 2 and 'volatile' zeros are inserted into the clock crossing data as needed.
 
 # Non-Volatile Clock Crossings
-These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1). Such 'crossings' can really be thought of as arbitrary direct connections between main functions. These are required for doing back pressure / flow control since single functions are feed forward only - backwards datapaths need to be crossing out and back in.
+These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connections between main functions. These are required for doing back pressure / flow control since single functions are feed forward only - backwards datapaths need to be crossed out and back in.
 
 # C Syntax
 C doesn't support returning arrays so the actual implementation of this involves a bit of ugly code generation. See the clock crossings used in the [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent support.
