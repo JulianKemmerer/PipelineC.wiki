@@ -5,7 +5,6 @@
 
 # Generate VHDL
 1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
-2. Set the target operating frequency `mhz` by editing the top of [main.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/main.py)
 2. Run the tool. `python ./src/main.py`
 3. The output of the tool is a generated VHDL and a `read_vhdl.tcl` script for use with Vivado.
 
