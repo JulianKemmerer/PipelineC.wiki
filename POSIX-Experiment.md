@@ -1,6 +1,6 @@
-FPGA's can in theory do everything a full CPU system can do (i.e. trivially could implement a CPU). So why don't they? Lots of reasons. There are so many layers of abstractions that hardware designers often feel like they are designing from the ground up.
+FPGA's can in theory do everything a full CPU system can do (i.e. trivially could implement a CPU). So why don't they? Lots of reasons. There are so many layers of abstractions built up in software that hardware designers often feel like they are designing from the ground up when trying to mimic that functionality.
 
-What if there was some kind of familiar POSIX looking interface that made Host+FPGA resources available easily, allowing developers to focus on the needs of their particular application? Can PipelineC even more software developer friendly?
+What if there was some kind of familiar POSIX looking interface that made Host+FPGA resources available easily, allowing developers to focus on the needs of their particular application? Can PipelineC be even more software developer friendly?
 
 So what does a FPGA POSIX (FOSIX?) implementation even look like? Well, it starts off as just a conceptual packet/network protocol which could be implemented any number of ways.
 
