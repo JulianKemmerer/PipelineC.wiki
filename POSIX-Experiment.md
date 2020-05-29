@@ -55,4 +55,4 @@ Again, the point being that the hardware facing interface is separate from the p
 
 # FPGA Resources
 So far we have talked about how these system call requests and responses can be passed around as packet data. However, FPGA on chip resources could also be accessed through identical system call interfaces.
-Imagine `open`ing something like a /dev/bram0 , or /dev/ddr3_0 and using familiar POSIX interfaces to write and read data. That is what is done in this example.
+Imagine `open`ing something like a /dev/bram0 , or /dev/ddr3_0 and using familiar POSIX interfaces to write and read data. That is what is done in [this](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/bram_loopback.c) example.
