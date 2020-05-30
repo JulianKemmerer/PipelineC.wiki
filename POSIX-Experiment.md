@@ -1,10 +1,10 @@
-FPGA's can in theory do everything traditional CPU systems can do (i.e. trivially could implement a CPU). So why don't they? Lots of reasons. There are so many layers of abstractions built up in software that hardware designers often feel like they are designing from the ground up when trying to mimic any truly high level functionality.
+FPGA's can in theory do everything traditional CPU systems can do (i.e. trivially could implement a CPU). So why don't they? Lots of reasons. There are so many layers of abstractions built up in software that hardware designers often feel like they are designing from the ground up when trying to mimic any truly high level functionality. Hardware is hard.
 
 High Level Synthesis (HLS) tools have come to the rescue and maybe they work for you.
 
 But what if there was some kind of familiar POSIX looking interface that made Host+FPGA resources available easily, allowing developers to focus on the needs of their particular application? Written in a "hardware description language" but still able to be hardware agnostic enough to be "cross platform". Can PipelineC be even more software developer friendly?
 
-So what does an FPGA POSIX (FOSIX?) implementation even look like? Well, it starts off as just a conceptual packet/network protocol which could be implemented any number of ways.
+So what does an FPGA POSIX (FOSIX?) implementation even look like? Well, it starts off as just a conceptual packet/network protocol which could be implemented any number of ways. The [current example](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example) uses an Amazon EC2 F1 FPGA instance. [AXI4 DMA](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/dma_msg_hw.c) is used as the transport for the [protocol](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/protocol.h) to the instance host operating system.
 
 # The protocol
 
