@@ -56,19 +56,19 @@ This example sums N floating point values using a binary tree of adders. The `wo
 
 # Run the example
 
-In your AWS PipelineC AMI instance (doesn't need to be an F1 FPGA instance yet) use these steps to run the example:
+In your AWS F1 Developer AMI instance (doesn't need to be an F1 FPGA instance yet) use these steps to run the example:
 
 _These steps require 16+ GB of RAM for your instance:_
 
 1. Update and install the latest PipelineC repo
 ```
-cd ~/src/project_data/;
-git clone https://github.com/JulianKemmerer/PipelineC.git; # Fine to fail if exists
-cd PipelineC;
-git pull;
-cd examples/aws-fpga-dma;
+cd ~/src/project_data/
+git clone https://github.com/JulianKemmerer/PipelineC.git # Fine to fail if exists
+cd PipelineC
+git pull # In case already exists
+cd examples/aws-fpga-dma
 chmod +x install.sh
-./install.sh;
+./install.sh
 ```
 2. Run the AWS environment setup scripts
 ```
