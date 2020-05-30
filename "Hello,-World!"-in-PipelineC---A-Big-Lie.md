@@ -20,7 +20,7 @@ Each "iteration" of the main function could output/return an arbitrary number of
 
 [Here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/hello_world.c) is the full code for "Hello, World!". Below are the most important lines with a bit of pseudo code condensing done for clarity.
 
-**PiplineC Hello World**
+**PipelineC Hello World**
 
     // Includes omitted... 
     // Input and return type defs omitted...
