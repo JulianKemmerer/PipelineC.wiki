@@ -20,7 +20,7 @@ The files mentioned below are all [in the example directory](https://github.com/
 
 # How does this example work?
 
-The original AWS DMA example allows you to write and read sections of memory on the FPGA. This example works by using a narrow portion of that functionality:
+The original AWS DMA example allows you to write and read the FPGA as if it were an address space in memory. This example works by using a narrow portion of that functionality:
 * Write a small input buffer 'message' of fixed size N bytes to address 0
     * This acts as the input to the FPGA hardware
 * Read those same N bytes 'message' from address 0
@@ -33,12 +33,14 @@ The code describing the conversion between AWS DMA interfaces and this simple 'm
 Amazon provides a simple read+write interface to the FPGA through user space file IO and a kernel driver. This example writes+reads 'message' byte arrays to/from file - relatively simple code.
 
 ## Hardware
-Amazon uses an AXI4 bus in their DMA example. This example hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays as the work() pipeline inputs.
+Amazon uses an AXI4 bus in their DMA example. This example hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays that can be passed to and from other logic such as the [POSIX Experiment](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment).
 
 <a name="bytes"/>
 
 # Input and output byte representation
-DMA data is just bytes that need to be interpreted further, specific to your application. The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work input/output types.
+DMA data is just bytes that need to be interpreted further, specific to your application. 
+
+The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message struct to/from work() input/output types used in this example.
 
 <a name="work"/>
 
