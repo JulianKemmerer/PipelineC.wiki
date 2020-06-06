@@ -1,4 +1,4 @@
-FPGA's can in theory do everything traditional CPU systems can do (i.e. trivially could implement a CPU). So why don't they? Lots of reasons. There are so many layers of abstractions built up in software that hardware designers often feel like they are designing from the ground up when trying to mimic any truly high level functionality. Hardware is hard.
+FPGA's can in theory do everything traditional CPU systems can do (i.e. trivially could implement a CPU). But there are so many layers of abstractions built up in software that hardware designers often feel like they are designing from the ground up when trying to mimic any truly high level functionality. Hardware is hard.
 
 High Level Synthesis (HLS) tools have come to the rescue and maybe they work for you.
 
