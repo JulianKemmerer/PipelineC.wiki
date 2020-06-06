@@ -6,7 +6,7 @@ But what if there was some kind of familiar POSIX looking interface that made Ho
 
 So what does an FPGA POSIX (FOSIX?) implementation even look like? Well, it starts off as just a conceptual packet/network protocol which could be implemented any number of ways. The [current example](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example) uses an Amazon EC2 F1 FPGA instance. [AXI4 DMA](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/dma_msg_hw.c) is used as the transport for the [protocol](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/protocol.h) to/from the instance [host](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/host.c) operating system.
 
-# The protocol
+# A Protocol
 
 Needed some way to communicate system call arguments and return values over arbitrary hardware links. As opposed to specifying a hardware implementation, specify a serializable protocol that could be parsed in hardware any number of ways. 
 For example, consider the `open` system call.
