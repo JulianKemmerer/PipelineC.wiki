@@ -10,7 +10,7 @@ Here is a minimal **"Hello, World!" in standard C**.
         write(fd, "Hello, World!\n", 14);
     } 
 
-In PipelineC there are no actual standard C libraries because the "execution model" is not the same. In PipelineC the main() function(s) are "executing" or "being run" over and over again, as if in an outer infinite loop. Each "iteration" of a main() function must return (cannot exit, loop forever main, make any arbitrary function calls that might not return, etc).
+In PipelineC there are no actual standard C libraries because the "execution model" is not the same. In PipelineC the main() function(s) are "executing" or "being run" over and over again, as if in an outer infinite loop. Each "iteration" of a main() function must return (cannot exit, loop forever, make any arbitrary function calls that might not return, etc).
 
 This might sound a little weird. But if you have ever coded up a control loop - perhaps for something like a microcontroller - you might be familiar with the idea of writing code inside a callback/interrupt routine/function that runs over and over again. Most of the time these routines are simple, just moving around bytes, think basic programming 101 C code.
 
