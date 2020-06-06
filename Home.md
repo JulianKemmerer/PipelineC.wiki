@@ -1,5 +1,7 @@
 # PipelineC
 
+Think of main functions as executing over and over again, as if from a callback or loop.
+
 Functions = pipelines (a single C function describes an N>=0 clock pipeline).
 
 Global variables = registers. Use a register and N=0, function using that global now describes combinatorial logic, think processes in HDL.
@@ -18,5 +20,5 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 6. Volatile global variables are just like global variables except A) they do not limit pipeline throughput but add latency and B) Volatile global variables change over time. (see [docs](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) for how to maintain volatile state)
 7. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 
-Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) for more details. 
+Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) for more technical details. 
 
