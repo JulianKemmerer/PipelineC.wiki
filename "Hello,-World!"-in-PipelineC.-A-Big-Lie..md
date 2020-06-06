@@ -114,7 +114,7 @@ I am looking for help on a few fronts:
 
 1. Improving this POSIX thing. Wouldn't it be great to have widely usable "operating system" (hah) for boiler plate FPGA code? PipelineC allows for "cross platform" code. I could get this running on a dev board I have at home too. Anyone with operating systems expertise would be great.
 2. Developing the PipelineC compiler, language, and debug tools. Right now I am trying to keep gcc compatibility to have something to test with. But if this was a real software language, with real software side support we could really go wild with hardware specific features and debug hooks included.
-3. General ideas on what to do next.
+3. General ideas on what to do next. Cool demo project ideas?
 
 Very happy to answer questions. Thanks for your time folks.
 
