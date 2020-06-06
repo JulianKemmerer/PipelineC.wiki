@@ -106,7 +106,7 @@ Its not simple. But I hope it's at least understandable for programmers familiar
 
 **Whats the lie?**
 
-The operating system handling these "system calls" is actually the OS on an [Amazon EC2 F1 FPGA](https://aws.amazon.com/ec2/instance-types/f1/) instance. The FPGA attached to that instance is running the state machine described by the above PipelineC code.
+The operating system handling these "system calls" is actually the OS on an [Amazon EC2 F1 FPGA](https://aws.amazon.com/ec2/instance-types/f1/) instance. The FPGA attached to that instance is running the state machine described by the above PipelineC code (synthesizeable VHDL).
 
 Tricked into being interested in FPGAs? Check out this [this](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/bram_loopback.c) example that reads from a file on the host disk, writes the data into an FPGA "block RAM file", and then writes that file back to the host disk. Want more info on the request and responses of this [POSIX experiment](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) in PipelineC? Maybe see the [PipelineC GitHub](https://github.com/JulianKemmerer/PipelineC) for general info on the language.
 
