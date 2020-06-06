@@ -1,6 +1,6 @@
 Hi Folks,
 
-I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,read standard library functionality. So we can use that to write "Hello, World!" now.
+I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,etc standard library functionality. So we can use that to write "Hello, World!" now.
 
 Here is a minimal **"Hello, World!" in standard C**.
 
