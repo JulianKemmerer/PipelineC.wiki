@@ -3,12 +3,13 @@ Hi Folks,
 I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,etc standard library functionality. So we can use that to write "Hello, World!" now. As the title says - lies are afoot so don't anything terms too seriously.
 
 Here is a minimal **"Hello, World!" in standard C**.
-
+```C
     int main() 
     {      
         int fd = open("/dev/stdout", O_RDWR);
         write(fd, "Hello, World!\n", 14);
     } 
+```
 
 **So how does "Hello, World!" work in PipelineC?**
 
@@ -32,6 +33,7 @@ The state machine in this example does as follows to accomplish Hello World:
 
 **PipelineC Hello World**
 
+```C
     // Includes omitted... 
     // Input and return type defs omitted...
     
@@ -109,6 +111,7 @@ The state machine in this example does as follows to accomplish Hello World:
       
       return output;
     }
+```
 
 Its not simple. But I hope it's at least understandable for programmers familiar with C and POSIX libraries.
 
