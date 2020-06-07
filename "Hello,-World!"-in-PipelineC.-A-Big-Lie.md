@@ -44,7 +44,7 @@ The state machine in this example does as follows to accomplish Hello World:
     	OPEN_RESP, // Receive file descriptor
     	WRITE_REQ, // Ask to write to file descriptor
     	WRITE_RESP, // Receive how many bytes were written
-            DONE // Final state
+        DONE // Final state
     } state_t;
     state_t state;
     fd_t fildes; // File descriptor for stdin
