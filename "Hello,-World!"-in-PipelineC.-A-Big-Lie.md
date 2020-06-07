@@ -18,7 +18,7 @@ This might sound a little weird. But if you have ever coded up a control loop - 
 
 Your "looping" main() must first open the file. System calls are broken into two parts: request and response. For instance, request to open path "/dev/stdout" and receive response with the file descriptor of the opened file.
 
-Each "iteration" of the main function could output/return an arbitrary number of simultaneous system call request structs. Similarly each "iteration" could receive/input an arbitrary number of simultaneous system call response structs. However, in the below example we keep it simple, one system call "in flight" at a time. Make a request, wait for the response, move on. Inputs and return of the function are how you receive and send responses and requests during each iteration.
+Each "iteration" of the main function could output/return an arbitrary number of simultaneous system call request structs. Similarly each "iteration" could receive/input an arbitrary number of simultaneous system call response structs. However, in the below example we keep it simple, one system call "in flight" at a time. Make a request, wait for the response, move on. Inputs and return of the main function are how you receive and send responses and requests during each iteration.
 
 [Here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/hello_world.c) is the full code for "Hello, World!". Below are the most important lines with a bit of pseudo code condensing done for clarity.
 
