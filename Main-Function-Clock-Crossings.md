@@ -7,23 +7,23 @@ Ex. Consider two functions:
 1. slow() - running at 100 Mhz
 2. fast() running R times the rate of slow(), ex. R=3 fast running at 300 MHz
 
-Clock crossings are unidirectional and are described by a global variable, a READ function, and a WRITE function. This example showing sending data both directions from fast to slow and vice versa.
+Clock crossings are unidirectional and are described by a global variable, a READ function, and a WRITE function. This example shows sending data both directions from fast to slow and vice versa.
 
 Ex. slow to fast
-```
+```C
 volatile uint32_t slow_to_fast;
 uint32_t slow_to_fast_READ();
 void slow_to_fast_WRITE(uint32_t data[R]);
 ```
 Ex. fast to slow
-```
+```C
 volatile uint32_t fast_to_slow;
 uint32_t[R] fast_to_slow_READ();
 void fast_to_slow_WRITE(uint32_t data);
 ```
 
 Pseudo code showing both funcs:
-```
+```C
 fast()
 {
   // Write a data into slow
