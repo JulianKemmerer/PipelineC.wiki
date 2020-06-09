@@ -1,6 +1,6 @@
 I wanted to do this amateur 'copy and paste some DCT algorithm' example to show what PipelineC does at it's core. When used at the most basic level. You can often make the trade off of latency v.s. resource usage. As written, the below code is relatively well parallelized and uses quite a bit of resources.
 
-```
+```C
 // 8x8 DCT
 // https://www.geeksforgeeks.org/discrete-cosine-transform-algorithm-program/
 #define DCT_PI 3.14159265359
@@ -86,7 +86,7 @@ This opposite end of the spectrum example uses much fewer resources at the cost 
 
 The below code hides the logic for block RAMs in the function 'dct_lookup_increment'. The entire code is [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/dct/dct_serial.c). You may want to read about [volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) too.
 
-```
+```C
 // This is the unrolled version of the original dct copy-and-pasted algorithm
 // https://www.geeksforgeeks.org/discrete-cosine-transform-algorithm-program/
 // PipelineC iterations of dctTransformUnrolled are used
