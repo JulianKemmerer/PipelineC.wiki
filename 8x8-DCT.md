@@ -71,7 +71,7 @@ Alot of the above code becomes constant when the loops are unrolled. So all that
 
 * 4096 multipliers in parallel: Inner most 'l' loop O(n^4), 8^4=4096 multipliers. In each iteration 'dct1' does not depend on any previous iteration so they all occur in parallel
 
-* 64x64=4096 adder array: Accumulating into 'sum' inside the 'l' loop creates a sequential chain of 8 adders. The 'k' loop around that then duplicates the chain sequentially 8 more times for a total of 8*8=64 adders in series. The 'i' and 'j' loops duplicate that 64-chain in parallel 8*8=64 times. This is because 'sum' is reset to 0.0 in the 'j' loop, breaking the sequential accumulation into sum for 'i' and 'j' loops. This creates a 64x64 adder array.
+* 64x64=4096 adder array: Accumulating into 'sum' inside the 'l' loop creates a sequential chain of 8 adders. The 'k' loop around that then duplicates the chain sequentially 8 more times for a total of 8x8=64 adders in series. The 'i' and 'j' loops duplicate that 64-chain in parallel 8x8=64 times. This is because 'sum' is reset to 0.0 in the 'j' loop, breaking the sequential accumulation into sum for 'i' and 'j' loops. This creates a 64x64 adder array.
 
 * 64 multipliers in parallel: The multiply at the end of the 'j' loop can occur in parallel in each iteration. 'dct.matrix[i][j]' does not depend on any previous iterations of the 'i' or 'j' loop.
 
