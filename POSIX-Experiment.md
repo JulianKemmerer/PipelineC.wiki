@@ -39,7 +39,7 @@ typedef struct read_resp_t
 {
   size_t nbytes; // Number of bytes that will be streaming over the AXIS interface below
   axis32_t axis; // Valid+data, etc bus for sending packets of data
-} open_resp_t;
+} read_resp_t;
 ```
 
 Or perhaps you are always reading some smaller fixed size of data, ex. 0-16 bytes
@@ -48,7 +48,7 @@ typedef struct read_resp_t
 {
   size_t nbytes; // Number of bytes out of 16 that are valid below
   uint8_t data[16]; // Up to 16 bytes of data
-} open_resp_t;
+} read_resp_t;
 ```
 
 Again, the point being that the hardware facing interface is separate from the protocol parsing, etc.
