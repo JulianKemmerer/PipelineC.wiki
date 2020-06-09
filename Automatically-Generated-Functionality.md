@@ -87,7 +87,7 @@ Little helper functions for common 'math' operations. These functions are implem
 # Fixed Size Array Types
 Any type can be generated into fixed size arrays of that type by including a specific header file. This is mostly to support returning fixed sized arrays from C functions.
 Ex.
-```
+```C
 typedef struct point
 {
   uint8_t x;
