@@ -10,7 +10,7 @@
 
 Here is the PipelineC code that describes a pipelined floating point adder:
 
-```
+```C
 float main(float x, float y)
 {
    return x + y;
@@ -24,7 +24,7 @@ float main(float x, float y)
 Here is the PipelineC code that describes a pipelined binary tree summation of 8 values by instantiating 7 floating point adders:
 
 
-```
+```C
 float main(float x0, float x1, float x2, float x3,
            float x4, float x5, float x6, float x7)
 {
@@ -61,7 +61,7 @@ This code describes a pipelined floating point matrix multiplier by instantiatin
 * N^3 floating point multipliers
 * N^2 binary tree summations of N elements ('float_array_sumN') (of which each is is 2^(log2(N)+1)-1 floating point adders )
 
-```
+```C
 // Lowest latency, most resource usage
 // Resource usage grows O(N^3)
 
@@ -106,7 +106,7 @@ The diagram I tried to hand draw for this was embarrassing. Use your imagination
 # High latency, low resource usage matrix multiply 
 This code describes two floating point units, a multiplier and an adder. The multiply+add computation takes M total clock cycles. Every M clock cycles the i,j,k iterators are incremented to unroll the loop. Latency = N^3 * M clock cycles.
 
-```
+```C
 // High latency, low resource usage matrix multiply
 #include "uintN_t.h"
 
