@@ -10,7 +10,7 @@ So what does an FPGA POSIX (FOSIX?) implementation even look like? Well, it star
 
 Needed some way to communicate system call arguments and return values over arbitrary hardware links. As opposed to specifying a hardware implementation, specify a serializable protocol that could be parsed in hardware any number of ways. 
 For example, consider the `open` system call.
-```
+```C
 int open(const char *path);
 ```
 The input is characters specifying a path, and the return value is the opened file descriptor. A request to open 'packet' might be packed into bytes like so:
