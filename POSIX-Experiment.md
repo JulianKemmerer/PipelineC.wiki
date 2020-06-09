@@ -34,7 +34,7 @@ The specifics of the current protocol implementation are shown [here](https://gi
 # Hardware Interfaces
 The protocol can be parsed/streamed from/to hardware modules as needed. 
 For example, if you expect systems calls to return large amounts of data (ex. many byte read() response) then perhaps the hardware interface should include a streaming interface.
-```
+```C
 typedef struct read_resp_t
 {
   size_t nbytes; // Number of bytes that will be streaming over the AXIS interface below
@@ -43,7 +43,7 @@ typedef struct read_resp_t
 ```
 
 Or perhaps you are always reading some smaller fixed size of data, ex. 0-16 bytes
-```
+```C
 typedef struct read_resp_t
 {
   size_t nbytes; // Number of bytes out of 16 that are validbelow
