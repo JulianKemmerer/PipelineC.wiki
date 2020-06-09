@@ -1,4 +1,6 @@
-I wanted to do this amateur 'copy and paste some DCT algorithm' example to show what PipelineC does at it's core. When used at the most basic level. You can often make the trade off of latency v.s. resource usage. As written, the below code is relatively well parallelized and uses quite a bit of resources.
+I wanted to do this amateur 'copy and paste some DCT algorithm' example to show what PipelineC does at it's core. When used at the most basic level. 
+
+You can often make the trade off of latency v.s. resource usage. As written, the below code is relatively well parallelized and uses quite a bit of resources.
 
 ```C
 // 8x8 DCT
