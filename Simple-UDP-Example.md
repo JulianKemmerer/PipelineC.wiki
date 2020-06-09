@@ -11,29 +11,29 @@ It uses a 32 bit AXIS (Advanced eXtensible Interface Streaming 4) interface from
 **Don't put too much weight behind the name 'AXIS' - its really simple:**
 
 Say I want to send you 7 bytes of data. I can send it in one chunk of 7 bytes, chunks of 2 bytes, or maybe I'll use 32b AXIS to do it in chunks of 4 bytes.
-```
+```C
 uint32_t data;
 ```
 If you think of functions as being run in a loop then AXIS is how you receive a byte array over time. Sometimes in this loop you may have a valid set of 4 bytes to receive and sometimes not.
-```
+```C
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
 ```
 How will I know when I have received all the bytes? Tell me when I get the last chunk.
-```
+```C
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
 uint1_t last; // Last 4 bytes flag
 ```
 But wait - two chunks of 4 bytes is 8 bytes total not 7! Well, only keep 3 bytes of the last chunk.
-```
+```C
 uint32_t data;
 uint1_t valid; // The data is valid right now - do something with it
 uint1_t last; // Last 4 bytes flag
 uint4_t keep; // A bit for each byte in data (ex. keep = 7 (binary 0111) means keep only the first 3 bytes of data)
 ```
 Ok so sending 7 bytes would look like this over time:
-```
+```C
 // 0+ iterations with valid=0
 [... valid = 0; ...]
 // The first chunk of 4 bytes
@@ -44,7 +44,7 @@ Ok so sending 7 bytes would look like this over time:
 [data = (<invalid>, byte6, byte5, byte4); valid = 1; last = 1; keep=7]
 ```
 You can use AXIS to send any length byte array.
-```
+```C
 typedef struct axis32_t
 {
 	uint32_t data;
@@ -54,14 +54,14 @@ typedef struct axis32_t
 } axis32_t;
 ```
 So receiving a packet can look like:
-```
+```C
 ... receive(axis32_t payload_axis)
 {
 
 }
 ```
 And transmitting a packet can look like:
-```
+```C
 axis32_t transmit(...)
 {
   axis32_t payload_axis;
