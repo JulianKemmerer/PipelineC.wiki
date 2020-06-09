@@ -6,7 +6,7 @@ So volatile global variables are like [global variables](https://github.com/Juli
 
 **That sounds complicated.** But most of the time it just means keeping some 'valid' indicator around and only doing stuff to volatiles when that == 1.
 
-```
+```C
 // Accumulating into a 128 bit global variable would be slow if not pipelined
 // Allow pipelining by using volatiles
 volatile uint128_t sum;
