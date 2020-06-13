@@ -1,6 +1,6 @@
 This isn't PipelineC++ folks. One step at a time.
 
-I want PipelineC code to compatible with regular C compilers for easy functional verification of your hardware. There would need to be some extra work done to setup running main in a loop to mimic clock cycles, etc, but it can be done. I mostly don't want to add new language features to standard C.
+I want PipelineC code to compatible with regular C compilers for easy functional verification of your hardware. There would need to be some extra work done to setup running main in a loop to mimic clock cycles, etc, but it can be done. I mostly don't want to add new language features to standard C / change languages completely unless I have a parser and software compiler to support them. Would love some help in this area.
 
 With that said, some concepts just beg to be implemented with template types and so really benefit from being implemented as auto generated C code.
 
