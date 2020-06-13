@@ -50,7 +50,7 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
   * Ex. `uint32_t bswap_32(uint32_t input);`
 * Array to unsigned
   * Concatenate elements of an array to form a single value
-  * Byte ordering is either big endian or little endian
+  * Element ordering (typically bytes) is either 'big endian' or 'little endian'
   * `uintY_t uintX_arrayN_[be|le](uintX_t input[N])`
   * Result width is N times input width
   * Ex. `uint64_t uint8_array8_be/le(uint8_t x[8]);`
