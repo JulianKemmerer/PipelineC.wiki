@@ -30,7 +30,7 @@ PipelineC can generate a hardware pipeline for almost any operating frequency by
 Any function that follows these rules should work - only the most basic C stuff works for now:
 (as you go down the list this becomes a 'known issues' section rather than permanent rules)
 1. **Only u/intN_t types, float, char, enums, structs, and arrays are supported.** (I mean any N - ex. uint13_t is OK).
-2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model.
+2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model. Unless you want to implement [POSIX](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) malloc together :)
 3. **Only for-loops that can be unrolled** (need to manually code up unbounded behavior for now).
 4. No case statements, only IFs. . *Will implement in time
 5. No sizeof(). *Will implement as compile time constant replacement.
