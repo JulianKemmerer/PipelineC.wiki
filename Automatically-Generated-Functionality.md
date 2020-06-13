@@ -24,36 +24,36 @@ With that said, some concepts just beg to be implemented with template types and
 Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types. These functions are implemented as raw VHDL.
 * Bit select
   * `uint<Y-X+1>_t <type_prefix>_Y_X(<type>)`
-  * Ex. uint16_t uintX_15_0(uintX_t data); // data[15:0], select bits 15 down to 0 
+  * Ex. `uint16_t uintX_15_0(uintX_t data); // data[15:0], select bits 15 down to 0` 
 * Bit concatenation
-  * uintX_t <type_prefix_0>_<type_prefix_1>(<type0>, <type1>)
+  * `uintX_t <type_prefix_0>_<type_prefix_1>(<type0>, <type1>)`
   * Result size X is sum of input sizes
-  * Ex. uint16_t uint14_uint4(uint14_t x, uint4_t y); // Upper 14 bits and lower 4 bits of a uint16_t
+  * Ex. `uint16_t uint14_uint4(uint14_t x, uint4_t y); // Upper 14 bits and lower 4 bits of a uint16_t`
 * Bit duplication
-  * uint<Y>_t <type_prefix>_X(<type>)
+  * `uint<Y>_t <type_prefix>_X(<type>)`
   * Result width is X times the input width
-  * Ex. uint16_t uint4_4(uint4_t x); // Repeat a uint4_t 4 times to form uint16_t
+  * Ex. `uint16_t uint4_4(uint4_t x); // Repeat a uint4_t 4 times to form uint16_t`
 * Bit assignment
-  * base_t <base_type_prefix>_<assignment_type_prefix>_X(<base>, <assignment>)
+  * `base_t <base_type_prefix>_<assignment_type_prefix>_X(<base>, <assignment>)`
   * Assign data at bit position X in the base value. Result width is same as base.
-  * Ex. uint64_t uint64_uint16_2(uint64_t in, uint16_t x); // in[17:2] = x
+  * Ex. `uint64_t uint64_uint16_2(uint64_t in, uint16_t x); // in[17:2] = x`
 * Float SEM construction 
   * Only 32b float supported right now, can easily add other widths
-  * float float_<sign_bits>_<exponent_bits>_<mantissa_bits>(sign, exponent, mantissa)
-  * Ex. float float_1_8_23(uint1_t sign, uint8_t exponent, uint23_t mantissa);
+  * `float float_<sign_bits>_<exponent_bits>_<mantissa_bits>(sign, exponent, mantissa)`
+  * Ex. `float float_1_8_23(uint1_t sign, uint8_t exponent, uint23_t mantissa);`
 * Float uint32_t construction
   * Interpret uint32_t as a 32b float
-  * float float_uint32(uint32_t data);
+  * `float float_uint32(uint32_t data);`
 * Byte swap
   * Swap the byte ordering of an unsigned value
-  * uintN_t bswap_<bit_width>(input)
-  * Ex. uint32_t bswap_32(uint32_t input);
+  * `uintN_t bswap_<bit_width>(input)`
+  * Ex. `uint32_t bswap_32(uint32_t input);`
 * Array to unsigned
   * Concatenate elements of an array to form a single value
   * Byte ordering is either big endian or little endian
-  * uintY_t uintX_arrayN_[be|le](uintX_t input[N])
+  * `uintY_t uintX_arrayN_[be|le](uintX_t input[N])`
   * Result width is N times input width
-  * Ex. uint64_t uint8_array8_be/le(uint8_t x[8]);
+  * Ex. `uint64_t uint8_array8_be/le(uint8_t x[8]);`
 
 
 <a name="bitmath"/>
@@ -61,26 +61,26 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
 # Bit Math
 Little helper functions for common 'math' operations. These functions are implemented in PipelineC.
 * Negate
-  * intN_t <type_prefix>_negate(uintN_t input)
-  * Ex. int32_t uint31_negate(uint31_t input); // Negate adds sign bit to 31b bit unsigned value
+  * `intN_t <type_prefix>_negate(uintN_t input)`
+  * Ex. `int32_t uint31_negate(uint31_t input); // Negate adds sign bit to 31b bit unsigned value`
 * Absolute value
-  * uintN_t <type_prefix>_negate(intN_t input)
-  * Ex. uint32_t int32_abs(int32_t input); // Absolute value removes sign bit
+  * `uintN_t <type_prefix>_negate(intN_t input)`
+  * Ex. `uint32_t int32_abs(int32_t input); // Absolute value removes sign bit`
 * N Mux
   * Binary tree of multiplexers selecting a single value from N values
-  * <type> <type_prefix>_muxN(select, input0, input1, ... inputN);
-  * Ex. uint8_t uint8_mux4(uint2_t select, uint8_t input0, uint8_t input1, uint8_t input2, uint8_t input3);
+  * `<type> <type_prefix>_muxN(select, input0, input1, ... inputN);`
+  * Ex. `uint8_t uint8_mux4(uint2_t select, uint8_t input0, uint8_t input1, uint8_t input2, uint8_t input3);`
 * Count zeros starting from upper/left bits
-  * <count_type> count0s_<type_prefix>(type)
-  * Ex. uint3_t count0s_uint7(uint7_t data); // Max zeros possible is 7
+  * `<count_type> count0s_<type_prefix>(type)`
+  * Ex. `uint3_t count0s_uint7(uint7_t data); // Max zeros possible is 7`
 * N Binary Operations
   * Binary tree of binary operations.
   * Only AND, OR, SUM(add) supported right now
-  * Only float and u/intN_t types supported. 
-  * <output_type> <type_prefix>_<operation>N(input0, input1, ... inputN);
-  * Ex. uint5_t uint3_sum3(uint3_t input0, uint3_t input1, uint3_t input2);
+  * Only `float` and `u/intN_t` types supported. 
+  * `<output_type> <type_prefix>_<operation>N(input0, input1, ... inputN);`
+  * Ex. `uint5_t uint3_sum3(uint3_t input0, uint3_t input1, uint3_t input2);`
     * uint3 max = 7, 7*3 = 21, stored in uint5_t
-  * Arrays are supported as well: Ex. uint5_t uint3_array_sum3(uint3_t input[3]);
+  * Arrays are supported as well: Ex. `uint5_t uint3_array_sum3(uint3_t input[3]);`
 
 <a name="arrays"/>
 
@@ -117,12 +117,12 @@ The READ and WRITE function signatures generated in that file depend on how and 
 Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are supported. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
 * RAMs
   * Described as a global variable array with an element type and dimensions
-  * Ex. elem_t the_ram[8][8][8][8]; // 4096 elements
+  * Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
   * Access to the RAM takes the form of global functions acting on that storage data
-    * elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)
+    * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
     * Input is read/write information and output is read data
     * RAM types:
       * SP_RF_0: Single port, read first, 0 clock
       * SP_RF_2: Single port, read first, 2 clock (in and out registers)
-    * Ex. elem_t the_ram_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_1 write_enable);
+    * Ex. `elem_t the_ram_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_1 write_enable);`
       * Reads and writes are completed/returned on the second iteration/call of the function.
