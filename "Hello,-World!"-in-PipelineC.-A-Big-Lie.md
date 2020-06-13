@@ -1,6 +1,6 @@
 Hi Folks,
 
-I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,etc standard library functionality. So we can use that to write "Hello, World!" now. As the title says - lies are afoot so don't terms too seriously.
+I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,etc standard library functionality. So we can use that to write "Hello, World!" now. As the title says - lies are afoot so don't terms too seriously. It may look like regular C code that will be compiled normally, but actually it won't even run on a CPU! (And no, it won't run on a GPU either.) Read on if you're curious and want to find out whats going on.
 
 Here is a minimal **"Hello, World!" in standard C**.
 ```C
