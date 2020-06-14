@@ -47,7 +47,7 @@ The state machine in this example does as follows to accomplish Hello World:
         DONE // Final state
     } state_t;
     state_t state;
-    fd_t fildes; // File descriptor for stdin
+    fd_t fildes; // File descriptor for stdout
 
     outputs_t main(inputs_t input)
     {
