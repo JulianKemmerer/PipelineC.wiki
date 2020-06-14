@@ -48,6 +48,7 @@ The state machine in this example does as follows to accomplish Hello World:
     } state_t;
     state_t state;
     fd_t fildes; // File descriptor for stdin
+
     outputs_t main(inputs_t input)
     {
       outputs_t output; // Default all zeros
