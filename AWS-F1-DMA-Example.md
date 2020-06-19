@@ -32,7 +32,7 @@ The code describing the conversion between AWS DMA interfaces and this simple 'm
 Amazon provides a simple read+write interface to the FPGA through user space file IO and a kernel driver. This example writes+reads 'message' byte arrays to/from file - relatively simple code.
 
 ## Hardware
-Amazon uses an AXI4 bus in their DMA example. This example hardware serializes and deserializes single bursts of AXI4 data to form 'message' byte arrays that can be passed to and from other logic such as the [POSIX Experiment](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment).
+Amazon uses an AXI4 bus in their DMA example. This example hardware serializes and deserializes bursts of AXI4 data to form 'message' byte arrays that can be passed to and from other logic such as the [POSIX Experiment](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment).
 
 <a name="bytes"/>
 
