@@ -26,7 +26,6 @@ The original AWS DMA example allows you to write and read the FPGA as if it were
 * Read those same N bytes 'message' from address 0
     * This is the output from the FPGA hardware
 * No other addresses or buffer sizes are supported
-* A single write must be followed by a single read
 The code describing the conversion between AWS DMA interfaces and this simple 'message' abstraction is in files `dma_msg.h`, `dma_msg_hw.c` , and `dma_msg_sw.c`.
 
 ## Software
