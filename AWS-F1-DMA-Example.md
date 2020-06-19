@@ -10,7 +10,7 @@
 
 This example uses [Amazon's FPGA Developer AMI](https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-FPGA-Developer-AMI/B06VVYBLZZ). This is the fastest way to run both the PipelineC tool and the AWS F1 build process. However, the [PipelineC tool can also be run locally](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and its outputs copied to the AWS instance.
 
-Start an F1 instance of the PipelineC AMI. [Instructions for starting an F1 instance](https://github.com/aws/aws-fpga/blob/master/README.md#gettingstarted) are provided by Amazon.
+[Instructions for starting an F1 instance](https://github.com/aws/aws-fpga/blob/master/README.md#gettingstarted) are provided by Amazon.
 
 This FPGA design is based off of AWS's own DMA example. Please refer to [their documentation](https://github.com/aws/aws-fpga/tree/master/hdk/cl/examples/cl_dram_dma) for non PipelineC questions.
 
