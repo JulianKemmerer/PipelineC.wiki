@@ -9,6 +9,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [Bit Manipulation](#bitmanip)  
 * [Bit Math](#bitmath)
 * [Fixed Size Arrays](#arrays)
+* [Casting to and from bytes](#bytes)
 * [Clock Crossings](#clkcross)
 * [Hardware primitives\macros\IP cores](#prim)
 
@@ -100,6 +101,25 @@ typedef struct point_array_3_t
   point data[3];
 } point_array_3_t;
 ```
+
+
+<a name="bytes"/>
+
+# Casting to and from bytes
+Any type can be converted to and from byte arrays by including a specific header file. This is mostly to support moving C structs from software C to PipelineC buffers. Both PipelineC and regular C code (i.e. using pointers instead of fixed size buffers) is generated.
+Ex.
+```C
+typedef struct point ... ;
+#include "point_bytes_t.h"
+
+// A header like this is generated for you
+#define point_bytes_t uint8_t_array_2_t  // 2 bytes, auto gen fixed size array struct
+#define point_size_t uint2_t // 0-2
+point_bytes_t point_to_bytes(point x);
+point bytes_to_point(point_bytes_t bytes);
+// And similar functions using pointers for real C code
+```
+
 
 <a name="clkcross"/>
 
