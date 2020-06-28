@@ -10,7 +10,7 @@ Functions = pipelines (a single C function describes an N>=0 clock pipeline).
 
 [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
 
-[Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately".
+[Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately" in order to pass information between main functions.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
 1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
