@@ -2,7 +2,7 @@
 ![DIAGRAM](https://i.imgur.com/NOvXnE6.png)
 
 
-Think of main functions as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
+Think of main functions, ex. foo() and bar(), as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
 Functions = pipelines (a single C function describes an N>=0 clock pipeline).
 
