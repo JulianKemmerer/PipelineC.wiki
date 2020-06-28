@@ -6,7 +6,7 @@ Simulation: Modelsim
 Synthesis: Xilinx Vivado
 ```
 
-Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel. Only a single clock domain is used for now.
+Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel. Each function is a single clock domain.
 
 The body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
