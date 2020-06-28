@@ -1,4 +1,6 @@
 # PipelineC
+![DIAGRAM](https://i.imgur.com/NOvXnE6.png)
+
 
 Think of main functions as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
