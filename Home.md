@@ -48,6 +48,7 @@ Functions = pipelines (a single C function describes an N>=0 clock pipeline). Pu
 
 C isn't a great hardware description language in itself. Some functionality is [auto generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) for you to bridge the gap and provide very basic 'template' type like functionality for common needs.
 
+PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
 1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
