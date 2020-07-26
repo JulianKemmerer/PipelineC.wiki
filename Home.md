@@ -24,6 +24,15 @@ output_t foo(inputs_t i)
 }
 ```
 
+```c
+float bar(float a, float b)
+{
+  float c = a/b;
+  float d = b*a;
+  ...
+  return z;
+}
+```
 Think of main functions, ex. foo() and bar(), as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
 Functions = pipelines (a single C function describes an N>=0 clock pipeline).
