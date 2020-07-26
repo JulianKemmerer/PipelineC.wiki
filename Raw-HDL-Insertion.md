@@ -6,16 +6,16 @@ The goal of this feature is to approximate the functionality of (gcc's)[https://
 uint64_t main(uint64_t x, uint64_t y) 
 {
 __vhdl__("\
-  -- Arch declarations go here \n\
-  begin \n\
-  -- The arch body, processes, assignments, etc go here \n\
-  return_output <= x + y; \
+  -- Arch declarations go here \n
+  begin \n
+  -- The arch body, processes, assignments, etc go here \n
+  return_output <= x + y; 
 ");
 }```
 
 The above PipelineC produces examples the below VHDL file.
 
-`
+```
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -35,4 +35,4 @@ architecture arch of main_0CLK_d751 is
   -- The arch body, processes, assignments, etc go here 
   return_output <= x + y; 
 end arch;
-`
+```
