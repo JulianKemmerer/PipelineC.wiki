@@ -1,6 +1,28 @@
 # PipelineC
 ![DIAGRAM](https://i.imgur.com/NOvXnE6.png)
 
+```c
+typedef enum state_t {
+  IDLE,
+  ...
+  DONE
+} state_t;
+state_t state;
+output_t foo(inputs_t i)
+{
+  if(state==IDLE)
+  {
+    ...
+  }
+  else if(state==...)
+  {
+  }
+  else
+  {
+    state = IDLE;
+  }
+}
+```
 
 Think of main functions, ex. foo() and bar(), as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
