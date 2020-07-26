@@ -37,3 +37,5 @@ architecture arch of main_0CLK_d751 is
   return_output <= x + y; 
 end arch;
 ```
+
+Alot of hacky stuff could be done this way - however, the plan to to still have as much as possible written in PipelineC and abstracted/generated for you.
