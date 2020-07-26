@@ -14,7 +14,7 @@ __vhdl__("\
 }
 ```
 
-The above PipelineC produces examples the below VHDL file.
+The above PipelineC produces exactly the below VHDL file.
 
 ```vhdl
 library ieee;
