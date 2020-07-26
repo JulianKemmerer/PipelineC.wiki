@@ -15,7 +15,7 @@ __vhdl__("\
 
 The above PipelineC produces examples the below VHDL file.
 
-```
+`
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -35,4 +35,4 @@ architecture arch of main_0CLK_d751 is
   -- The arch body, processes, assignments, etc go here 
   return_output <= x + y; 
 end arch;
-```
+`
