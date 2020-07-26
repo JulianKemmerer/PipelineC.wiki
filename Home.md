@@ -2,6 +2,7 @@
 ![DIAGRAM](https://i.imgur.com/NOvXnE6.png)
 
 ```c
+// Example foo() using state registers
 typedef enum state_t {
   IDLE,
   ...
@@ -25,6 +26,7 @@ output_t foo(inputs_t i)
 ```
 
 ```c
+// Example bar() which is a pure function
 float bar(float a, float b)
 {
   float c = a/b;
