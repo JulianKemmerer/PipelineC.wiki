@@ -17,6 +17,7 @@ output_t foo(inputs_t i)
   }
   else if(state==...)
   {
+    ...
   }
   else
   {
