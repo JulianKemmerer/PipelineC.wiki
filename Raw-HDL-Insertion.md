@@ -1,6 +1,6 @@
 The goal of this feature is to approximate the functionality of [gcc's](https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html#Extended-Asm) `__asm__()` function.
 
-`__asm__()` is used to directly describe cpu architecture specific assembler instructions (as opposed to being compiler from higher level C language). Similarly `__vhdl__()` can be used to insert arbitrary VHDL text into PipelineC functions/modules.
+`__asm__()` is used to directly describe cpu architecture specific assembler instructions (as opposed to being compiled from higher level C language). Similarly `__vhdl__()` can be used to insert arbitrary VHDL text into PipelineC functions/modules.
 
 ```c
 uint64_t main(uint64_t x, uint64_t y) 
