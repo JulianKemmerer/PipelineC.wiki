@@ -38,4 +38,6 @@ architecture arch of main_0CLK_d751 is
 end arch;
 ```
 
+Functions that use `__vhdl__()` are treated as [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and will not be automatically pipelined.
+
 Alot of hacky stuff could be done this way - however, the plan to to still have as much as possible written in PipelineC and abstracted/generated for you.
