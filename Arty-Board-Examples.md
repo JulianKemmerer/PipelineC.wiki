@@ -7,7 +7,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 
 # Blinking LEDs
 
-The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c). And is also shown below (defer to repo).
+The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c) and is also shown below (defer to repo).
 
 ```c
 // Use the switches to control LED blink rate
