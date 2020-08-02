@@ -5,7 +5,7 @@
 
 # Generate VHDL
 1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
-2. Run the tool. `python ./src/main.py`
+2. Run the tool. `python3 ./src/main.py`
 3. The output of the tool is generated VHDL and a `read_vhdl.tcl` script for use with Vivado.
 
 # Generate Bitstream
