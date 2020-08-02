@@ -7,4 +7,4 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 
 # Blinking LEDs
 
-The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c). Please see a full break down of the blinking leds example [here]().
+The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c). Please see a full break down of the blinking leds example [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
