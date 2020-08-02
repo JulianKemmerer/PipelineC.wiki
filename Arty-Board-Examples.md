@@ -5,5 +5,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 
 <a name="leds"/>
 
+# Blinking LEDs
+
 The files for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty).
 
