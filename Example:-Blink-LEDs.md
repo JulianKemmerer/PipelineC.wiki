@@ -1,4 +1,4 @@
-This is an in depth break down of an blinking LED example design to show the PipelineC tool flow.
+This is an in depth break down of a blinking LED example design to show the PipelineC tool flow.
 
 This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
 
