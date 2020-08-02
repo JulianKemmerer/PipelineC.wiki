@@ -1,4 +1,4 @@
-This example is from series of examples designed for the [Arty Board]()
+This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
 
 ```c
 // Use the switches to control LED blink rate
