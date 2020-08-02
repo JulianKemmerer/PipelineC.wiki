@@ -161,6 +161,25 @@ Pipeline Map:
 87: ['counter_MUX[blink_c_l42_c5_41ed]', 'leds_on_MUX[blink_c_l42_c5_41ed]']
 ```
 
+# Throughput Sweep (Uneventful for simple blinking...)
+In more advanced examples you will want to use the auto-pipelining features of PipelineC. This example is single [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) main function. It cannot be further pipelined, no further latency can be traded off for throughput). Luckily as-written it is expected to run at a maximum of ~139Mhz, plenty of margin to meet timing on the 100MHz system clock, no further pipelining or design changes are needed.
+
+```
+================== Beginning Throughput Sweep ================================
+Function: sys_clk_main Target MHz: 100.0
+Starting with blank sweep state...
+...determining slicing information for each main function...
+sys_clk_main : currently is 0 clocks latency...
+sys_clk_main current slices: []
+Running: /media/1TB/Programs/Linux/Xilinx/Vivado/2019.2/bin/vivado -journal /home/julian/pipelinec_syn_output/top/vivado.jou -log /home/julian/pipelinec_syn_output/top/vivado_d751.log -mode batch -source "/home/julian/pipelinec_syn_output/top/top_d751.tcl"
+ Path from input register to pipeline logic...
+MHz: 139.37282229965157
+Found maximum pipeline latency...
+================== Writing Results of Throughput Sweep ================================
+Done.
+```
+
+
 # VHDL wrapper for Vivado
 ```vhdl
 -- Top level file connecting to PipelineC generated code
