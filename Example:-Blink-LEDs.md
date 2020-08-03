@@ -248,3 +248,14 @@ top_inst : entity work.top port map (
 
 end arch;
 ```
+
+# Vivado Results
+
+Function elaboration to combinatorial logic:
+
+![schematic](https://imgur.com/b75kqw7)
+
+Resource usage:
+
+![usage](https://imgur.com/2DxIA5S)
+
