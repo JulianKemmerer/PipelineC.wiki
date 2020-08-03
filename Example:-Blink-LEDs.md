@@ -253,9 +253,9 @@ end arch;
 
 Function elaboration to combinatorial logic:
 
-![schematic](https://imgur.com/b75kqw7)
+![schematic](https://i.imgur.com/b75kqw7.png)
 
 Resource usage:
 
-![usage](https://imgur.com/2DxIA5S)
+![usage](https://i.imgur.com/2DxIA5S.png)
 
