@@ -26,8 +26,9 @@ The above example instantiates 3 floating point adders. Two in parallel, and a t
 All Examples:
 
 * [Arty board based examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) are available. 
-* Some basic example code with (poorly hand drawn) diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams)
+* Some basic example code with (poorly hand drawn) diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams).
 * Amazon AWS F1 example design [here](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example).
+* A weird POSIX-like Hello World example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/%22Hello,-World!%22-in-PipelineC.-A-Big-Lie).
 
 PipelineC can generate a hardware pipeline for almost any operating frequency by increasing the depth/latency of the pipeline. All functions (ex. including floating point operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
