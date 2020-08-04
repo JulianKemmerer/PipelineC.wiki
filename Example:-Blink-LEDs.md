@@ -162,7 +162,7 @@ Pipeline Map:
 ```
 
 # Throughput Sweep (Uneventful for simple blinking...)
-In more advanced examples you will want to use the auto-pipelining features of PipelineC. This example is single [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) main function. It cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~139Mhz, plenty of margin to meet timing on the 100MHz system clock, no further pipelining or design changes are needed.
+In more advanced examples you will want to use the auto-pipelining features of PipelineC. This example is a single [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) main function. It cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~139Mhz, plenty of margin to meet timing on the 100MHz system clock, no further pipelining or design changes are needed.
 
 ```
 ================== Beginning Throughput Sweep ================================
