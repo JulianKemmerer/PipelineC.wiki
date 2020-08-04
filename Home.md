@@ -38,6 +38,8 @@ float bar(float a, float b)
 ```
 Think of main functions, ex. `foo()` and `bar()`, as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
+Want to get right to real code? [Blink LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs) for fun.
+
 Functions = pipelines (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
 [Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) = registers. Use a register, ex. `foo()`, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies.
