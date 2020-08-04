@@ -1,10 +1,17 @@
 These examples have been crafted for the [Digilent Arty Artix-35T board](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/). If you want support for another board feel free to reach out and ask!
 
 ##### Table of Contents  
-* [Blinking LEDs](#leds)  
+* [Blinking LEDs](#leds)
+* [Ethernet Packets](#eth)
 
 <a name="leds"/>
 
 # Blinking LEDs
 
 The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c). Please see a full break down of the blinking leds example [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
+
+<a name="eth"/>
+
+# Ethernet Packets
+
+A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example). Is is kinda old at this point but will to revive it!
