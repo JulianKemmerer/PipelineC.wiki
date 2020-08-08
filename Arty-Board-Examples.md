@@ -14,4 +14,4 @@ The source for this example can be found [here](https://github.com/JulianKemmere
 
 # Ethernet Packets
 
-A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example). Is is kinda old at this point but willing to revive it!
+A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example). Is is kinda old at this point but willing to revive it! It uses a free trial, ultimately paid, Xilinx TEMAC core - would like to get rid of that.
