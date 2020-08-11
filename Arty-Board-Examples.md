@@ -2,6 +2,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 
 ##### Table of Contents  
 * [Blinking LEDs](#leds)
+* [UART Loopback](#uart)
 * [Ethernet Packets](#eth)
 
 <a name="leds"/>
@@ -9,6 +10,12 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 # Blinking LEDs
 
 The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/blink.c). Please see a full break down of the blinking leds example [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
+
+<a name="uart"/>
+
+# UART Loopback
+
+The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src). A full break down of PipelineC results can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback).
 
 <a name="eth"/>
 
