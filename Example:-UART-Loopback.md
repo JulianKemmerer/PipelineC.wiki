@@ -19,7 +19,7 @@ Pipeline Map:
 TODO
 ```
 
-# Throughput Sweep (Uneventful for simple blinking...)
+# Throughput Sweep (Uneventful for simple UART...)
 In more advanced examples you will want to use the auto-pipelining features of PipelineC. This [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~TODOMHz, plenty of margin to meet timing on the 100MHz system clock, no further design changes are needed.
 
 ```
