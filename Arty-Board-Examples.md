@@ -1,4 +1,4 @@
-These examples have been crafted for the [Digilent Arty Artix-35T board](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/). If you want support for another board feel free to reach out and ask!
+These examples have been crafted for the [Digilent Arty Artix-35T board](https://store.digilentinc.com/arty-a7-artix-7-fpga-development-board-for-makers-and-hobbyists/). If you want support for another board or have any questions at all feel free to reach out and ask!
 
 ##### Table of Contents  
 * [Blinking LEDs](#leds)
