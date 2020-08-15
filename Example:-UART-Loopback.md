@@ -783,6 +783,13 @@ end arch;
 # Vivado Results
 
 Function elaboration to combinatorial logic:
-TODO
+
+Top level containing the two MAC modules and sticky overflow bit.
+
+![schematic](https://imgur.com/JCaFJwj.png)
+
+The RX and TX modules are best viewed by opening the Vivado project and using elaborated RTL schematic viewer as they have quite a few cells.
+
 Resource usage:
-TODO
+
+![usage](https://imgur.com/7sOVgbp.png)
