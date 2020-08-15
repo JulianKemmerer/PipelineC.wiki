@@ -10,9 +10,5 @@
 
 # Generate Bitstream
 1. Paste those TCL commands into Vivado.
-2. Click "Refresh Changed Modules" any time Vivado asks you to.
-3. Click on the "Hierarchy" tab of the "Sources" window. Right click on the design and "Refresh Hierarchy".
-4. Wait a few seconds for Xilinx to ask you to "Refresh Changed Modules" again.
-5. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
-
-(yes yes yes, want to script this)
+2. Wait a few seconds for Xilinx to ask you refresh / ask you to "Refresh Changed Modules".
+3. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
