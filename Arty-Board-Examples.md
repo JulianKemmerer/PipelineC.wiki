@@ -5,6 +5,14 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 * [UART Loopback](#uart)
 * [Ethernet Packets](#eth)
 
+
+# PipelineC -> Bitstream
+
+1. Clone the PipelineC git repo which includes the Arty example files.
+2. Uncomment ports from `examples/arty/Arty-A7-35-Master.xdc` and add/connect port wires as needed in `examples/arty/board.vhd`. 
+3. Follow the [running the PipelineC tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) steps. May need to remove old PipelineC files before running the `read_vhdl` Tcl commands output by the PipelineC tool.
+
+
 <a name="leds"/>
 
 # Blinking LEDs
