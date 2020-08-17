@@ -36,7 +36,7 @@ some_type_t some_func_name(some_type_t input)
     ... Do work with 'input', 'the_reg'
     ... and other variables, functions, etc...
 
-    // Return==output
+    // Return connects output port
     return the_reg;
 }
 ```
