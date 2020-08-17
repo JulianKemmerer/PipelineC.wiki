@@ -58,21 +58,21 @@ PipelineC functions are a single clock domain. Function arguments are input port
 ```c
 input_t input_reg;
 output_t output_reg;
-output_t func(input_t in_signal)
+output_t func(input_t in_wire)
 {
     // Reading directly from a register and assigning it to the return value is an output reg
     // Good practice to do at the start of function to ensure any future logic driving to output_reg
     // is not what is going out the output port
-    output_t output;
-    output = output_reg;
+    output_t out_wire;
+    out_wire = output_reg;
 
     ... function combinatorial logic ...
 
     // Assigning to a register with no preceding logic connects a wire to the register, reading directly from input is an input reg
     // Good practice to do the end of function to ensure any prior reads from input_reg 
-    // are from the global state any not just a pass through of the in_signal
-    input_reg = in_signal;
+    // are from the global state any not just a pass through of the in_wire
+    input_reg = in_wire;
 
-    return output;
+    return out_wire;
 }
 ```
