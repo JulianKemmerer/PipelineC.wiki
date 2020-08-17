@@ -39,3 +39,7 @@ some_type_t some_func_name(some_type_t input)
 }
 ```
 
+PipelineC functions are a single clock domain. Function arguments are input ports, the return value is the output port.
+
+# Wires
+
