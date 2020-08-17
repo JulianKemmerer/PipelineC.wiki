@@ -66,7 +66,7 @@ output_t func(input_t in_wire)
     output_t out_wire;
     out_wire = output_reg;
 
-    ... function combinatorial logic ...
+    ... function combinatorial logic using output_reg and and input_reg variables as desired ...
 
     // Assigning to a register with no preceding logic connects a wire to the register, reading directly from input is an input reg
     // Good practice to do the end of function to ensure any prior reads from input_reg 
