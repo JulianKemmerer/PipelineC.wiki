@@ -100,4 +100,4 @@ uint32_t counter(uint1_t increment)
 ```
 
 # More Examples
-Continue onto the LEDs and UART examples discussed in the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro).
+Continue onto the LEDs and UART [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) on a real board.
