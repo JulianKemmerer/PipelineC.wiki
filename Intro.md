@@ -1,7 +1,7 @@
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
 ```
-Supported Tools:
+Currently Supported Tools:
 Simulation: Modelsim
 Synthesis: Xilinx Vivado
 ```
