@@ -68,7 +68,7 @@ output_t func(input_t in_wire)
 
     ... function combinatorial logic using output_reg and and input_reg variables as desired ...
 
-    // Assigning to a register with no preceding logic connects a wire to the register, reading directly from input is an input reg
+    // Assigning to a register reading directly from an input is an input reg
     // Good practice to do the end of function to ensure any prior reads from input_reg 
     // are from the global state any not just a pass through of the in_wire
     input_reg = in_wire;
