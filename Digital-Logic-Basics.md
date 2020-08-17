@@ -76,3 +76,28 @@ output_t func(input_t in_wire)
     return out_wire;
 }
 ```
+
+# Simple Gates
+
+```c
+uint1_t a_gate_example(uint1_t in0, uint1_t in1)
+{
+    return in0 & in1; // Or, xor, etc
+}
+```
+
+# Counter
+```c
+uint32_t counter_reg;
+uint32_t counter(uint1_t increment)
+{
+    if(increment)
+    {
+       counter_reg += 1
+    }
+    return counter_reg;
+}
+```
+
+# More Examples
+Continue onto the LEDs and UART examples discussed in the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro).
