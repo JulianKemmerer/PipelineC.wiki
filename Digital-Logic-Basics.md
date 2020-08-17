@@ -1,6 +1,8 @@
-This page describes basic examples common to most HDLs. Ultimately these should not be very interesting.
+This page describes basic examples common to most HDLs. Ultimately these should not be very interesting. 
 
-However, first understand how you can translate between PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and regular HDL processes.
+First understand how you can translate between PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and regular HDL processes.
+
+# Processes / Modules
 
 Consider the following generic VHDL:
 
@@ -43,3 +45,10 @@ PipelineC functions are a single clock domain. Function arguments are input port
 
 # Wires
 
+```c
+... 
+{
+    // Assigning to local variables creates wires
+    float x = y; // Wire from whatever is driving y to x
+}
+```
