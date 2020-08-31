@@ -99,7 +99,7 @@ uint32_t counter(uint1_t increment)
 }
 ```
 
-# Backwards propagating signals / Flow control / Clock domain crossings
+# Backwards propagating signals / Flow control / Moving data between functions / Clock domain crossings
 In PipelineC signal flow is from inputs to return output. However, in digital logic it is often necessary to send signals in the opposite direction of data flow. Currently this is accomplished using the [clock domain crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) mechanism in PipelineC. Backwards flowing signals can be though of as leaving a function, outside of the function propagating backwards towards the inputs, and then reentering the function in a forward direction to be read like a normal wire (though carrying backwards propagated value).
 
 
