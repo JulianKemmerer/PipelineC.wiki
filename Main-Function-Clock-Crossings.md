@@ -63,4 +63,4 @@ uint1_t write_ready = async_fifo_WRITE_5(uint32_t data[5], uint1_t write_enable)
 ```
 
 # C Syntax
-The above example are pseduo code. C doesn't support returning arrays so the actual implementation of this involves a bit of ugly code generation. See examples mentioned at the top of this page.
+The above examples are pseudo code. C doesn't support returning arrays so the actual implementation of this involves a bit of ugly code generation. See examples mentioned at the top of this page.
