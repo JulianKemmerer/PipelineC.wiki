@@ -17,8 +17,8 @@ begin
     input_variable := input;
     the_reg_variable := the_reg;
 
-    ... Do work with 'input_variable', 'the_reg_variable'
-    and other variables, functions, etc and it kinda looks like C ...
+    -- ... Do work with 'input_variable', 'the_reg_variable'
+    -- and other variables, functions, etc and it kinda looks like C ...
 
     the_wire <= the_reg_variable;
 end process;
