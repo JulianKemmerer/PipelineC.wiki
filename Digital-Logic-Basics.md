@@ -10,11 +10,11 @@ Consider the following generic VHDL:
 -- Combinatorial logic with a storage register
 signal the_reg : some_type_t;
 signal the_wire : some_type_t;
-process(input, the_reg) is -- inputs sync to clk
+process(input_wire, the_reg) is -- inputs sync to clk
     variable input_variable: some_type_t;
     variable the_reg_variable : some_type_t;
 begin
-    input_variable := input;
+    input_variable := input_wire;
     the_reg_variable := the_reg;
 
     -- ... Do work with 'input_variable', 'the_reg_variable'
