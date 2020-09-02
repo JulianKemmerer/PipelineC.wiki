@@ -9,7 +9,7 @@ typedef enum state_t {
   DONE
 } state_t;
 state_t state;
-output_t foo(inputs_t i)
+outputs_t foo(inputs_t i)
 {
   if(state==IDLE)
   {
