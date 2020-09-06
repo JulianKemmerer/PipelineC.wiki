@@ -77,19 +77,20 @@ Example real PipelineC:
 #pragma MAIN_MHZ fast 300.0
 #pragma MAIN_MHZ slow 100.0
 
+// Stream of uint64_t values
 #include "uintN_t.h"
 typedef struct uint64_s
 {
   uint64_t data;
   uint1_t valid;  
-}uint64_s;
+} uint64_s;
 #include "uint64_s_array_N_t.h"
 
 volatile uint64_s fast_to_slow;
-#include "fast_to_slow_clock_crossing.h"
+#include "fast_to_slow_clock_crossing.h" // Auto generated
 
 volatile uint64_s slow_to_fast;
-#include "slow_to_fast_clock_crossing.h"
+#include "slow_to_fast_clock_crossing.h" // Auto generated
 
 uint64_s fast(uint64_s in_data)
 {
