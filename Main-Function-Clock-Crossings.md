@@ -1,11 +1,15 @@
 
-_Right now only parts of this are actually implemented._ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
+_Right now only synchronous integer ratio crossings are implemented._ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
 
 Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of main functions.
 
 Ex. Consider two functions:
 1. slow() - running at 100 Mhz
 2. fast() running R times the rate of slow(), ex. R=3 fast running at 300 MHz
+
+![sim](https://i.imgur.com/KeIamVB.png)
+
+In the above image 2 values are streamed in the fast domain, operated on in parallel (multiplication, single cycle) in the slow domain, and streamed in order back to the fast domain.
 
 # Unidirectional crossings / no flow control / minimal buffering
 
