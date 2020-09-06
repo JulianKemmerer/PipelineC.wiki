@@ -1,0 +1,3 @@
+# / Why don't you write a paper?
+
+I have a day job - message me for details please. I will update this when not implementing new features, making improvements, and like...
