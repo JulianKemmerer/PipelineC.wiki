@@ -9,6 +9,12 @@
 3. The output of the tool is generated VHDL and a `read_vhdl.tcl` script for use with Vivado.
 
 # Generate Bitstream
-1. Paste those TCL commands into Vivado.
+1. Include the generated PipelineC files in your project. Can be done with command line like so that removes all old PipelineC files and source all the newly generated VHDL.
+
+```tcl
+remove_files /home/user/pipelinec_syn_output/*;
+source /home/user/pipelinec_syn_output/read_vhdl.tcl;
+```
+
 2. Wait a few seconds for Xilinx to ask you refresh / ask you to "Refresh Changed Modules".
 3. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
