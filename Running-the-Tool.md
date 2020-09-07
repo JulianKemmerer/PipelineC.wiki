@@ -9,7 +9,7 @@
 3. The output of the tool is generated VHDL and a `read_vhdl.tcl` script for use with Vivado.
 
 # Generate Bitstream
-1. Include the generated PipelineC files in your project. Can be done with command line like so that removes all old PipelineC files and source all the newly generated VHDL.
+1. Include the generated PipelineC files in your project. Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
 ```tcl
 remove_files /home/user/pipelinec_syn_output/*;
