@@ -33,8 +33,8 @@ The equivalent PipelineC is
 some_type_t the_reg;
 some_type_t some_func_name(some_type_t input) 
 {
-    ... Do work with 'input', 'the_reg'
-    ... and other variables, functions, etc...
+    //... Do work with 'input', 'the_reg'
+    //... and other variables, functions, etc...
 
     // Return connects output port
     return the_reg;
