@@ -16,5 +16,5 @@ remove_files /home/user/pipelinec_syn_output/*;
 source /home/user/pipelinec_syn_output/read_vhdl.tcl;
 ```
 
-2. Wait a few seconds for Xilinx to ask you refresh / ask you to "Refresh Changed Modules".
+2. Wait a few seconds for Vivado to ask you refresh / update / might ask you to "Refresh Changed Modules".
 3. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
