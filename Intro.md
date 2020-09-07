@@ -1,3 +1,5 @@
+PipelineC is pure python other than calls to the manufacturer specific synthesis tool. See how to setup and [run the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
+
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
 Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel. Each function is a single clock domain.
@@ -19,6 +21,7 @@ The above example instantiates 3 floating point adders. Two in parallel, and a t
 
 **Examples:**
 
+* [Digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * [Arty board based examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) are available. 
 * Some basic example code with (poorly hand drawn) diagrams [here](https://github.com/JulianKemmerer/PipelineC/wiki/Basic-Examples-With-Poorly-Drawn-Diagrams).
 * Amazon AWS F1 example design [here](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example).
