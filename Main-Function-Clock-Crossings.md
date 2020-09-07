@@ -9,7 +9,7 @@ Ex. Consider two functions:
 
 ![sim](https://i.imgur.com/KeIamVB.png)
 
-In the above image 2 values are streamed in the fast domain, operated on in parallel (multiplication, single cycle) in the slow domain, and streamed in order back to the fast domain.
+In the above image 2 values are streamed in the fast domain, operated on in parallel (ex. multiplication, single cycle) in the slow domain, and streamed in order back to the fast domain.
 
 # Unidirectional crossings / no flow control / minimal buffering
 
