@@ -35,16 +35,15 @@ Any function that follows these rules should work - only the most basic C stuff 
 2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model. Unless you want to implement [POSIX](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) malloc together :)
 3. **Only for-loops that can be unrolled** (need to manually code up unbounded behavior for now).
 4. No case statements, only IFs. . *Will implement in time
-5. No augmented assignment, ex. += . *Will implement in time
+5. Only a single return statement (or none) per function. * Unlikely to change soon
 6. No bool operators since no bool types. Use bitwise operators on uint1_t. *Can implement in time
 7. No conditional evaluation, ex. ? : , use IFs for now. *Will implement like IFs
-8. No increment or decrement operators. *Will implement in time
+8. No increment or decrement (ex. ++) operators. *Will implement in time
 9. Only casting to+from float<->integers is supported. *Can implement others if needed?
 10. Modulo(%) only for floating point  *Will implement integer similar to integer division in time
-11. Only a single return statement (or none) per function. * Unlikely to change soon
-12. Only global variables defaults to all bits zero if not specified. Local variables must be initialized or shit hits the fan. *Might fix in time
-13. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
-14. Only hex and base-10 integer literals. Decimals literals are assumed to be float. *Can add other literal types in time
+11. Only global variables defaults to all bits zero if not specified. Local variables must be initialized or shit hits the fan. *Might fix in time
+12. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
+13. Only hex and base-10 integer literals. Decimals literals are assumed to be float. *Can add other literal types in time
 
 Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now. Additionally, some functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
