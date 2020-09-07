@@ -51,6 +51,7 @@ These wires are contained within a single function/module/process and differ fro
 ... 
 {
     // Assigning to local variables creates wires; standard C assignment behavior
+    // Data flows from function inputs to function return
     float x = y; // Wire from whatever is driving y to x
 }
 ```
