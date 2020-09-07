@@ -84,7 +84,7 @@ typedef struct uint64_s
   uint64_t data;
   uint1_t valid;  
 } uint64_s;
-#include "uint64_s_array_N_t.h"
+#include "uint64_s_array_N_t.h" // Auto generated
 
 volatile uint64_s fast_to_slow;
 #include "fast_to_slow_clock_crossing.h" // Auto generated
