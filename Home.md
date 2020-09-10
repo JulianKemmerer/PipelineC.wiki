@@ -1,5 +1,5 @@
 # PipelineC
-![DIAGRAM](https://i.imgur.com/NOvXnE6.png)
+![DIAGRAM](https://i.imgur.com/3j0GHNb.png)
 
 ```c
 // Example foo() using state registers
