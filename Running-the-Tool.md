@@ -10,7 +10,9 @@
 # Generate VHDL
 1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
 2. Run the tool. `python3 ./src/main.py`
-3. The output of the tool is generated VHDL and a `read_vhdl.tcl` script for use with Vivado.
+3. The output of the tool is generated VHDL.
+* **Xilinx Vivado**: A `read_vhdl.tcl` script for use with Vivado
+* **Intel Quartus**: Refer to generated shell and tcl scripts in the output directory. (TODO)
 
 # Generate Bitstream
 1. Include the generated PipelineC files in your project. Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
