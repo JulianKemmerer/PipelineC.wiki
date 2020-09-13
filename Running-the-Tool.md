@@ -11,16 +11,19 @@
 1. Edit [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c) for the functionality you desire.
 2. Run the tool. `python3 ./src/main.py`
 3. The output of the tool is generated VHDL.
-* **Xilinx Vivado**: A `read_vhdl.tcl` script for use with Vivado
+* **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
 * **Intel Quartus**: Refer to generated shell and tcl scripts in the output directory. (TODO)
 
 # Generate Bitstream
-1. Include the generated PipelineC files in your project. Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
+1. Include the generated PipelineC files in your project. 
+
+* **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
 ```tcl
 remove_files /home/user/pipelinec_syn_output/*;
 source /home/user/pipelinec_syn_output/read_vhdl.tcl;
 ```
 
-2. Wait a few seconds for Vivado to ask you refresh / update / might ask you to "Refresh Changed Modules".
-3. Click "Generate Bitstream" in the bottom left of the Vivado window and follow prompts.
+* **Intel Quartus**: Refer to generated Quartus project files in the output directory. (TODO)
+
+2. Proceed with normal bitstream generation flow. PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated PLLs create constraints, user makes dummy wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) ). Maybe someday the PipelineC tool will be able to generate the whole top level (clocks, constraints, io wiring, etc) for you...
