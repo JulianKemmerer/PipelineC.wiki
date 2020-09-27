@@ -66,8 +66,7 @@ output_t func(input_t in_wire)
     // Reading directly from a register and assigning it to the return value is an output reg
     // Good practice to do at the start of function to ensure any future logic driving to output_reg
     // is not what is going out the output port
-    output_t out_wire;
-    out_wire = output_reg;
+    output_t out_wire = output_reg;
 
     // ... function combinatorial logic using output_reg and and input_reg variables as desired ...
 
