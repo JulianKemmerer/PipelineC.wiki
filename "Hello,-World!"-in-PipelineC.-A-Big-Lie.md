@@ -28,7 +28,7 @@ The state machine in this example does as follows to accomplish Hello World:
 1. Requests to open "/dev/stdout"
 2. Waits for the response from the "operating system" with the opened file descriptor
 3. Requests to write "Hello, World!" to opened file descriptor
-4. Waits for the response from the "operating system" with bytes written
+4. Waits for the response from the "operating system" with number of bytes written
 
 
 **PipelineC Hello World**
