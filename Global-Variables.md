@@ -9,9 +9,9 @@ The most straight forward example of global variables is something like [blinkin
 Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. First set of numbers is multiplied, the next divided, the next multiplied, etc. This global toggling variable is a single hardware register in addition to the pipeline registers for the main function.
 
 ```C
-uint1_t select;
 uint1_t toggle_select()
 {
+   static uint1_t select;
    if(select)
    {
       select = 0;
@@ -25,10 +25,8 @@ uint1_t toggle_select()
 
 float main(float x, float y)
 {
-   uint1_t select_local;
-   select_local = toggle_select();
    float rv;  
-   if(select_local)
+   if(toggle_select())
    {
        rv = x * y;
    }
