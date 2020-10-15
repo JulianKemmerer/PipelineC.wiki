@@ -69,8 +69,7 @@ output_t work(input_t input)
   // Doing lots of complicated stuff
   // ...
   // Lets drive status leds
-  uint4_t leds = 0xF;
-  WRITE(leds);
+  WRITE(leds, 0xF);
   // ...
 } 
 output_t sub(input_t input)
