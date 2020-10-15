@@ -50,6 +50,8 @@ void sub()
 
 ![bothstyles](https://i.imgur.com/0zWLVrZ.png)
 
+As opposed to rewiring the LEDs manually through the ports of `top`,`sub`, and `work` using a globally visible point to point wire makes reading and writing arbitrary signals in the design possible.
+
 ```c
 // leds.c
 // Globally visible port/wire name
@@ -80,3 +82,7 @@ output_t top(input_t input)
   return sub(input);
 }
 ```
+
+# C Syntax
+
+The above code snippets are pseudo code as the real C syntax is a bit uglier for [global wires (a type of non volatile clock crossing wires)](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings).
