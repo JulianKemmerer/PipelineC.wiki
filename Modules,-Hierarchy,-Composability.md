@@ -46,4 +46,35 @@ void sub()
 ```
 
 
-# Using both
+# Using both - debug/status LEDs example
+
+```c
+// leds.c
+// Globally visible port/wire name
+uint4_t leds; 
+uint4_t leds_module()
+{
+  // Drive the output port with the global wire
+  return READ(leds);
+}
+```
+```c
+#include "leds.c"
+output_t work(input_t input)
+{
+  // Doing lots of complicated stuff
+  // ...
+  // Lets drive status leds
+  uint4_t leds = 0xF;
+  WRITE(leds);
+  // ...
+} 
+output_t sub(input_t input)
+{
+  return work(input);
+} 
+output_t top(input_t input)
+{
+  return sub(input);
+}
+```
