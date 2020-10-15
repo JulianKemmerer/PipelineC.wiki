@@ -3,12 +3,14 @@
 
 ```c
 // Example foo() using state registers
+// The states of the FSM
 typedef enum state_t {
   IDLE,
   ...
   DONE
 } state_t;
-state_t state;
+state_t state; // The state register global variable
+// The state transition logic
 outputs_t foo(inputs_t i)
 {
   if(state==IDLE)
