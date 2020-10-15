@@ -48,6 +48,8 @@ void sub()
 
 # Using both - debug/status LEDs example
 
+![bothstyles](https://i.imgur.com/0zWLVrZ.png)
+
 ```c
 // leds.c
 // Globally visible port/wire name
