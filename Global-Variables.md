@@ -47,7 +47,7 @@ Take a look at these rules for globals:
 
 **Wait, wait, wait, what hardware does this actually implement?**
 
-![diagram3](https://i.imgur.com/19kEiwQ.jpg)
+![diagram](https://i.imgur.com/QF33BK9.png)
 
 
 The above example implements two separate floating point modules - one for the divide, one for the multiply.
