@@ -39,7 +39,7 @@ float main(float x, float y)
 }
 ```
 
-But whats the deal with 'select_local' and putting the toggle in a separate function?
+But whats the deal with putting the toggle in a separate function?
 Take a look at these rules for globals:
 1. Global functions cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your design and should be made as simple as possible. 
 2. Each call to a global function or function containing global function calls creates separate copies of the global variables. Ex. Calling 'toggle_select()' again would not be toggling the same 'select' as the previous function call. Two instances of 'select' would exist.
