@@ -54,8 +54,7 @@ As opposed to rewiring the LEDs manually through the ports of `top`,`sub`, and `
 
 ```c
 // leds.c
-// Globally visible port/wire name
-uint4_t leds; 
+uint4_t leds; // Globally visible port/wire name
 uint4_t leds_module()
 {
   // Drive the output port with the global wire
