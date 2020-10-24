@@ -21,7 +21,7 @@
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
 
 # Generate Bitstream
-1. Include the generated PipelineC files in your project. 
+1. Include the generated PipelineC VHDL files in your project. 
 
     * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
