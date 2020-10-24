@@ -10,7 +10,7 @@
 
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
-2. Run the tool. `python3 ./src/main.py your_file.c`   # defaults to main.c if file not specified
+2. Run the tool. `python3 ./src/main.py your_file.c`. _Defaults to main.c if file not specified._
 3. The output of the tool is generated VHDL in the `SYN_OUTPUT_DIRECTORY`.
 * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
 * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
