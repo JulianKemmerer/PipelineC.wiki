@@ -1,7 +1,7 @@
 # Setup
 1. Install one or more synthesis tools. Configure:
 
-* **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
+    * **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
     * **Intel Quartus**: Edit the `QUARTUS_PATH` constant at the top of [QUARTUS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/QUARTUS.py)
     * **Lattice Diamond**: Edit the `DIAMOND_PATH` constant at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
 
@@ -12,26 +12,26 @@
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
 2. Run the tool. `python3 ./src/main.py your_file.c`. _Defaults to main.c if file not specified._
 3. If the tool is stopped while running, upon next start it attempts to restart where it left off (good for long synthesis sweeps). But bad for other unresolved reasons:
-* Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from within `SYN_OUTPUT_DIRECTORY` directories if code is modified after parsing.
-* Stopping the tool during synthesis creates a failing synthesis run log - delete that log file from it's `SYN_OUTPUT_DIRECTORY` before trying again.
-* If all else fails, try removing the `SYN_OUTPUT_DIRECTORY` before running the tool as a sanity check.
+    * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from within `SYN_OUTPUT_DIRECTORY` directories if code is modified after parsing.
+    * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file from it's `SYN_OUTPUT_DIRECTORY` before trying again.
+    * If all else fails, try removing the `SYN_OUTPUT_DIRECTORY` before running the tool as a sanity check.
 4. The output of the tool is generated VHDL in the `SYN_OUTPUT_DIRECTORY`.
-* **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
-* **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
-* **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
+    * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
+    * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
+    * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
 
 # Generate Bitstream
 1. Include the generated PipelineC files in your project. 
 
-* **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
+    * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
-```tcl
-remove_files /home/user/pipelinec_syn_output/*;
-source /home/user/pipelinec_syn_output/read_vhdl.tcl;
-```
+    ```tcl
+    remove_files /home/user/pipelinec_syn_output/*;
+    source /home/user/pipelinec_syn_output/read_vhdl.tcl;
+    ```
 
-* **Intel Quartus**: Refer to generated 'top' module project files in the output directory. (More info: TODO)
-* **Lattice Diamond**: Refer to generated 'top' module project file in the output directory. (More info: TODO)
+    * **Intel Quartus**: Refer to generated 'top' module project files in the output directory. (More info: TODO)
+    * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory. (More info: TODO)
 
 2. Proceed with normal bitstream generation flow. 
-* PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). Maybe someday the PipelineC tool will be able to generate the whole top level (clocks, constraints, io wiring, etc) for you...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
+    * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). Maybe someday the PipelineC tool will be able to generate the whole top level (clocks, constraints, io wiring, etc) for you...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
