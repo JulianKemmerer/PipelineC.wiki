@@ -15,7 +15,7 @@
 * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from within `SYN_OUTPUT_DIRECTORY` directories if code is modified after parsing.
 * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file from it's `SYN_OUTPUT_DIRECTORY` before trying again.
 * If all else fails, try removing the `SYN_OUTPUT_DIRECTORY` before running the tool as a sanity check.
-3. The output of the tool is generated VHDL in the `SYN_OUTPUT_DIRECTORY`.
+4. The output of the tool is generated VHDL in the `SYN_OUTPUT_DIRECTORY`.
 * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
 * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
 * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
