@@ -2,8 +2,8 @@
 1. Install one or more synthesis tools. Configure:
 
 * **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
-* **Intel Quartus**: Edit the `QUARTUS_PATH` constant at the top of [QUARTUS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/QUARTUS.py)
-* **Lattice Diamond**: Edit the `DIAMOND_PATH` constant at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
+    * **Intel Quartus**: Edit the `QUARTUS_PATH` constant at the top of [QUARTUS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/QUARTUS.py)
+    * **Lattice Diamond**: Edit the `DIAMOND_PATH` constant at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
 
 2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir)
 3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
