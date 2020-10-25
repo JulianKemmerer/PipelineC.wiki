@@ -43,6 +43,8 @@ some_type_t some_func_name(some_type_t input)
 
 PipelineC functions are a single clock domain, rising edge assumed. Function arguments are input ports, the return value is the output port.
 
+# Modules + Composability
+
 For more information on modules check out [this page](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 # Wires
