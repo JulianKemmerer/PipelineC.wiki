@@ -1,11 +1,13 @@
-_Clock crossings are being incrementally implemented..._ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
+_Clock crossings are being incrementally implemented..._ 
 
 | Clock Cross Type | Xilinx | Intel | Lattice |
 | --- | --- | --- | --- |
-| Same clock domain wires | X | X | X | 
-| Integer ratio, synchronous (de)serializer buffers | X | X | X |
+| Same clock domain 'global wires' (not a clock crossing, looks like one) | X | X | X | 
+| Integer ratio, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X |
+| Non-integer ratio, streaming unidirectional 'volatile' (de)serializer buffers (async fifo based) |  |  |  |
 | Flow controlled (async fifos) | Partial |  |  |
 
+See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
 
 Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of main functions.
 
