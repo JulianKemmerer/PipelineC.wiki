@@ -70,8 +70,8 @@ Data can be moved between arbitrary clock domains at arbitrary rates with async 
 Ex. any clock domain to any other
 ```C
 uint32_t async_fifo[FIFO_DEPTH]; // Specify type and depth of fifo, depth rounded as needed to accommodate read and write sizes
-uint32_t[3] data, uint1_t read_valid = async_fifo_READ_2(uint1_t read_enable); // Any? read size is allowed, ex. 2
-uint1_t write_ready = async_fifo_WRITE_4(uint32_t data[5], uint1_t write_enable); // Any? write size is allowed, ex. 4
+uint32_t[2] data, uint1_t read_valid = async_fifo_READ_2(uint1_t read_enable); // Any? read size is allowed, ex. 2
+uint1_t write_ready = async_fifo_WRITE_4(uint32_t data[4], uint1_t write_enable); // Any? write size is allowed, ex. 4
 ```
 
 _At the moment only equal read and write sizes are supported!_
