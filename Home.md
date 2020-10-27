@@ -40,7 +40,7 @@ float bar(float a, float b)
 ```
 Think of main functions, ex. `foo()` and `bar()`, as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
-Want to get right to real code? [Blink LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs) on an [Arty board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) for fun. Or read about [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description. Make sure you [setup the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) first!
+Want to get right to more code? See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page table of contents. Read about [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description. Make sure you [setup the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) first!
 
 Functions = pipelines (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
