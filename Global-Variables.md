@@ -43,7 +43,7 @@ But whats the deal with putting the toggle in a separate function?
 Take a look at these rules for globals:
 1. Global functions cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your design and should be made as simple as possible. 
 2. Each call to a global function or function containing global function calls creates separate copies of the global variables. Ex. Calling 'toggle_select()' again would not be toggling the same 'select' as the previous function call. Two instances of 'select' would exist.
-3. Global functions or functions containing global function calls cannot be called conditionally, ex. can't be inside an IF. *Really want to fix this... but is difficult - isn't enforced, just don't do it.
+3. Global functions or functions containing global function when called conditionally (ex. inside an IF) infer clock enable logic for all registers in the funciton. *Not all global functions support clock enabling / conditionally calling...todo on detecting/enforcing this...*
 
 **Wait, wait, wait, what hardware does this actually implement?**
 
