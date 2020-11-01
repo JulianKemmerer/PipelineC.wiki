@@ -61,6 +61,7 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 4. One return statement per function (or none).
 5. All function calls are new instances of the function (and any global variables the function uses - not like regular C right now).
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
+7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
 
 Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) to get started. 
 
