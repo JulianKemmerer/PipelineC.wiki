@@ -25,6 +25,12 @@ The source for this example can be found [here](https://github.com/JulianKemmere
 
 The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src). A full break down of PipelineC results can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback).
 
+<a name="ddr"/>
+
+# DDR3 UART Loopback
+
+An example storing UART messages in DDR memory and then reading those messages back - [DDR loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). Includes test driver C code as well.
+
 <a name="eth"/>
 
 # Ethernet Packets
