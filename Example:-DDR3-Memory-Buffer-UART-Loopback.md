@@ -1167,4 +1167,4 @@ end arch;
 # Vivado Results
 
 Resource usage:
-
+![resources](https://i.imgur.com/2YzSd7K.png)
