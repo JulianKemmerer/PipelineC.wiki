@@ -1,6 +1,6 @@
 This is a break down of a UART loopback design example that uses DDR3 memory to buffer messages.
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
+This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples), see those instructions for building the project.
 
 The PipelineC source for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_ddr3_loopback/app.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_ddr3_loopback/test.c).
 
