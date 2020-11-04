@@ -3,6 +3,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 ##### Table of Contents  
 * [Blinking LEDs](#leds)
 * [UART Loopback](#uart)
+* [DDR3 UART Loopback](#ddr)
 * [Ethernet Packets](#eth)
 
 
