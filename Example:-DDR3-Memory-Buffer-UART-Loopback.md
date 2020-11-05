@@ -4,6 +4,7 @@ This example is from a series of examples designed for the [Arty Board](https://
 
 The PipelineC source for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_ddr3_loopback/app.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_ddr3_loopback/test.c).
 
+![diagram](https://i.imgur.com/djNDpkH.png)
 
 # Source
 
