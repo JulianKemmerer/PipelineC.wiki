@@ -113,7 +113,7 @@ uint32_t counter(uint1_t increment)
 
 Clock domain crossings are the general mechanism for moving data between main functions. See the documentation [here](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings).
 
-# Feedback / Backwards propagating signals / Constant 'assign' logic / Flow control 
+# Feedback / Backwards propagating signals / Flow control 
 
 In PipelineC signal flow is from inputs to return output. However, in digital logic it is often necessary to send signals in the opposite direction of data flow. `FEEDBACK` wires can be used to construct backwards flowing wires as described below.
 
