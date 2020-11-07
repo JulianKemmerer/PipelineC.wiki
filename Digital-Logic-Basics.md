@@ -1,8 +1,9 @@
 This page describes basic examples common to most HDLs. Ultimately these should not be very interesting. 
 
-First understand how you can translate between PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and regular HDL processes.
 
 # Processes / Modules
+
+First understand how you can translate between PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and regular HDL processes.
 
 Consider the following generic VHDL:
 
