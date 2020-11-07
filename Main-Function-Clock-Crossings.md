@@ -58,10 +58,10 @@ slow()
 In the `fast()` domain, only single units of data, `uint32_t` are used. In the slow domain, `R` times much more bandwidth is needed and thus the `slow()` domain functions use `uint32_t[R]` arrays of data. The elements of these arrays cross to and from the `fast()` domain as single units of data.
 
 ## Volatile Clock Crossings
-Above, the global variable representing the clock crossing is defined as `volatile` because the clock crossing is between two different clocks. R is rounded to the next nearest integer. For example, slow@100Mhz, fast@120Mhz, R=1.2. R is rounded to 2 and `volatile` zeros are inserted into the clock crossing data as needed.
+Above, the global variable representing the clock crossing is defined as `volatile` because the clock crossing is between two different clocks and some buffering inserting `volatile` zeros are inserted. R can be rounded to the next nearest integer (rounded down or up depending on clock cross direction, non integer ratios, etc). For example, slow@100Mhz, fast@120Mhz, R=1.2. R could be rounded to 1 or 2 for moving data in/out of the domains without a bandwidth reduction.
 
 ## Non-Volatile Clock Crossings
-These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connections between main functions. These are required for doing back pressure / flow control since single functions are feed forward only - backwards datapaths need to be crossed out and back in.
+These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connections between main functions. These can be used for exposing modules with globally visible ports/wires.
 
 # Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
 
