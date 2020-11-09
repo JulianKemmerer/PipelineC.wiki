@@ -118,7 +118,11 @@ Clock domain crossings are the general mechanism for moving data between main fu
 # Feedback / Backwards propagating signals / Flow control 
 
 In PipelineC signal flow is from inputs to return output. However, in digital logic it is often necessary to send signals in the opposite direction of data flow. `FEEDBACK` wires can be used to construct backwards flowing wires as described below.
+Pseudo Code Example 1:
+```c
+```
 
+Example 2:
 ```c
 uint32_t main(uint32_t x, uint32_t y)
 {
