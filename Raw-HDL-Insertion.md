@@ -20,8 +20,6 @@ The above PipelineC produces exactly the below VHDL file.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
-library ieee_proposed;
-use ieee_proposed.float_pkg.all;
 use work.c_structs_pkg.all;
 entity main_0CLK_d751 is
 port(
