@@ -4,6 +4,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 * [Blinking LEDs](#leds)
 * [UART Loopback](#uart)
 * [DDR3 UART Loopback](#ddr)
+* [Debug Probes](#debug)
 * [Ethernet Packets](#eth)
 
 
@@ -31,6 +32,12 @@ The source for this example can be found [here](https://github.com/JulianKemmere
 # DDR3 UART Loopback
 
 An example storing UART messages in DDR memory and then reading those messages back - [DDR loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). Includes test driver C code as well.
+
+<a name="debug"/>
+
+# Debug Probes
+
+An example probing and capturing data from an example memory test application is shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Debug-Probes).
 
 <a name="eth"/>
 
