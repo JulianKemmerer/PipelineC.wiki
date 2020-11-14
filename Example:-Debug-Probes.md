@@ -1,4 +1,4 @@
-&#x200B;
+![wave](https://i.imgur.com/9jl8A0c.png)
 
 Say you are describing some hardware [(ex. a DDR3 mem test)](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/ddr3/mig_app.c) using your friendly neighborhood [PipelineC](https://github.com/JulianKemmerer/PipelineC) HDL...you have a state machine and some related signals (ex. state, address, data) you want to probe for debug in hardware testing.
 
@@ -52,7 +52,3 @@ The simple [debug\_probes.c](https://github.com/JulianKemmerer/PipelineC/blob/ma
 `./debug_probes 0 | plot_probes.py`
 
 A final note is that this 'capture logic' of shifting sampled data into registers over time - it can be whatever you want. Want to capture data only when your FSM changes state? Every 3rd cycle? Into block ram / fifos instead of shift regs? 'Advanced trigger and capture settings' you might configure in a manufacturer tool are just whatever logic you describe to store samples.
-
-And how fun that this whole time I didn't even mention the core '[auto-pipelining](https://www.reddit.com/r/FPGA/comments/j11cgl/lattice_diamond_support_added_to_the_pipelinec/)' features of the PipelineC compiler - another day!
-
-As always very happy to answer questions and help you get a project going in PipelineC if you want :) Thanks folks!
