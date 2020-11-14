@@ -5,6 +5,7 @@ This page is a table of contents for all examples.
   * [Blink LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs)
   * [UART Loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback)
   * [DDR3 UART Loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/)
+  * [Debug Probes](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Debug-Probes)
 * [Zybo Board blinky example](https://nuclearrambo.com/wordpress/pipelinec-brings-hls-to-non-xilinx-fpgas/) very nicely put together by friend over at [Nuclearambo](https://nuclearrambo.com/wordpress/)
 * [AWS F1 FPGA Instance AXI DMA Example](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example)
 * A weird [POSIX-like Hello World example](https://github.com/JulianKemmerer/PipelineC/wiki/%22Hello,-World!%22-in-PipelineC.-A-Big-Lie)
