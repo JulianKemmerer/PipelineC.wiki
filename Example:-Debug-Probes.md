@@ -1,6 +1,6 @@
 ![wave](https://i.imgur.com/9jl8A0c.png)
 
-Say you are describing some hardware [(ex. a DDR3 mem test)](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/ddr3/mig_app.c) using your friendly neighborhood [PipelineC](https://github.com/JulianKemmerer/PipelineC) HDL...you have a state machine and some related signals (ex. state, address, data) you want to probe for debug in hardware testing.
+Say you are describing some hardware [(ex. a DDR3 mem test)]...you have a state machine and some related signals (ex. state, address, data) you want to probe for debug in hardware testing.
 
 Your existing option is something like a `MARK_DEBUG` attribute in your HDL + going through your manufacturer specific 'chipscope/signal tap' flow - which I have not had much fun with personally - annoying every time I need to use it.
 
@@ -10,9 +10,11 @@ Here is why this is easy in PipelineC:
 
 To start, look to the ability to connect [point-to-point wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) from one point in the design hierarchy to other. With a single line of code (a macro), a design can connect a point to point wire from the signal you want to capture to some debug probe module/port (the compiler wires up and down across whatever design hierarchy exists for you).
 
+```c
     WIRE_WRITE(some_c_type_t, probe3, test_data) 
     // probe3=test_data 
     // some signal test_data of type some_c_type_t in the design
+```
 
 This lets you write a stand alone 'library module' for capture of debug signals [probes.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/probes/probes.c). Each probe is exposed as a point to point wire from the probes module to wherever the user uses it. Here is how to 'use the library':
 
@@ -22,12 +24,7 @@ This lets you write a stand alone 'library module' for capture of debug signals 
 
 So what does this `probes.c` library module do for you? It samples your debug probe and streams out the data to a host pc (over UART for now). Here is a high level diagram of whats going on:
 
-A few 'this is cool' notes about this logic analyzer probes example:
-
-* An optional `read_enable` signal for the probe can be `WIRE_READ` similar to how the probe is driven with `WIRE_WRITE`. This allows the design to know when the probe has been sampled. Good for if this probe is connected to a FIFO or RAM reading elements over time.
-* The FSMs are written with inferred clock enable signals - meaning - you can write naturally understandable `if(this) sub_fsm()`  logic that only clock enables the sub\_fsm module if the condition is met. See my [previous post](https://www.reddit.com/r/FPGA/comments/jocx39/more_c_code_on_fpgas_an_arty_board_uart_and_ddr3/) for more fsm examples.
-* [Async FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) clock crossings look very similar to point-to-point wires, a c-type, depth specifier, and READ and WRITE functions `fifo_c_type_t fifo_name[FIFO_DEPTH];`
-* Easy modular reuse of [existing byte IO UART MAC modules](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_mac.c) \- could be any byte stream interface.
+![diagram](https://i.imgur.com/ElatGdS.png)
 
 Ok so this lets you get a one time capture of `some_c_type_t` of data. Thats neat. But combined with a bit more logic its pretty powerful:
 
