@@ -1,6 +1,6 @@
 ![wave](https://i.imgur.com/9jl8A0c.png)
 
-Say you are describing some hardware [(ex. a DDR3 mem test)]...you have a state machine and some related signals (ex. state, address, data) you want to probe for debug in hardware testing.
+Say you are describing some hardware [(ex. a DDR3 mem test)](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/ddr3/mig_app.c)...you have a state machine and some related signals (ex. state, address, data) you want to probe for debug in hardware testing.
 
 Your existing option is something like a `MARK_DEBUG` attribute in your HDL + going through your manufacturer specific 'chipscope/signal tap' flow - which I have not had much fun with personally - annoying every time I need to use it.
 
