@@ -1,3 +1,5 @@
+_For anyone just browsing around and thinking 'Hello World' must be the go to first example for PipelineC - it is not - see [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) instead as a start._
+
 Hi Folks,
 
 I want to  share with you a "programming language" based on C called PipelineC. I wrote some code in PipelineC that mimics POSIX open,write,etc standard library functionality. So we can use that to write "Hello, World!" now. As the title says - lies are afoot so don't take terms too seriously. It may look like regular C code, but is actually not meant to 'run' on a CPU or GPU. Read on if you're curious and want to find out whats going on.
