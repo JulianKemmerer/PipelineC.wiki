@@ -43,4 +43,4 @@ An example probing and capturing data from an example memory test application is
 
 # Ethernet Packets
 
-A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example). Is is kinda old at this point but willing to revive it! It uses a free trial, ultimately paid, Xilinx TEMAC core - would like to get rid of that.
+A UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example). Is is kinda old at this point but have started to revive it lately! It uses a free trial, ultimately paid, Xilinx TEMAC core - would like to get rid of that. Message for more info!
