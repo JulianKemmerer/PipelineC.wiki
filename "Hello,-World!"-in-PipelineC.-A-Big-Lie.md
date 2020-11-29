@@ -1,4 +1,4 @@
-_For anyone just browsing around and thinking 'Hello World' must be the go to first example for PipelineC - it is not - see [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) instead as a start._
+_For anyone just browsing around and thinking 'Hello World' must be the go-to first example for PipelineC - it is not - see [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) instead as a start._
 
 Hi Folks,
 
