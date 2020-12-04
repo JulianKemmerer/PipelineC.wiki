@@ -2,7 +2,7 @@ This is a break down of a uart loopback design example to show the PipelineC too
 
 This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
 
-The PipelineC source for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_loopback_no_fc.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_loopback_test.c).
+More concise/hierarchical PipelineC source for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/old/uart_loopback_one_byte.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart_loopback_test.c).
 
 
 # Source
