@@ -1,4 +1,7 @@
 # Setup
+
+PipelineC is pure python other than calls to the manufacturer specific synthesis tool, those need setup and configuration:
+
 1. Install one or more synthesis tools. Configure:
 
     * **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
