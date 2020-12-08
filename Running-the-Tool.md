@@ -7,11 +7,11 @@
     * **GHDL+Yosys+NextPNR**: Edit the paths at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py).
       * The easiest install option is via [Open Tool Forge](https://github.com/open-tool-forge)'s [FPGA Toolchain](https://github.com/open-tool-forge/fpga-toolchain). Extract [the most recent nightly build archive](https://github.com/open-tool-forge/fpga-toolchain/releases) and update the single constant `FPGA_TOOLCHAIN_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py)
 
-**WARNING: The default tool for Lattice parts is set to the GHDL+YosysNextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py)** to change.
-
-
 2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir)
 3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
+
+
+**WARNING: The default tool for Lattice parts is set to the GHDL+YosysNextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py)** to change.
 
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
