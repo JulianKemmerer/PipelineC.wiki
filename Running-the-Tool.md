@@ -11,7 +11,7 @@
 3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
 
 # Generate VHDL
-1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
+1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
 2. Run the tool. `./src/pipelinec your_file.c`. _Defaults to main.c if file not specified._
 3. If the tool is stopped while running, upon next start it attempts to restart where it left off. Good for large designs / long synthesis sweeps. But bad for other yet-to-be-resolved reasons:
     * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from within `SYN_OUTPUT_DIRECTORY` directories if code is modified after parsing.
