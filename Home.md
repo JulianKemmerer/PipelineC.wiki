@@ -43,7 +43,9 @@ Think of main functions, ex. `foo()` and `bar()`, as "executing" over and over a
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
-Want to get right to more code? See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page table of contents. Read about [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description. Make sure you [setup the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) first!
+Want to get right to more code? See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page table of contents. Read about [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description. 
+
+[Get started setting up the tool!](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
 
 
 # Basic concepts
