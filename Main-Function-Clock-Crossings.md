@@ -1,7 +1,7 @@
 _Clock crossings are being incrementally implemented..._ 
 
 | Clock Cross Type | Xilinx | Intel | Lattice | GHDL+Yosys+NextPNR |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | Same clock domain 'global wires' (not a clock crossing, looks like one) | X | X | X | X |
 | Integer ratio, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X |  |
 | Non-integer ratio, streaming unidirectional 'volatile' (de)serializer buffers (async fifo based) |  |  |  |  |
