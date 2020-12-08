@@ -6,7 +6,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
 
     * **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
     * **Intel Quartus**: Edit the `QUARTUS_PATH` constant at the top of [QUARTUS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/QUARTUS.py)
-    * **Lattice Diamond**: Edit the `DIAMOND_PATH` constant at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
+    * **Lattice Diamond**: Edit the `DIAMOND_PATH` and `DIAMOND_TOOL` constants at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
     * **GHDL+Yosys+NextPNR**: Edit the paths at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py).
       * The easiest install option is via [Open Tool Forge](https://github.com/open-tool-forge)'s [FPGA Toolchain](https://github.com/open-tool-forge/fpga-toolchain). Extract [the most recent nightly build archive](https://github.com/open-tool-forge/fpga-toolchain/releases) and update the single constant `FPGA_TOOLCHAIN_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py)
 
