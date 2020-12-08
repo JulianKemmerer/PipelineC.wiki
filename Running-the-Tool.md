@@ -21,6 +21,7 @@
     * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
     * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
+    * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
 
 # Generate Bitstream
 1. Include the generated PipelineC VHDL files in your project. 
