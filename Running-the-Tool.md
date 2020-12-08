@@ -14,7 +14,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
 3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py)
 
 
-**WARNING: The default tool for Lattice parts is set to the GHDL+YosysNextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py)** to change.
+**WARNING: The default tool for Lattice parts is set to the GHDL+YosysNextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
 
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
