@@ -1,6 +1,6 @@
 # Setup
 
-PipelineC is pure python other than calls to the manufacturer specific synthesis tool, those need setup and configuration:
+PipelineC is pure python other than calls to the manufacturer specific synthesis tools which need additional setup and configuration:
 
 1. Install one or more synthesis tools. Configure:
 
