@@ -1,5 +1,7 @@
 This page is a table of contents for all examples.
 
+_I am happy to help setup an example project for any dev board you want to get going on - please message me. -Julian_
+
 * [Digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics)
 * [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) based examples:
   * [Blink LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs)
