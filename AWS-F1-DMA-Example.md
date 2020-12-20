@@ -44,7 +44,7 @@ The files `work_sw.c` and `work_hw.c` describe the conversion of the DMA message
 <a name="work"/>
 
 # The FPGA 'output = work(input)' function
-This example sums N floating point values using a binary tree of adders. The `work.h` file contains the definition of `output = work(input)`: the function, its inputs (N floating point values), and outputs (a single floating point value).
+This example does a matrix multiplication. The `work.h` file contains the definition of `output = work(input)`: the function, its inputs (N floating point values), and outputs (a single floating point value).
 
 <a name="test"/>
 
