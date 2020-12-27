@@ -40,6 +40,8 @@ Functions that use `__vhdl__()` are treated as [global functions](https://github
 
 Alot of hacky stuff could be done this way - however, the plan to to still have as much as possible written in PipelineC and abstracted/generated for you.
 
+# Existing IP
+
 One primary use for `__vhdl__()` is to instantiate existing IP. The below example instantiates a AXIS width converter module generated from Xilinx's IP catalog.
 
 ```c
