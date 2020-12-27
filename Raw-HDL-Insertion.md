@@ -90,7 +90,7 @@ axis32_to_axis8_t axis32_to_axis8(axis32_t axis_in, uint1_t axis_out_ready)
 }
 ```
 
-The above function uses a generated `axis_dwidth_converter_4_to_1` component. This IP is user/project specific and is not known by the PipelineC compiler during automated synthesis runs (yet). For this reason the function is marked as a `FUNC_BLACKBOX` whose implementation is ignored/not synthesized by the PipelineC tool (only done synthesized by the user when making final bitstream).
+The above function uses a generated `axis_dwidth_converter_4_to_1` component. This IP is user/project specific and is not known by the PipelineC tool during automated synthesis runs (yet). For this reason the function is marked as a `FUNC_BLACKBOX` whose implementation is ignored/not synthesized by the PipelineC tool (only synthesized during user bitstream generation).
 
 
 
