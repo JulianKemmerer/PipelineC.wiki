@@ -39,3 +39,58 @@ end arch;
 Functions that use `__vhdl__()` are treated as [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and will not be automatically pipelined.
 
 Alot of hacky stuff could be done this way - however, the plan to to still have as much as possible written in PipelineC and abstracted/generated for you.
+
+One primary use for `__vhdl__()` is to instantiate existing IP. The below example instantiates a AXIS width converter module generated from Xilinx's IP catalog.
+
+```c
+typedef struct axis32_to_axis8_t
+{
+  axis8_t axis_out;
+  uint1_t axis_in_ready;
+}axis32_to_axis8_t;
+#pragma FUNC_BLACKBOX axis32_to_axis8
+axis32_to_axis8_t axis32_to_axis8(axis32_t axis_in, uint1_t axis_out_ready)
+{
+  __vhdl__("\n\
+    COMPONENT axis_dwidth_converter_4_to_1 \n\
+      PORT ( \n\
+        aclk : IN STD_LOGIC; \n\
+        aresetn : IN STD_LOGIC; \n\
+        s_axis_tvalid : IN STD_LOGIC; \n\
+        s_axis_tready : OUT STD_LOGIC; \n\
+        s_axis_tdata : IN STD_LOGIC_VECTOR(31 DOWNTO 0); \n\
+        s_axis_tkeep : IN STD_LOGIC_VECTOR(3 DOWNTO 0); \n\
+        s_axis_tlast : IN STD_LOGIC; \n\
+        m_axis_tvalid : OUT STD_LOGIC; \n\
+        m_axis_tready : IN STD_LOGIC; \n\
+        m_axis_tdata : OUT STD_LOGIC_VECTOR(7 DOWNTO 0); \n\
+        m_axis_tkeep : OUT STD_LOGIC_VECTOR(0 DOWNTO 0); \n\
+        m_axis_tlast : OUT STD_LOGIC \n\
+      ); \n\
+    END COMPONENT; \n\
+    \n\
+    begin   \n\
+      \n\
+    inst : axis_dwidth_converter_4_to_1  \n\
+    PORT MAP (  \n\
+      aclk => clk,  \n\
+      aresetn => '1',  \n\
+      s_axis_tvalid => axis_in.valid(0),  \n\
+      s_axis_tready => return_output.axis_in_ready(0),  \n\
+      s_axis_tdata => std_logic_vector(axis_in.data),  \n\
+      s_axis_tkeep => std_logic_vector(axis_in.keep),  \n\
+      s_axis_tlast => axis_in.last(0),  \n\
+      m_axis_tvalid => return_output.axis_out.valid(0),  \n\
+      m_axis_tready => axis_out_ready(0),  \n\
+      unsigned(m_axis_tdata) => return_output.axis_out.data,  \n\
+      --unsigned(m_axis_tkeep) => return_output.axis_out.keep,  \n\
+      m_axis_tlast => return_output.axis_out.last(0)  \n\
+    );  \n\
+  ");
+}
+```
+
+The above function uses a generated `axis_dwidth_converter_4_to_1` component. This IP is user/project specific and is not known by the PipelineC compiler during automated synthesis runs (yet). For this reason the function is marked as a `FUNC_BLACKBOX` whose implementation is ignored/not synthesized by the PipelineC tool (only done synthesized by the user when making final bitstream).
+
+
+
