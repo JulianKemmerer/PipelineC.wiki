@@ -10,7 +10,7 @@ The source code for this project can be primarily found in [work_app.c](https://
 
 In both the RX and TX functions two things occur: 1) The 8b AXIS to/from the TEMAC is converted to 32b AXIS. This is done using 'raw VHDL' code as to easily make use of existing AXIS data width converter IP freely available from Xilinx. 2) The 32b AXIS from the TEMAC is parsed to pull out Ethernet header info, ex. mac addresses, see [eth_32.c](https://github.com/JulianKemmerer/PipelineC/blob/master/eth_32.c).
 
-Bytes from Ethernet are (de)serialized, converted to user struct types, buffered in FIFOs `inputs_fifo` and `outputs_fifo`, and sent to/from the `work_pipeline()` function.
+Bytes from Ethernet are (de)serialized, converted to user struct types, buffered in [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) FIFOs `inputs_fifo` and `outputs_fifo`, and sent to/from the `work_pipeline()` function.
 
 ```c
 // This pipeline does the following:
