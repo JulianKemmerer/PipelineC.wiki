@@ -2,6 +2,8 @@ This is a break down of an Arty board based example that receives Ethernet frame
 
 This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
 
+![somecode](https://i.imgur.com/CV0JMtV.png)
+
 # Source
 
 ```c
