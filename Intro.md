@@ -45,5 +45,5 @@ Any function that follows these rules should work - only the most basic C stuff 
 Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now. Additionally, some functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
 **Woah, global variables, how do they work?**
-[Well they're pretty neat.](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables)
+[Well they're pretty neat](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and are what help bring PipelineC from a pipelining-tool-only to a full HDL.
 
