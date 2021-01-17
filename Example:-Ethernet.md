@@ -10,10 +10,29 @@ The source code for this project can be primarily found in [work_app.c](https://
 
 In both the RX and TX functions two things occur: 1) The 8b AXIS to/from the TEMAC is converted to 32b AXIS. This is done using 'raw VHDL' code as to easily make use of existing AXIS data width converter IP freely available from Xilinx. 2) The 32b AXIS from the TEMAC is parsed to pull out Ethernet header info, ex. mac addresses, see [eth_32.c](https://github.com/JulianKemmerer/PipelineC/blob/master/eth_32.c).
 
-Bytes from Ethernet are (de)serialized, buffered in FIFOs `inputs_fifo` and `outputs_fifo` and sent to/from the `work_pipeline()` function.
+Bytes from Ethernet are (de)serialized, converted to user struct types, buffered in FIFOs `inputs_fifo` and `outputs_fifo`, and sent to/from the `work_pipeline()` function.
 
 ```c
-TODO C source
+// This pipeline does the following:
+//    Reads work inputs from rx fifo
+//    Does work on the work inputs to form the work outputs
+//    Writes outputs into tx fifo
+#pragma MAIN_MHZ work_pipeline 150.0   // Actually running at 100MHz but need margin since near max utilization
+void work_pipeline()
+{
+  // Read incoming work inputs from rx_main
+  inputs_fifo_read_t input_read = inputs_fifo_READ_1(1); 
+  work_inputs_t inputs = input_read.data[0]; 
+  
+  // Do work on inputs, get outputs
+  work_outputs_t outputs = work(inputs);
+
+  // Write outgoing work outputs into tx_main
+  work_outputs_t output_wr_data[1];
+  output_wr_data[0] = outputs;
+  outputs_fifo_write_t output_write = outputs_fifo_WRITE_1(output_wr_data, input_read.valid);
+  // TODO overflow wire+separate state
+}
 ```
 
 # PipelineC Tool Output
