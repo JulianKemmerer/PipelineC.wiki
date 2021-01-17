@@ -1,10 +1,12 @@
 This is a break down of an Arty board based example that receives Ethernet frames, does some work on the payload, and sends a response frame back.
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
+This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples). See that page for basic instruction for using the Arty board.
 
 ![somecode](https://i.imgur.com/CV0JMtV.png)
 
 # Source
+
+The source code for this project can be primarily found in [work_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/work_app.c). This project uses the [Xilinx TEMAC core](https://www.xilinx.com/products/intellectual-property/temac.html) at this for easy access to the off chip Ethernet PHY. `work_app.c` describes three main functions / clock domains: `rx_main()` which is connected the receive part of the TEMAC core, `tx_main()` which is connected to the transmit part of the TEMAC core, and `work_pipeline()` which has the `work()` function to be done.
 
 ```c
 TODO C source
