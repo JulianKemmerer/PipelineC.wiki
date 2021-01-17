@@ -44,6 +44,7 @@ TODO PIPELINE MAP
 ```
 
 # Throughput Sweep
+In this example the tool need to spend time automatically pipelining the `work()` function to meet timing. Below you can see the tool try 1,2,3 clocks of latency before finally meeting timing.
 
 ```
 ================== Beginning Throughput Sweep ================================
