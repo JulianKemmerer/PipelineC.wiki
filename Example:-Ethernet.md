@@ -32,3 +32,7 @@ TODO IMAGE
 # C Driver/Test Code
 
 TODO
+
+# Ethernet Loopback Example
+
+![ethloop](https://i.imgur.com/82n8wnP.png)
