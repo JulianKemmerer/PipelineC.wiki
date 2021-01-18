@@ -95,7 +95,7 @@ Done.
 
 Resource usage:
 
-TODO IMAGE
+![ethres](https://i.imgur.com/vYpf2sc.png)
 
 # C Driver/Test Code
 
