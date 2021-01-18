@@ -412,7 +412,7 @@ FPGA bytes per sec: 10575786.349021 B/s
 Speedup: 0.073514
 ```
 
-No errors were printed, the work done by the FPGA matched the work done by the CPU. A successful, but slow, test.
+No errors were printed, the work done by the FPGA matched the work done by the CPU. A successful, but slow, test. Ethernet frames sent and received can be monitored using something like Wireshark.
 
 
 # Ethernet Loopback Example Breakdown
