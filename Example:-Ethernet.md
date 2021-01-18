@@ -100,8 +100,20 @@ Inferring DSPs is still experimental, so the multiplication in this example is i
 
 # C Driver/Test Code
 
+This design does some `work()` on the FPGA. The details of what this work is, how to verify its correctness, and a driver C program can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/work). 
+
+This design is tested by sending ethernet frames containing `work_inputs_t` structs over Ethernet. And then waiting for `work_outputs_t` structs in response.
+
+Compile the code like so from the `work` [example directory](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/work).
+
+```
+gcc -I ../../../../ -Wall -pthread work_test.c -o work_test
+```
+
+The test first does the `work()` on the CPU. 
+
 TODO
 
-# Ethernet Loopback Example
+# Ethernet Loopback Example Breakdown
 
 ![ethloop](https://i.imgur.com/82n8wnP.png)
