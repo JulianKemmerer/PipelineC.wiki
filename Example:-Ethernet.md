@@ -94,6 +94,7 @@ Done.
 # Vivado Results
 
 Resource usage:
+Inferring DSPs is still experimental, so the multiplication in this example is implemented entirely in fabric.
 
 ![ethres](https://i.imgur.com/vYpf2sc.png)
 
