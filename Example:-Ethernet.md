@@ -112,14 +112,27 @@ Compile and run the code like so from the `work` [example directory](https://git
 
 ```
 gcc -I ../../../../ -Wall -pthread work_test.c -o work_test
-sudo ./work_test 1024  # 1024 `works` (per CPU thread)
+sudo ./work_test 8192  # 8192 `works` done (per CPU thread)
 ```
 
 The test first does the `work()` on the CPU. Next the test starts two threads, one for writing to the FPGA and one for reading from it. These threads write and read `work_inputs_t`,`work_outputs_t` structs over Ethernet as fast as possible to accomplish the same work the CPU did using the FPGA.
 
 ```
-TODO test output
+$ sudo ./work_test 8192
+CPU threads: 2
+n: 16384 
+Total tx bytes: 1048576 
+Total rx bytes: 524288 
+CPU took 0.009501 seconds to execute 
+CPU iteration time: 0.000001 seconds
+CPU bytes per sec: 165547547.469410 B/s
+FPGA took 0.151401 seconds to execute 
+FPGA iteration time: 0.000009 seconds
+FPGA bytes per sec: 10388726.322326 B/s
+Speedup: 0.062754
 ```
+
+No errors were printed, the work done by the FPGA matched the work done by the CPU. A successful test.
 
 
 # Ethernet Loopback Example Breakdown
