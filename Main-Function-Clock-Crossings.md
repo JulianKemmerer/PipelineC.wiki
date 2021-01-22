@@ -142,6 +142,8 @@ void slow()
 ```
 ## Example 2, flow controlled async fifo crossing
 
+![asyncfifo](https://i.imgur.com/3j8trQN.png)
+
 ```c
 #include "compiler.h"
 #include "wire.h"
@@ -298,5 +300,3 @@ void slow(uint1_t reset)
   }
 }
 ```
-
-![asyncfifo](https://i.imgur.com/3j8trQN.png)
