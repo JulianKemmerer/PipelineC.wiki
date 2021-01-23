@@ -1,8 +1,8 @@
 # Setup
 
-PipelineC is pure python other than calls to the manufacturer specific synthesis tools which need additional setup and configuration:
+PipelineC is pure python other than calls to the manufacturer specific synthesis tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated).
 
-1. Install one or more synthesis tools. Configure:
+1. Install one or more synthesis tools to enable automatic pipelining and timing closure feedback. Configure:
 
     * **Xilinx Vivado**: Either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
     * **Intel Quartus**: Edit the `QUARTUS_PATH` constant at the top of [QUARTUS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/QUARTUS.py)
