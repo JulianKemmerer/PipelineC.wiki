@@ -41,7 +41,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
     ```
 
     * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory. (More info: TODO)
-    * **Lattice Diamond**: Refer to generated vhdl_files.txt and'top' module project file in the output directory. (More info: TODO)
+    * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory. (More info: TODO)
     * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory. (More info: TODO)
 
 2. Proceed with normal bitstream generation flow. 
