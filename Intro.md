@@ -22,7 +22,7 @@ float main(float x1, float x2, float y1, float y2)
 The above example instantiates 3 floating point adders. Two in parallel, and a third for the return. You can think of the PipelineC main function as executing over and over again in a loop, each time getting a new set of inputs. The body of PipelineC functions are data flow graphs. 
 
 **Examples:**
-Please the [examples table of contents](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page.
+Please see the [examples table of contents](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page.
 
 PipelineC can generate a hardware pipeline for almost any operating frequency by increasing the depth/latency of the pipeline. All functions (ex. including floating point operations) are broken down into subpipelines thus allowing for fine grained control of synthesis results.
 
