@@ -5,16 +5,16 @@ Littleriscy RISCV emulator written in C++ and converting that into a fully synth
 I can't thank DK#TODO enough for sharing the original Littleriscy C++ project. #TODO LINK/pic
 
 # Conversion to PipelineC
-The emulator C++ was ever so nicely organized into `class`es mimicing hardware modules. So the first step was flattening out all those classes into a single C file of functions, structs, enums without namespaces. `switch` statements needed to be switched to if-else's since  `break;` fall through is complicated and not implemented yet. `cout` stuff needed to be converted to printf's. 
+The emulator C++ was ever so nicely organized into `class`es mimicing hardware modules. So the first step was flattening out all those classes into a single C file of functions, structs, enums without namespaces. `switch` statements needed to be switched to if-else's since  `break;` fall through is complicated and not implemented yet. `cout` stuff needed to be converted to printf's. Instead of loading instructions from file they are hard coded into array init values (with some helper scripts). And finally the data and memory size were shrunk down from 32768 to more manageable 128 elements.
 
-And finally the data and memory size were shunk down from 32768 to more manageable 128 elements.
+The next phase was converting the logical execution (as opposed to just syntax) of the original C++ into something synthesizable. The structure of this emulator's main function was already as a clock by clock while loop. So that while loop was removed and the single clock sequence of instruction stages remained as the PipelineC main function.
 
-insts load from C array
+//TODO CODE
 
+All functions were converted to `pass by value` (wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return value for output. Luckily this emulator was again structure to nicely have a `state` variable being modified by individual stage logic in just this way.
 
-The next phase was converting the logical execution (as opposed to just syntax) of the original C++.
+// TODO execute_memory_operation shows both
 
-main func while loop into clock cycles
 
 pure functions for all the logic
 
