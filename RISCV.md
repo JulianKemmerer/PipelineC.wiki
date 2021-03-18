@@ -9,7 +9,8 @@ The emulator C++ was ever so nicely organized into `class`es mimicing hardware m
 
 The next phase was converting the logical execution (as opposed to just syntax) of the original C++.
 
-main func
-pure functions  
+main func while loop into clock cycles
+
+pure functions for all the logic
 
 
