@@ -15,6 +15,7 @@ All functions were converted to `pass by value` (wires in PipelineC). Any values
 
 // TODO execute_memory_operation shows both
 
+# Single Cycle #1 (Simple, inefficient)
 
-pure functions for all the logic
+Main func is single cycle comb logic. Functions are modules. Arrays are registers, not block RAM.
 
