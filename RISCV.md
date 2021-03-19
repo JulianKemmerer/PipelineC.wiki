@@ -24,3 +24,4 @@ This initial version does a few inefficient things. All memories, instruction, d
 
 //TODO resource usage + timing + device pic?
 
+// #2 reorg many reg_reads into single left/right reg nums?
