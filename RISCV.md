@@ -5,7 +5,7 @@ This page describes the process of taking DK'S#TODO
 Littleriscy RISCV emulator written in C++ and converting that into a fully synthesizeable PipelineC RISCV design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
 
 # Original C++ Emulator and RISCV Core
-I can't thank Alex Lao enough for sharing the original Littleriscy C++ project. Please visit their blog over at [http://www.voltagedivide.com/](http://www.voltagedivide.com/).
+I can't thank Alex Lao enough for sharing the original Littleriscy C++ project. Please visit their blog over at [voltagedivide.com](http://www.voltagedivide.com/).
 
 # Conversion to PipelineC
 The emulator C++ was ever so nicely organized into `class`es mimicing hardware modules. So the first step was flattening out all those classes into a single C file of `functions, structs, enums without namespaces`. `switch` statements needed to be converted to if-else's since `break;` fall through is not implemented yet. `cout` stuff needed to be switched to printf's. Instead of loading instructions from file they are hard coded into array init values (with some helper scripts). And finally the `data and instruction memory sizes were shrunk` down from 32768 to more manageable 128 elements.
