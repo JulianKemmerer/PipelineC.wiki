@@ -53,5 +53,7 @@ On the right is the original Littleriscy C++ emulator. On the left is ModelSim c
 
 Interesting to notice that because of the inherent parallelism of what is being described the simulator produces an arbitrary looking order of print outs from various modules/functions in the code.
 
-// Possible step 2? add/explain inefficiencies of #1 if true
-// reorg many reg_reads into single left/right reg nums?
+# Single Cycle #2 (Simple, less inefficient)
+
+reorg into RAM/ROM/reg file infer friendly/reorg many reg_reads into single left/right reg nums
+
