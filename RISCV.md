@@ -1,8 +1,8 @@
 
 **WORK IN PROGRESS**
 
-This page describes the process of taking DK'S#TODO 
-Littleriscy RISCV emulator written in C++ and converting that into a fully synthesizeable PipelineC RISCV design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
+This page describes the process of taking Alex Lao's 
+Littleriscy RISCV emulator (#TODO git link?) written in C++ and converting that into a fully synthesizeable PipelineC RISCV design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
 
 # Original C++ Emulator and RISCV Core
 I can't thank Alex Lao enough for sharing the original Littleriscy C++ project. Please visit their blog over at [Voltage|Divide](http://www.voltagedivide.com/) for a bunch of hardware and software excellence.
