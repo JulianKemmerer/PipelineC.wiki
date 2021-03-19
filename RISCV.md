@@ -47,6 +47,8 @@ The PipelineC tool is able to start `ModelSim` VHDL files compiled ready to simu
 
 ![1model](https://imgur.com/H94k1xfl.png)
 
+Interesting to notice that because of the inherent parallelism of what is being described the simulator produces an arbitrary looking order of print outs from various modules/functions in the code.
+
 On the right is the original Littleriscy C++ emulator. On the left is ModelSim clock by clock `printf`'s from the generated PipelineC VHDL modules.
 
 ![1emu](https://i.imgur.com/sfUupcL.png)
