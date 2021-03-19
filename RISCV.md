@@ -12,11 +12,9 @@ The emulator C++ was ever so nicely organized into `class`es mimicing hardware m
 
 The next phase was converting the logical execution (as opposed to just syntax) of the original C++ into something synthesizable. The structure of this emulator's main function was already an instruction by instruction while loop. So that `while loop was removed` and the single clock sequence of cpu stages remained as the PipelineC main function 'executing' each cycle. Some main functionality was wrapped in helper functions as to be more easily identified in schematic/synthesis.
 
-//TODO CODE
-
 Functions (modules in PipelineC) need to be converted to `pass by value` (input wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return output. Luckily this emulator was again structured to nicely have a `state` variable being modified by individual stage functions in just this way.
 
-// TODO CODE execute_memory_operation shows both
+//TODO CODE
 
 # Single Cycle #1 (Simple, inefficient)
 
