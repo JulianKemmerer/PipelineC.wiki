@@ -14,7 +14,7 @@ The next phase was converting the logical execution (as opposed to just syntax) 
 
 //TODO CODE
 
-Functions (modules in PipelineC) and need to be converted to `pass by value` (input wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return value output wire. Luckily this emulator was again structure to nicely have a `state` variable being modified by individual stage logic in just this way.
+Functions (modules in PipelineC) and need to be converted to `pass by value` (input wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return value output wire. Luckily this emulator was again structured to nicely have a `state` variable being modified by individual stage functions in just this way.
 
 // TODO CODE execute_memory_operation shows both
 
