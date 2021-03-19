@@ -38,7 +38,8 @@ Vivado can provide more details on the path, ex. that is it through levels 22 of
 
 The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code.
 
-![1pipemap](https://i.imgur.com/bEXQC6l.png | width=100)
+
+<img src="https://i.imgur.com/bEXQC6l.png" alt="1pipemap" width="250"/>
 
 
 // Possible step 2? add/explain inefficiencies of #1 if true
