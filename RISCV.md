@@ -24,6 +24,9 @@ This initial version does a few inefficient things. The data memory and register
 
 ![1util](https://imgur.com/8TGzUq9l.png)
 
+The critical path of this design shows an maximum operating frequency of through levels of logic.
+
+![1time](https://imgur.com/8U0pJP3l.png)
 
 //TODO resource usage + timing + device pic?
 
