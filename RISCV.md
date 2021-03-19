@@ -18,11 +18,21 @@ Functions (modules in PipelineC) need to be converted to `pass by value` (input 
 
 # Single Cycle #1 (Simple, inefficient)
 
-This initial version does a few inefficient things. The data memory and register file are implemented as arrays of registers/arrays of signals lacking the proper structure for inferring register files or block RAM by the synthesis tool.  This causes there to be a large number of registers for the data memory with lots of muxing LUTs. Showing up in the utilization report in the `execute_instruction` (seems to be fetch,decode,execute all in one giant register muxing thing) and `execute_memory_operation` (again more muxing, to from data memory registers) functions.
+This initial version does a few inefficient things. The data memory and register file are implemented as arrays of registers/arrays of signals lacking the proper structure for inferring register files or block RAM by the synthesis tool.  This causes there to be a large number of registers for the data memory with lots of muxing LUTs. This shows up in the utilization report in the `execute_instruction` (seems to be fetch,decode,execute all in one giant arithmetic and muxing thing) and `execute_memory_operation` (again more muxing, to from data memory registers) functions.
 
 ![1util](https://imgur.com/8TGzUq9l.png)
 
-The critical path of this design shows an maximum operating frequency of through levels of logic.
+The critical path of this design is provided by the PipelineC tool and shows a maximum operating frequency of ~54 MHz.
+
+```
+Current MHz: 54.87871803314674
+Problem computation path:
+START:  riscv/registers_r_reg[state_regs][program_counter][7] =>
+ ~ 18.222 ns of logic ~
+END: => riscv/registers_r_reg[state_regs][program_counter][0]
+```
+
+Vivado can provide more details on the path, ex. that is it through levels 22 of logic.
 
 ![1time](https://imgur.com/8U0pJP3l.png)
 
