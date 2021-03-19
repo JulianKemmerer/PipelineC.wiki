@@ -41,6 +41,15 @@ The clock cycle delay goes from top to bottom. The Y axis size is the delay rela
 
 <img src="https://i.imgur.com/bEXQC6l.png" alt="1pipemap" width="250"/>
 
+Now that we know this design is realizable in hardware, lets simulate it to make sure its actually correct.
+
+The PipelineC tool is able to start `ModelSim` VHDL files compiled ready to simulate from various points in the tool flow. This is where those `printf` debug statements come in handy.
+
+![1model](https://imgur.com/H94k1xfl.png)
+
+On the right is the original Littleriscy C++ emulator. On the left is ModelSim clock by clock `printf`'s from the generated PipelineC VHDL modules.
+
+![1emu](https://i.imgur.com/sfUupcL.png)
 
 // Possible step 2? add/explain inefficiencies of #1 if true
 // reorg many reg_reads into single left/right reg nums?
