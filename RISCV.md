@@ -10,11 +10,11 @@ I can't thank DK#TODO enough for sharing the original Littleriscy C++ project. #
 # Conversion to PipelineC
 The emulator C++ was ever so nicely organized into `class`es mimicing hardware modules. So the first step was flattening out all those classes into a single C file of `functions, structs, enums without namespaces`. `switch` statements needed to be converted to if-else's since `break;` fall through is not implemented yet. `cout` stuff needed to be switched to printf's. Instead of loading instructions from file they are hard coded into array init values (with some helper scripts). And finally the `data and instruction memory sizes were shrunk` down from 32768 to more manageable 128 elements.
 
-The next phase was converting the logical execution (as opposed to just syntax) of the original C++ into something synthesizable. The structure of this emulator's main function was already as a clock by clock while loop. So that `while loop was removed` and the single clock sequence of instruction stages remained as the PipelineC main function 'executing' each cycle. Some main functionality was wrapped in helper functions as to be more easily identified in schematic/synthesis.
+The next phase was converting the logical execution (as opposed to just syntax) of the original C++ into something synthesizable. The structure of this emulator's main function was already an instruction by instruction while loop. So that `while loop was removed` and the single clock sequence of cpu stages remained as the PipelineC main function 'executing' each cycle. Some main functionality was wrapped in helper functions as to be more easily identified in schematic/synthesis.
 
 //TODO CODE
 
-Functions (modules in PipelineC) and need to be converted to `pass by value` (input wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return value output wire. Luckily this emulator was again structured to nicely have a `state` variable being modified by individual stage functions in just this way.
+Functions (modules in PipelineC) need to be converted to `pass by value` (input wires in PipelineC). Any values modified by references were converted to pass by value input and included in the return output. Luckily this emulator was again structured to nicely have a `state` variable being modified by individual stage functions in just this way.
 
 // TODO CODE execute_memory_operation shows both
 
@@ -24,4 +24,5 @@ This initial version does a few inefficient things. All memories, instruction, d
 
 //TODO resource usage + timing + device pic?
 
-// #2 reorg many reg_reads into single left/right reg nums?
+// Possible step 2? add/explain inefficiencies of #1 if true
+// reorg many reg_reads into single left/right reg nums?
