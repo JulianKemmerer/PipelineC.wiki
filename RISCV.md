@@ -2,7 +2,7 @@
 **WORK IN PROGRESS**
 
 This page describes the process of taking DK'S#TODO 
-Littleriscy RISCV emulator written in C++ and converting that into a fully synthesizeable PipelineC RISCV design.
+Littleriscy RISCV emulator written in C++ and converting that into a fully synthesizeable PipelineC RISCV design. This example was synthesized for a Xilinx Artix 7 35t part.
 
 # Original C++ Emulator and RISCV Core
 I can't thank DK#TODO enough for sharing the original Littleriscy C++ project. #TODO LINK/pic
