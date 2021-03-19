@@ -32,7 +32,7 @@ START:  riscv/registers_r_reg[state_regs][program_counter][7] =>
 END: => riscv/registers_r_reg[state_regs][program_counter][0]
 ```
 
-Vivado can provide more details on the path, ex. that is it through levels 22 of logic.
+Vivado can provide more details on the path, ex. that is it through 22 levels of logic.
 
 ![1time](https://imgur.com/8U0pJP3l.png)
 
