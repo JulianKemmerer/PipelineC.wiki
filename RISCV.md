@@ -20,9 +20,10 @@ Functions (modules in PipelineC) need to be converted to `pass by value` (input 
 
 # Single Cycle #1 (Simple, inefficient)
 
-This initial version does a few inefficient things. All memories, instruction, data, and register file: are implemented as arrays of registers/arrays of signals - lacking the proper structure for inferring register files and/or block RAM/ROMs by the synthesis tool.  This causes there to be a large number of registers and muxing LUTs to be implemented. 
+This initial version does a few inefficient things. The data memory and register file are implemented as arrays of registers/arrays of signals lacking the proper structure for inferring register files or block RAM by the synthesis tool.  This causes there to be a large number of registers for the data memory with lots of muxing LUTs.
 
 ![1util](https://imgur.com/8TGzUq9l.png)
+
 
 //TODO resource usage + timing + device pic?
 
