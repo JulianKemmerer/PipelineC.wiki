@@ -37,7 +37,7 @@ Vivado can provide more details on the path, ex. that is it through levels 22 of
 ![1time](https://imgur.com/8U0pJP3l.png)
 
 The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code.
-
+The clock cycle delay goes from top to bottom. The Y axis size is the delay relative to the entire path - good for seeing the order of operations and how much delay they have. The X axis size is a poor visual representation or ~roughly how much is going on in parallel. _Now would be a good time to mention I am very open to code contributors if they wanted to spruce of some of this stuff with some quick python jazz._
 
 <img src="https://i.imgur.com/bEXQC6l.png" alt="1pipemap" width="250"/>
 
