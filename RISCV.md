@@ -28,7 +28,10 @@ The critical path of this design shows an maximum operating frequency of through
 
 ![1time](https://imgur.com/8U0pJP3l.png)
 
-//TODO resource usage + timing + device pic?
+The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code.
+
+![1pipemap](https://i.imgur.com/bEXQC6l.png)
+
 
 // Possible step 2? add/explain inefficiencies of #1 if true
 // reorg many reg_reads into single left/right reg nums?
