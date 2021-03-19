@@ -22,7 +22,7 @@ This initial version does a few inefficient things. The data memory and register
 
 ![1util](https://imgur.com/8TGzUq9l.png)
 
-The critical path of this design is provided by the PipelineC tool and shows a maximum operating frequency of ~54 MHz.
+The critical path of this design is provided by the PipelineC tool (via Vivado) and shows a maximum operating frequency of ~54 MHz.
 
 ```
 Current MHz: 54.87871803314674
