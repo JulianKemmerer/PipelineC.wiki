@@ -159,6 +159,16 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
     |4     |IBUF       |    22|
     |5     |OBUF       |     8|
     +------+-----------+------+
+
+    #include "intN_t.h"
+    #include "uintN_t.h"
+    #define elem_t uint8_t
+    #pragma MAIN_MHZ main 100.0
+    elem_t main(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable)
+    {
+      static elem_t the_ram[8][8][8][8]; // 4096 elements
+      return the_ram_RAM_SP_RF_2(addr0, addr1, addr2, addr3, write_data, write_enable);
+    }
     ```
 
 
