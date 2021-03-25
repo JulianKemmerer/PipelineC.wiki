@@ -59,7 +59,10 @@ Interesting to notice that because of the inherent parallelism of what is being 
 
 # Single Cycle #2 (Simple, less inefficient)
 
-The first optimization in this round of changes was to refactor the code such that register file reads of the left and right operand values were done only once in `execute_instruction` as opposed to multiple times in each execute sub-function/module. This was likely creating a large many ported register file. The utilization shows about 3K fewer LUTs and 1K fewer muxes after this change.
+The first optimization in this round of changes was to refactor the code such that register file reads of the left and right operand values were done only once in `execute_instruction` as opposed to multiple times in each execute sub-function/module. This was likely creating a-bunch-o-logic. The utilization shows about 3K fewer LUTs and 1K fewer muxes after this change. In theory this should be something a compiler could detect and optimize away. Anyone want to help with graph optimizations?
+
+By opening the PipelineC generated Vivado files I was able to look the synthesis results without flattening the design hierarchy. This gave the least optimized but most accurate relative utilization numbers for optimizing the PipelineC code.
+
 
 reorg into RAM/ROM/reg file infer friendly
 
