@@ -144,7 +144,7 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
     * RAM types:
       * SP_RF_0: Single port, read first, 0 clock
       * SP_RF_2: Single port, read first, 2 clock (in and out registers)
-    * Ex. `elem_t the_ram_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
+    * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
       * Reads and writes are completed/returned on the second iteration/call of the function.
 
 # Escape Hatch
