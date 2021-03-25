@@ -147,5 +147,21 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
     * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
       * Reads and writes are completed/returned on the second iteration/call of the function.
 
+    ```
+    One 36 Kb primitive to file the elem_t=uint8_t 4Kbs per the above example
+    Report Cell Usage: 
+    +------+-----------+------+
+    |      |Cell       |Count |
+    +------+-----------+------+
+    |1     |BUFG       |     1|
+    |2     |RAMB36E1_1 |     1|
+    |3     |FDRE       |    29|
+    |4     |IBUF       |    22|
+    |5     |OBUF       |     8|
+    +------+-----------+------+
+    ```
+
+
+
 # Escape Hatch
 [Write raw HDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) if you must.
