@@ -159,7 +159,8 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
     |4     |IBUF       |    22|
     |5     |OBUF       |     8|
     +------+-----------+------+
-
+    ```
+    ```c
     #include "intN_t.h"
     #include "uintN_t.h"
     #define elem_t uint8_t
