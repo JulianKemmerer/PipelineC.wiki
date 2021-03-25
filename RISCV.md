@@ -63,6 +63,7 @@ The first optimization in this round of changes was to refactor the code such th
 
 By opening the PipelineC generated Vivado files I was able to look the synthesis results without flattening the design hierarchy. This gave the least optimized but most accurate relative utilization numbers for optimizing the PipelineC code.
 
+![2noflat](https://imgur.com/PRpwAXOl.png)
 
 reorg into RAM/ROM/reg file infer friendly
 
