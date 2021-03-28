@@ -2,7 +2,7 @@
 **WORK IN PROGRESS**
 
 This page describes the process of taking Alex Lao's 
-LittleRiscy RISC-V emulator (#TODO git link?) written in C++ and converting that into a fully synthesizeable PipelineC RISCV design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
+LittleRiscy RISC-V emulator (#TODO git link?) written in C++ and converting that into a fully synthesizeable PipelineC RISC-V design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
 
 # Original C++ Emulator and RISCV Core
 I can't thank Alex Lao enough for sharing the original LittleRiscy C++ project. Please visit their blog over at [Voltage|Divide](http://www.voltagedivide.com/) for a bunch of hardware and software excellence.
@@ -50,7 +50,7 @@ The PipelineC tool is able to start `ModelSim` with VHDL files compiled and read
 ![1model2](https://imgur.com/Tb3yCZMl.png)
 
 This is where those `printf` debug statements come in handy.
-On the right is the original Littleriscy C++ emulator. On the left is ModelSim clock by clock `printf`'s from the generated PipelineC VHDL modules.
+On the right is the original LittleRiscy C++ emulator. On the left is ModelSim clock by clock `printf`'s from the generated PipelineC VHDL modules.
 
 ![1emu](https://i.imgur.com/sfUupcL.png)
 
