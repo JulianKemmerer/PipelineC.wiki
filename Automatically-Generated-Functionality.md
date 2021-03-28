@@ -148,7 +148,7 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
       * Reads and writes are completed/returned on the second iteration/call of the function.
 
     ```
-    One 36 Kb primitive to file the elem_t=uint8_t 4Kbs per the above example
+    One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
     +------+-----------+------+
     |      |Cell       |Count |
