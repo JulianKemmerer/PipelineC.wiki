@@ -65,7 +65,7 @@ By opening the PipelineC generated Vivado files I was able to look the synthesis
 
 ![2noflat](https://imgur.com/PRpwAXOl.png)
 
-And... we have an problem with the `execution_memory_operation`. This contains a 128x32b array of registers acting at the data memory. With a bunch of muxing logic to and from those registers doing the read and write enable logic. A compiler should be able to detect this and reorganize it into synthesis-tool-compatible register file / RAM structure - anyone want to help with graph optimizations and stuff?  The solution for now is to use PipelineC built in `pragma`s and generated [RAM primitive](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#prim) function calls that ensure proper inference from the synthesis tool. The utilization report shows ~75% fewer resources overall (and a ~58MHz fmax no big change).
+And... we have an problem with the `execution_memory_operation`. This contains a 128x32b array of registers acting at the data memory. With a bunch of muxing logic to and from those registers doing the read and write enable logic. A compiler should be able to detect this and reorganize it into synthesis-tool-compatible register file / RAM structure - anyone want to help with graph optimizations and stuff?  The solution for now is to use PipelineC built in `pragma`s and generated [RAM primitive](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#prim) function calls that ensure proper inference from the synthesis tool. The utilization report shows ~75% fewer resources overall (and a ~58MHz fmax, no big change).
 
 TODO CODE
 
