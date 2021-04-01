@@ -63,3 +63,5 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 }
 ```
 
+Data flows from inputs to the output return value. This is a pure function where each function accepts inputs and produces outputs passing by value. A _very_ rough diagram of the pipeline structure can be seen below:
+
