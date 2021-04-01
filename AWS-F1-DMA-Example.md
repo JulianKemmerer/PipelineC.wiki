@@ -81,7 +81,7 @@ export CL_DIR=$(pwd)
 ```
 cd ~/src/project_data/PipelineC/;
 rm -r /home/centos/pipelinec_syn_output; 
-python -u ./src/main.py 2>&1 | tee out.log`
+python -u ./src/main.py 2>&1 | tee out.log
 ```
 _These steps require 32+ GB of RAM for your instance:_
 
