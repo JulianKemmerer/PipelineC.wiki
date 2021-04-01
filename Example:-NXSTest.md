@@ -63,5 +63,10 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 }
 ```
 
-Data flows from inputs to the output return value. This is a pure function where each function accepts inputs and produces outputs passing by value. A _very_ rough diagram of the pipeline structure can be seen below:
+Data flows from inputs to the output return value. This is a pure function where each function accepts inputs and produces outputs passing by value. 
+
+The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. The clock cycle delay goes from top to bottom. The Y axis size is the delay relative to the entire path - good for seeing the order of operations and how much delay they have. The X axis size is a poor visual representation or ~roughly how much is going on in parallel. Now would be a good time to mention I am very open to code contributors if they wanted to spruce of some of this stuff with some quick python jazz.
+
+
+
 
