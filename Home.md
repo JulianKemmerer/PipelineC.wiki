@@ -64,11 +64,11 @@ C isn't a great hardware description language in itself. Some functionality is [
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
-2. No dynamic memory. No pointers.
-3. Only for-loops that can be unrolled.
-4. One return statement per function (or none).
-5. All function calls are new instances of the function (and any global variables the function uses - not like regular C right now).
+1. All function calls are new instances of the function (and any global variables the function uses - not like regular C). 
+2. No dynamic memory. No pointers. 
+3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
+4. Only for-loops that can be unrolled.
+5. One return statement per function (or none). 
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
 
