@@ -71,6 +71,7 @@ chmod +x install.sh
 ```
 2. Run the AWS environment setup scripts
 ```
+AWS_FPGA_REPO_DIR=/home/centos/src/project_data/aws-fpga
 cd $AWS_FPGA_REPO_DIR
 source hdk_setup.sh
 source sdk_setup.sh
