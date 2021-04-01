@@ -10,3 +10,52 @@ https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest_syn.c
 # Changes for synthesis
 
 Pointers to fixed size arrays were replaced with `fixed size arrays passed by value`. This include the creation of `structs to return` when this was necessary.  `Run-time constant values` as variables were replaced with `const function calls, macros, and inlining of some functions` (need better constant propagation across function boundaries to use as originally written - anyone want to help with graph optimizations?). memcpy and memset replaced with some `arrays.h` macros for copying array contents. Finally some function inner loops were made into isolated single iteration functions: for synthesis time/quality of results.
+
+# Main pipeline structure
+
+```c
+#pragma MAIN_MHZ DoNXSTest 400.0
+uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
+{
+
+	SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); // T inside func
+  State = srt.State;
+  Key = srt.Key;
+	
+	ARRAY_COPY(Key, State, 16)  //memcpy(Key, State, 128); // Key[127:0] = State[127:0]
+	ARRAY_SET(State, 0x00, 16) //memset(State, 0x00, 128);
+	Key[16] = SKEIN_KS_PARITY;
+
+  uint32_t i;
+	for(i = 0; i < 16; i+=1) Key[16] ^= Key[i];
+	
+	SkeinRoundTest_t srt = SkeinRoundTest1(State, Key); // T inside func
+  State = srt.State;
+  Key = srt.Key;
+	
+	//printf("Result after full Nexus second block process:\n");
+	//DumpQwords(State, 16);
+	//DumpVerilogStyle(State, 128);
+	
+  uint64_t KeccakState[25];
+	ARRAY_SET(KeccakState, 0x00, 25) // memset(KeccakState, 0x00, 200);
+	ARRAY_COPY(KeccakState, State, 9) // memcpy(KeccakState, State, 72);
+	
+	keccackf_t k = keccakf(KeccakState);
+  KeccakState = k.st;
+	
+	for(i = 0; i < 7; i+=1)	KeccakState[i] ^= State[i + 9];
+
+	KeccakState[7] ^= 0x0000000000000005ULL;
+	KeccakState[8] ^= 0x8000000000000000ULL;
+	
+	k = keccakf(KeccakState);
+  KeccakState = k.st;
+
+	k = keccakf(KeccakState);
+  KeccakState = k.st;
+	
+	return(KeccakState[6]);
+}
+```
+
