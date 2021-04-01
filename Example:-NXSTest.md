@@ -19,48 +19,48 @@ Pointers to fixed size arrays were replaced with `fixed size arrays passed by va
 uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 {
   
-	SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); // T inside func
+  SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); // T inside func
   State = srt.State;
   Key = srt.Key;
-	
+  
   //memcpy(Key, State, 128); // Key[127:0] = State[127:0]
-	ARRAY_COPY(Key, State, 16)
+  ARRAY_COPY(Key, State, 16)
   //memset(State, 0x00, 128);  
-	ARRAY_SET(State, 0x00, 16)
+  ARRAY_SET(State, 0x00, 16)
    
-	Key[16] = SKEIN_KS_PARITY;
+  Key[16] = SKEIN_KS_PARITY;
   uint32_t i;
-	for(i = 0; i < 16; i+=1) Key[16] ^= Key[i];
-	
-	SkeinRoundTest_t srt = SkeinRoundTest1(State, Key); // T inside func
+  for(i = 0; i < 16; i+=1) Key[16] ^= Key[i];
+  
+  SkeinRoundTest_t srt = SkeinRoundTest1(State, Key); // T inside func
   State = srt.State;
   Key = srt.Key;
-	
-	//printf("Result after full Nexus second block process:\n");
-	//DumpQwords(State, 16);
-	//DumpVerilogStyle(State, 128);
-	
+  
+  //printf("Result after full Nexus second block process:\n");
+  //DumpQwords(State, 16);
+  //DumpVerilogStyle(State, 128);
+  
   uint64_t KeccakState[25];
   // memset(KeccakState, 0x00, 200);
-	ARRAY_SET(KeccakState, 0x00, 25)
+  ARRAY_SET(KeccakState, 0x00, 25)
   // memcpy(KeccakState, State, 72);
-	ARRAY_COPY(KeccakState, State, 9) 
-	
-	keccackf_t k = keccakf(KeccakState);
+  ARRAY_COPY(KeccakState, State, 9) 
+  
+  keccackf_t k = keccakf(KeccakState);
   KeccakState = k.st;
-	
-	for(i = 0; i < 7; i+=1)	KeccakState[i] ^= State[i + 9];
+  
+  for(i = 0; i < 7; i+=1) KeccakState[i] ^= State[i + 9];
 
-	KeccakState[7] ^= 0x0000000000000005ULL;
-	KeccakState[8] ^= 0x8000000000000000ULL;
-	
-	k = keccakf(KeccakState);
+  KeccakState[7] ^= 0x0000000000000005ULL;
+  KeccakState[8] ^= 0x8000000000000000ULL;
+  
+  k = keccakf(KeccakState);
   KeccakState = k.st;
 
-	k = keccakf(KeccakState);
+  k = keccakf(KeccakState);
   KeccakState = k.st;
-	
-	return(KeccakState[6]);
+  
+  return(KeccakState[6]);
 }
 ```
 
