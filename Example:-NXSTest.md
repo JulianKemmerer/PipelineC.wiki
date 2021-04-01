@@ -1,5 +1,5 @@
 
-This example discusses the pipelining of a rather large cryptographic hash function, comparing to an existing hand written Verilog implementation.
+This example discusses the compiler-autopipelining of a rather large cryptographic hash function, comparing to an existing highly pipelined hand written Verilog implementation.
 
 Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c)
 
