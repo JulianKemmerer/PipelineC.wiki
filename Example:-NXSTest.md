@@ -18,8 +18,8 @@ Pointers to fixed size arrays were replaced with `fixed size arrays passed by va
 // Two input port u64 arrays, and one u64 output
 uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 {
-  
-  SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); // T inside func
+  // T constants inside func
+  SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); 
   State = srt.State;
   Key = srt.Key;
   
@@ -32,13 +32,12 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
   uint32_t i;
   for(i = 0; i < 16; i+=1) Key[16] ^= Key[i];
   
-  SkeinRoundTest_t srt = SkeinRoundTest1(State, Key); // T inside func
+  // T constants inside func
+  SkeinRoundTest_t srt = SkeinRoundTest1(State, Key);
   State = srt.State;
   Key = srt.Key;
   
   //printf("Result after full Nexus second block process:\n");
-  //DumpQwords(State, 16);
-  //DumpVerilogStyle(State, 128);
   
   uint64_t KeccakState[25];
   // memset(KeccakState, 0x00, 200);
