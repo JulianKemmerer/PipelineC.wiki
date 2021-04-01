@@ -14,18 +14,21 @@ Pointers to fixed size arrays were replaced with `fixed size arrays passed by va
 # Main pipeline structure
 
 ```c
-#pragma MAIN_MHZ DoNXSTest 400.0
+#pragma MAIN_MHZ DoNXSTest 400.0 // Timing goal
+// Two input port u64 arrays, and one u64 output
 uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 {
-
+  
 	SkeinRoundTest_t srt = SkeinRoundTest0(State, Key); // T inside func
   State = srt.State;
   Key = srt.Key;
 	
-	ARRAY_COPY(Key, State, 16)  //memcpy(Key, State, 128); // Key[127:0] = State[127:0]
-	ARRAY_SET(State, 0x00, 16) //memset(State, 0x00, 128);
+  //memcpy(Key, State, 128); // Key[127:0] = State[127:0]
+	ARRAY_COPY(Key, State, 16)
+  //memset(State, 0x00, 128);  
+	ARRAY_SET(State, 0x00, 16)
+   
 	Key[16] = SKEIN_KS_PARITY;
-
   uint32_t i;
 	for(i = 0; i < 16; i+=1) Key[16] ^= Key[i];
 	
@@ -38,8 +41,10 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 	//DumpVerilogStyle(State, 128);
 	
   uint64_t KeccakState[25];
-	ARRAY_SET(KeccakState, 0x00, 25) // memset(KeccakState, 0x00, 200);
-	ARRAY_COPY(KeccakState, State, 9) // memcpy(KeccakState, State, 72);
+  // memset(KeccakState, 0x00, 200);
+	ARRAY_SET(KeccakState, 0x00, 25)
+  // memcpy(KeccakState, State, 72);
+	ARRAY_COPY(KeccakState, State, 9) 
 	
 	keccackf_t k = keccakf(KeccakState);
   KeccakState = k.st;
