@@ -1,13 +1,11 @@
 
-This example discusses the pipelining of a rather large cryptographic hash function. 
+This example discusses the pipelining of a rather large cryptographic hash function, comparing to an existing hand written Verilog implementation.
 
-Original C code:
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c
+Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c)
 
-Modified for synthesis code:
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest_syn.c
+Modified C code for synthesis [NXSTest_syn.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest_syn.c)
 
-# Changes for synthesis
+# C Code Changes for Synthesis
 
 Pointers to fixed size arrays were replaced with `fixed size arrays passed by value`. This include the creation of `structs to return` when this was necessary.  `Run-time constant values` as variables were replaced with `const function calls, macros, and inlining of some functions` (need better constant propagation across function boundaries to use as originally written - anyone want to help with graph optimizations?). memcpy and memset replaced with some `arrays.h` macros for copying array contents. Finally some function inner loops were made into isolated single iteration functions: for synthesis time/quality of results.
 
@@ -67,6 +65,33 @@ Data flows from inputs to the output return value. This is a pure function where
 
 The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. The clock cycle delay goes from top to bottom. The Y axis size is the delay relative to the entire path - good for seeing the order of operations and how much delay they have. The X axis size is a poor visual representation or ~roughly how much is going on in parallel. Now would be a good time to mention I am very open to code contributors if they wanted to spruce of some of this stuff with some quick python jazz.
 
+# Original Hand Written Verilog Comparison
 
+Part: `xcvu33p-fsvh2104-2L-e`
+
+Utilization
+```
++----------------------------+--------+-------+-----------+-------+
+|          Site Type         |  Used  | Fixed | Available | Util% |
++----------------------------+--------+-------+-----------+-------+
+| CLB LUTs*                  | 333899 |     0 |    439680 | 75.94 |
+|   LUT as Logic             | 331829 |     0 |    439680 | 75.47 |
+|   LUT as Memory            |   2070 |     0 |    205440 |  1.01 |
+|     LUT as Distributed RAM |      0 |     0 |           |       |
+|     LUT as Shift Register  |   2070 |     0 |           |       |
+| CLB Registers              | 529262 |     0 |    879360 | 60.19 |
+|   Register as Flip Flop    | 529262 |     0 |    879360 | 60.19 |
+|   Register as Latch        |      0 |     0 |    879360 |  0.00 |
+| CARRY8                     |  15280 |     0 |     54960 | 27.80 |
+| F7 Muxes                   |      0 |     0 |    219840 |  0.00 |
+| F8 Muxes                   |      0 |     0 |    109920 |  0.00 |
+| F9 Muxes                   |      0 |     0 |     54960 |  0.00 |
++----------------------------+--------+-------+-----------+-------+
+```
+
+Timing Report:
+```
+TODO
+```
 
 
