@@ -1,5 +1,7 @@
 
-This example discusses the compiler-autopipelining of a rather large cryptographic hash function, comparing to an existing highly pipelined hand written Verilog implementation.
+This example discusses the compiler-autopipelining of a rather large cryptographic hash function and comparing to an existing highly pipelined hand written Verilog implementation.
+
+Some information on the hash function from @Wolf9466_TODO: The cryptocurrency Nexus uses a SK1024 proof-of-work which consists of two Skein block processes and three Keccak block processes. It's run on the block header - `Keccak-1024(Skein-1024(data))`
 
 Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c)
 
