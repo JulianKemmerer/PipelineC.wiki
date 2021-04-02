@@ -77,6 +77,9 @@ The comb. logic path
   Logic Levels:           974  (CARRY8=362 LUT1=2 LUT2=25 LUT3=38 LUT4=318 LUT5=155 LUT6=74)
 ```
 
+It is this comb. logic that the PipelineC compiler begins to autopipeline.
+
+
 # Synthesis Results
 
 Part: `xcvu9p-flgb2104-2-i`
