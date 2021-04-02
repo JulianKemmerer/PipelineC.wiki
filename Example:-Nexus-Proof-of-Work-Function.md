@@ -14,7 +14,7 @@ Pointers to fixed size arrays were replaced with `fixed size arrays passed by va
 # Main pipeline structure
 
 ```c
-#pragma MAIN_MHZ DoNXSTest 400.0 // Timing goal
+#pragma MAIN_MHZ DoNXSTest 850.0 // Timing goal
 // Two input port u64 arrays, and one u64 output
 uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 {
