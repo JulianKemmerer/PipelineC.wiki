@@ -65,7 +65,7 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 
 Data flows from inputs to the output return value. This is a pure function and all function inputs and outputs are passed by value.
 
-The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. Being text based it is too large to show here but it can be seen _TODO LINK_ that a `SkeinRoundTest` is ~1/4 of the datapath total length. Two `SkeinRoundTest`s are followed by the `keccakf` block which takes up the later half of the datapath.
+The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. Being text based it is too large to show here but it can be seen _TODO LINK_ that a `SkeinRoundTest` is ~1/4 of the datapath total length. Two `SkeinRoundTest`s are followed by the `keccakf` block which takes up the later ~1/2 of the datapath.
 
 The comb. logic path 
 ```
