@@ -65,7 +65,17 @@ uint64_t DoNXSTest(uint64_t State[27], uint64_t Key[17])
 
 Data flows from inputs to the output return value. This is a pure function where each function accepts inputs and produces outputs passing by value. 
 
-The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. The clock cycle delay goes from top to bottom. The Y axis size is the delay relative to the entire path - good for seeing the order of operations and how much delay they have. The X axis size is a poor visual representation or ~roughly how much is going on in parallel. Now would be a good time to mention I am very open to code contributors if they wanted to spruce of some of this stuff with some quick python jazz.
+The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. Being text based it is too large to show here but it can be seen _TODO LINK_ that a `SkeinRoundTest` is ~1/4 of the datapath total length. Two `SkeinRoundTest`s are followed by the `keccakf` block which takes up the later half of the datapath.
+
+The comb. logic path 
+```
+  Source:                 Key_input_reg_reg[13][1]/C           
+  Destination:            return_output_output_reg_reg[16]/D                      
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        221.741ns  (logic 74.309ns (33.512%)  route 147.431ns (66.488%))
+  Logic Levels:           974  (CARRY8=362 LUT1=2 LUT2=25 LUT3=38 LUT4=318 LUT5=155 LUT6=74)
+```
 
 # Synthesis Results
 
