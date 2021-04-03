@@ -84,11 +84,18 @@ It is this comb. logic that the PipelineC compiler begins to autopipeline.
 
 Part: `xcvu9p-flgb2104-2-i`
 
-# Original Hand Written Verilog Comparison
+# Hand Tuned Pipeline Comparison
 
-Structure: A 390 stage pipeline splitting the two Skein block processes and three Keccak block processes.
+@Wolf9466_TODO created designed pipeline that splits the two Skein block processes and three Keccak block processes in total across 390 pipeline stages.
 
 Part: `xcvu33p-fsvh2104-2L-e`
+
+Timing Report:
+
+An `fmax` of roughly ~`846MHz` = ~1.182ns period.
+
+![wtiming](https://imgur.com/PaXbkBel.png)
+
 
 Utilization
 ```
@@ -109,10 +116,4 @@ Utilization
 | F9 Muxes                   |      0 |     0 |     54960 |  0.00 |
 +----------------------------+--------+-------+-----------+-------+
 ```
-
-Timing Report:
-
-![wtiming](https://imgur.com/PaXbkBel.png)
-
-An `fmax` of roughly ~`846MHz` = ~1.182ns period.
 
