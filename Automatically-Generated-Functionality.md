@@ -34,6 +34,9 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
   * `uint<Y>_t <type_prefix>_X(<type>)`
   * Result width is X times the input width
   * Ex. `uint16_t uint4_4(uint4_t x); // Repeat a uint4_t 4 times to form uint16_t`
+* Rotate left/right
+  * `uint<size>_t rot[l|r]<size>_<amount>(uint<size>_t x)`
+  * Ex. `uint64_t rotl64_7(uint64_t x); // Rotate the uint64_t value to the left by 7
 * Bit assignment
   * `base_t <base_type_prefix>_<assignment_type_prefix>_X(<base>, <assignment>)`
   * Assign data at bit position X in the base value. Result width is same as base.
