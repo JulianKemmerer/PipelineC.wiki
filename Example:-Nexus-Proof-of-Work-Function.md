@@ -1,9 +1,9 @@
 
 This example discusses the compiler-autopipelining of a rather large cryptographic hash function. 
 
-@Wolf9466_TODO created a highly pipelined hand written Verilog implementation in addition to some test C code. It is the test C code which is synthesized as PipelineC and compared to the Verilog implementation.
+Discord user Wolf9466 created and shared a highly pipelined hand written Verilog implementation in addition to some test C code. It is the test C code which is synthesized as PipelineC and compared to the Verilog implementation.
 
-Some information on the hash function from @Wolf9466_TODO: The cryptocurrency Nexus uses a SK1024 proof-of-work which consists of two Skein block processes and three Keccak block processes. It's run on the block header - `Keccak-1024(Skein-1024(data))`
+Some information on the hash function from Wolf9466: The cryptocurrency Nexus uses a SK1024 proof-of-work which consists of two Skein block processes and three Keccak block processes. It's run on the block header - `Keccak-1024(Skein-1024(data))`
 
 Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c)
 
@@ -86,7 +86,7 @@ Part: `xcvu9p-flgb2104-2-i`
 
 # Hand Tuned Pipeline Comparison
 
-@Wolf9466_TODO created designed pipeline that splits the two Skein block processes and three Keccak block processes in total across 390 pipeline stages.
+Wolf9466 designed a pipeline that splits the two Skein block processes and three Keccak block processes in total across 390 pipeline stages.
 
 Part: `xcvu33p-fsvh2104-2L-e`
 
