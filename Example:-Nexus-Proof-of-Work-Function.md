@@ -111,8 +111,7 @@ Utilization
 ```
 
 Timing Report:
-```
-TODO
-```
+
+![wtiming](https://imgur.com/PaXbkBel.png)
 
 
