@@ -39,6 +39,21 @@ float bar(float a, float b)
   return z;
 }
 ```
+
+```c
+// Pseudo code of a multi cycle feed forward dataflow pipeline
+// Composed of
+//     pure,autopipelined pipelines of N clock cycles
+//     static,stateful func calls of single clock cycles
+multi_cycle_pipeline(i)
+{
+   a = pipeline1(i)
+   b = a_single_clk_w_stateful_static(a)
+   c = pipeline2(b)
+   ...
+   return c
+}
+```
 Think of main functions, ex. `foo()` and `bar()`, as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
 
 **Everyone wants to blink LEDs right? Check out this intro video!**
