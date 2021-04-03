@@ -86,7 +86,11 @@ Part: `xcvu9p-flgb2104-2-i`
 
 # Hand Tuned Pipeline Comparison
 
-Wolf9466 designed a pipeline that splits the two Skein block processes and three Keccak block processes in total across 390 pipeline stages.
+```verilog
+localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
+```
+Wolf9466 designed a pipeline that splits the two Skein block processes and three Keccak block processes in total across `390 pipeline stages`. Individual iterations of block processes we identified as being small enough to fit into single clock cycles. From there an additional pipeline stage or two were added for intermediate operations that didnt fit evenly into other stages.
+
 
 Part: `xcvu33p-fsvh2104-2L-e`
 
