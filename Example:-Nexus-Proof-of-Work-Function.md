@@ -116,4 +116,5 @@ Timing Report:
 
 ![wtiming](https://imgur.com/PaXbkBel.png)
 
+An `fmax` of roughly ~`846MHz` = ~1.182ns period.
 
