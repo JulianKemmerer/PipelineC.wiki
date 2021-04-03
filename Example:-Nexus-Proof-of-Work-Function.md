@@ -84,7 +84,7 @@ It is this comb. logic that the PipelineC compiler begins to autopipeline.
 
 Part: `xcvu9p-flgb2104-2-i`
 
-# Hand Tuned Pipeline Comparison
+# Verilog Hand Tuned Pipeline
 
 ```verilog
 localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
@@ -121,3 +121,6 @@ Utilization
 +----------------------------+--------+-------+-----------+-------+
 ```
 
+# Design Comparison PipelineC vs. Verilog
+ 
+TODO
