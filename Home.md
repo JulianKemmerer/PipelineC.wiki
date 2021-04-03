@@ -43,7 +43,7 @@ float bar(float a, float b)
 ```c
 // Pseudo code of a multi cycle feed forward dataflow pipeline
 // Composed of
-//     pure,autopipelined pipelines of N clock cycles
+//     pure,variable compile time latency,autopipelined pipelines
 //     static,stateful func calls of single clock cycles
 multi_cycle_pipeline(i)
 {
