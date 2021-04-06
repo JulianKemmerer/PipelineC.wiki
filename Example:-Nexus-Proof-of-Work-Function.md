@@ -5,9 +5,9 @@ Discord user Wolf9466 created and shared a highly pipelined hand written Verilog
 
 Some information on the hash function from Wolf9466: The cryptocurrency Nexus uses a SK1024 proof-of-work which consists of two Skein block processes and three Keccak block processes. It's run on the block header - `Keccak-1024(Skein-1024(data))`
 
-Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest.c)
+Original C code test for the Verilog [NXSTest.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NexusProofOfWork/NXSTest.c)
 
-Modified C code for synthesis [NXSTest_syn.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NXSTest_syn.c)
+Modified C code for synthesis [NXSTest_syn.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NexusProofOfWork/NXSTest_syn.c)
 
 # C Code Changes for Synthesis
 
