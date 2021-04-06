@@ -91,10 +91,10 @@ The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for id
 
 The comb. logic path 
 ```
-  Source:                 Key_input_reg_reg[13][1]/C
-  Destination:            return_output_output_reg_reg[57]/D
-  Data Path Delay:        209.013ns  (logic 79.572ns (38.070%)  route 129.441ns (61.930%))
-  Logic Levels:           905  (CARRY8=362 LUT1=2 LUT2=25 LUT3=41 LUT4=250 LUT5=153 LUT6=72)
+  Source:                 Key_input_reg_reg[2][0]/C
+  Destination:            return_output_output_reg_reg[45]/D
+  Data Path Delay:        208.747ns  (logic 79.923ns (38.287%)  route 128.824ns (61.713%))
+  Logic Levels:           904  (CARRY8=361 LUT1=1 LUT2=26 LUT3=41 LUT4=252 LUT5=152 LUT6=71)
 ```
 
 It is this comb. logic that the PipelineC compiler begins to autopipeline.
