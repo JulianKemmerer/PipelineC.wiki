@@ -89,7 +89,7 @@ Data flows from inputs to the output return value. This is a pure function and a
 
 The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. Being text based it is too large to show here but it can be [seen](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NexusProofOfWork/pipeline_map.log) that the two `SkeinRoundTest` blocks are ~1/2 of the datapath total length. Followed by the three `keccakf` blocks which take up the later ~1/2 of the datapath.
 
-Part: `xcvu9p-flgb2104-2-i`
+Part for synthesis estimates: `xcvu9p-flgb2104-2-i`
 
 The comb. logic path 
 ```
@@ -193,7 +193,7 @@ localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
 ```
 Wolf9466 designed a pipeline that splits the two Skein block processes and three Keccak block processes in total across `390 pipeline stages`. Individual rounds of hash functions were identified as being small enough to fit into single clock cycles. From there an additional pipeline stage or two were added for intermediate operations that didn't fit evenly into other stages.
 
-Part: `xcvu33p-fsvh2104-2L-e`
+Part for synthesis estimates: `xcvu33p-fsvh2104-2L-e`
 
 Timing Report:
 
