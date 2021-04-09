@@ -224,5 +224,18 @@ Utilization
 ```
 
 # Design Comparison PipelineC vs. Verilog
- 
+
+Timing Paths:
+
+Verilog: CARRY8=8 LUT2=1 path, likely a single u64 add. Reports more logic delay but less route delay compare to PipelineC path. 
+PipelineC: LUT2=1 LUT4=1 LUT6=3 path. Reports less logic delay than the Verilog, but significantly more route delay.
+
+Utilization: 
+```
+            Verilog | PipelineC
+Total LUTs:  333899 | 550063
+CARRY8:      15280  | 18112
+Registers:   529262 | 862090
+```
+
 TODO compare util and timing paths. Point out where tool need improvement, reach out for project specific help.
