@@ -150,7 +150,7 @@ DoNXSTest : 638 clocks latency, sliced coarsely...
  Clock Goal (MHz): 850.0 , Current MHz: 696.8641114982578 ( 1.435 ns)
 ```
 
-The tool is able to pipeline the original `208.903 ns` path up to `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline. 
+The tool is able to pipeline the original `208.903 ns` path up to `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline.
 
 # Verilog Hand Tuned Pipeline Synthesis Results
 
@@ -161,7 +161,6 @@ localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
 ```
 Wolf9466 designed a pipeline that splits the two Skein block processes and three Keccak block processes in total across `390 pipeline stages`. Individual iterations of block processes we identified as being small enough to fit into single clock cycles. From there an additional pipeline stage or two were added for intermediate operations that didnt fit evenly into other stages.
 
-
 Part: `xcvu33p-fsvh2104-2L-e`
 
 Timing Report:
@@ -169,7 +168,6 @@ Timing Report:
 An `fmax` of roughly ~`846MHz` = ~1.182ns period.
 
 ![wtiming](https://imgur.com/PaXbkBel.png)
-
 
 Utilization
 ```
