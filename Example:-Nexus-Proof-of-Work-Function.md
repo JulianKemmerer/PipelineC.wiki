@@ -224,4 +224,4 @@ Utilization
 
 # Design Comparison PipelineC vs. Verilog
  
-TODO
+TODO compare util and timing paths. Point out where tool need improvement, reach out for project specific help.
