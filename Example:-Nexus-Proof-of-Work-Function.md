@@ -251,6 +251,9 @@ CARRY8:      15280  | 18112  (1.18x)
 Registers:   529262 | 862090 (1.62x)
 ```
 
+Verilog: ~`1000 lines of code`
+PipelineC: ~`400 lines of code`
+
 Since the PipelineC tool pipelined so coarsely it overshot the perfectly balanced ~`390` pipeline stages of the Verilog design, going up to `572` stages (well into a suboptimally pipelined situation). It is still unclear why the number of LUTs is significantly higher than expected. 
 
 PipelineC's coarse grain throughput sweep (attempt to push higher and higher fmax) is not well targeted to fine tuning on the order of <= 1 logic level - which is required for to match the precise pipeline balancing done in the Verilog design. (As opposed to how PipelineC is currently well targeted to lower latency, mid-range fmax designs).
