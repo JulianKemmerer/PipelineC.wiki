@@ -99,6 +99,19 @@ The comb. logic path
 
 It is this comb. logic that the PipelineC compiler begins to autopipeline.
 
+The tool uses informaiton about the synthesized comb. delays of various submodules/functions in the design.
+
+```
+SkeinMix8 Path delay (ns): 1.181 = 846.74 MHz
+keccakf_iter Path delay (ns): 1.043 = 958.77MHz
+SkeinEvenRound Path delay (ns): 2.804 = 356.63 MHz
+SkeinOddRound Path delay (ns): 2.823 = 354.233 MHz
+keccakf Path delay (ns): 30.107 = 33.214 MHz
+SkeinRoundTest0 Path delay (ns): 59.98 = 16.672 MHz
+SkeinRoundTest1 Path delay (ns): 60.102 = 16.638 MHz
+DoNXSTest Path delay (ns): 208.903 = 4.78 MHz
+```
+
 
 # Synthesis Results
 
