@@ -239,9 +239,9 @@ PipelineC: LUT2=1 LUT4=1 LUT6=3 path
 Utilization: 
 ```
             Verilog | PipelineC
-Total LUTs:  333899 | 550063
-CARRY8:      15280  | 18112
-Registers:   529262 | 862090
+Total LUTs:  333899 | 550063 (1.64x)
+CARRY8:      15280  | 18112  (1.18x)
+Registers:   529262 | 862090 (1.62x)
 ```
 
 TODO compare util and timing paths. Point out where tool need improvement, reach out for project specific help.
