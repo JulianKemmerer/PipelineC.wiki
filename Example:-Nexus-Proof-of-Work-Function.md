@@ -150,7 +150,7 @@ DoNXSTest : 638 clocks latency, sliced coarsely...
  Clock Goal (MHz): 850.0 , Current MHz: 696.8641114982578 ( 1.435 ns)
 ```
 
-The tool is able to pipeline the original `208.903 ns` path up to `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline.
+The tool is able to pipeline the original `208.903 ns` path up to a `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline.
 
 Timing Report:
 ```
