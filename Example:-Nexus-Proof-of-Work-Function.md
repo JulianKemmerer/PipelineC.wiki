@@ -89,6 +89,8 @@ Data flows from inputs to the output return value. This is a pure function and a
 
 The PipelineC tool produces a (currently crude) visual aid 'pipeline map' for identifying the critical path delay through your code. Being text based it is too large to show here but it can be [seen](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/NexusProofOfWork/pipeline_map.log) that the two `SkeinRoundTest` blocks are ~1/2 of the datapath total length. Followed by the three `keccakf` blocks which take up the later ~1/2 of the datapath.
 
+Part: `xcvu9p-flgb2104-2-i`
+
 The comb. logic path 
 ```
   Source:                 Key_input_reg_reg[2][0]/C
@@ -184,11 +186,7 @@ Utilization:
 Total LUTs: 550063
 ```
 
-
-
 # Verilog Hand Tuned Pipeline Synthesis Results
-
-Part: `xcvu9p-flgb2104-2-i`
 
 ```verilog
 localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
@@ -224,6 +222,12 @@ Utilization
 ```
 
 # Design Comparison PipelineC vs. Verilog
+
+Two FPGAs of the same device family were used:
+
+Verilog synthesized part: `xcvu33p-fsvh2104-2L-e`
+
+PipelineC synthesized part: `xcvu9p-flgb2104-2-i`
 
 Timing Paths:
 
