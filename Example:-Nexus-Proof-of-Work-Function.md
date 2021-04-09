@@ -227,8 +227,14 @@ Utilization
 
 Timing Paths:
 
-Verilog: CARRY8=8 LUT2=1 path, likely a single u64 add. Reports more logic delay but less route delay compare to PipelineC path. 
-PipelineC: LUT2=1 LUT4=1 LUT6=3 path. Reports less logic delay than the Verilog, but significantly more route delay.
+```
+Verilog: CARRY8=8 LUT2=1 path
+     Likely a single u64 add. Reports more logic delay but less route delay compare to PipelineC path.
+     FMAX ~= 846MHz
+PipelineC: LUT2=1 LUT4=1 LUT6=3 path
+     Reports less logic delay than the Verilog, but significantly more route delay.
+     FMAX ~= 696MHz
+```
 
 Utilization: 
 ```
