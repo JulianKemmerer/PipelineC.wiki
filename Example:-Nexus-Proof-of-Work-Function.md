@@ -152,6 +152,39 @@ DoNXSTest : 638 clocks latency, sliced coarsely...
 
 The tool is able to pipeline the original `208.903 ns` path up to `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline.
 
+Timing Report:
+```
+Slack (VIOLATED) :        -0.259ns  (required time - arrival time)
+  Source:                 DoNXSTest/SkeinRoundTest0_NXSTest_syn_c_l446_c26_1a99.../C
+  Destination:            DoNXSTest/SkeinRoundTest0_NXSTest_syn_c_l446_c26_1a99.../D
+  Requirement:            1.176ns  (clk_850p0 rise@1.176ns - clk_850p0 rise@0.000ns)
+  Data Path Delay:        1.280ns  (logic 0.319ns (24.922%)  route 0.961ns (75.078%))
+  Logic Levels:           5  (LUT2=1 LUT4=1 LUT6=3)
+```
+
+Utilization:
+```
++------+--------+-------+
+|      |Cell    |Count  |
++------+--------+-------+
+|1     |BUFG    |      1|
+|2     |CARRY8  |  18112|
+|3     |LUT1    |    146|
+|4     |LUT2    | 253168|
+|5     |LUT3    | 186722|
+|6     |LUT4    |  58915|
+|7     |LUT5    |  41453|
+|8     |LUT6    |   9659|
+|9     |SRL16E  |  42699|
+|10    |SRLC32E |   5092|
+|11    |FDRE    | 862090|
+|12    |IBUF    |   2753|
+|13    |OBUF    |     64|
++------+--------+-------+
+```
+
+
+
 # Verilog Hand Tuned Pipeline Synthesis Results
 
 Part: `xcvu9p-flgb2104-2-i`
