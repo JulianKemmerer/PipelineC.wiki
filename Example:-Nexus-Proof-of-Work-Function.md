@@ -99,7 +99,7 @@ The comb. logic path
 
 It is this comb. logic that the PipelineC compiler begins to autopipeline.
 
-The tool uses informaiton about the synthesized comb. delays of various submodules/functions in the design.
+The tool uses information about the synthesized comb. delays of various submodules/functions in the design.
 
 ```
 SkeinMix8 Path delay (ns): 1.181 = 846.74 MHz
@@ -150,11 +150,11 @@ DoNXSTest : 638 clocks latency, sliced coarsely...
  Clock Goal (MHz): 850.0 , Current MHz: 696.8641114982578 ( 1.435 ns)
 ```
 
-# Synthesis Results
+The tool is able to pipeline the original `208.903 ns` path up to `208.903/1.435 ns ~= 145x` faster throughput, `696.86 MHz, 571 clocks deep` pipeline. 
+
+# Verilog Hand Tuned Pipeline Synthesis Results
 
 Part: `xcvu9p-flgb2104-2-i`
-
-# Verilog Hand Tuned Pipeline
 
 ```verilog
 localparam TOTALSTAGES = (SKEINBLKSTAGES * 2) + (KECCAKBLKSTAGES * 3) + 2;
