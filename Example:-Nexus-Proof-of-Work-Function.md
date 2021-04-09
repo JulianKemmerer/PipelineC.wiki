@@ -99,7 +99,7 @@ The comb. logic path
 
 It is this comb. logic that the PipelineC compiler begins to autopipeline.
 
-The tool uses information about the synthesized comb. delays of various submodules/functions in the design.
+The tool uses information about the synthesized comb. delays of various submodules/functions in the design to insert pipelining registers.
 
 ```
 SkeinMix8 Path delay (ns): 1.181 = 846.74 MHz
