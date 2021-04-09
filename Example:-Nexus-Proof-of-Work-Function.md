@@ -251,4 +251,4 @@ Since the PipelineC tool pipelined so coarsely it overshot the perfectly balance
 
 PipelineC's coarse grain throughput sweep (attempt to push higher and higher fmax's) is not well targeted to fine tuning on the order of <= 1 logic level - which is required for to match the precise pipeline balancing done in the Verilog design. (As opposed to how PipelineC is currently well targeted to lower latency, mid-range fmax designs).
 
-It is still an open area of development to provide coarse grain method of dividing pipeline stages that takes into account ~<=1 logic level device specific effects. 
+Attaining the last few percent of theoretical device fmax depends on very precise stage delay balancing. It is still an open area of development to provide a coarse grain / 'initial guess' method of dividing pipeline stages that to takes into account ~<=1 logic level device specific effects.
