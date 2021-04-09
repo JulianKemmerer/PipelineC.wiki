@@ -227,6 +227,9 @@ Utilization
 
 Timing Paths:
 
+Verilog: `390 pipeline stages`
+PipelineC: `572 pipeline stages`
+
 ```
 Verilog: CARRY8=8 LUT2=1 path
      Likely a single u64 add. Reports more logic delay but less route delay compare to PipelineC path.
@@ -244,4 +247,8 @@ CARRY8:      15280  | 18112  (1.18x)
 Registers:   529262 | 862090 (1.62x)
 ```
 
-TODO compare util and timing paths. Point out where tool need improvement, reach out for project specific help.
+Since the PipelineC tool pipelined so coarsely it overshot the perfectly balanced ~`390` pipeline stages of the Verilog design, going up to `572` stages (well into a suboptimally pipelined situation). It is still unclear why the number of LUTs is significantly higher than expected. 
+
+PipelineC's coarse grain throughput sweep (attempt to push higher and higher fmax's) is not well targeted to fine tuning on the order of <= 1 logic level - which is required for to match the precise pipeline balancing done in the Verilog design. (As opposed to how PipelineC is currently well targeted to lower latency, mid-range fmax designs).
+
+It is still an open area of development to provide coarse grain method of dividing pipeline stages that takes into account ~<=1 logic level device specific effects. 
