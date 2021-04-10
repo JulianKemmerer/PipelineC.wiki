@@ -1,4 +1,19 @@
 # PipelineC
+
+```
+Currently Supported Tools (tested on Linux):
+Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+NextPNR
+Simulation: Modelsim
+```
+
+* [Get started] setting up the tool.(https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
+* Get an LED blinking on your board via the [Arty Board example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).  
+* Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
+* See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page table for more.
+
+**Everyone wants to blink LEDs right? Check out this intro video!**
+[![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
+
 ![DIAGRAM](https://i.imgur.com/3j0GHNb.png)
 
 ```c
@@ -54,15 +69,6 @@ multi_cycle_pipeline(i)
    return c
 }
 ```
-Think of main functions, ex. `foo()` and `bar()`, as "executing" over and over again, as if from a callback or loop. Main functions are "executing simultaneously" in parallel.
-
-**Everyone wants to blink LEDs right? Check out this intro video!**
-[![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
-
-Want to get right to more code? See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page table of contents. Read about [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description. 
-
-[Get started setting up the tool!](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
-
 
 # Basic concepts
 
@@ -87,5 +93,5 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
 
-Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) to get started. 
+Read the [intro](https://github.com/JulianKemmerer/PipelineC/wiki/Intro) for more information.
 
