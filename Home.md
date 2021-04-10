@@ -39,17 +39,17 @@ Writing finalized comb. logic files...
 Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 ```
 
+* [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool.
+* Get an LED blinking on your board via the [Arty Board example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).  
+* Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
+* See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
+
 Tools:
 ```
 Currently Supported Tools (tested on Linux):
 Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+NextPNR
 Simulation: Modelsim
 ```
-
-* [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool.
-* Get an LED blinking on your board via the [Arty Board example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).  
-* Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
-* See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
 
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
