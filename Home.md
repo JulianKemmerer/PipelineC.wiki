@@ -15,7 +15,7 @@ Output:
 ╚═╝     ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝
 
 Output directory: /home/julian/pipelinec_syn_output
-================== Parsing C Code to Logical Hierarchy ================================
+================== Parsing C Code to Logical Hierarchy ============================
 Parsing: /home/julian/Desktop/test/PipelineC/examples/blink.c
 ...
 Parsing function: blink
