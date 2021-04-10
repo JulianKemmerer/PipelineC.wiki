@@ -4,7 +4,9 @@
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
 ./src/pipelinec ./examples/blink.c
-
+```
+Output:
+```
 ██████╗ ██╗██████╗ ███████╗██╗     ██╗███╗   ██╗███████╗ ██████╗
 ██╔══██╗██║██╔══██╗██╔════╝██║     ██║████╗  ██║██╔════╝██╔════╝
 ██████╔╝██║██████╔╝█████╗  ██║     ██║██╔██╗ ██║█████╗  ██║     
