@@ -39,10 +39,11 @@ Writing finalized comb. logic files...
 Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 ```
 
-* [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool.
-* Get an LED blinking on your board via the [Arty Board example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).  
+* [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool for synthesis and simulation.
+* Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
+* Reach out for help if needed :)
 
 Tools:
 ```
