@@ -42,7 +42,7 @@ Alot of hacky stuff could be done this way - however, the plan to to still have 
 
 # Existing IP
 
-One primary use for `__vhdl__()` is to instantiate existing IP. The below example instantiates a AXIS width converter module generated from Xilinx's IP catalog.
+One primary use for `__vhdl__()` is to instantiate existing IP. The below example instantiates an AXIS width converter module generated from Xilinx's IP catalog.
 
 ```c
 typedef struct axis32_to_axis8_t
