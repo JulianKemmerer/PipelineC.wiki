@@ -4,7 +4,7 @@ PipelineC is synthesized into hardware so we can't avoid talking hardware for lo
 
 Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel. 
 
-Each function describes comb. logic (possibly to be auto-pipelined) that exists in a single clock domain. Functions marked with `pragma`'s like `MAIN_MHZ` are single instance top level design modules (i.e. with board connections). The clock domain for most functions is inferred from use within frequency-specified `MAIN` functions.
+Each function describes comb. logic (possibly to be auto-pipelined) that exists in a single clock domain. Functions marked with `pragma`'s like `MAIN_MHZ` are single instance top level design modules (i.e. where you can have board connections). The clock domain for most functions is inferred from use within frequency-specified `MAIN` functions.
 
 The comb. logic body of a PipelineC function is synthesized to a hardware pipeline. That is, a sequential series of combinatorial stages of logic separated by registers.
 
