@@ -16,8 +16,8 @@ With that said, some concepts just beg to be implemented with template types and
 <a name="uintn"/>
 
 # u/intN_t Types
-* Any 'N' is supported, ex. uint13_t
-* Generated typedefs in header files "uintN_t.h" and "intN_t.h"
+* Any 'N' is supported, ex. `uint13_t`
+* Generated typedefs in header files `"uintN_t.h"` and `"intN_t.h"`
 
 <a name="bitmanip"/>
 
