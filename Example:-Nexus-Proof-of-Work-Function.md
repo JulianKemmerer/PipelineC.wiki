@@ -1,7 +1,7 @@
 
 This example discusses the compiler-autopipelining of a rather large cryptographic hash function. 
 
-Discord user Wolf9466 created a highly pipelined hand written Verilog implementation in addition to some test C code. It is the test C code which is synthesized as PipelineC and compared to the Verilog implementation.
+Discord user Wolf9466 created a highly pipelined hand written Verilog implementation in addition to some test C code. It is the test C code which is synthesized as PipelineC and compared to the Verilog implementation synthesis results.
 
 Some information on the hash function from Wolf9466: The cryptocurrency Nexus uses a SK1024 proof-of-work which consists of two Skein block processes and three Keccak block processes. It's run on the block header - `Keccak-1024(Skein-1024(data))`
 
