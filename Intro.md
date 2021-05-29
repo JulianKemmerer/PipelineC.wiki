@@ -1,4 +1,4 @@
-PipelineC is pure python other than calls to the manufacturer specific synthesis tool. See how to setup and [run the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
+The PipelineC tool is pure python other than calls to the manufacturer specific synthesis tool. See how to setup and [run the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
