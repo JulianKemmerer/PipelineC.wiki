@@ -37,7 +37,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 7. No increment or decrement (ex. ++) operators. *Use +=1
 8. Only casting to+from float<->integers is supported. *Can implement others if needed?
 8. Modulo(%) only for floating point  *Will implement integer similar to integer division in time
-10. Only global variables defaults to all bits zero if not specified. Local variables must be initialized or shit hits the fan. *Might fix in time
+10. Only global/static local variables default to all bits zero if not specified. Local variables must be initialized or shit hits the fan. *Might fix in time
 11. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 12. Only hex, binary, and base-10 integer literals. Decimals literals are assumed to be float. *Can add other literal types in time
 
