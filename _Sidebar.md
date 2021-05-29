@@ -1,3 +1,2 @@
-Test Sidebar
-
-[Home](Home)
+* [Home](Home)
+* [Getting Started](Running-the-Tool)
