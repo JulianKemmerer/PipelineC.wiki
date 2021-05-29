@@ -182,7 +182,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
 
 By default the PipelineC tool will infer pipelined multipliers from the `*` operator. In VHDL the multiply operator is surrounded by input and output registers as needed, allowing the synthesis tool to infer as much DSP primitive pipelining as possible.
 
-To disable use of inferred multipliers and instead for a FPGA fabric implementation use the `FUNC_MULT_STYLE` pragma setting the function to have `fabric` multiplier style.
+To disable use of inferred multipliers and instead use FPGA fabric implementations use the `FUNC_MULT_STYLE` pragma setting the function to have `fabric` multiplier style. Ex.
 
 ```c
 #pragma FUNC_MULT_STYLE mult_tree fabric  // default: inferred
@@ -191,9 +191,6 @@ uint32_t mult(uint16_t x, uint16_t y)
   return x * y;
 }
 ```
-
-TODO
-
 
 # Escape Hatch
 [Write raw HDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) if you must.
