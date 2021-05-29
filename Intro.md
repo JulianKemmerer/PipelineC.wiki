@@ -41,8 +41,8 @@ Any function that follows these rules should work - only the most basic C stuff 
 11. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 12. Only hex, binary, and base-10 integer literals. Decimals literals are assumed to be float. *Can add other literal types in time
 
-Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global variables are available right now. Additionally, some functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
+Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global/static local variables are available right now. Additional hardware description specific functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
-**Woah, global variables, how do they work?**
+**Woah, static local variables, how do they work?**
 [Well they're pretty neat](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and are what help bring PipelineC from a pipelining-tool-only to a full HDL.
 
