@@ -1,4 +1,8 @@
 * [Home](Home)
 * [Getting Started](Running-the-Tool)
 * [Basic Examples](Digital-Logic-Basics)
+* [Hardware Description Specific](Automatically-Generated-Functionality)
+* [Modules and other Composability](Modules,-Hierarchy,-Composability)
+* [Clock Crossings](Main-Function-Clock-Crossings)
+* [Existing VHDL/IP Use](Raw-HDL-Insertion)
 * [All Examples](Examples)
