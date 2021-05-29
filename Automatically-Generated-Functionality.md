@@ -12,6 +12,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [Casting to and from bytes](#bytes)
 * [Clock Crossings](#clkcross)
 * [RAMs](#rams)
+* [DSPs](#dsps)
 
 <a name="uintn"/>
 
@@ -174,6 +175,12 @@ The READ and WRITE function signatures generated in that file depend on how and 
       return the_ram_RAM_SP_RF_2(addr0, addr1, addr2, addr3, write_data, write_enable);
     }
     ```
+
+<a name="dsps"/>
+
+# DSPs
+
+TODO
 
 
 # Escape Hatch
