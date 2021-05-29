@@ -83,4 +83,4 @@ output_t top(input_t input)
 
 # C Syntax
 
-The above code snippets are pseudo code as the real C syntax is a bit uglier for [global wires (a type of non volatile clock crossing wires)](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings).
+The above code snippets are pseudo code as the real C syntax is a bit uglier for [global wires (a type of non volatile clock crossing wires)](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings). However some helpful macros have been defined to [WIRE_READ and WIRE_WRITE](https://github.com/JulianKemmerer/PipelineC/blob/master/wire.h) with similar syntax to what is shown above.
