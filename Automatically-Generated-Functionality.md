@@ -11,6 +11,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [Fixed Size Arrays](#arrays)
 * [Casting to and from bytes](#bytes)
 * [Clock Crossings](#clkcross)
+* [RAMs](#rams)
 * [Hardware primitives\macros\IP cores](#prim)
 
 <a name="uintn"/>
@@ -134,22 +135,22 @@ message_t in_msg;
 ```
 The READ and WRITE function signatures generated in that file depend on how and where the READ and WRITE functions are used. See [clock domain crossing documentation](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) here.
 
-<a name="prim"/>
 
-# Hardware primitives/macros/IP cores
-Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are supported. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
-* RAMs
-  * Described as a global variable array with an element type and dimensions
-  * Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
-  * Access to the RAM takes the form of global functions acting on that storage data
-    * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
-    * Input is read/write information and output is read data
-    * RAM types:
-      * SP_RF_0: Single port, read first, 0 clock
-      * SP_RF_2: Single port, read first, 2 clock (in and out registers)
-    * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
-      * Reads and writes are completed/returned on the second iteration/call of the function.
 
+<a name="rams"/>
+
+# RAMs
+
+* Described as a global variable (or static local) array with an element type and dimensions
+* Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
+* Access to the RAM takes the form of global functions acting on that storage data
+  * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
+  * Input is read/write information and output is read data
+  * RAM types:
+    * SP_RF_0: Single port, read first, 0 clock
+    * SP_RF_2: Single port, read first, 2 clock (in and out registers)
+  * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
+    * Reads and writes are completed/returned on the second iteration/call of the function.
     ```
     One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
@@ -174,6 +175,11 @@ Many times it is useful to explicitly call out use of hardware resources (as opp
       return the_ram_RAM_SP_RF_2(addr0, addr1, addr2, addr3, write_data, write_enable);
     }
     ```
+
+<a name="prim"/>
+
+# Hardware primitives/macros/IP cores
+Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are supported. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
 
 
 
