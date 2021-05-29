@@ -11,7 +11,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
       * The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). (Previously the [FPGA Toolchain](https://github.com/open-tool-forge/fpga-toolchain)). Extract the most recent nightly build archive and update the single constant `FPGA_TOOLCHAIN_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py)
 
 2. Optionally edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir)
-3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Then see the boolean switchs inside the main `src/pipelinec` [source file](https://github.com/JulianKemmerer/PipelineC/blob/553f09d3e07ccfd242be60277a46b936909f7db1/src/pipelinec#L132).
+3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Then see the boolean switches inside the main `src/pipelinec` [source file](https://github.com/JulianKemmerer/PipelineC/blob/553f09d3e07ccfd242be60277a46b936909f7db1/src/pipelinec#L132).
 
 
 **WARNING: The default tool for Lattice ECP5U+iCE40 parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
