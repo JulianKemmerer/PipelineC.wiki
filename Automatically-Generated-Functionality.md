@@ -12,7 +12,6 @@ With that said, some concepts just beg to be implemented with template types and
 * [Casting to and from bytes](#bytes)
 * [Clock Crossings](#clkcross)
 * [RAMs](#rams)
-* [Hardware primitives\macros\IP cores](#prim)
 
 <a name="uintn"/>
 
@@ -175,12 +174,6 @@ The READ and WRITE function signatures generated in that file depend on how and 
       return the_ram_RAM_SP_RF_2(addr0, addr1, addr2, addr3, write_data, write_enable);
     }
     ```
-
-<a name="prim"/>
-
-# Hardware primitives/macros/IP cores
-Many times it is useful to explicitly call out use of hardware resources (as opposed to allowing the synthesis tool to infer them). Right now only RAMs are supported. There is no reason that any DSPs, PCIe cores, network controllers, or any arbitrary HDL could not also be integrated this way.
-
 
 
 # Escape Hatch
