@@ -6,7 +6,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 * [DDR3 UART Loopback](#ddr)
 * [Debug Probes](#debug)
 * [Ethernet Packets](#eth)
-
+* [I2S Audio](#i2s)
 
 # PipelineC -> Bitstream
 
@@ -45,3 +45,9 @@ An example probing and capturing data from an example memory test application is
 An Ethernet packet, FPGA work() function example can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet). It still uses a free trial, ultimately paid, Xilinx TEMAC core - would like to get rid of that.
 
 If you are really exploratory, a very old UDP packet loopback example is [here](https://github.com/JulianKemmerer/PipelineC/wiki/Simple-UDP-Example).
+
+<a name="i2s"/>
+
+# I2S Audio
+
+The source for this example can be found [here](TODO). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
