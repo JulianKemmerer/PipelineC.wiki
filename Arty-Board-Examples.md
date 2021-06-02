@@ -11,7 +11,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 # PipelineC -> Bitstream
 
 1. Clone the PipelineC git repo which includes the [Vivado Arty example files](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) (Vivado project: arty.xpr).
-2. Follow the [running the PipelineC tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) steps to generate VHDL.
+2. Follow the [running the PipelineC tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) steps to generate VHDL and include the files in the Vivado project.
 3. Uncomment ports from `examples/arty/Arty-A7-35-Master.xdc` and add/connect port wires as needed in `examples/arty/board.vhd`.
 4. Run Vivado as normal (click Generate Bitstream).
 
