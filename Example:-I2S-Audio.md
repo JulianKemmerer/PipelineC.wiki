@@ -7,4 +7,71 @@ This example is from a series of examples designed for the [Arty Board](https://
 # Setup
 Digilent provides reference files: Here is the [.xdc](https://github.com/Digilent/Pmod-I2S2/blob/master/arty-a7-35/src/constraints/Arty-A7-35-Master.xdc) file describing the PMOD ports for the I2S adapter.
 
-Following Digilent's instructions a basic I2S passthrough example was the first step confirmed working. The code for the I2S passthrough, and included top level ports,etc can be seen [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_passthrough_app.c).
+Following Digilent's instructions a basic I2S passthrough example was the first step confirmed working. The code for the I2S passthrough, and included top level ports,etc can be seen [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_passthrough_app.c), and a snipper below:
+
+```c
+#define SCLK_PERIOD_MCLKS 8
+#define LR_PERIOD_SCLKS 64
+#pragma MAIN_MHZ app 22.579
+void app()
+{
+  // Registers
+  static uint3_t sclk_counter;
+  static uint1_t sclk;
+  static uint6_t lr_counter;
+  static uint1_t lr;
+  
+  // Read the incoming I2S signals
+  i2s_to_app_t from_i2s = read_i2s_pmod();
+  
+  // Outgoing I2S signals
+  app_to_i2s_t to_i2s;
+  
+  // Basic loopback:
+  // Only input is data, connected to output data
+  to_i2s.tx_data = from_i2s.rx_data;
+  // Outputs clks from registers
+  to_i2s.tx_sclk = sclk;
+  to_i2s.rx_sclk = sclk;
+  to_i2s.tx_lrck = lr;
+  to_i2s.rx_lrck = lr;
+  
+  // Drive I2S clocking derived from current MCLK domain
+  
+  // SCLK toggling at half period count
+  uint1_t sclk_half_toggle = sclk_counter==((SCLK_PERIOD_MCLKS/2)-1);
+  // 0->1 SCLK once per period rising edge
+  uint1_t sclk_period_toggle = sclk_half_toggle & (sclk==0); 
+  if(sclk_half_toggle)
+  {
+    // Do toggle and reset counter
+    sclk = !sclk;
+    sclk_counter = 0;
+  }
+  else
+  {
+    // No toggle yet, keep counting
+    sclk_counter += 1;
+  }
+  
+  // LR toggling happens per SCLK period 
+  if(sclk_period_toggle)
+  {
+    // LR toggling at half period count
+    if(lr_counter==((LR_PERIOD_SCLKS/2)-1))
+    {
+      // Do toggle and reset counter
+      lr = !lr;
+      lr_counter = 0;
+    }
+    else
+    {
+      // No toggle yet, keep counting
+      lr_counter += 1;
+    }
+  }
+  
+  // Drive the outgoing I2S signals
+  write_i2s_pmod(to_i2s);
+}
+```
