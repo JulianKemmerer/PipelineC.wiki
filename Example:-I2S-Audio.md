@@ -75,3 +75,7 @@ void app()
   write_i2s_pmod(to_i2s);
 }
 ```
+
+# I2S Stereo Samples Stream
+
+Use the above basic clocking logic for I2S passthrough, the i2s_mac.c module exposes an AXIS-like streaming interface for RX and TX.
