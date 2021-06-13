@@ -142,7 +142,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
 # RAMs
 
 * Described as a global variable (or static local) array with an element type and dimensions
-* Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
+* Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements, set of four 3b indices/addresses is concatenated to form 12b address`
 * Access to the RAM takes the form of global functions acting on that storage data
   * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
   * Input is read/write information and output is read data
