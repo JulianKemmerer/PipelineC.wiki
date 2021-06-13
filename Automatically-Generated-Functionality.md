@@ -152,6 +152,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
     * DP_RF_2: Dual port, read first, 2 clock (in and out registers)
   * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
     * Reads and writes are completed/returned on the `_2` second iteration/call of the function.
+  * Single Port:
     ```
     One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
