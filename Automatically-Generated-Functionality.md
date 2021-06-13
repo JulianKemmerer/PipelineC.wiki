@@ -167,7 +167,6 @@ The READ and WRITE function signatures generated in that file depend on how and 
     +------+-----------+------+
     ```
     ```c
-    #include "intN_t.h"
     #include "uintN_t.h"
     #define elem_t uint8_t
     #pragma MAIN_MHZ main 100.0
