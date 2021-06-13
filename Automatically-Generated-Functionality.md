@@ -149,8 +149,9 @@ The READ and WRITE function signatures generated in that file depend on how and 
   * RAM types:
     * SP_RF_0: Single port, read first, 0 clock
     * SP_RF_2: Single port, read first, 2 clock (in and out registers)
+    * DP_RF_2: Dual port, read first, 2 clock (in and out registers)
   * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
-    * Reads and writes are completed/returned on the second iteration/call of the function.
+    * Reads and writes are completed/returned on the `_2` second iteration/call of the function.
     ```
     One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
@@ -175,6 +176,22 @@ The READ and WRITE function signatures generated in that file depend on how and 
       return the_ram_RAM_SP_RF_2(addr0, addr1, addr2, addr3, write_data, write_enable);
     }
     ```
+  * Dual Port
+    ```c
+    #include "uintN_t.h"
+    #define elem_t uint8_t
+    #pragma MAIN_MHZ main 100.0
+    elem_t main(
+      uint3_t addr_r0, uint3_t addr_r1, uint3_t addr_r2, uint3_t addr_r3, // Read port
+      uint3_t addr_w0, uint3_t addr_w1, uint3_t addr_w2, uint3_t addr_w3, elem_t write_data, uint1_t write_enable) // Write port
+    {
+      static elem_t the_ram[8][8][8][8]; // 4096 elements
+      return the_ram_RAM_DP_RF_2(addr_r0, addr_r1, addr_r2, addr_r3,
+              addr_w0, addr_w1, addr_w2, addr_w3, write_data, write_enable);
+    }
+    ```
+
+   
 
 <a name="dsps"/>
 
