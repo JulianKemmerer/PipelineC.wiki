@@ -3,8 +3,8 @@ _Clock crossings are being incrementally implemented..._
 | Clock Cross Type | Xilinx | Intel | Lattice | GHDL+Yosys+NextPNR |
 | --- | --- | --- | --- | --- |
 | Same clock domain 'global wires' (not a clock crossing, looks like one) | X | X | X | X |
-| Integer ratio, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X |  |
-| Non-integer ratio, streaming unidirectional 'volatile' (de)serializer buffers (async fifo based) |  |  |  |  |
+| Integer ratio freq, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X |  |
+| Non-integer ratio freq, streaming unidirectional 'volatile' (de)serializer buffers (async fifo based) |  |  |  |  |
 | Flow controlled (async fifos) | X |  |  |  |
 
 See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
