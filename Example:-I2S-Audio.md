@@ -128,7 +128,46 @@ The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/a
 
 # Distortion Effect
 
-Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement.
+Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement. It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c), a snippet:
+
+```c
+q0_23_t distortion_mono(q0_23_t x)
+{
+ // Get lookup addr from top bits of value
+ uint8_t lut_addr = int24_23_16(x.qmn);
+ // And interpolation bits from lsbs
+ uint16_t interp_point = int24_15_0(x.qmn);
+
+ // Generated lookup values:
+ q0_23_t Y_VALUES[256];
+ Y_VALUES[0].qmn = 0x0;
+ Y_VALUES[1].qmn = 0xe2789;
+ ...
+ // M Scaled down by 2^4
+ q0_23_t M_VALUES[256];
+ M_VALUES[0].qmn = 0x713c4c;
+ M_VALUES[1].qmn = 0x64b6ba;
+ ...
+
+  // Do lookup
+  q0_23_t y = Y_VALUES[lut_addr];
+  q0_23_t m = M_VALUES[lut_addr];
+
+  // Do linear interp, dy = dx * m
+  // Not using fixed point mult funcs since
+  // need intermediates to do different scaling than normal
+  q0_23_t dxi; // Fractional bits of input x
+  dxi.qmn = interp_point;
+  int48_t temp = dxi.qmn * m.qmn;
+  int48_t temp_rounded = temp + (1 << (23 - 1));
+  // Shift right by 23 for normal Q mult, then shift left by 4 to account for slope scaling
+  q0_23_t dy;
+  dy.qmn = temp >> 19;
+  // Interpolate
+  q0_23_t yi = q0_23_add(y, dy);
+  return yi;
+}
+```
 
 # Automatic Pipelining
 
