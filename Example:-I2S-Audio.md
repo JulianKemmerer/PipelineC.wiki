@@ -288,3 +288,5 @@ void app(uint1_t reset_n)
   app_status(reset_n, to_tx_mac.samples.valid, from_tx_mac.samples_ready);
 }
 ```
+
+Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](TODO)
