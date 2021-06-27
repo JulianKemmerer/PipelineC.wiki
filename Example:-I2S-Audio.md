@@ -133,21 +133,21 @@ Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347
 ```c
 q0_23_t distortion_mono(q0_23_t x)
 {
- // Get lookup addr from top bits of value
- uint8_t lut_addr = int24_23_16(x.qmn);
- // And interpolation bits from lsbs
- uint16_t interp_point = int24_15_0(x.qmn);
+  // Get lookup addr from top bits of value
+  uint8_t lut_addr = int24_23_16(x.qmn);
+  // And interpolation bits from lsbs
+  uint16_t interp_point = int24_15_0(x.qmn);
 
- // Generated lookup values:
- q0_23_t Y_VALUES[256];
- Y_VALUES[0].qmn = 0x0;
- Y_VALUES[1].qmn = 0xe2789;
- ...
- // M Scaled down by 2^4
- q0_23_t M_VALUES[256];
- M_VALUES[0].qmn = 0x713c4c;
- M_VALUES[1].qmn = 0x64b6ba;
- ...
+  // Generated lookup values:
+  q0_23_t Y_VALUES[256];
+  Y_VALUES[0].qmn = 0x0;
+  Y_VALUES[1].qmn = 0xe2789;
+  ...
+  // M Scaled down by 2^4
+  q0_23_t M_VALUES[256];
+  M_VALUES[0].qmn = 0x713c4c;
+  M_VALUES[1].qmn = 0x64b6ba;
+  ...
 
   // Do lookup
   q0_23_t y = Y_VALUES[lut_addr];
