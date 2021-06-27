@@ -128,7 +128,7 @@ The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/a
 
 # Distortion Effect
 
-Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement. It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c), a snippet:
+Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement. It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c) which uses `Q0.23` fixed pointer numbers, a snippet:
 
 ```c
 q0_23_t distortion_mono(q0_23_t x)
@@ -169,6 +169,88 @@ q0_23_t distortion_mono(q0_23_t x)
 }
 ```
 
-# Automatic Pipelining
+# Automatically Pipelined Version
 
-TODO
+By putting the stateful overflow flag in a separate/isolated `app_status` (not shown below) the remaining `app` and `effects_chain` can be arbitrarily pipelined to meet timing.
+
+```
+// Autopipelineable stateless audio stream effects processing pipeline
+i2s_samples_s effects_chain(uint1_t reset_n, i2s_samples_s in_samples)
+{
+  // Delay effect
+  i2s_samples_s samples_w_delay = delay(reset_n, in_samples);
+  
+  // Distortion effect
+  i2s_samples_s samples_w_distortion = distortion(samples_w_delay); //in_samples);
+  
+  // "Volume effect", cut effects volume in half w/ switches
+  i2s_samples_s samples_w_effects = samples_w_distortion;
+  uint4_t sw;
+  WIRE_READ(uint4_t, sw, switches)
+  if(uint4_1_1(sw))
+  {
+    samples_w_effects.samples.l_data.qmn = samples_w_effects.samples.l_data.qmn >> 1;
+    samples_w_effects.samples.r_data.qmn = samples_w_effects.samples.r_data.qmn >> 1;
+  }
+  if(uint4_2_2(sw))
+  {
+    samples_w_effects.samples.l_data.qmn = samples_w_effects.samples.l_data.qmn >> 1;
+    samples_w_effects.samples.r_data.qmn = samples_w_effects.samples.r_data.qmn >> 1;
+  }
+  if(uint4_3_3(sw))
+  {
+    samples_w_effects.samples.l_data.qmn = samples_w_effects.samples.l_data.qmn >> 1;
+    samples_w_effects.samples.r_data.qmn = samples_w_effects.samples.r_data.qmn >> 1;
+  }
+  
+  // Use switch0 to control, 1=effects on
+  // Connect output
+  i2s_samples_s out_samples;
+  if(uint4_0_0(sw))
+  {
+    out_samples = samples_w_effects;
+  }
+  else
+  {
+    out_samples = in_samples;
+  }
+  
+  return out_samples;
+}
+
+// Send audio through an effects chain
+#pragma MAIN app
+void app(uint1_t reset_n)
+{
+  // Read wires from I2S mac
+  i2s_mac_rx_to_app_t from_rx_mac;
+  WIRE_READ(i2s_mac_rx_to_app_t, from_rx_mac, i2s_mac_rx_to_app)
+  i2s_mac_tx_to_app_t from_tx_mac;
+  WIRE_READ(i2s_mac_tx_to_app_t, from_tx_mac, i2s_mac_tx_to_app)
+  
+  // Received samples
+  i2s_samples_s rx_samples = from_rx_mac.samples;
+  // Signal always ready draining through effects chain, checking overflow in status
+  uint1_t rx_samples_ready = 1;
+  
+  // Send through effects chain
+  i2s_samples_s samples_w_effects = effects_chain(reset_n, rx_samples);
+  
+  // Samples to transmit
+  i2s_samples_s tx_samples = samples_w_effects;
+  
+  // Write wires to I2S mac
+  app_to_i2s_mac_tx_t to_tx_mac;
+  to_tx_mac.samples = tx_samples;
+  to_tx_mac.reset_n = reset_n;
+  WIRE_WRITE(app_to_i2s_mac_tx_t, app_to_i2s_mac_tx, to_tx_mac)
+  app_to_i2s_mac_rx_t to_rx_mac;
+  to_rx_mac.samples_ready = rx_samples_ready;
+  to_rx_mac.reset_n = reset_n;
+  WIRE_WRITE(app_to_i2s_mac_rx_t, app_to_i2s_mac_rx, to_rx_mac)
+
+  // Control+status logic is stateful (ex. overflow bit)
+  // and is kept separate from this stateless autopipelineable function
+  app_status(reset_n, to_tx_mac.samples.valid, from_tx_mac.samples_ready);
+}
+```
