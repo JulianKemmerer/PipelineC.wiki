@@ -120,3 +120,4 @@ typedef struct i2s_mac_t
 }i2s_mac_t;
 i2s_mac_t i2s_mac(uint1_t reset_n, uint1_t rx_samples_ready, i2s_samples_s tx_samples);
 ```
+[i2s_mac_passthrough_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac_passthrough_app.c) shows implementing an audio passthrough using this `i2s_mac` module.
