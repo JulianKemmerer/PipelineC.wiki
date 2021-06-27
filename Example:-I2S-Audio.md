@@ -122,7 +122,7 @@ i2s_mac_t i2s_mac(uint1_t reset_n, uint1_t rx_samples_ready, i2s_samples_s tx_sa
 ```
 [i2s_mac_passthrough_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac_passthrough_app.c) shows implementing an audio passthrough using this `i2s_mac` module.
 
-Additionally, to aid in making user code easier to write + autopipeline, [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) exposes an `i2s_mac` wired to globally visible wires, ex.
+Additionally, to aid in making user code easier to write + autopipeline, [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) exposes an `i2s_mac` instance wired to globally visible wires as defined below:
 
 ```c
 // RX
@@ -154,7 +154,7 @@ i2s_mac_tx_to_app_t i2s_mac_tx_to_app;
 app_to_i2s_mac_tx_t app_to_i2s_mac_tx;
 ```
 
-The final (i2s_app.c)[https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_app.c] file uses these globally visible wires.
+The final (i2s_app.c)[https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_app.c] file reads+writes these globally visible wires.
 
 # Digital Delay Effect
 
