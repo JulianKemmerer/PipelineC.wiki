@@ -78,4 +78,37 @@ void app()
 
 # I2S Stereo Samples Stream
 
-Use the above basic clocking logic for I2S passthrough, the i2s_mac.c module exposes an AXIS-like streaming interface for RX and TX.
+Use the above basic clocking logic for I2S passthrough, the [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) module exposes an AXIS-like streaming interface for RX and TX.
+
+```c
+#define sample_t q0_23_t
+
+// I2S stereo sample types
+typedef struct i2s_samples_t
+{
+  sample_t l_data;
+  sample_t r_data;
+}i2s_samples_t;
+// _s 'stream' of the above data w/ valid flag
+typedef struct i2s_samples_s
+{
+  i2s_samples_t samples;
+  uint1_t valid;
+}i2s_samples_s;
+
+typedef struct i2s_rx_t
+{
+  i2s_samples_s samples;
+  uint1_t overflow;
+}i2s_rx_t;
+i2s_rx_t i2s_rx(uint1_t data, uint1_t lr, uint1_t sclk_rising_edge, uint1_t samples_ready, uint1_t reset_n);
+
+typedef struct i2s_tx_t
+{
+  uint1_t samples_ready;
+  uint1_t data;
+}i2s_tx_t;
+i2s_tx_t i2s_tx(i2s_samples_s samples, uint1_t lr, uint1_t sclk_falling_edge, uint1_t reset_n)
+```
+
+```
