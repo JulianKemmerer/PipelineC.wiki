@@ -1,6 +1,6 @@
 WORK IN PROGRESS
 
-This page is describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [PMOD I2C DAC+ADC standard 1/8 in (3.5mm) stereo audio jacks adapter](https://reference.digilentinc.com/pmod/pmodi2s2/reference-manual) to do basic audio signal processing for a distortion and digital delay effect.
+This page is describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [PMOD I2C DAC+ADC standard 1/8 in (3.5mm) stereo audio jacks adapter](https://reference.digilentinc.com/pmod/pmodi2s2/reference-manual) to do basic audio signal processing for distortion and digital delay effects.
 
 This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples). See that page for instructions on using the Arty board with PipelineC generated files.
 
@@ -126,4 +126,5 @@ i2s_mac_t i2s_mac(uint1_t reset_n, uint1_t rx_samples_ready, i2s_samples_s tx_sa
 
 The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/delay.c) file contains the logic to implement a half second digital delay. A half second deep samples FIFO is filled, delaying samples, and then the stream is read continuously from there, creating a single slap back delayed echo.
 
+# Distortion Effect
 
