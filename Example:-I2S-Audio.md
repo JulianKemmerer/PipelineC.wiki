@@ -122,6 +122,40 @@ i2s_mac_t i2s_mac(uint1_t reset_n, uint1_t rx_samples_ready, i2s_samples_s tx_sa
 ```
 [i2s_mac_passthrough_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac_passthrough_app.c) shows implementing an audio passthrough using this `i2s_mac` module.
 
+Additionally, to aid in making user code easier to write + autopipeline, [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) exposes an `i2s_mac` wired to globally visible wires, ex.
+
+```c
+// RX
+typedef struct i2s_mac_rx_to_app_t
+{
+  i2s_samples_s samples;
+  uint1_t overflow; 
+}i2s_mac_rx_to_app_t;
+typedef struct app_to_i2s_mac_rx_t
+{
+  uint1_t samples_ready;
+  uint1_t reset_n;
+}app_to_i2s_mac_rx_t;
+i2s_mac_rx_to_app_t i2s_mac_rx_to_app;
+app_to_i2s_mac_rx_t app_to_i2s_mac_rx;
+// TX
+typedef struct i2s_mac_tx_to_app_t
+{
+  uint1_t samples_ready;
+}i2s_mac_tx_to_app_t;
+typedef struct app_to_i2s_mac_tx_t
+{
+  i2s_samples_s samples;
+  uint1_t reset_n;
+}app_to_i2s_mac_tx_t;
+
+// Globally visible ports/wires
+i2s_mac_tx_to_app_t i2s_mac_tx_to_app;
+app_to_i2s_mac_tx_t app_to_i2s_mac_tx;
+```
+
+The final (i2s_app.c)[https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_app.c] file uses these globally visible wires.
+
 # Digital Delay Effect
 
 The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/delay.c) file contains the logic to implement a half second digital delay. A half second deep samples FIFO is filled, delaying samples, and then that delayed stream is read continuously from there on, the FIFO output is combined with current passthrough samples creating a single slap back delayed echo.
