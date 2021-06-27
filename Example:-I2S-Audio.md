@@ -96,6 +96,7 @@ typedef struct i2s_samples_s
   uint1_t valid;
 }i2s_samples_s;
 
+// RX function def w/ flow control
 typedef struct i2s_rx_t
 {
   i2s_samples_s samples;
@@ -103,12 +104,11 @@ typedef struct i2s_rx_t
 }i2s_rx_t;
 i2s_rx_t i2s_rx(uint1_t data, uint1_t lr, uint1_t sclk_rising_edge, uint1_t samples_ready, uint1_t reset_n);
 
+// TX function def w/ flow control
 typedef struct i2s_tx_t
 {
   uint1_t samples_ready;
   uint1_t data;
 }i2s_tx_t;
-i2s_tx_t i2s_tx(i2s_samples_s samples, uint1_t lr, uint1_t sclk_falling_edge, uint1_t reset_n)
-```
-
+i2s_tx_t i2s_tx(i2s_samples_s samples, uint1_t lr, uint1_t sclk_falling_edge, uint1_t reset_n);
 ```
