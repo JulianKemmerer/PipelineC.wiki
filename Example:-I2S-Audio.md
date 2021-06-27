@@ -111,4 +111,12 @@ typedef struct i2s_tx_t
   uint1_t data;
 }i2s_tx_t;
 i2s_tx_t i2s_tx(i2s_samples_s samples, uint1_t lr, uint1_t sclk_falling_edge, uint1_t reset_n);
+
+// Single MAC module with both RX and TX
+typedef struct i2s_mac_t
+{
+  i2s_rx_t rx;
+  i2s_tx_t tx;
+}i2s_mac_t;
+i2s_mac_t i2s_mac(uint1_t reset_n, uint1_t rx_samples_ready, i2s_samples_s tx_samples);
 ```
