@@ -207,7 +207,7 @@ q0_23_t distortion_mono(q0_23_t x)
 
 By putting the stateful overflow flag in a separate/isolated `app_status` (not shown below) the remaining `app` and `effects_chain` can be arbitrarily pipelined to meet timing.
 
-```
+```c
 // Autopipelineable stateless audio stream effects processing pipeline
 i2s_samples_s effects_chain(uint1_t reset_n, i2s_samples_s in_samples)
 {
