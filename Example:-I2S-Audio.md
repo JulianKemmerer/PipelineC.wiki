@@ -128,7 +128,7 @@ The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/a
 
 # Distortion Effect
 
-Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=11.0` to implement.
+Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement.
 
 # Automatic Pipelining
 
