@@ -169,7 +169,7 @@ q0_23_t distortion_mono(q0_23_t x)
 }
 ```
 
-# Automatically Pipelined Version
+# Automatically Pipelined Audio Effects
 
 By putting the stateful overflow flag in a separate/isolated `app_status` (not shown below) the remaining `app` and `effects_chain` can be arbitrarily pipelined to meet timing.
 
