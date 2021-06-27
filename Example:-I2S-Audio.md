@@ -154,7 +154,7 @@ i2s_mac_tx_to_app_t i2s_mac_tx_to_app;
 app_to_i2s_mac_tx_t app_to_i2s_mac_tx;
 ```
 
-The final (i2s_app.c)[https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_app.c] file reads+writes these globally visible wires.
+The final [i2s_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_app.c) file reads+writes these globally visible wires.
 
 # Digital Delay Effect
 
