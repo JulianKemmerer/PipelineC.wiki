@@ -442,5 +442,8 @@ distortion() function: 3 pipeline stages (2 for multiply, 1 for add)
 Post implementation timing report showing that timing has been met:
 ![timing](https://imgur.com/h1SDS5Nl.png)
 
+Utilization for this pipelined version:
+![utilpipelined](https://imgur.com/uBkiH9f.png)
 
+If you've been paying attention so far - you'll know that autopipelining won't help much further (the problem lives in my lazy fifo implementation used for the delay effect :) ). Take care folks! Please reach out if you want to give this a go or have any questions at all.
 
