@@ -158,6 +158,43 @@ The final [i2s_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/ex
 
 The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/delay.c) file contains the logic to implement a half second digital delay. A half second deep samples FIFO is filled, delaying samples, and then that delayed stream is read continuously from there on, the FIFO output is combined with current passthrough samples creating a single slap back delayed echo.
 
+```c
+// Delay module
+i2s_samples_s delay(uint1_t reset_n, i2s_samples_s in_samples)
+{
+  // Passthrough samples by default
+  i2s_samples_s out_samples = in_samples; 
+  
+  // Buffer up rx_samples into FIFO
+  static uint1_t buffer_reached_full;
+  i2s_samples_t fifo_data_in = in_samples.samples;
+  // Data written into FIFO as passing through
+  uint1_t fifo_wr = in_samples.valid; 
+  // Read from fifo as passing through, and after delay reaching full buffer
+  uint1_t fifo_rd = in_samples.valid & buffer_reached_full;
+  samples_fifo_t fifo = samples_fifo(fifo_rd, fifo_data_in, fifo_wr);
+  
+  // Combine FIFO output delayed samples with current samples
+  // if enough samples buffered up / delayed
+  if(fifo.count >= DELAY_SAMPLES)
+  {
+    buffer_reached_full = 1;
+  }
+  if(fifo_rd & fifo.data_out_valid)
+  {
+    out_samples.samples.l_data = q0_23_add(out_samples.samples.l_data, fifo.data_out.l_data);
+    out_samples.samples.r_data = q0_23_add(out_samples.samples.r_data, fifo.data_out.r_data);
+  }
+  
+  if(!reset_n)
+  {
+    buffer_reached_full = 0;
+  }
+    
+  return out_samples;
+}
+```
+
 # Distortion Effect
 
 Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function to implement (w/ gain `G=15.0`). It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c) which uses [Q0.23](https://github.com/JulianKemmerer/PipelineC/blob/master/lib/fixed/q0_23.h) fixed pointer numbers, a snippet:
