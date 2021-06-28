@@ -439,6 +439,8 @@ distortion() function: 3 pipeline stages (2 for multiply, 1 for add)
 = 4 stages
 ```
 
+Post implementation timing report showing that timing has been met:
+![timing](https://imgur.com/h1SDS5Nl.png)
 
 
 
