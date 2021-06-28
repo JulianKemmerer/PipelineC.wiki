@@ -434,7 +434,7 @@ Note `0 clocks latency` several times above. These state that `no modules requir
 
 Note the use of exactly two DSPs in the distortion function: a multiplier for each of the stereo left+right channels. Also note the use of block rams for the delay effect (FIFO of samples).
 
-Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](TODO).
+Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](https://twitter.com/pipelinec_hdl/status/1409357013507788801?s=20).
 
 As a demo of PipelineC's autopipelining functionality (that would be come needed for longer effects chains or higher audio sample rates) the same design can be configured to run ~4x faster at a `100MHz` clock rate:
 
