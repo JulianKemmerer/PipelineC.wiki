@@ -366,6 +366,6 @@ Note the use of exactly two DSPs in the distortion function: a multiplier for ea
 
 Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](TODO).
 
-As a demo of PipelineC's autopipelining functionality (that would be come needed for longer effects chains or higher audio sample rates) the same design can configured to run ~8x faster at a `200MHz` clock rate:
+As a demo of PipelineC's autopipelining functionality (that would be come needed for longer effects chains or higher audio sample rates) the same design can configured to run ~4x faster at a `100MHz` clock rate:
 
 
