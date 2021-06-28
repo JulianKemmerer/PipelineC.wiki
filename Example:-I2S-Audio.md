@@ -358,7 +358,7 @@ Output VHDL files: /home/julian/pipelinec_syn_output/read_vhdl.tcl
 Done.
 ```
 
-Note that `no modules are reported to have any additional pipelining` since the clock goal of `~22.58MHz` is an easy target to meet.
+Note `0 clocks latency` several times above. These state that `no modules required pipelining` (0 clks latency added). The clock goal of `~22.58MHz` is an easy target to meet.
 
 ![util](https://imgur.com/TihIRNjl.png)
 
