@@ -138,8 +138,10 @@ typedef struct app_to_i2s_mac_rx_t
   uint1_t samples_ready;
   uint1_t reset_n;
 }app_to_i2s_mac_rx_t;
+// Globally visible ports/wires
 i2s_mac_rx_to_app_t i2s_mac_rx_to_app;
 app_to_i2s_mac_rx_t app_to_i2s_mac_rx;
+
 // TX
 typedef struct i2s_mac_tx_to_app_t
 {
@@ -150,7 +152,6 @@ typedef struct app_to_i2s_mac_tx_t
   i2s_samples_s samples;
   uint1_t reset_n;
 }app_to_i2s_mac_tx_t;
-
 // Globally visible ports/wires
 i2s_mac_tx_to_app_t i2s_mac_tx_to_app;
 app_to_i2s_mac_tx_t app_to_i2s_mac_tx;
