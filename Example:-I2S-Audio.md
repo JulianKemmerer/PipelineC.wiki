@@ -160,7 +160,7 @@ The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/a
 
 # Distortion Effect
 
-Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function w/ gain `G=15.0` to implement. It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c) which uses [Q0.23](https://github.com/JulianKemmerer/PipelineC/blob/master/lib/fixed/q0_23.h) fixed pointer numbers, a snippet:
+Per [kind internet folk of the past](https://dsp.stackexchange.com/a/28962/15347), `sgn(x)*(1-e^(G*-|x|))` was suggested as a distortion function to implement (w/ gain `G=15.0`). It was decided that a lookup table of 256 function points, followed by linear interpolation between those LUT points would be enough to approximate the function. The file [interp_lut_gen.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/interp_lut_gen.py) is used to generate most of [distortion.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/distortion.c) which uses [Q0.23](https://github.com/JulianKemmerer/PipelineC/blob/master/lib/fixed/q0_23.h) fixed pointer numbers, a snippet:
 
 ```c
 q0_23_t distortion_mono(q0_23_t x)
