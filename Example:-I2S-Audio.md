@@ -2,7 +2,7 @@ WORK IN PROGRESS
 
 This page is describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [PMOD I2C DAC+ADC standard 1/8 in (3.5mm) stereo audio jacks adapter](https://reference.digilentinc.com/pmod/pmodi2s2/reference-manual) to do basic audio signal processing for distortion and digital delay effects.
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples). See that page for instructions on using the Arty board with PipelineC generated files.
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
 
 # Setup
 Digilent provides reference files: Here is the [.xdc](https://github.com/Digilent/Pmod-I2S2/blob/master/arty-a7-35/src/constraints/Arty-A7-35-Master.xdc) file describing the PMOD ports for the I2S adapter. The PMOD port is mostly unchanging in its top level definition [pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/pmod/pmod.c). From those top level ports [i2s_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_pmod.c) is used to map PMOD ports to I2S signals.
