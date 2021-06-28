@@ -348,12 +348,12 @@ Output VHDL files: /home/julian/pipelinec_syn_output/read_vhdl.tcl
 ================== Adding Timing Information from Synthesis Tool ================================
 Synthesizing as combinatorial logic to get total logic delay...
 ...
+app_status Path delay (ns): 1.558 = 641.8485237483953 MHz
 i2s_rx Path delay (ns): 3.019 = 331.23550844650543 MHz
 i2s_tx Path delay (ns): 2.947 = 339.328130302002 MHz
-app_status Path delay (ns): 1.558 = 641.8485237483953 MHz
 i2s_mac_ports Path delay (ns): 3.581 = 279.2516056967328 MHz
+samples_fifo Path delay (ns): 8.248000000000001 = 121.2415130940834 MHz
 delay Path delay (ns): 8.248000000000001 = 121.2415130940834 MHz
-distortion_mono Path delay (ns): 9.81 = 101.9367991845056 MHz
 distortion Path delay (ns): 9.811 = 101.92640913260625 MHz
 effects_chain Path delay (ns): 14.335 = 69.75933031042902 MHz
 app Path delay (ns): 14.335 = 69.75933031042902 MHz
