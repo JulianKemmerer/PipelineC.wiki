@@ -50,4 +50,4 @@ If you are really exploratory, a very old UDP packet loopback example is [here](
 
 # I2S Audio
 
-The source for this example can be found [here](TODO). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
+The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/i2s). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
