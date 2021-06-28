@@ -323,7 +323,6 @@ distortion_mono Path delay (ns): 9.81 = 101.9367991845056 MHz
 distortion Path delay (ns): 9.811 = 101.92640913260625 MHz
 effects_chain Path delay (ns): 14.335 = 69.75933031042902 MHz
 app Path delay (ns): 14.335 = 69.75933031042902 MHz
-
 ================== Beginning Throughput Sweep ================================
 Function: led0_module Target MHz: 22.579
 Function: led1_module Target MHz: 22.579
