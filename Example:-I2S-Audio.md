@@ -430,4 +430,15 @@ Output VHDL files: /home/julian/pipelinec_syn_output/read_vhdl.tcl
 Done.
 ```
 
-`app : 3 clocks latency` indicates that the tool pipelined the `app()` function to a pipeline depth of 4 stages ('3' locks of pipeline register latency).
+`app : 3 clocks latency` indicates that the tool pipelined the `app()` function to a pipeline depth of 4 stages ('3' clocks of pipeline register latency). The pipelining divided up the `effects_chain` logic into a pipeline as such:
+
+```
+delay() function: No pipelining, can't be pipelined
+distortion() function: 3 pipeline stages (2 for multiply, 1 for add)
++1 pipeline stage for muxing related to switches
+= 4 stages
+```
+
+
+
+
