@@ -362,5 +362,7 @@ Done.
 
 Note that no modules are reported to have any additional pipelining since the clock goal of `~22.58MHz` is an easy target to meet.
 
+![util](https://imgur.com/TihIRNjl.png)
+
 Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](TODO).
 
