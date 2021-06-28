@@ -76,7 +76,7 @@ void app()
 
 # I2S Stereo Samples Stream
 
-Use the above basic clocking logic for I2S passthrough, the [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) module exposes an AXIS-like streaming interface for RX and TX.
+Wrapping the above basic clocking logic for I2S receive and transmit, the [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) module exposes an AXIS-like streaming interface for RX and TX.
 
 ```c
 #define sample_t q0_23_t
