@@ -325,7 +325,39 @@ void app(uint1_t reset_n)
 }
 ```
 
+Top level instantiation inside top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
+```vhdl
+-- The PipelineC generated entity
+top_inst : entity work.top port map (   
+    -- Main function clocks
+    clk_22p579 => clk_22p579,
+            
+    -- Each main function's inputs and outputs
+    app_reset_n(0) => i2s_rst_n,
+    
+    -- LEDs
+    led0_module_return_output(0) => leds_wire(0),
+    led1_module_return_output(0) => leds_wire(1),
+    led2_module_return_output(0) => leds_wire(2),
+    led3_module_return_output(0) => leds_wire(3),
+    
+    -- Switches
+    switches_module_sw => switches_wire,
+
+    -- PMOD
+    --pmod_ja_return_output.ja0(0) => ja(0),
+    pmod_ja_return_output.ja1(0) => ja(1),
+    pmod_ja_return_output.ja2(0) => ja(2),
+    pmod_ja_return_output.ja3(0) => ja(3),
+    --pmod_ja_return_output.ja4(0) => ja(4),
+    pmod_ja_return_output.ja5(0) => ja(5),
+    pmod_ja_return_output.ja6(0) => ja(6),
+    pmod_ja_inputs.ja7(0) => ja(7)
+);
+```
+
 As written, targeting the Artix 7 device on the [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) board, the PipelineC tool reports the following:
+
 
 ```
 ██████╗ ██╗██████╗ ███████╗██╗     ██╗███╗   ██╗███████╗ ██████╗
