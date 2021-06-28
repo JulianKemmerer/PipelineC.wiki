@@ -360,9 +360,11 @@ Output VHDL files: /home/julian/pipelinec_syn_output/read_vhdl.tcl
 Done.
 ```
 
-Note that no modules are reported to have any additional pipelining since the clock goal of `~22.58MHz` is an easy target to meet.
+Note that `no modules are reported to have any additional pipelining` since the clock goal of `~22.58MHz` is an easy target to meet.
 
 ![util](https://imgur.com/TihIRNjl.png)
+
+Note the use of exactly two DSPs in the distortion function: a multiplier for each of the stereo left+right channels. Also note the use of block rams for the delay effect (FIFO of samples).
 
 Once loaded onto the board, switches control if the effects chain is active and at what volume. [Give it a try!](TODO).
 
