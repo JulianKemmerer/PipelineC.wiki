@@ -159,7 +159,6 @@ The final [i2s_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/ex
 The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/delay.c) file contains the logic to implement a half second digital delay. A half second deep samples FIFO is filled, delaying samples, and then that delayed stream is read continuously from there on, the FIFO output is combined with current passthrough samples creating a single slap back delayed echo.
 
 ```c
-// Delay module
 i2s_samples_s delay(uint1_t reset_n, i2s_samples_s in_samples)
 {
   // Passthrough samples by default
