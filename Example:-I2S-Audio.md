@@ -325,7 +325,7 @@ void app(uint1_t reset_n)
 }
 ```
 
-Top level instantiation inside top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
+Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
 ```vhdl
 -- The PipelineC generated entity
 top_inst : entity work.top port map (   
