@@ -25,6 +25,7 @@ begin
 end process;
 the_reg <= the_wire when rising_edge(clk);
 
+-- Connects output port
 output <= the_wire;
 ```
 
