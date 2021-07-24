@@ -149,7 +149,7 @@ uint32_t main(uint32_t x, uint32_t y)
   uint32_t x_feedback;
   #pragma FEEDBACK x_feedback
   
-  // This doesnt make sense/comple unless FEEDBACK pragma'd
+  // This doesnt make sense/compile unless FEEDBACK pragma'd
   // x_feedback has not been assigned a value
   uint32_t x_looped_back = x_feedback;
   
