@@ -48,7 +48,7 @@ Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 Tools:
 ```
 Currently Supported Tools (tested on Linux):
-Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+NextPNR
+Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+nextpnr, Efinix Efinity
 Simulation: Modelsim
 ```
 
