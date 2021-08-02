@@ -30,6 +30,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
     * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
+    * **Efinix Efinity**: Refer to generated 'top' module build script `.sh` and project `.xml` in the output directory.
 
 # Generate Bitstream
 1. Include the generated PipelineC VHDL files in your project. 
