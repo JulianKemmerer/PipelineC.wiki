@@ -43,7 +43,7 @@ Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 * Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
-* Reach out for help if needed :)
+* Reach out for help if needed [:)](https://discord.gg/pY2wJvnCMY) 
 
 Tools:
 ```
