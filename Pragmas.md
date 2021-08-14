@@ -11,13 +11,18 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 * `MAIN_SYN_MHZ` : Function is a top level main instance with synthesis target frequency in megahertz. Ex.
   * `#pragma MAIN_SYN_MHZ my_main 150.0`
   *  Often some fixed percentage higher than MAIN_MHZ
-* `MAIN_GROUP` : Main function is a top level main instance belonging to a named clock group
+* `MAIN_GROUP` : Main function is a top level main instance belonging to a named clock group. Ex.
   * `#pragma MAIN_GROUP my_main my_group`
 
 # Functions
 
-* `FUNC_MULT_STYLE` : Function is multiplier style. Primarily used to switch off DSP primitive inference.
+* `FUNC_MULT_STYLE` : Function is multiplier style. Primarily used to switch off DSP primitive inference. Ex.
   * `#pragma FUNC_MULT_STYLE my_mult_func fabric // default: inferred`
-* `FUNC_MARK_DEBUG` : All registers used by the function are marked with the VHDL `mark_debug` attribute.
+* `FUNC_MARK_DEBUG` : All registers used by the function are marked with the VHDL `mark_debug` attribute. Ex.
   * `#pragma FUNC_MARK_DEBUG my_func`
+* `FUNC_WIRES` : Function assumed to synthesize to wires - not synthesized for comb. logic delay estimates. Ex.
+  * `#pragma FUNC_WIRES my_func`
+* `FUNC_BLACKBOX` : Function replaced with dummy IO registers up until the final user files are generated. The PipelineC tool never sees a real synthesized version of this function. Primarily used for deferring the synthesis/actual use of module internals until user is doing final implementation runs elsewhere - great for IP existing elsewhere/in another flow. Ex.
+  * `#pragma FUNC_BLACKBOX my_func`
+
 
