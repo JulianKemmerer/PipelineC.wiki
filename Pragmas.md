@@ -9,7 +9,8 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 * `MAIN` : Function is a top level main instance with inferred operating frequency. Ex.
   * `#pragma MAIN my_main`
 * `MAIN_SYN_MHZ` : Function is a top level main instance with synthesis target frequency in megahertz. Ex.
-  * `#pragma MAIN_SYN_MHZ my_main 150.0 // Often some fixed percentage higher than MAIN_MHZ`
+  * `#pragma MAIN_SYN_MHZ my_main 150.0`
+  *  Often some fixed percentage higher than MAIN_MHZ
 * `MAIN_GROUP` : Main function is a top level main instance belonging to a named clock group
   * `#pragma MAIN_GROUP my_main my_group`
 
