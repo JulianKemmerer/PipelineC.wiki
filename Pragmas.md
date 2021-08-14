@@ -2,8 +2,20 @@ Alot of functionality is [automatically generated](https://github.com/JulianKemm
 
 But - essentially being a custom C compiler - there are some pragmas involved:
 
+# Main / Top Level Functions
+
 * `MAIN_MHZ` : Function is a top level main instance with operating frequency in megahertz. Ex.
   * `#pragma MAIN_MHZ my_main 100.0`
-* `MAIN` : Function is a top level main instance. Ex.
+* `MAIN` : Function is a top level main instance with inferred operating frequency. Ex.
   * `#pragma MAIN my_main`
+* `MAIN_SYN_MHZ` : Function is a top level main instance with synthesis target frequency in megahertz. Ex.
+  * `#pragma MAIN_SYN_MHZ my_main 150.0 // Often some fixed percentage higher than MAIN_MHZ`
+* `MAIN_GROUP` : Main function is a top level main instance belonging to a named clock group
+  * `#pragma MAIN_GROUP my_main my_group`
+
+# Functions
+
+* `FUNC_MULT_STYLE` : Function is multiplier style. Primarily used to switch off DSP primitive inference.
+  * `#pragma FUNC_MULT_STYLE my_mult_func fabric // default: inferred`
+
 
