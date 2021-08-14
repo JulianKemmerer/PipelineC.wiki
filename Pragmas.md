@@ -22,7 +22,10 @@ But - essentially being a custom C compiler - there are some pragmas involved:
   * `#pragma FUNC_MARK_DEBUG my_func`
 * `FUNC_WIRES` : Function assumed to synthesize to wires - not synthesized for comb. logic delay estimates. Ex.
   * `#pragma FUNC_WIRES my_func`
-* `FUNC_BLACKBOX` : Function replaced with dummy IO registers up until the final user files are generated. The PipelineC tool never sees a real synthesized version of this function. Primarily used for deferring the synthesis/actual use of module internals until user is doing final implementation runs elsewhere - great for IP existing elsewhere/in another flow. Ex.
+* `FUNC_BLACKBOX` : Function replaced with dummy IO registers up until the final user files are generated. 
+  * The PipelineC tool never sees a real synthesized version of this function. 
+  * Primarily used for deferring the synthesis/actual use of module internals until user is doing final implementation runs elsewhere.
+  * Great for IP existing elsewhere/in another flow. Ex.
   * `#pragma FUNC_BLACKBOX my_func`
 
 
