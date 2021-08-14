@@ -2,6 +2,11 @@ Alot of functionality is [automatically generated](https://github.com/JulianKemm
 
 But - essentially being a custom C compiler - there are some pragmas involved:
 
+# FPGA Part (synthesis+place and route tool)
+
+* `PART` : The FPGA part string as required by the by synthesis+place and route tool. Ex.
+  * `#pragma PART "xc7a35ticsg324-1l"`
+
 # Main / Top Level Functions
 
 * `MAIN_MHZ` : Function is a top level main instance with operating frequency in megahertz. Ex.
