@@ -5,7 +5,7 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 # FPGA Part (synthesis+place and route tool)
 
 * `PART` : The FPGA part string as required by the by synthesis+place and route tool. Ex.
-  * `#pragma PART "xc7a35ticsg324-1l"`
+  * `#pragma PART "xc7a35ticsg324-1l" // Arty Artix 7`
 
 # Main / Top Level Functions
 
