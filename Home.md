@@ -126,7 +126,7 @@ C isn't a great hardware description language in itself. Some functionality is [
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. All function calls are new instances of the function (and any global/static local variables the function uses - not like regular C). 
+1. All function calls are new instances of the function (and any global/static local variables the function uses - not like regular C). No recursion. 
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 4. Only for-loops that can be unrolled.
