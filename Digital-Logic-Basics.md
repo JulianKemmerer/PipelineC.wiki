@@ -81,7 +81,7 @@ output_t func(input_t in_wire)
 
     // Assigning to a register reading directly from an input is an input reg
     // Good practice to do the end of function to ensure any prior reads from input_reg 
-    // are from the global state any not just a pass through of the in_wire
+    // are from the global/static state any not just a pass through of the in_wire
     input_reg = in_wire;
 
     return out_wire;
