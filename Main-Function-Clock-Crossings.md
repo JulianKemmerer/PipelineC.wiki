@@ -9,7 +9,7 @@ _Clock crossings are being incrementally implemented..._
 
 See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) and [AWS example](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/aws-fpga-dma/aws_fpga_dma.c) for most recent working code.
 
-Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of functions.
+Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of functions. If moving data between main functions of the same frequency the connection is just a wire and be used for [composing structure outside of normal hierarchical nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 Ex. Consider two functions:
 1. slow() - running at 100 Mhz
