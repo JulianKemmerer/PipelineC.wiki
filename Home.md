@@ -138,7 +138,7 @@ The PipelineC tool is pure python other than calls to the manufacturer specific 
 
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
-Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct if ya feel. 
+Hardware modules have input ports. Input ports are function arguments. Function return statements are the single output port. Do multiple outputs as a struct. 
 
 Each function describes comb. logic (possibly to be auto-pipelined) that exists in a single clock domain. Functions marked with [pragmas](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) like `MAIN_MHZ` are single instance top level design modules (i.e. where you can have board connections). The clock domain for most functions is inferred from use within frequency-specified `MAIN` functions.
 
