@@ -129,7 +129,7 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 1. Each time a functions appears in code is a new instance of the function/module (and any global/static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
-4. Only for-loops that can be unrolled.
+4. Only loops that can be unrolled.
 5. One return statement per function (or none). 
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
