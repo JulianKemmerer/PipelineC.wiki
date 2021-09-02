@@ -11,7 +11,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
       * The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). (Previously-and-maybe-still-whats-up-GHDL? the [FPGA Toolchain](https://github.com/open-tool-forge/fpga-toolchain)). Extract the most recent nightly build archive and update the single constant `FPGA_TOOLCHAIN_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/OPEN_TOOLS.py)
     * **Efinix Efinity**: Edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
 
-2. Optionally supply the `--out_dir` command line argument or edit the `SYN_OUTPUT_DIRECTORY` constant at the top of [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) (default: in your home dir).
+2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
 
 3. If you plan to do Modelsim debugging, install Modelsim and edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Then use `--sim` or `--sim_comb` for starting simulations, `-h` for more information.
 
@@ -21,12 +21,10 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
 2. Run the tool. `./src/pipelinec your_file.c`. _Defaults to main.c if file not specified._
-3. If the tool is stopped while running, upon next start it attempts to restart where it left off. Good for large designs / long synthesis sweeps. But bad for other yet-to-be-resolved reasons:
-    * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from within `SYN_OUTPUT_DIRECTORY` directories if code is modified after parsing.
-    * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file from it's `SYN_OUTPUT_DIRECTORY` before trying again.
-    * If all else fails, try removing the `SYN_OUTPUT_DIRECTORY` before running the tool as a sanity check.
-      * Ex.`rm -r ~/pipelinec_syn_output/*; ./src/pipelinec`
-4. The output of the tool is generated VHDL in the `SYN_OUTPUT_DIRECTORY`.
+3. If the tool is stopped before completion you can rerun the tool specifying the same `--out_dir` to try and pick up where you left off. This is good for large designs / long synthesis sweeps. But bad for other yet-to-be-resolved reasons:
+    * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from your output directory if code is modified after parsing.
+    * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
+4. The output of the tool is generated VHDL in the output directory.
     * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
     * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
@@ -39,8 +37,8 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
     * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
     ```tcl
-    remove_files /home/user/pipelinec_syn_output/*;
-    source /home/user/pipelinec_syn_output/read_vhdl.tcl;
+    remove_files /home/user/pipeline_syn_output/*;
+    source /home/user/pipeline_syn_output/read_vhdl.tcl;
     ```
 
     * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory. (More info: TODO)
