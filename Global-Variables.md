@@ -2,7 +2,7 @@ Global variables maintain state between function execution... like you would exp
 
 _`static` local variables are identical to 'global variables' discussed here, prefer static locals to avoid polluting global namespace._
 
-Functions that use global variables are referred to as "global functions". Global variables are hardware registers. *Global variables belong to a single function and cannot be used to move data between functions.* See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for message passing like interfaces for moving data around in global scope.
+Functions that use global variables are referred to as "global functions". Global variables are hardware registers. *Global variables belong to a single function and cannot be used to move data between functions. (yet?)* See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for message passing like interfaces for moving data around in global scope.
 
 The most straight forward example of global variables is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). Below describes combining feed-forward global state and pipelined logic.
 
