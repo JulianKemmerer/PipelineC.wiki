@@ -50,10 +50,17 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 # Functions Calls (Submodule instances)
 
 * `INST_NAME` : Give the next function call a specific instance name. Can use loop iterators for unique names if needed.
+  * Used for connecting to globally scoped things.
   ```c
+#pragma MAIN my_main
+void my_main()
+{
+  uint32_t i;
   for(i=0;i<N;i+=1)
   {
     #pragma INST_NAME my_inst i
-    read_write_func(x[i]);
+    some_func();
+    // Full instance name for some_func is ex. "my_main/my_inst[3]"
   }
+}
   ```
