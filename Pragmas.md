@@ -33,11 +33,16 @@ But - essentially being a custom C compiler - there are some pragmas involved:
   * Great for IP existing elsewhere/in another flow. Ex.
   * `#pragma FUNC_BLACKBOX my_func`
 
-# Wires in functions
+# Globally Visible Wires
+
+* `ID_INST` : Associated an identifier (typically clock crossing/wires) and an instance name.
+  * `#pragma ID_INST leds my_inst[1]`
+
+# Wires in Functions
 
 * `FEEDBACK` : See [Feedback / Backwards propagating signals / Flow control wires](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics)
 
-# Type information
+# Type Information
 
 * `ONE_HOT` : Enum type name is implemented as one hot instead of default binary encoding.
   * `#pragma ONE_HOT my_enum_type_t`
