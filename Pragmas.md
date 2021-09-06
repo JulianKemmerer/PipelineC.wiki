@@ -47,7 +47,7 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 
 * `FEEDBACK` : See [Feedback / Backwards propagating signals / Flow control wires](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics)
 
-# Functions Calls (Submodule instances)
+# Functions Calls (Submodule Instances)
 
 * `INST_NAME` : Give the next function call a specific instance name. Can use loop iterators for unique names if needed.
   * Used for connecting to globally scoped things.
@@ -60,7 +60,8 @@ void my_main()
   {
     #pragma INST_NAME my_inst i
     some_func();
-    // Full instance name for some_func is ex. "my_main/my_inst[3]"
+    // Full instance name for some_func
+    // is ex. i=3 "my_main/my_inst[3]"
   }
 }
 ```
