@@ -40,7 +40,7 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 
 # Globally Visible Wires
 
-* `ID_INST` : Associated an identifier (typically clock crossing/wires) and an instance name.
+* `ID_INST` : Associated an identifier (typically clock crossing/wires) and an instance name (see `INST_NAME` pragma).
   * `#pragma ID_INST leds my_inst[3]`
 
 # Wires in Functions
