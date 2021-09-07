@@ -9,7 +9,7 @@ ex.
 #pragma MAIN_MHZ my_main 100.0
 uint8_t my_main(uint8_t input_port_name)
 {
-  return input_port_name;
+  return ...
 }
 ```
 ```vhdl
