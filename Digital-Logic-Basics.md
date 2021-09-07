@@ -25,7 +25,7 @@ end top;
 
 # Processes / Modules
 
-PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (that maintain state) start off as comb. logic and registers (before any pipelining), so they translate directly to HDL processes.
+PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (functions that maintain state w/ static locals or globals) start off as comb. logic and registers (before any pipelining), so they translate directly to HDL processes.
 
 Consider the following generic VHDL:
 
