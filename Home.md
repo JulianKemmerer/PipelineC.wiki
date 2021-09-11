@@ -52,6 +52,16 @@ Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+nextpnr, Ef
 Simulation: Modelsim
 ```
 
+**Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi)** right now!
+
+```
+git clone https://github.com/JulianKemmerer/PipelineC.git
+cd PipelineC/
+./src/pipelinec ./examples/edaplay.c --sim_comb --edaplay
+# Drag output files into EDAPlayground window
+```
+
+
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
