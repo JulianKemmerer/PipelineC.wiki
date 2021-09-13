@@ -19,7 +19,7 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 * `MAIN_GROUP` : Main function is a top level main instance belonging to a named clock group. Ex.
   * `#pragma MAIN_GROUP my_main my_group`
 
-# Functions
+# Function Definitions
 
 * `FUNC_MULT_STYLE` : Function is multiplier style. Primarily used to switch off DSP primitive inference. Ex.
   * `#pragma FUNC_MULT_STYLE my_mult_func fabric // default: inferred`
