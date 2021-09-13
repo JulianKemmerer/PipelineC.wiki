@@ -13,6 +13,8 @@ With that said, some concepts just beg to be implemented with template types and
 * [Clock Crossings](#clkcross)
 * [RAMs](#rams)
 * [DSPs](#dsps)
+* [Pragmas](#pragmas)
+* [VHDL Escape Hatch](#escape)
 
 <a name="uintn"/>
 
@@ -210,5 +212,14 @@ uint32_t mult(uint16_t x, uint16_t y)
 }
 ```
 
-# Escape Hatch
+<a name="pragmas"/>
+
+# Pragmas
+
+See the [pragmas](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) page.
+
+
+<a name="escape"/>
+
+# VHDL Escape Hatch
 [Write raw HDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) if you must.
