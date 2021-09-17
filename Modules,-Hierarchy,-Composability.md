@@ -1,6 +1,6 @@
 # Top Level IO
 
-Any function marked marked as a 'main',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
+Any function marked marked as a [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) 'MAIN',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
 ex.
 
 ```c
