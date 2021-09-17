@@ -5,6 +5,7 @@ I want PipelineC code to compatible with regular C compilers for easy functional
 With that said, some concepts just beg to be implemented with template types and so really benefit from being implemented as auto generated C code.
 
 ##### Table of Contents
+* [Top Level IO + Modules](#topio)
 * [u/intN_t Types](#uintn)  
 * [Bit Manipulation](#bitmanip)  
 * [Bit Math](#bitmath)
@@ -15,6 +16,11 @@ With that said, some concepts just beg to be implemented with template types and
 * [DSPs](#dsps)
 * [Pragmas](#pragmas)
 * [VHDL Escape Hatch](#escape)
+
+<a name="topio"/>
+
+# Top Level IO + Modules 
+See [this documentation](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 <a name="uintn"/>
 
