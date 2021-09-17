@@ -21,6 +21,34 @@ port(
 end top;
 ```
 
+It is also typical to create globally visible versions of ports (so top level ports are not confined to `my_main` instance). For example:
+
+```c
+#include "wire.h"
+#pragma MAIN_MHZ my_main 100.0
+uint8_t my_global_input;
+#include "clock_crossing/my_global_input.h"
+uint8_t my_global_output;
+#include "clock_crossing/my_global_output.h"
+uint8_t my_main(uint8_t input_port_name)
+{
+  // Connect top level port to global port
+  // my_global_input = input_port_name
+  WIRE_WRITE(uint8_t, my_global_input, input_port_name)
+  // Connect top level port to global port
+  // output_wire = my_global_output
+  uint8_t output_wire;
+  WIRE_READ(uint8_t, output_wire, my_global_output)
+  return output_wire;
+}
+// Later, anywhere in code can connect to the other side of those wires
+WIRE_READ(uint8_t, some_input_val, my_global_input)
+WIRE_WRITE(uint8_t, my_global_output, some_output_val)
+```
+
+
+ 
+
 
 # Feed forward nested functions
 
