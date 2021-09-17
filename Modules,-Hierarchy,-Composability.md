@@ -22,10 +22,9 @@ end top;
 ```
 
 
+# Feed forward nested functions
 
 ![stylediagram](https://i.imgur.com/cJaG0CF.png)
-
-# Feed forward nested functions
 
 ```c
 // sub.c
