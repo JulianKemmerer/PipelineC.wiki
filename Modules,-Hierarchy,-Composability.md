@@ -1,3 +1,28 @@
+# Top Level IO
+
+Any function marked marked as a 'main',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
+ex.
+
+```c
+#pragma MAIN_MHZ my_main 100.0
+uint8_t my_main(uint8_t input_port_name)
+{
+  return ...
+}
+```
+```vhdl
+entity top is
+port(
+  clk_100p0 : in std_logic;
+  -- IO for each main func
+  my_main_input_port_name : in unsigned(7 downto 0);
+  my_main_return_output : out unsigned(7 downto 0)
+);
+end top;
+```
+
+
+
 ![stylediagram](https://i.imgur.com/cJaG0CF.png)
 
 # Feed forward nested functions
