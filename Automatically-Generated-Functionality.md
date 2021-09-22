@@ -77,7 +77,7 @@ Little helper functions for common 'math' operations. These functions are implem
   * `intN_t <type_prefix>_negate(uintN_t input)`
   * Ex. `int32_t uint31_negate(uint31_t input); // Negate adds sign bit to 31b bit unsigned value`
 * Absolute value
-  * `uintN_t <type_prefix>abs(intN_t input)`
+  * `uintN_t <type_prefix>_abs(intN_t input)`
   * Ex. `uint32_t int32_abs(int32_t input); // Absolute value removes sign bit`
 * N Mux
   * Binary tree of multiplexers selecting a single value from N values
