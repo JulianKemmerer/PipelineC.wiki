@@ -211,7 +211,7 @@ By default the PipelineC tool will infer pipelined multipliers from the `*` oper
 To disable use of inferred multipliers and instead use FPGA fabric implementations use the `FUNC_MULT_STYLE` pragma to set a function to have `fabric` multiplier style. Ex.
 
 ```c
-#pragma FUNC_MULT_STYLE mult fabric  // default: inferred
+#pragma FUNC_MULT_STYLE mult fabric  // default: infer
 uint32_t mult(uint16_t x, uint16_t y)
 {
   return x * y;
