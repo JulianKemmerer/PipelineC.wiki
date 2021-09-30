@@ -16,7 +16,7 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
 
 3. If you plan to do simulation install one or more simulation tools:
     * **Modelsim**: Install Modelsim. Make sure the `vsim` executable is in your path or edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Use the `--modelsim` command line option.
-    * ***Verilator or CXXRTL**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16).
+    * **Verilator or CXXRTL**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16).
       * Otherwise defaults to executables in user path.
     * Use `--sim` or `--sim_comb` for starting simulations, `-h` for more information.
 
