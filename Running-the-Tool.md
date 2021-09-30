@@ -15,7 +15,11 @@ PipelineC is pure python other than calls to the manufacturer specific synthesis
 
 2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
 
-3. If you plan to do Modelsim debugging, install Modelsim. Make sure the `vsim` executable is in your path or edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Then use `--sim` or `--sim_comb` for starting simulations, `-h` for more information.
+3. If you plan to do simulation install one of more simulation tools:
+    * **Modelsim**: Install Modelsim. Make sure the `vsim` executable is in your path or edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). 
+    * Then use `--sim` or `--sim_comb` for starting simulations, `-h` for more information.
+
+_See `./src/pipelinec -h` for all commandline options._
 
 
 **WARNING: The default tool for Lattice ECP5U+iCE40 parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
