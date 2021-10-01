@@ -206,9 +206,9 @@ The READ and WRITE function signatures generated in that file depend on how and 
 
 # DSPs
 
-By default the PipelineC tool will infer pipelined multipliers from the `*` operator. In VHDL the multiply operator is surrounded by input and output registers as needed, allowing the synthesis tool to infer as much DSP primitive pipelining as possible.
+By default the PipelineC tool will infer pipelined multipliers from the `*` operator. In VHDL the multiply operator is surrounded by input and output registers as needed, allowing the synthesis tool to infer as much DSP primitive pipelining as possible. This can be changed globally with the `--mult` command line option. See `-h` for more information.
 
-To disable use of inferred multipliers and instead use FPGA fabric implementations use the `FUNC_MULT_STYLE` pragma to set a function to have `fabric` multiplier style. Ex.
+On a per function basis to disable use of inferred multipliers and instead use FPGA fabric implementations use the `FUNC_MULT_STYLE` pragma to set `fabric` multiplier style. Ex.
 
 ```c
 #pragma FUNC_MULT_STYLE mult fabric  // default: infer
