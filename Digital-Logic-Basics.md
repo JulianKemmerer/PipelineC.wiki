@@ -1,4 +1,7 @@
 This page describes basic examples common to most HDLs. Ultimately these should not be very interesting. 
+
+For real designs see something the [Arty blinking example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs) or [all examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples).
+
 # Top Level IO
 
 See more information on specifying top level [modules+connections](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
