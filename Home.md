@@ -61,6 +61,15 @@ cd PipelineC/
 # Drag output files into EDAPlayground window
 ```
 
+**Try simulating using Verilator+CXXRTL!**
+
+```
+git clone https://github.com/JulianKemmerer/PipelineC.git
+cd PipelineC/
+./src/pipelinec ./examples/verilator/blink.c --sim_comb --verilator
+# Template 10 cycle simulation will compile+run
+```
+
 
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
