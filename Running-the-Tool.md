@@ -1,6 +1,6 @@
 # Setup
 
-PipelineC is pure python other than calls to the manufacturer specific synthesis tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated).
+PipelineC is pure python other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated).
 
 1. Install one or more synthesis tools to enable automatic pipelining and timing closure feedback. Configure:
 
