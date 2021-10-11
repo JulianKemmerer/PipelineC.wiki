@@ -4,7 +4,9 @@ _`static` local variables are identical to 'global variables' discussed here, pr
 
 Functions that use global variables are referred to as "global functions". Global variables are hardware registers. *Global variables belong to a single function and cannot be used to move data between functions. (yet?)* See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for wires + message passing like interfaces for moving data around in global scope.
 
-The most straight forward example of global variables is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). Below describes combining feed-forward global state and pipelined logic.
+The most straight forward example of global variables is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). 
+
+Below describes combining feed-forward global state and pipelined logic:
 
 Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. First set of numbers is multiplied, the next divided, the next multiplied, etc. This global toggling variable is a single hardware register in addition to the pipeline registers for the main function.
 
