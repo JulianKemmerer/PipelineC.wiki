@@ -43,13 +43,13 @@ Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 * Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
-* Reach out for help if needed [Discord](https://discord.gg/pY2wJvnCMY) [Twitter](https://twitter.com/pipelinec_hdl) :)
+* Reach out for help if needed: [Discord](https://discord.gg/pY2wJvnCMY), [Twitter](https://twitter.com/pipelinec_hdl) :)
 
 Tools:
 ```
 Currently Supported Tools (tested on Linux):
 Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+nextpnr, Efinix Efinity
-Simulation: Modelsim
+Simulation: Modelsim, Verilator, CXXRTL, EDAPlayground
 ```
 
 **Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi)** right now!
