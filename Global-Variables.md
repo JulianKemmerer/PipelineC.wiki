@@ -1,4 +1,4 @@
-Global variables maintain state between function execution... like you would expect in C. 
+Global variables maintain state between function calls/execution... like you would expect in C. 
 
 _`static` local variables are identical to 'global variables' discussed here, prefer static locals to avoid polluting global namespace._
 
