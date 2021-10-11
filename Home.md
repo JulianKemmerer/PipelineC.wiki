@@ -153,7 +153,7 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
 
-The PipelineC tool is pure python other than calls to the manufacturer specific synthesis tool. See how to setup and [run the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
+The PipelineC tool is pure python other than calls to the synthesis+simulation tools. See how to setup and [run the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
 PipelineC is synthesized into hardware so we can't avoid talking hardware for long. 
 
