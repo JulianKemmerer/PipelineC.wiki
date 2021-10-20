@@ -8,7 +8,7 @@ See more information on specifying top level [modules+connections](https://githu
 
 # Processes / Modules
 
-PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (functions that maintain state w/ static locals or globals) start off as comb. logic and registers (before any pipelining), so they translate directly to HDL processes.
+PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (functions that maintain state w/ static locals or globals) are just comb. logic and registers (can't be pipelined), so they translate directly to HDL processes.
 
 Consider the following generic VHDL:
 
