@@ -52,8 +52,8 @@ Unions can be complicated since they can rely on the layout of bytes in memory. 
   * Ex. `uint64_t uint64_uint16_2(uint64_t in, uint16_t x); // in[17:2] = x`
 * Float SEM construction 
   * Only 32b float supported right now, can easily add other widths
-  * `float float_uint<sign_bits>_uint<exponent_bits>_uint<mantissa_bits>(sign, exponent, mantissa)`
-  * Ex. `float float_uint1_uint8_uint23(uint1_t sign, uint8_t exponent, uint23_t mantissa);`
+  * `float float_uint<exponent_bits>_uint<mantissa_bits>(sign, exponent, mantissa)`
+  * Ex. `float float_uint8_uint23(uint1_t sign, uint8_t exponent, uint23_t mantissa);`
 * Float uint32_t construction
   * Interpret uint32_t as a 32b float
   * `float float_uint32(uint32_t data);`
