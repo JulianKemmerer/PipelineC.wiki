@@ -41,8 +41,8 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
     ```tcl
-    remove_files /home/user/pipeline_syn_output/*;
-    source /home/user/pipeline_syn_output/read_vhdl.tcl;
+    remove_files /home/user/pipelinec_output/*;
+    source /home/user/pipelinec_output/read_vhdl.tcl;
     ```
 
     * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory. (More info: TODO)
