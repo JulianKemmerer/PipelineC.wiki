@@ -47,11 +47,11 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     source /home/user/pipelinec_output/read_vhdl.tcl;
     ```
 
-    * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory. (More info: TODO)
-    * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory. (More info: TODO)
-    * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory. (More info: TODO)
-    * **Efinix Efinity**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` and project `.xml` in the output directory. (More info: TODO)
-    * **pyrtl Models**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory. (More info: TODO)
+    * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory.
+    * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory.
+    * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
+    * **Efinix Efinity**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` and project `.xml` in the output directory.
+    * **pyrtl Models**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
 
 2. Proceed with normal bitstream generation flow. 
     * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). Maybe someday the PipelineC tool will be able to generate the whole top level, FPGA specific clocking/IO modules and all...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
