@@ -9,6 +9,7 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Lattice Diamond**: Defaults to `diamondc` executable in user path. Otherwise edit the `DIAMOND_PATH` and `DIAMOND_TOOL` constants at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
     * **GHDL+Yosys+NextPNR**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16). Otherwise defaults to executables in user path.
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
+    * **pyrtl Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for `--coarse` single `MAIN` function/pipeline designs.
 
 2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
 
@@ -34,6 +35,7 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
     * **Efinix Efinity**: Refer to generated 'top' module build script `.sh` and project `.xml` in the output directory.
+    * **pyrtl Models**: Refer to generated 'top' module build script `.sh` in the output directory.
 
 # Generate Bitstream
 1. Include the generated PipelineC VHDL files in your project. 
@@ -49,6 +51,7 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory. (More info: TODO)
     * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory. (More info: TODO)
     * **Efinix Efinity**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` and project `.xml` in the output directory. (More info: TODO)
+    * **pyrtl Models**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory. (More info: TODO)
 
 2. Proceed with normal bitstream generation flow. 
     * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). Maybe someday the PipelineC tool will be able to generate the whole top level, FPGA specific clocking/IO modules and all...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
