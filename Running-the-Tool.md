@@ -9,7 +9,7 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Lattice Diamond**: Defaults to `diamondc` executable in user path. Otherwise edit the `DIAMOND_PATH` and `DIAMOND_TOOL` constants at the top of [DIAMOND.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/DIAMOND.py)
     * **GHDL+Yosys+NextPNR**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16). Otherwise defaults to executables in user path.
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
-    * **pyrtl Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for `--coarse` single `MAIN` function/pipeline designs.
+    * **pyrtl Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for `--coarse` single `MAIN` function/pipeline designs only.
 
 2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
 
