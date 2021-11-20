@@ -47,9 +47,19 @@ Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 
 Tools:
 ```
-Currently Supported Tools (tested on Linux):
-Synthesis: Xilinx Vivado, Intel Quartus, Lattice Diamond, GHDL+Yosys+nextpnr, Efinix Efinity, pyrtl Models
-Simulation: Modelsim, Verilator, CXXRTL, EDAPlayground
+Currently Supported Tools (Linux only):
+Synthesis: 
+  Xilinx Vivado, 
+  Intel Quartus, 
+  Lattice Diamond, 
+  GHDL+Yosys+nextpnr, 
+  Efinix Efinity, 
+  pyrtl Models
+Simulation: 
+  Modelsim, 
+  Verilator, 
+  CXXRTL, 
+  EDAPlayground
 ```
 
 **Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi)** right now!
