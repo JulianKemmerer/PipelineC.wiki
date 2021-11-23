@@ -54,7 +54,7 @@ Synthesis:
   Lattice Diamond, 
   GHDL+Yosys+nextpnr, 
   Efinix Efinity, 
-  pyrtl Models
+  PyRTL Models
 Simulation: 
   Modelsim, 
   Verilator, 
