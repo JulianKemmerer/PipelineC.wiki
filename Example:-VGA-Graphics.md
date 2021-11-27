@@ -246,10 +246,10 @@ top_inst : entity work.top port map (
 );
 ```
 
-Resource utilization:
+There absolutely exists optimizations that can be made for better resource utilization - but I did not feel the need as its already quite small:
 ![resources](https://imgur.com/Dkt8SSW.png)
 
-Pretty device picture - look at that little chunk of logic :)
+Pretty device picture - look at that little chunk of logic, aw :)
 ![device](https://imgur.com/lkMFUik.png)
 
 
