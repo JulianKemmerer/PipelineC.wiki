@@ -246,4 +246,5 @@ There absolutely exists optimizations that can be made for better resource utili
 Pretty device picture - look at that little chunk of logic, aw :)
 ![device](https://imgur.com/lkMFUik.png)
 
-
+# What about an autopipelined graphics demo!?
+All in time...
