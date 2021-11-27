@@ -93,7 +93,7 @@ typedef struct user_input_t
   uint1_t paddle_l_up;
   uint1_t paddle_l_down;
 }user_input_t;
-inline user_input_t get_user_input()
+user_input_t get_user_input()
 {
   // Read buttons wire/board IO port
   uint4_t btns;
@@ -108,6 +108,70 @@ inline user_input_t get_user_input()
 }
 ```
 
+Several tiny functions are declared for collision detection, an example one: (not-Pong specific helpers inside `rect.h` are used too).
+```c
+// Ball hit top of frame?
+uint1_t ball_hit_roof(rect_animated_t ball)
+{
+  return (ball.vel_y_dir==UP) & (ball.rect.pos.y == 0);
+}
+```
+
+And some helper functions for moving the paddles from user input, an example one:
+
+```c
+// How to move paddle from user input, with screen limits
+vga_pos_t move_paddle(vga_pos_t pos, uint1_t paddle_up, uint1_t paddle_down)
+{
+  if(paddle_up & !paddle_down)
+  {
+    if(pos.y >= BTN_POS_INC)
+    {
+      pos.y -= BTN_POS_INC;
+    }
+  }
+  else if(paddle_down & !paddle_up)
+  {
+    if((pos.y + BTN_POS_INC) <= (FRAME_HEIGHT-PADDLE_HEIGHT))
+    {
+      pos.y += BTN_POS_INC;
+    }
+  }
+  return pos;
+}
+```
+
+Which then leads to the functionality described for the top level `app()` main function:
+```c
+// Set design to run at pixel clock
+MAIN_MHZ(app, PIXEL_CLK_MHZ)
+void app()
+{
+  // VGA timing for fixed resolution
+  vga_signals_t vga_signals = vga_timing();
+  
+  // Reset register
+  static uint1_t reset = 1; // Start in reset
+  // State registers
+  static game_state_t state;
+  // Per clock game logic:
+  // Render the pixel at x,y pos given state
+  pixel_t color = render_pixel(vga_signals.pos, state);
+  // Do animation state update, not every clock, but on every frame
+  if(vga_signals.end_of_frame)
+  {
+    // Read input controls from user
+    user_input_t user_input = get_user_input();
+    //printf("user input: %d\n", (int) user_input.paddle_r_up);
+
+    state = next_state_func(reset, state, user_input);
+    reset = 0; // Out of reset after first frame
+  }  
+  
+  // Drive output signals/registers
+  vga_pmod_register_outputs(vga_signals, color);
+}
+```
 
 
 
