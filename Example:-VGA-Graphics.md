@@ -220,29 +220,31 @@ Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](htt
 -- The PipelineC generated entity
 top_inst : entity work.top port map (   
     -- Main function clocks
-    clk_22p579 => clk_22p579,
-            
-    -- Each main function's inputs and outputs
-    app_reset_n(0) => i2s_rst_n,
+    clk_74p25 => vga_pixel_clk,
     
-    -- LEDs
-    led0_module_return_output(0) => leds_wire(0),
-    led1_module_return_output(0) => leds_wire(1),
-    led2_module_return_output(0) => leds_wire(2),
-    led3_module_return_output(0) => leds_wire(3),
-    
-    -- Switches
-    switches_module_sw => switches_wire,
+    -- Buttons
+    buttons_module_btn => unsigned(btn),
 
-    -- PMOD
-    --pmod_ja_return_output.ja0(0) => ja(0),
-    pmod_ja_return_output.ja1(0) => ja(1),
-    pmod_ja_return_output.ja2(0) => ja(2),
-    pmod_ja_return_output.ja3(0) => ja(3),
-    --pmod_ja_return_output.ja4(0) => ja(4),
-    pmod_ja_return_output.ja5(0) => ja(5),
-    pmod_ja_return_output.ja6(0) => ja(6),
-    pmod_ja_inputs.ja7(0) => ja(7)
+    -- PMODB
+    pmod_jb_return_output.jb0(0) => jb(0),
+    pmod_jb_return_output.jb1(0) => jb(1),
+    pmod_jb_return_output.jb2(0) => jb(2),
+    pmod_jb_return_output.jb3(0) => jb(3),
+    pmod_jb_return_output.jb4(0) => jb(4),
+    pmod_jb_return_output.jb5(0) => jb(5),
+    pmod_jb_return_output.jb6(0) => jb(6),
+    pmod_jb_return_output.jb7(0) => jb(7),
+    -- PMODC
+    pmod_jc_return_output.jc0(0) => jc(0),
+    pmod_jc_return_output.jc1(0) => jc(1),
+    pmod_jc_return_output.jc2(0) => jc(2),
+    pmod_jc_return_output.jc3(0) => jc(3),
+    pmod_jc_return_output.jc4(0) => jc(4),
+    pmod_jc_return_output.jc5(0) => jc(5),
+    pmod_jc_return_output.jc6(0) => jc(6),
+    pmod_jc_return_output.jc7(0) => jc(7)  
 );
 ```
+
+
 
