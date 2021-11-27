@@ -18,7 +18,7 @@ This example is from a [series of examples](https://github.com/JulianKemmerer/Pi
 # Setup
 Digilent provides reference files: Here is the [.xdc](https://github.com/Digilent/Arty-Pmod-VGA/blob/8341f622a13324fc59ab69d595b16e32a9519029/src/constraints/Arty_Master.xdc#L58) file describing the PMOD ports for the VGA adapter. Connecting internal VGA signal to the external VGA PMOD is handled in [vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_pmod.c).
 
-Copying Digilent's VHDL example, a basic VGA test pattern example was the first step confirmed working. VGA timing parameters for a fixed resolution can be found in [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_timing.h). The code for the VGA test pattern, using timing logic, and included PMOD port, etc can be seen in [test_pattern_modular.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/test_pattern_modular.c).
+Copying Digilent's VHDL example, a basic VGA test pattern example was the first step confirmed working. VGA timing parameters, front porch, back porch, etc for a fixed resolution can be found in [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_timing.h). The code for the VGA test pattern, using timing logic, and included PMOD port, etc can be seen in [test_pattern_modular.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/test_pattern_modular.c).
 
 # Bouncing Images
 
@@ -79,7 +79,37 @@ Finally, RGB color values are swapped by using a `color_mode` state variable per
 
 # Pong
 
-TODO
+Similar in spirit to the above bouncing images example, Pong has 3 rectangles, two paddles and one 'ball'. The ball bounces off walls and user paddles. The paddles move from user input button presses on the Arty board.
+
+[pong.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/pong.c) starts off with inclusion of PMOD/VGA related things via `#include "vga_pmod.c"`, and rectangle helper functions from [rect.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/rect.h). 
+
+Additionally [buttons.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/buttons/buttons.c) is included for access to the button state. Reading the state of the buttons and assigning them to user inputs looks like this:
+```c
+// User input buttons
+typedef struct user_input_t
+{
+  uint1_t paddle_r_up;
+  uint1_t paddle_r_down;
+  uint1_t paddle_l_up;
+  uint1_t paddle_l_down;
+}user_input_t;
+inline user_input_t get_user_input()
+{
+  // Read buttons wire/board IO port
+  uint4_t btns;
+  WIRE_READ(uint4_t, btns, buttons)
+  user_input_t i;
+  // Select which buttons are up and down
+  i.paddle_r_up = btns >> 0;
+  i.paddle_r_down = btns >> 1;
+  i.paddle_l_up = btns >> 2;
+  i.paddle_l_down = btns >> 3;
+  return i;
+}
+```
+
+
+
 
 # Generated VHDL
 Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
