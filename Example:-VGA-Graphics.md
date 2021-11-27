@@ -58,7 +58,7 @@ void app()
 }
 ```
 
-The `rect_move()` function contains `static` local variables that maintain the rectangle position+color state that is updated with each call from `app()`. The output from that function, image rectangle state `rects`, is then passed to `get_pixel_color()`. Inside `get_pixel_color()` a few things occur:
+The `rect_move()` function contains `static` local variables that maintain a single rectangle's position+color state updated with each call from `app()`. The output from that function, image rectangle states `rects`, is then passed to `get_pixel_color()`. Inside `get_pixel_color()` a few things occur:
 ```c
   // Func from from pipelinec_color.h
   uint32_t pixel_addr = pipelinec_color_pixel_addr(rel_pos);
@@ -73,9 +73,9 @@ The `rect_move()` function contains `static` local variables that maintain the r
   // (LUT)RAM template function
   color_12b_t c = pipelinec_color_RAM_SP_RF_0(pixel_addr, unused_write_data, 0);
 ```
-A function from the generated image file header is used to get the RAM address holding the single pixel of color data. Another piece of generated code in the form of a macro is used to initialize the RAM variable named `pipelinec_color`. Then using the pixel address a special PipelineC [RAM-inferring](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) function is invoked to retrieve the pixel color values.
+A function from the generated image file header is used to get the RAM address holding the single pixel of color data. Another piece of generated code in the form of a macro is used to initialize the RAM variable named `pipelinec_color`. Then using the pixel address a special PipelineC [ROM-inferring](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) function is invoked to retrieve the pixel color values (single/same cycle LUT RAM for simplicity).
 
-Finally, RGB color values are swapped by using a `color_mode` variable per rectangle that is incremented as the images bounce around and collide with the walls.
+Finally, RGB color values are swapped by using a `color_mode` state variable per stored rectangle. That value is incremented as the images bounce around and collide with the walls.
 
 # Pong
 
