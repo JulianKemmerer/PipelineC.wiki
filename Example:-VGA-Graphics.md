@@ -24,7 +24,7 @@ Digilent provides reference files: Here is the [.xdc](https://github.com/Digilen
 Copying Digilent's VHDL example, a basic VGA test pattern example was the first step confirmed working. VGA timing parameters for a fixed resolution can be found in [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_timing.h). The code for the VGA test pattern, using timing logic, and included PMOD port, etc can be seen in [test_pattern_modular.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/test_pattern_modular.c).
 
 
-# I2S Stereo Samples Stream
+# Bouncing Images
 
 Wrapping the above basic clocking logic for I2S receive and transmit, the [i2s_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_mac.c) module exposes an AXIS-like streaming interface for RX and TX.
 
