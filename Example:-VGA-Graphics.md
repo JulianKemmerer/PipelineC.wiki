@@ -7,7 +7,7 @@ COPIED FROM I2S EXAMPLE
 ***
 
 
-![pmodarty](https://reference.digilentinc.com/_media/reference/pmod/pmodi2s2/pmod_i2s2_in_use_1200.png)
+![pmodarty](https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/551/4384/Pmod_VGA_-_Oblique_-_600__65076.1533154038.png?c=2)
 
 ![colorpipeline](https://imgur.com/ntT043k.png)
 
