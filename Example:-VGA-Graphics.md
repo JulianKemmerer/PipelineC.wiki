@@ -23,7 +23,6 @@ Digilent provides reference files: Here is the [.xdc](https://github.com/Digilen
 
 Copying Digilent's VHDL example, a basic VGA test pattern example was the first step confirmed working. VGA timing parameters for a fixed resolution can be found in [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_timing.h). The code for the VGA test pattern, using timing logic, and included PMOD port, etc can be seen in [test_pattern_modular.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/test_pattern_modular.c).
 
-
 # Bouncing Images
 
 Based off of Digilent's test pattern which includes a bouncing box, the small black box was replaced with a colorful PipelineC logo and made to bounce around the screen. See [bouncing_images.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/bouncing_images.c). The file starts by including the board/pmod/vga things via `#include "vga_pmod.c`. 
@@ -77,9 +76,9 @@ The `rect_move()` function contains `static` local variables that maintain the r
   // (LUT)RAM template function
   color_12b_t c = pipelinec_color_RAM_SP_RF_0(pixel_addr, unused_write_data, 0);
 ```
-A function from the generated image file header is used to get the RAM address holding the single pixel of data. Another piece of generated code in the form of a macro is used to initialize the RAM variable named `pipelinec_color`. Then using the pixel address a special PipelineC [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) function is invoked to retrieve the pixel color values.
+A function from the generated image file header is used to get the RAM address holding the single pixel of color data. Another piece of generated code in the form of a macro is used to initialize the RAM variable named `pipelinec_color`. Then using the pixel address a special PipelineC [RAM-inferring](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) function is invoked to retrieve the pixel color values.
 
-
+Finally, RGB color values are swapped by using a `color_mode` variable per rectangle that is incremented as the images bounce around and collide with the walls.
 
 # Digital Delay Effect
 
