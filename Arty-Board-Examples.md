@@ -7,6 +7,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 * [Debug Probes](#debug)
 * [Ethernet Packets](#eth)
 * [I2S Audio](#i2s)
+* [VGA Graphics](#vga)
 
 # PipelineC -> Bitstream
 
@@ -51,3 +52,10 @@ If you are really exploratory, a very old UDP packet loopback example is [here](
 # I2S Audio
 
 The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/i2s). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
+
+<a name="vga"/>
+
+# VGA Graphics
+
+The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/vga). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics).
+
