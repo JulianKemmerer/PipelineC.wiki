@@ -208,7 +208,7 @@ On each clock cycle the current `game_state_t` object (ball position+velocity, p
 ```
 
 
-# Generated VHDL
+# Generated VHDL (Pong)
 Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
 ```vhdl
 -- The PipelineC generated entity
