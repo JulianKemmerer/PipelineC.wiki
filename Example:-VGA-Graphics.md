@@ -9,7 +9,7 @@ COPIED FROM I2S EXAMPLE
 
 ![pmodarty](https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/551/4384/Pmod_VGA_-_Oblique_-_600__65076.1533154038.png?c=2)
 
-![colorpipeline](https://imgur.com/ntT043k.png)
+![pong](https://imgur.com/bH53oVIl.png)
 
 This page is describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
