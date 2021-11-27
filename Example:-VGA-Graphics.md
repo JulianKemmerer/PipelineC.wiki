@@ -247,7 +247,7 @@ top_inst : entity work.top port map (
 ```
 
 There absolutely exists optimizations that can be made for better resource utilization - but I did not feel the need as its already quite small:
-![resources](https://imgur.com/Dkt8SSW.png)
+![resources](https://imgur.com/F8BKK7R.png)
 
 Pretty device picture - look at that little chunk of logic, aw :)
 ![device](https://imgur.com/lkMFUik.png)
