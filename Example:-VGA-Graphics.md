@@ -172,6 +172,7 @@ void app()
   vga_pmod_register_outputs(vga_signals, color);
 }
 ```
+On each clock cycle the current state (ball position+velocity, paddle position, etc) is passed to `render_pixel` to determine the pixel color at a given (x,y) position. Upon completing each frame `if(vga_signals.end_of_frame)` the game is anitmated by a generic `next_state = f(current_state)` function  `state = next_state_func(reset, state, user_input);`.
 
 
 
