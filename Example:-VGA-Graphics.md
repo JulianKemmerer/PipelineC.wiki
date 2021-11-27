@@ -246,5 +246,10 @@ top_inst : entity work.top port map (
 );
 ```
 
+Resource utilization:
+![resources](https://imgur.com/Dkt8SSW.png)
+
+Pretty device picture - look at that little chunk of logic :)
+![device](https://imgur.com/lkMFUik.png)
 
 
