@@ -65,3 +65,14 @@ void my_main()
   }
 }
 ```
+
+# Variables
+
+* `VAR_VHDL_INIT` : Initialize VHDL variable/register with string from a text file. 
+  * Useful for BRAM init files.
+```c
+static color_12b_t an_image[W*H];
+#pragma VAR_VHDL_INIT an_image /path/to/an_image_init_text.vhd
+
+```
+
