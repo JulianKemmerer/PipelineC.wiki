@@ -61,7 +61,7 @@ void app()
 }
 ```
 
-The `rect_move()` function contains `static` local variables that maintain the rectangle position state, and is updated with each call from `app()`. The output from that function, image rectangle state `rects`, is then passed to `get_pixel_color()`. Inside `get_pixel_color()` a few things occur:
+The `rect_move()` function contains `static` local variables that maintain the rectangle position+color state that is updated with each call from `app()`. The output from that function, image rectangle state `rects`, is then passed to `get_pixel_color()`. Inside `get_pixel_color()` a few things occur:
 ```c
   // Func from from pipelinec_color.h
   uint32_t pixel_addr = pipelinec_color_pixel_addr(rel_pos);
@@ -80,7 +80,7 @@ A function from the generated image file header is used to get the RAM address h
 
 Finally, RGB color values are swapped by using a `color_mode` variable per rectangle that is incremented as the images bounce around and collide with the walls.
 
-# Digital Delay Effect
+# Pong
 
 The [delay.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/audio/delay.c) file contains the logic to implement a half second digital delay. A half second deep samples FIFO is filled, delaying samples, and then that delayed stream is read continuously from there on, the FIFO output is combined with current passthrough samples creating a single slap back delayed echo.
 
