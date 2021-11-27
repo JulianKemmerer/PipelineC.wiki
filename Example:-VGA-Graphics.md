@@ -141,8 +141,16 @@ vga_pos_t move_paddle(vga_pos_t pos, uint1_t paddle_up, uint1_t paddle_down)
 }
 ```
 
-Which then leads to the functionality described for the top level `app()` main function:
+Which then leads to the functionality described in the top level `app()` main function:
 ```c
+// State of objects in the game
+typedef struct game_state_t
+{
+  rect_animated_t ball;
+  rect_animated_t lpaddle;
+  rect_animated_t rpaddle;
+}game_state_t;
+
 // Set design to run at pixel clock
 MAIN_MHZ(app, PIXEL_CLK_MHZ)
 void app()
@@ -172,7 +180,7 @@ void app()
   vga_pmod_register_outputs(vga_signals, color);
 }
 ```
-On each clock cycle the current state (ball position+velocity, paddle position, etc) is passed to `render_pixel()` to determine the pixel color at a given (x,y) position. Upon completing each frame `if(vga_signals.end_of_frame)` the game is animated by a generic `next_state = f(current_state)` function via `state = next_state_func(reset, state, user_input);`.
+On each clock cycle the current state (ball position+velocity, paddle position, etc) is passed to `render_pixel()` to determine the pixel color at a given VGA (x,y) position. Upon completing each frame, `if(vga_signals.end_of_frame)`, the game is animated by a standard `next_state = f(current_state)` function via `state = next_state_func(reset, state, user_input);`.
 
 `render_pixel()` is a simple function checking if the pixel position is colored for background, the ball, or one of the user paddles - it uses the `rect_contains()` helper function, for ex.
 ```c
@@ -184,6 +192,7 @@ On each clock cycle the current state (ball position+velocity, paddle position, 
   }
 ```
 
+`next_state_func()` is where the majority of the Pong game logic resides.
 
 
 # Generated VHDL
