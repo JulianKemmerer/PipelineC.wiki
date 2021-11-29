@@ -249,5 +249,5 @@ Pretty device picture - look at that little chunk of logic, aw :)
 # What about an autopipelined graphics demo!?
 Pong isn't very complicated. But check out [pong_volatile.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/pong_volatile.c) for fancy use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex game animation. In this example an intentionally complex FP32 `float` multiply was added to the `ball_paddle_inc_vel()` function to force the tool into autopipelining the design.
 
-Reach out for help if you are trying things like this yourself! I want to help :)
+Reach out to say hello if you are trying complex things like this yourself! I want to help :)
 
