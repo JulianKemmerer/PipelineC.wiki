@@ -14,6 +14,7 @@ With that said, some concepts just beg to be implemented with template types and
 * [Clock Crossings](#clkcross)
 * [RAMs](#rams)
 * [DSPs](#dsps)
+* [Operator Overloading](#overload)
 * [Pragmas](#pragmas)
 * [VHDL Escape Hatch](#escape)
 
@@ -215,6 +216,81 @@ On a per function basis to disable use of inferred multipliers and instead use F
 uint32_t mult(uint16_t x, uint16_t y)
 {
   return x * y;
+}
+```
+
+<a name="overload"/>
+
+# Operator Overloading
+
+```c
+// An example user type
+typedef struct complex
+{
+  float re;
+  float im;
+}complex;
+
+// Override the '+' operator
+complex BIN_OP_PLUS_complex_complex(complex left, complex right)
+{
+  complex rv;
+  rv.re = left.re + right.re;
+  rv.im = left.im + right.im;
+  return rv;
+}
+complex BIN_OP_PLUS_complex_float(complex left, float right)
+{
+  complex rv;
+  rv.re = left.re + right;
+  rv.im = left.im + right;
+  return rv;
+}
+// Override the '*' operator
+// Implementation to use when inferred DSPs for multiplies are used
+complex BIN_OP_INFERRED_MULT_complex_complex(complex left, complex right)
+{
+  complex rv;
+  rv.re = left.re * right.re;
+  rv.im = left.im * right.im;
+  return rv;
+}
+// Implementation to use when multipliers are implemented in logic/FPGA fabric
+complex BIN_OP_MULT_complex_complex(complex left, complex right)
+{
+  complex rv;
+  rv.re = left.re * right.re;
+  rv.im = left.im * right.im;
+  return rv;
+}
+// Override the '!' operator
+complex UNARY_OP_NOT_complex(complex expr)
+{
+  complex rv;
+  rv.re = expr.re * -1.0;
+  rv.im = expr.im * -1.0;
+  return rv;
+}
+// Test main funcs
+#pragma MAIN_MHZ overload0 1.0
+complex overload0(complex x, complex y)
+{
+  return x + y;
+}
+#pragma MAIN_MHZ overload1 1.0
+complex overload1(complex x, float f)
+{
+  return x + f;
+}
+#pragma MAIN_MHZ overload2 1.0
+complex overload2(complex x, complex y)
+{
+  return x * y;
+}
+#pragma MAIN_MHZ overload3 1.0
+complex overload3(complex x)
+{
+  return !x;
 }
 ```
 
