@@ -223,6 +223,8 @@ uint32_t mult(uint16_t x, uint16_t y)
 
 # Operator Overloading
 
+See operator name constants near the top of [C_TO_LOGIC.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/C_TO_LOGIC.py). Make sure to argument names like `left`, `right`, and `expr`. Finally, multiplies are distinguished by if they used inferred hard DSP blocks or are implemented in FPGA fabric.
+
 ```c
 // An example user type
 typedef struct complex
@@ -271,28 +273,9 @@ complex UNARY_OP_NOT_complex(complex expr)
   rv.im = expr.im * -1.0;
   return rv;
 }
-// Test main funcs
-#pragma MAIN_MHZ overload0 1.0
-complex overload0(complex x, complex y)
-{
-  return x + y;
-}
-#pragma MAIN_MHZ overload1 1.0
-complex overload1(complex x, float f)
-{
-  return x + f;
-}
-#pragma MAIN_MHZ overload2 1.0
-complex overload2(complex x, complex y)
-{
-  return x * y;
-}
-#pragma MAIN_MHZ overload3 1.0
-complex overload3(complex x)
-{
-  return !x;
-}
 ```
+
+
 
 <a name="pragmas"/>
 
