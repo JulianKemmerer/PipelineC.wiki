@@ -257,7 +257,7 @@ complex BIN_OP_INFERRED_MULT_complex_complex(complex left, complex right)
   rv.im = left.im * right.im;
   return rv;
 }
-// Implementation to use when multipliers are implemented in logic/FPGA fabric
+// Implementation to use when multipliers are implemented in logic/FPGA fabric (same)
 complex BIN_OP_MULT_complex_complex(complex left, complex right)
 {
   complex rv;
