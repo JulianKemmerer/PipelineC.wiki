@@ -19,6 +19,25 @@ For each label (ten digits 0-9) an activation is initialized to a trained bias v
 
 # PipelineC Code
 
+A slightly expanded version of the original C code can be compiled by PipelineC:
+```c
+// Loop computing activation for each label
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float b = bias[i]; // Array lookup
+    activation[i] = b; // Array write
+    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+    {
+      pixel_t p = pixel[j]; // Array lookup
+      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+      float w = weight[i][j]; // Array lookup
+      float act_inc = w * scaled_pixel; // FP mul
+      activation[i] += act_inc; // Array RMW (FP add)
+    }
+}
+```
+However, as one would _very slowly_ find out running the tool on that code: PipelineC unrolls all loops by default. Essentially the PipelineC tool is preparing combinatorial logic for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive. 
+
 TODO most basic C translation
 
 
