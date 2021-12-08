@@ -65,12 +65,12 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 means that roughly only the bias lookup
-```
+```c
 float b = bias[i]; // Array lookup
 activation[i] = b; // Array write
 ```
 and the inner section of loop
-```
+```c
 pixel_t p = pixel[j]; // Array lookup
 float scaled_pixel = (float)p * (1.0/255.0); // FP mul
 float w = weight[i][j]; // Array lookup
@@ -79,6 +79,8 @@ activation[i] += act_inc; // Array RMW (FP add)
 ```
 is combinatorial logic.
 This is now at a practical design scale.
+
+TODO syn results + sim latency
 
 
 * break down code, fsm
