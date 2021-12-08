@@ -15,7 +15,7 @@ for (i = 0; i < MNIST_LABELS; i++) {
 }
 ```
 
-For each label (ten digits 0-9) an activation is initialized to the trained bias value. Then for per each pixel the pixel*weight value is accumulated. Not shown is a `softmax` that occurs after this loop to select the maximally activated neuron.
+For each label (ten digits 0-9) an activation is initialized to the trained bias value. Then for per each pixel a pixel*weight value is accumulated. Not shown is a `softmax` that occurs after this loop to select the maximally activated neuron.
 
 
 * break down code, fsm
