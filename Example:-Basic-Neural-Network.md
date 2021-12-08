@@ -34,7 +34,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
       float act_inc = w * scaled_pixel; // FP mul
-      activation[i] += act_inc; // Array RMW (FP add)
+      activation[i] = activation[i] + act_inc; // Array RMW (FP add)
     }
 }
 ```
@@ -59,7 +59,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
       float act_inc = w * scaled_pixel; // FP mul
-      activation[i] += act_inc; // Array RMW (FP add)
+      activation[i] = activation[i] + act_inc; // Array RMW (FP add)
       __clk(); // Combinatorial logic up to here
     }
 }
@@ -75,7 +75,7 @@ pixel_t p = pixel[j]; // Array lookup
 float scaled_pixel = (float)p * (1.0/255.0); // FP mul
 float w = weight[i][j]; // Array lookup
 float act_inc = w * scaled_pixel; // FP mul
-activation[i] += act_inc; // Array RMW (FP add)
+activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 is combinatorial logic.
 This is now at a practical design scale.
