@@ -19,6 +19,8 @@ For each label (ten digits 0-9) an activation is initialized to a trained bias v
 
 # PipelineC Code
 
+## Initial C copy
+
 A slightly expanded version of the original C code can be compiled by PipelineC:
 ```c
 // Loop computing activation for each label
@@ -36,7 +38,14 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
-However, as one would _very slowly_ find out running the tool on that code: PipelineC unrolls all loops by default. Essentially the PipelineC tool is preparing combinatorial logic for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive. 
+However, as one would _very slowly_ find out running the tool on that code: PipelineC unrolls all loops by default. Essentially the PipelineC tool is preparing combinatorial logic for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive: `MNIST_LABELS*MNIST_IMAGE_SIZE=7840`. That means ex. `7840 FP multipliers` for just the `w * scaled_pixel` inner loop operation.
+
+Because of the scale of this computation, and limited FPGA resources, it becomes apparent that some sort of iterative approach, dividing the computation into chunks that execute on fewer resources repeatedly over time is appropriate. Thus introducing the [finite state machine style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) of writing PipelineC code.
+
+## Basic Finite State Machines
+
+Clock in i loop, in j loop
+
 
 TODO most basic C translation
 
