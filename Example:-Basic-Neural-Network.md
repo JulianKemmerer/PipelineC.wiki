@@ -5,7 +5,7 @@
 
 # C Code
 
-Beginning with Andrew Carter's [MNIST Neural Network in Plain C](https://github.com/AndrewCarterUK/mnist-neural-network-plain-c) the inference loop looks like so:
+Beginning with [Andrew Carter](https://github.com/AndrewCarterUK)'s [MNIST Neural Network in Plain C](https://github.com/AndrewCarterUK/mnist-neural-network-plain-c) the inference loop looks like so:
 ```c
 for (i = 0; i < MNIST_LABELS; i++) {
     activations[i] = network->b[i];
@@ -14,6 +14,8 @@ for (i = 0; i < MNIST_LABELS; i++) {
     }
 }
 ```
+
+For each label (ten digits 0-9) an activation is initialized to the trained bias value. Then for per each pixel the pixel*weight value is accumulated. Not shown is a `softmax` that occurs after this loop to select the maximally activated neuron.
 
 
 * break down code, fsm
