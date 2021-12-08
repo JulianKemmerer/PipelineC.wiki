@@ -44,7 +44,8 @@ Because of the scale of this computation, and limited FPGA resources, it becomes
 
 ## Basic Finite State Machines
 
-Clock in i loop, in j loop
+When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) PipelineC requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing our initial options: Put the `clock in the i loop, or the j loop, or both`?.
+
 
 
 TODO most basic C translation
