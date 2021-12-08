@@ -83,10 +83,40 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
+means that roughly only that inner section of loop is combinatorial logic
+```
+pixel_t p = pixel[j]; // Array lookup
+float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+float w = weight[i][j]; // Array lookup
+float act_inc = w * scaled_pixel; // FP mul
+activation[i] += act_inc; // Array RMW (FP add)
+```
+This is now at a practical design scale.
 
 
-TODO most basic C translation
 
+
+
+
+Adding a second `__clk()` in the `i` loop only like so:
+```c
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float b = bias[i]; // Array lookup
+    activation[i] = b; // Array write
+    __clk(); // Combinatorial logic up to here
+    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+    {
+      pixel_t p = pixel[j]; // Array lookup
+      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+      float w = weight[i][j]; // Array lookup
+      float act_inc = w * scaled_pixel; // FP mul
+      activation[i] += act_inc; // Array RMW (FP add)
+      __clk(); // Combinatorial logic up to here
+    }
+}
+```
+can help increase fmax but also increases latency
 
 
 * break down code, fsm
