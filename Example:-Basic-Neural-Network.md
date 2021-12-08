@@ -44,7 +44,7 @@ Because of the scale of this computation, and limited FPGA resources, it becomes
 
 ## Basic Finite State Machines
 
-When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) PipelineC requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing: 
+When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing: 
 
 If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic (otherwise could have combinatorial loops). This essentially means that both the `i` and `j` loops need to use the `__clk()` function at least once(or a call a function that uses __clk() - dont have those here yet). For example:
 ```c
@@ -79,6 +79,12 @@ activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 are combinatorial logic.
 This is now at a practical design scale.
+
+For example, when synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
+
+With a critical path FMAX of ~ MHz:
+
+Simulation:
 
 TODO syn results + sim latency
 
