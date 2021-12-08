@@ -44,34 +44,15 @@ Because of the scale of this computation, and limited FPGA resources, it becomes
 
 ## Basic Finite State Machines
 
-When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) PipelineC requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing our initial options: Put the `clock in the i loop, or the j loop, or both`?.
+When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) PipelineC requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing: 
 
-Putting the clock in the `i` loop like so:
+If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic (otherwise could have combinatorial loops). This essentially means that both the `i` and `j` loop need to use the `__clk()` function (or a call a function that uses __clk() - dont have those here yet). For example:
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
-    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
-    {
-      pixel_t p = pixel[j]; // Array lookup
-      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
-      float w = weight[i][j]; // Array lookup
-      float act_inc = w * scaled_pixel; // FP mul
-      activation[i] += act_inc; // Array RMW (FP add)
-    }
     __clk(); // Combinatorial logic up to here
-}
-```
-means that the entirety of the `j` inner loop still unrolls to combinatorial logic.
-That means we are down to only ex. `MNIST_IMAGE_SIZE=784 FP multipliers` for just the `w * scaled_pixel` inner loop operation. The hardware is now ~`MNIST_LABELS=10`x smaller since only inner `j` loop is unrolled. The `i` loop is accomplished iteratively over ~10 clock cycles. Sadly the design scale is still too large to fit into most(all?) FPGAs.
-
-Putting the clock in the `j` loop like so:
-```c
-for(i = 0; i < MNIST_LABELS; i+=1) 
-{
-    float b = bias[i]; // Array lookup
-    activation[i] = b; // Array write
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
       pixel_t p = pixel[j]; // Array lookup
@@ -83,7 +64,12 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
-means that roughly only that inner section of loop is combinatorial logic
+means that roughly only the bias lookup
+```
+float b = bias[i]; // Array lookup
+activation[i] = b; // Array write
+```
+and the inner section of loop
 ```
 pixel_t p = pixel[j]; // Array lookup
 float scaled_pixel = (float)p * (1.0/255.0); // FP mul
@@ -91,33 +77,8 @@ float w = weight[i][j]; // Array lookup
 float act_inc = w * scaled_pixel; // FP mul
 activation[i] += act_inc; // Array RMW (FP add)
 ```
+is combinatorial logic.
 This is now at a practical design scale.
-
-
-TODO NEED BOTH CLKS
-ALL LOOPS MUST TAKE AT LEAST 1 CLOCK - USE CLK FUNC OR FUNC CALLING CLK FUNC
-
-
-
-Adding a second `__clk()` in the `i` loop only like so:
-```c
-for(i = 0; i < MNIST_LABELS; i+=1) 
-{
-    float b = bias[i]; // Array lookup
-    activation[i] = b; // Array write
-    __clk(); // Combinatorial logic up to here
-    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
-    {
-      pixel_t p = pixel[j]; // Array lookup
-      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
-      float w = weight[i][j]; // Array lookup
-      float act_inc = w * scaled_pixel; // FP mul
-      activation[i] += act_inc; // Array RMW (FP add)
-      __clk(); // Combinatorial logic up to here
-    }
-}
-```
-can help increase fmax but also increases latency
 
 
 * break down code, fsm
