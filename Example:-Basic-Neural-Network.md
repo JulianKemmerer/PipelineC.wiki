@@ -38,13 +38,32 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
-However, as one would _very slowly_ find out running the tool on that code: PipelineC unrolls all loops by default. Essentially the PipelineC tool is preparing combinatorial logic for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive: `MNIST_LABELS*MNIST_IMAGE_SIZE=7840`. That means ex. `7840 FP multipliers` for just the `w * scaled_pixel` inner loop operation. (again not shown after the above loop is a softmax like loop to return the `i` of the maximum value in the `activation` array is not shown).
+However, as one would _very slowly_ find out running the tool on that code: PipelineC unrolls all loops by default. Essentially the PipelineC tool is preparing combinatorial logic for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive: `MNIST_LABELS*MNIST_IMAGE_SIZE=7840`. That means ex. `7840 FP multipliers` for just the `w * scaled_pixel` inner loop operation. (again not shown after the above loop is a softmax like loop to return the `i` of the maximum value in the `activation` array).
 
 Because of the scale of this computation, and limited FPGA resources, it becomes apparent that some sort of iterative approach, dividing the computation into chunks that execute on fewer resources repeatedly over time is appropriate. Thus introducing the [finite state machine style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) of writing PipelineC code.
 
 ## Basic Finite State Machines
 
 When writing in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) PipelineC requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing our initial options: Put the `clock in the i loop, or the j loop, or both`?.
+
+Putting the clock in the `i` loop like so:
+```c
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float b = bias[i]; // Array lookup
+    activation[i] = b; // Array write
+    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+    {
+      pixel_t p = pixel[j]; // Array lookup
+      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+      float w = weight[i][j]; // Array lookup
+      float act_inc = w * scaled_pixel; // FP mul
+      activation[i] += act_inc; // Array RMW (FP add)
+    }
+    __clk(); // Combinatorial logic up to here
+}
+```
+means that
 
 
 
