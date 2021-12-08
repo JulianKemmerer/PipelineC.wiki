@@ -94,7 +94,8 @@ activation[i] += act_inc; // Array RMW (FP add)
 This is now at a practical design scale.
 
 
-TODO NEED BOTH CLKS?
+TODO NEED BOTH CLKS
+ALL LOOPS MUST TAKE AT LEAST 1 CLOCK - USE CLK FUNC OR FUNC CALLING CLK FUNC
 
 
 
