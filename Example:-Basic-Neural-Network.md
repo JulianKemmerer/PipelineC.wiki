@@ -64,7 +64,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 means that the entirety of the `j` inner loop still unrolls to combinatorial logic.
-That means we are down to only ex. `MNIST_IMAGE_SIZE=784 FP multipliers` for just the `w * scaled_pixel` inner loop operation. The hardware is now ~`MNIST_LABELS=10`x smaller since only inner `j` loop is unrolled. The `i` loop is accomplished iteratively over ~10 clock cycles. Sadly the design scale is too large to fit into most FPGAs.
+That means we are down to only ex. `MNIST_IMAGE_SIZE=784 FP multipliers` for just the `w * scaled_pixel` inner loop operation. The hardware is now ~`MNIST_LABELS=10`x smaller since only inner `j` loop is unrolled. The `i` loop is accomplished iteratively over ~10 clock cycles. Sadly the design scale is still too large to fit into most(all?) FPGAs.
 
 Putting the clock in the `j` loop like so:
 ```c
@@ -94,7 +94,7 @@ activation[i] += act_inc; // Array RMW (FP add)
 This is now at a practical design scale.
 
 
-
+TODO NEED BOTH CLKS?
 
 
 
