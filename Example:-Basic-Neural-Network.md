@@ -50,21 +50,21 @@ If a for loop is not unrolled, then there must be some marker of where 'this clo
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
-    __clk(); // Combinatorial logic divider
+    __clk(); // Combinatorial logic dividing marker
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
-      __clk(); // Combinatorial logic divider
+      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel[j]; // Array lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
-      __clk(); // Combinatorial logic up to here
+      __clk(); // Combinatorial logic dividing marker
     }
 }
-__clk(); // Combinatorial logic divider
+__clk(); // Combinatorial logic dividing marker
 ```
 meaning that roughly only the bias lookup
 ```c
@@ -102,19 +102,20 @@ doing something similar for bias and pixel lookups make this design practical to
 // Loop computing activation for each label
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
+    __clk(); // Combinatorial logic dividing marker
     float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
     activation[i] = b; // Array write
-    __clk(); // Combinatorial logic up to here
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
+      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, 0.0, 0); // ROM lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
-      __clk(); // Combinatorial logic up to here
     }
 }
+__clk(); // Combinatorial logic dividing marker
 ```
 
 _Do take note that the activation array was not changed into a RAM/ROM structure._ For complex reasons involving reduction of common combinatorial logic, **invoking some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes is not yet supported**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
