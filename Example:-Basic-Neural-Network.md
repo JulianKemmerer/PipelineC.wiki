@@ -79,21 +79,22 @@ activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 are combinatorial logic.
 
-However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array is more like RAM/ROM structure.
+However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array is more like RAM/ROM structure.
 
 # Synthesis Friendly RAMs/ROMs
 
-As opposed to massive [arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) it is best to put  weights, biases, etc into more appropriate RAMs/ROMs. PipelineC has [built in RAM/ROM functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) that are structured to map directly to RAMs/ROMs synthesis tools expect. For example, the weight lookup related code looks like:
+As opposed to [massive arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) it is best to put  weights, biases, etc into more appropriate RAMs/ROMs. PipelineC has [built in RAM/ROM functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) that are structured to map directly to RAMs/ROMs synthesis tools expect. For example, the weight lookup related code looks like:
 ```c
-// Flatten two indicies into one dimensional array
+// Flatten two indices into one dimensional array
 uint32_t addr = i*MNIST_IMAGE_SIZE + j;
 ...
 // RAM built in function
 float unused_write_data;
 weight_i_j = weight_RAM_SP_RF_0(addr, unused_write_data, 0);
 // RAM Single Port Read First 0 Cycle (comb. logic)
+// Write port is unused - is actually a ROM
 ```
-doing something similar for other array lookup make this design practical to synthesize now.
+doing something similar for other array lookups make this design practical to synthesize now.
 
 For example, when synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 
