@@ -89,8 +89,8 @@ As opposed to [massive arrays](https://github.com/JulianKemmerer/PipelineC/wiki/
 uint32_t addr = i*MNIST_IMAGE_SIZE + j;
 ...
 // RAM built in function
-float unused_write_data;
-weight_i_j = weight_RAM_SP_RF_0(addr, unused_write_data, 0);
+//   Address, write data, write enable
+weight_i_j = weight_RAM_SP_RF_0(addr, 0.0, 0);
 // RAM Single Port Read First 0 Cycle (comb. logic)
 // Write port is unused - is actually a ROM
 ```
