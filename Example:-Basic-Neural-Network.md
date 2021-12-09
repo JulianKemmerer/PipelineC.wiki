@@ -50,11 +50,12 @@ If a for loop is not unrolled, then there must be some marker of where 'this clo
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
+    __clk(); // Combinatorial logic divider
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
-    __clk(); // Combinatorial logic up to here
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
+      __clk(); // Combinatorial logic divider
       pixel_t p = pixel[j]; // Array lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
@@ -63,13 +64,14 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       __clk(); // Combinatorial logic up to here
     }
 }
+__clk(); // Combinatorial logic divider
 ```
 meaning that roughly only the bias lookup
 ```c
 float b = bias[i]; // Array lookup
 activation[i] = b; // Array write
 ```
-and the inner section of loop
+the inner section of loop
 ```c
 pixel_t p = pixel[j]; // Array lookup
 float scaled_pixel = (float)p * (1.0/255.0); // FP mul
@@ -77,7 +79,7 @@ float w = weight[i][j]; // Array lookup
 float act_inc = w * scaled_pixel; // FP mul
 activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
-are combinatorial logic.
+and the (not shown) maximum finding operation after the loop are combinatorial logic.
 
 However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array is more like RAM/ROM structure.
 
