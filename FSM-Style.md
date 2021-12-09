@@ -13,5 +13,7 @@ Comb adder
 Add fsm with clock before
 Vs. clock after add
 
+# IO Functions / Yield
+
 
 # Single Instance FSMs / Shared Regions
