@@ -115,7 +115,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-Do take note that the activation array was not changed into a simple RAM/ROM structure (simply calling some `activation_RAM_SP_RF_0()` function multiple times for reads and writes does not work - multiple function calls in combinatorial logic is multiple function instances in parallel. I.e. the multiple function calls would be talking about different `activation` RAMs. For now we can live the small `MNIST_LABELS=10 to one de/multiplexing` logic as written using basic C arrays.
+Do take note that the activation array was not changed into a RAM/ROM structure (simply calling a `activation_RAM_SP_RF_0()` function multiple times for reads and then 'later' writes does not work - multiple function calls in combinatorial logic are multiple function instances existing in parallel. I.e. the multiple function calls would be talking to different per function `activation` RAMs. Instead, for now, the small `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
 When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 
