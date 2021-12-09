@@ -94,9 +94,30 @@ weight_i_j = weight_RAM_SP_RF_0(addr, 0.0, 0);
 // RAM Single Port Read First 0 Cycle (comb. logic)
 // Write port is unused - is actually a ROM
 ```
-doing something similar for other array lookups make this design practical to synthesize now.
+doing something similar for bias and pixel lookups make this design practical to synthesize now.
 
-For example, when synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
+```c
+// Loop computing activation for each label
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
+    activation[i] = b; // Array write
+    __clk(); // Combinatorial logic up to here
+    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+    {
+      pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
+      float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+      float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, unused_write_data, 0); // ROM lookup
+      float act_inc = w * scaled_pixel; // FP mul
+      activation[i] = activation[i] + act_inc; // Array RMW (FP add)
+      __clk(); // Combinatorial logic up to here
+    }
+}
+```
+
+Do take note that the activation array was not changed into a simple RAM/ROM structure (simply calling some `activation_RAM_SP_RF_0()` function multiple times for reads and writes does not work - multiple function calls in combinatorial logic is multiple function instances in parallel. I.e. the multiple function calls would be talking about different `activation` RAMs. For now we can live the small `MNIST_LABELS=10 to one de/multiplexing` logic as written using basic C arrays.
+
+When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 
 With a critical path FMAX of ~ MHz:
 
