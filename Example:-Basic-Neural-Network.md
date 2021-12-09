@@ -107,7 +107,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     {
       pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
-      float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, unused_write_data, 0); // ROM lookup
+      float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, 0.0, 0); // ROM lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
       __clk(); // Combinatorial logic up to here
