@@ -10,8 +10,8 @@ This page describes the 'finite state machine style' of writing PipelineC code. 
 
 Comb adder
 
-Add fsm with clock before
-Vs. clock after add
+Add fsm with clock before Vs. clock after add
+Adder/sum in a loop with clock before vs after
 
 # IO Functions / Yield
 
