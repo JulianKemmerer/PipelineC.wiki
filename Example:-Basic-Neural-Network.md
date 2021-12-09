@@ -115,7 +115,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-Do take note that the activation array was not changed into a RAM/ROM structure. Invoking some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes is not yet supported. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
+_Do take note that the activation array was not changed into a RAM/ROM structure._ For complex reasons involving reduction of common combinatorial logic, **invoking some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes is not yet supported**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
 When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 
