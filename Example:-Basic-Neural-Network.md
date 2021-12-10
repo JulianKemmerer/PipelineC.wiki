@@ -79,7 +79,7 @@ activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 and the (not shown) maximum finding operation after the loop are combinatorial logic.
 
-However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array is more like RAM/ROM structure.
+However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array should be more like RAM/ROM structure.
 
 # Synthesis Friendly RAMs/ROMs
 
@@ -115,7 +115,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-_Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
+_Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the relatively small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
 # Initial Results 
 
@@ -149,6 +149,8 @@ Destination:     ...[activation][0][20]/D
 Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
 Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
 ```
+
+Meaning that we are most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
 Starting up a simulation with `--sim --comb --modelsim` shows that the inner `j` loop takes _ cycles.
 
