@@ -120,6 +120,7 @@ _Do take note that the activation array was not changed into a RAM/ROM structure
 # Initial Results 
 
 Simulation:
+
 Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes 1 clock cycle each:
 ![sim1](https://imgur.com/AOw9ehL.png)
 
