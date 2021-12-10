@@ -165,7 +165,7 @@ Rounding to a `20MHz = 50 ns period` clock, this FSM taking ~`7840 cycles` means
 
 Next optimizations - space/time -
  try to increase fmax first?
- Then come back to do multiple instance/ space
+ Then come back to do multiple instance/ space - start off with how comb logic duplication is not shared
 Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
 
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
