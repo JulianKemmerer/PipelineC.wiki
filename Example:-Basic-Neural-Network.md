@@ -119,13 +119,24 @@ _Do take note that the activation array was not changed into a RAM/ROM structure
 
 # Initial Results 
 
-Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes _ cycles.
-
-
 Simulation:
+Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes 1 clock cycle each:
+![sim1](https://imgur.com/AOw9ehL.png)
 
+Since `MNIST_LABELS*MNIST_IMAGE_SIZE=7840` it will take ~`7840 cycles` to complete the state machine. But how long is my clock cycle?
 
-When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
+Synthesis:
+
+When synthesized on a Xilinx Artix 7 FPGA, the critical path has an `FMAX of ~20MHz`:
+```
+Source:          ...[j][4]/C 
+Destination:     ...[activation][0][20]/D
+Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
+Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
+```
+Meaning that we are most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
+
+Resources used:
 ```
 Report Cell Usage: 
 +------+----------+------+
@@ -148,25 +159,10 @@ Report Cell Usage:
 +------+----------+------+
 ```
 
-With a critical path `FMAX of ~20MHz`:
-```
-Source:          ...[j][4]/C 
-Destination:     ...[activation][0][20]/D
-Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
-Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
-```
+Rounding to a `20MHz = 50 ns period` clock taking ~`7840 cycles` means the total latency of the state machine, the time to infer one MNIST image->label is `50ns*7840=392 us`
 
-Meaning that we are most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
-
-
-
-TODO syn results + sim latency
-
-
-* break down code, fsm
 * Diagram of code hardware
-* Simulation runs, latency
-* Synthesis, timing, resources
+
 * Next optimizations
 
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
