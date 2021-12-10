@@ -160,7 +160,7 @@ Report Cell Usage:
 +------+----------+------+
 ```
 
-Rounding to a `20MHz = 50 ns period` clock, this FSM taking ~`7840 cycles` means the total latency of the state machine, the time to infer one MNIST image->label, is `50ns*7840=392 us` (2500 frames per second?). 
+Rounding to a `20MHz = 50 ns period` clock, this FSM taking ~`7840 cycles` means the total latency of the state machine, the time to infer one MNIST image->label, is ~`50ns*7840=392 us` (2500 frames per second?). 
 
 * Diagram of code hardware
 
