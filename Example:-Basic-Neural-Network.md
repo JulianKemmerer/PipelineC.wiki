@@ -117,6 +117,8 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 
 _Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
+# Initial Results 
+
 When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 ```
 Report Cell Usage: 
@@ -140,7 +142,6 @@ Report Cell Usage:
 +------+----------+------+
 ```
 
-
 With a critical path `FMAX of ~20MHz`:
 ```
 Source:          ...[j][4]/C 
@@ -149,6 +150,7 @@ Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
 Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
 ```
 
+Starting up a simulation with `--sim --comb --modelsim` shows that the inner `j` loop takes _ cycles.
 
 Simulation:
 
