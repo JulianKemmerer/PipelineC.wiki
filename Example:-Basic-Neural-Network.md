@@ -139,7 +139,7 @@ Logic Levels:    50  (CARRY4=13 DSP48E1=4 LUT1=2 LUT2=3 LUT3=3 LUT4=3 LUT5=6 LUT
 ```
 Meaning that the operating frequency is most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
-Resources used:
+Resources used - _hello bulky FP32 in FPGA_
 ```
 Report Cell Usage: 
 +------+----------+------+
