@@ -50,19 +50,20 @@ If a for loop is not unrolled, then there must be some marker of where 'this clo
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
+    __clk(); // Combinatorial logic dividing marker
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
-    __clk(); // Combinatorial logic dividing marker
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
+      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel[j]; // Array lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
-      __clk(); // Combinatorial logic dividing marker
     }
 }
+__clk(); // Combinatorial logic dividing marker
 ```
 meaning that roughly only the bias lookup
 ```c
@@ -100,19 +101,20 @@ doing something similar for bias and pixel lookups make this design practical to
 // Loop computing activation for each label
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
+    __clk(); // Combinatorial logic dividing marker
     float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
     activation[i] = b; // Array write
-    __clk(); // Combinatorial logic dividing marker
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
+      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, 0.0, 0); // ROM lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
-      __clk(); // Combinatorial logic dividing marker
     }
 }
+__clk(); // Combinatorial logic dividing marker
 ```
 
 _Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the relatively small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
@@ -130,10 +132,10 @@ Synthesis:
 
 When synthesized on a Xilinx Artix 7 FPGA, the critical path has an `FMAX of ~20MHz`:
 ```
-Source:          ...[j][4]/C 
-Destination:     ...[activation][0][20]/D
-Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
-Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
+Source:          ...[j][0]/C 
+Destination:     ...[activation][0][30]/D
+Data Path Delay: 41.262ns  (logic 20.486ns (49.649%)  route 20.776ns (50.351%))
+Logic Levels:    50  (CARRY4=13 DSP48E1=4 LUT1=2 LUT2=3 LUT3=3 LUT4=3 LUT5=6 LUT6=15 RAMS32=1)
 ```
 Meaning that the operating frequency is most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
@@ -145,22 +147,22 @@ Report Cell Usage:
 +------+----------+------+
 |1     |CARRY4    |   144|
 |2     |DSP48E1   |     4|
-|3     |LUT1      |    74|
-|4     |LUT2      |    88|
-|5     |LUT3      |   543|
-|6     |LUT4      |   414|
-|7     |LUT5      |   631|
-|8     |LUT6      |  1539|
-|9     |MUXF7     |   135|
+|3     |LUT1      |    71|
+|4     |LUT2      |   125|
+|5     |LUT3      |   462|
+|6     |LUT4      |   529|
+|7     |LUT5      |   546|
+|8     |LUT6      |  1365|
+|9     |MUXF7     |   120|
 |10    |RAM128X1S |    32|
 |11    |RAM16X1S  |    40|
 |12    |RAM256X1S |   984|
 |13    |RAM32X1S  |    32|
-|14    |FDRE      |   429|
+|14    |FDRE      |   539|
 +------+----------+------+
 ```
 
-Rounding to a `20MHz = 50 ns period` clock, this FSM taking ~`7840 cycles` means the total latency of the state machine, the time to infer one MNIST image->label, is ~`50ns*7840=392 us` (2500 frames per second?). 
+Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (2800 frames per second?). 
 
 
 Next optimizations - space/time -
