@@ -50,12 +50,11 @@ If a for loop is not unrolled, then there must be some marker of where 'this clo
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
-    __clk(); // Combinatorial logic dividing marker
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
+    __clk(); // Combinatorial logic dividing marker
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
-      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel[j]; // Array lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight[i][j]; // Array lookup
@@ -64,7 +63,6 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       __clk(); // Combinatorial logic dividing marker
     }
 }
-__clk(); // Combinatorial logic dividing marker
 ```
 meaning that roughly only the bias lookup
 ```c
@@ -102,27 +100,55 @@ doing something similar for bias and pixel lookups make this design practical to
 // Loop computing activation for each label
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
-    __clk(); // Combinatorial logic dividing marker
     float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
     activation[i] = b; // Array write
+    __clk(); // Combinatorial logic dividing marker
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
-      __clk(); // Combinatorial logic dividing marker
       pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
       float scaled_pixel = (float)p * (1.0/255.0); // FP mul
       float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, 0.0, 0); // ROM lookup
       float act_inc = w * scaled_pixel; // FP mul
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
+      __clk(); // Combinatorial logic dividing marker
     }
 }
-__clk(); // Combinatorial logic dividing marker
 ```
 
-_Do take note that the activation array was not changed into a RAM/ROM structure._ For complex reasons involving reduction of common combinatorial logic, **invoking some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes is not yet supported**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
+_Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
 When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
+```
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |CARRY4    |   144|
+|2     |DSP48E1   |     4|
+|3     |LUT1      |    74|
+|4     |LUT2      |    88|
+|5     |LUT3      |   543|
+|6     |LUT4      |   414|
+|7     |LUT5      |   631|
+|8     |LUT6      |  1539|
+|9     |MUXF7     |   135|
+|10    |RAM128X1S |    32|
+|11    |RAM16X1S  |    40|
+|12    |RAM256X1S |   984|
+|13    |RAM32X1S  |    32|
+|14    |FDRE      |   429|
++------+----------+------+
+```
 
-With a critical path FMAX of ~ MHz:
+
+With a critical path `FMAX of ~20MHz`:
+```
+Source:          ...[j][4]/C 
+Destination:     ...[activation][0][20]/D
+Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
+Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
+```
+
 
 Simulation:
 
