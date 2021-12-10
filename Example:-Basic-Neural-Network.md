@@ -119,6 +119,12 @@ _Do take note that the activation array was not changed into a RAM/ROM structure
 
 # Initial Results 
 
+Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes _ cycles.
+
+
+Simulation:
+
+
 When synthesized on a Xilinx Artix 7 FPGA, the following resources are used:
 ```
 Report Cell Usage: 
@@ -152,9 +158,7 @@ Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT
 
 Meaning that we are most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
-Starting up a simulation with `--sim --comb --modelsim` shows that the inner `j` loop takes _ cycles.
 
-Simulation:
 
 TODO syn results + sim latency
 
