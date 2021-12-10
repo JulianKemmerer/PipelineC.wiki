@@ -79,7 +79,7 @@ activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 (and the not shown maximum finding operation after the loop) are `parallel combinatorial logic`.
 
-However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for not particular reason, in reality this array should be more like RAM/ROM structure.
+However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for no particular reason, in reality this array 'memory' can be limited to being a more efficient single cycle RAM/ROM structure.
 
 # Synthesis Friendly RAMs/ROMs
 
