@@ -135,7 +135,7 @@ Destination:     ...[activation][0][20]/D
 Data Path Delay: 45.455ns  (logic 18.897ns (41.573%)  route 26.558ns (58.427%))
 Logic Levels:    64  (CARRY4=20 DSP48E1=2 LUT1=2 LUT2=1 LUT3=3 LUT4=4 LUT5=8 LUT6=22 MUXF7=2)
 ```
-Meaning that we are most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
+Meaning that the operating frequency is most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
 Resources used:
 ```
