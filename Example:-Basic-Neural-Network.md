@@ -162,8 +162,10 @@ Report Cell Usage:
 
 Rounding to a `20MHz = 50 ns period` clock, this FSM taking ~`7840 cycles` means the total latency of the state machine, the time to infer one MNIST image->label, is ~`50ns*7840=392 us` (2500 frames per second?). 
 
-* Diagram of code hardware
 
-* Next optimizations
+Next optimizations - space/time -
+ try to increase fmax first?
+ Then come back to do multiple instance/ space
+Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
 
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
