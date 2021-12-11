@@ -46,11 +46,10 @@ Because of the scale of this computation, and limited FPGA resources, it becomes
 
 Writing in [FSM style PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing: 
 
-If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic (otherwise could have combinatorial loops). This essentially means that both the `i` and `j` loops need to use the `__clk()` function at least once(or a call a function that uses __clk() - dont have those here yet). For example:
+If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic of each loop iteration (otherwise could have combinatorial loops). This essentially means somewhere in the loop body(s) there needs to be one or more `_clk()` function. For example:
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
-    __clk(); // Combinatorial logic dividing marker
     float b = bias[i]; // Array lookup
     activation[i] = b; // Array write
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
@@ -63,7 +62,6 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
     }
 }
-__clk(); // Combinatorial logic dividing marker
 ```
 meaning that roughly only the bias lookup
 ```c
@@ -78,7 +76,7 @@ float w = weight[i][j]; // Array lookup
 float act_inc = w * scaled_pixel; // FP mul
 activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
-(and the not shown maximum finding operation after the loop) are `parallel combinatorial logic`.
+(and the not shown final maximum finding operation after the loop) are `parallel combinatorial logic`.
 
 However, there is yet another step to take before the design is really practical. Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE=7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for no particular reason, in reality this array 'memory' can be limited to being a more efficient single cycle RAM/ROM structure.
 
@@ -101,7 +99,6 @@ doing something similar for bias and pixel lookups make this design practical to
 // Loop computing activation for each label
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
-    __clk(); // Combinatorial logic dividing marker
     float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
     activation[i] = b; // Array write
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
@@ -114,7 +111,6 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       activation[i] = activation[i] + act_inc; // Array RMW (FP add)
     }
 }
-__clk(); // Combinatorial logic dividing marker
 ```
 
 _Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the relatively small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
@@ -133,9 +129,9 @@ Synthesis:
 When synthesized on a Xilinx Artix 7 FPGA, the critical path has an `FMAX of ~20MHz`:
 ```
 Source:          ...[j][0]/C 
-Destination:     ...[activation][0][30]/D
-Data Path Delay: 41.262ns  (logic 20.486ns (49.649%)  route 20.776ns (50.351%))
-Logic Levels:    50  (CARRY4=13 DSP48E1=4 LUT1=2 LUT2=3 LUT3=3 LUT4=3 LUT5=6 LUT6=15 RAMS32=1)
+Destination:     ...[activation][0][20]/D
+Data Path Delay: 41.428ns  (logic 19.422ns (46.882%)  route 22.006ns (53.118%))
+Logic Levels:    48  (CARRY4=11 DSP48E1=4 LUT1=2 LUT2=2 LUT3=1 LUT4=3 LUT5=8 LUT6=16 RAMS32=1)
 ```
 Meaning that the operating frequency is most limited by the amount of logic+routing it takes to determine an `activation` array value based on some `j` value. This is very likely the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` in code.
 
@@ -148,17 +144,17 @@ Report Cell Usage:
 |1     |CARRY4    |   144|
 |2     |DSP48E1   |     4|
 |3     |LUT1      |    71|
-|4     |LUT2      |   125|
-|5     |LUT3      |   462|
-|6     |LUT4      |   529|
-|7     |LUT5      |   546|
-|8     |LUT6      |  1365|
+|4     |LUT2      |   123|
+|5     |LUT3      |   240|
+|6     |LUT4      |   655|
+|7     |LUT5      |   690|
+|8     |LUT6      |  1291|
 |9     |MUXF7     |   120|
 |10    |RAM128X1S |    32|
 |11    |RAM16X1S  |    40|
 |12    |RAM256X1S |   984|
 |13    |RAM32X1S  |    32|
-|14    |FDRE      |   539|
+|14    |FDRE      |   489|
 +------+----------+------+
 ```
 
