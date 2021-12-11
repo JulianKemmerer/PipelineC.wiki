@@ -126,7 +126,7 @@ Since `MNIST_LABELS*MNIST_IMAGE_SIZE=7840` it will take ~`7840 cycles` to comple
 
 Synthesis:
 
-When synthesized on a Xilinx Artix 7 FPGA, the critical path has an `FMAX of ~20MHz`:
+When synthesized on a Xilinx Artix 7 FPGA, the critical path has an `FMAX of ~22MHz`:
 ```
 Source:          ...[j][0]/C 
 Destination:     ...[activation][0][20]/D
