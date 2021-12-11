@@ -162,6 +162,9 @@ Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` mean
 
 
 Next optimizations - space/time -
+lowest latency is larger comb logic that doesnt fit as mentioned
+could rewrite code to do more per iteration/clock (i.e. multiple `i` loops at once instead of just one).
+instead trying to increase throughput/fmax
  try to increase fmax first? Can do but adds latency? Try it anyway
  Then come back to do multiple instance/ space - start off with how comb logic duplication is not shared
 Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
