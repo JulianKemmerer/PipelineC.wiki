@@ -189,7 +189,7 @@ Introduce having N instances , init with loop bound consts
 Sharing resources using single inst FSMs
 ```
 
-## Higher Latency (Higher Throughput Too Though)
+## Higher Latency (Higher Throughput/FMAX Too!)
 
 As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation you allow additional latency in order to use the same chunks of combinatorial logic over time with different inputs (ex. inner loop mentioned above).
 
