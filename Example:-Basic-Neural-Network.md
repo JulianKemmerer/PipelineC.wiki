@@ -164,6 +164,35 @@ Report Cell Usage:
 
 Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (2800 frames per second?). 
 
+# Next Optimizations
+
+Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. 
+
+## Lower Latency
+
+### Change code to do N times more work per loop
+
+Consider how we can modify the existing example to do more in combinatorial logic per loop iteration
+
+```
+double width of everything, increment inner loop by 2, do 2 things in inner loop
+```
+
+### Change code to divide loops among N instances
+
+Introduce having N instances , init with loop bound consts, 
+Sharing resources using single inst FSMs
+
+
+
+## 
+
+
+
+Considering that latency is not ultimately the 
+
+From this 
+
 
 Next optimizations - space/time -
 lowest latency is larger comb logic that doesnt fit as mentioned
