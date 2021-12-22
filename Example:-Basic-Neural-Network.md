@@ -84,7 +84,7 @@ However, there is yet one more step regarding memory/arrays/RAMs/etc before the 
 
 # Synthesis Friendly RAMs/ROMs
 
-Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE = 7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for no particular reason, in reality this array 'memory' can be limited to being a more efficient single cycle RAM/ROM structure.
+Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable combinatorial logic for a `MNIST_LABELS*MNIST_IMAGE_SIZE = 7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for no particular reason, in reality this array 'memory' can be limited to being a more efficient single port RAM/ROM structure.
 
 As opposed to [massive arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) it is best to put  weights, biases, etc into more appropriate RAMs/ROMs. PipelineC has [built in RAM/ROM functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) that are structured to map directly to RAMs/ROMs synthesis tools expect. For example, the weight lookup related code looks like:
 ```c
