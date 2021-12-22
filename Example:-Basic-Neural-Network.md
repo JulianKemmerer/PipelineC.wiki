@@ -1,5 +1,9 @@
 **This page is a work in progress.**
 
+Need Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
+
+https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
+
 
 ***
 
@@ -126,7 +130,7 @@ Simulation:
 Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes 1 clock cycle each:
 ![sim1](https://imgur.com/AOw9ehL.png)
 
-Since `MNIST_LABELS*MNIST_IMAGE_SIZE=7840` it will take ~`7840 cycles` to complete the state machine. But how long is my clock cycle?
+Since `MNIST_LABELS*MNIST_IMAGE_SIZE=7840` it will take ~`7840 cycles` to complete the state machine. But how long is each clock cycle?
 
 Synthesis:
 
@@ -175,30 +179,26 @@ Computation can be spread out across space/time|resources/latency. The lowest po
 Consider how we can modify the existing example to do more in combinatorial logic per loop iteration
 
 ```
-double width of everything, increment inner loop by 2, do 2 things in inner loop
+N time width of everything, increment inner loop by N, do N things in inner loop
 ```
 
 ### Change code to divide loops among N instances
 
-Introduce having N instances , init with loop bound consts, 
+Introduce having N instances , init with loop bound consts
+```
 Sharing resources using single inst FSMs
+```
+
+## Higher Latency (Higher Throughput Too Though)
+
+As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation you allow additional latency in order to use the same chunks of combinatorial logic over time with different inputs (ex. inner loop mentioned above).
+
+### Add more clock function calls
+
+Might not help?
+
+### Pipelined processing elements as shared resources
+
+Barrel processor like ish?
 
 
-
-## 
-
-
-
-Considering that latency is not ultimately the 
-
-From this 
-
-
-Next optimizations - space/time -
-lowest latency is larger comb logic that doesnt fit as mentioned
-could rewrite code to do more per iteration/clock (i.e. multiple `i` loops at once instead of just one). I.e. increment i by two, all rams are twice as wide returning two values at once - do this?
-Then try to increae fma?
- Then come back to do multiple instance/ space - start off with how comb logic duplication is not shared
-Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
-
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
