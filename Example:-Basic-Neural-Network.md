@@ -87,7 +87,7 @@ activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 
 However, there is yet one more step regarding memory/arrays/RAMs/etc before the design is really practical for synthesis.
 
-# Synthesis Friendly RAMs/ROMs
+## Synthesis Friendly RAMs/ROMs
 
 Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays): ex. the weight lookup as written in basic C `weight[i][j]` describes pipelineable [combinatorial logic](https://en.wikipedia.org/wiki/Pure_function) for a `MNIST_LABELS*MNIST_IMAGE_SIZE = 7840 to one multiplexer` where `i` and `j` are used as the mux selection input. This is a huge chunk of logic for no particular reason, in reality this array 'memory' can be limited to being a more efficient single port RAM/ROM structure.
 
@@ -169,15 +169,13 @@ Report Cell Usage:
 
 Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (2800 frames per second?). 
 
-# Next Optimizations
 
-Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. 
 
-## Lower Latency
+# Lower Latency
 
-There are a few options to lower the latency of the current design:
+Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. Instead consider the options available for lowering the latnecy of the current design:
 
-### Lower latency via slower clock (N times more combinatorial logic per loop)
+## Lower latency via slower clock (N times more combinatorial logic per loop)
 
 Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
@@ -266,7 +264,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-#### Hardware Results
+### Hardware Results
 
 Since there are now N weight*pixel multiplications existing as parallel combinatorial logic (used in each `j` loop iteration) it is expected that resources will scale `linearly with N`. However there are also more addition operators used to sum the N activation increments: a binary tree via built in `float_array_sum` function; expected to grow in resources like `log2(N)`.
 
@@ -277,7 +275,7 @@ Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 
 In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
 
-### Lower Latency via faster clock
+## Lower latency via loop iterations divided into N parallel 'threads'
 
 Designs are often limited in resources/space (and/or are not focusing exclusively on latency). In this situation smaller chunks of resources (combinatorial logic here) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time. These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. 
 
