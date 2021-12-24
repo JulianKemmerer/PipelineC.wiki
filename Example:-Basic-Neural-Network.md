@@ -338,7 +338,7 @@ float rw_act(uint32_t i, float write_data, uint1_t write_enable)
 
 As was mentioned earlier, using some built in RAM function like `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / incorrect behavior. Instead, as signaled by the `#include` above, only a single `rw_act` function and `float act[MNIST_LABELS]` `act_RAM` RAM will exist.
 
-Adding some helper functions:
+Adding some helper functions like:
 ```c
 float get_act(uint32_t i)
 {
@@ -352,6 +352,24 @@ void set_act(uint32_t i, float val)
 }
 ```
 
+The remaining code is rewritten with such helper functions like so: (finding of maximally activated neuron now shown too):
+```c
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float bias = get_bias(i); // Memory lookup
+    set_act(i, bias); // Memory write 
+    for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+    {
+      pixel_t pixel = get_pixel(j); // Memory lookup
+      float scaled_pixel = scale_pixel(pixel); // FP mult
+      float weight = get_weight(i, j); // Memory lookup
+      float act_inc = weight_mul(weight, scaled_pixel); // FP mul weight * scaled_pixel
+      inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
+    }
+}
+uint32_t max_act_label = find_max_act();
+return max_act_label;
+```
 
 ## Higher Throughput
 
