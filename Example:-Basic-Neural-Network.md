@@ -272,6 +272,7 @@ Since there are now N weight*pixel multiplications existing as parallel combinat
 Its not just the _amount_ of additional resources that is important but also the _structure/dataflow_ of the resources: Each of the N weight*pixel multiplications occurs in parallel, meaning the total delay/depth of the combinatorial logic for the entire `for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)` loop does not vary (~in theory) with increasing N - it is always as deep/long as one multiply operation. That would mean the depth/critical path/FMAX of the circuit to be roughly the same as N increases. _However_ the extra addition operators used in `float_array_sum` do not all occur in parallel, they are arranged in a binary tree, and such a tree has a depth that grows like `log2(N)`. This means we expect the critical path to grow / FMAX to decrease in a way that in more prominent for smaller N and less for larger N.
 
 Below is a table of trying various N `N_PIXELS_PER_ITER` values:
+![nwide](https://imgur.com/qziJG8q.png)
 
 ### Change code to divide loops among N instances
 
