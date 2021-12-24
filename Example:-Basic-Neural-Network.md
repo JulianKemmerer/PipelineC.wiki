@@ -192,7 +192,7 @@ pixel_t pixel1 = pixel_RAM_SP_RF_0(j+1, 0, 0); // ROM lookup
 ```
 The above snippet shows invoking the `pixel_RAM` built in function twice. This does read two pixel values in parallel, but wastefully uses two copies of the same single port RAM.
 
-Instead, define structs to store in memory that each contain N values. That way a single instance of a single port RAM can be used instead.
+Instead divide memory into groups of N values at a time. Ex. Structs that each contain N values, this way a single instance of a single port RAM can be used instead.
 
 ```c
 typedef struct n_pixels_t
