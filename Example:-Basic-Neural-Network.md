@@ -178,7 +178,7 @@ There are a few options to lower the latency of the current design:
 
 ### Change code to do N times more work per loop
 
-Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete.
+Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
 In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. For ex. code modification to read multiple pixels:
 
@@ -271,7 +271,11 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 
 #### Hardware Results
 
-TODO
+Since there are now N weight*pixel multiplications existing as combinatorial logic (used in each `j` loop iteration) it is expected that resources will `linearly with N`. However there are also more addition operators used to sum the N activation (a binary tree via built in `float_array_sum` function), that is expected to grow in resources like `log2(N)`. 
+
+Its not just the amount of additional resources that is important but also the structure/dataflow: Each of the N weight*pixel multiplications occurs in parallel, meaning the total delay/depth of the combinatorial logic for the entire `for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)` loop does not vary (~in theory) with increasing N - it is always as deep/long as one multiply operation. That would mean the depth/critical path/FMAX of the circuit to be roughly the same as N increases. _However_ the extra addition operators used in `float_array_sum` do not all occur in parallel, they are arranged in a binary tree, and such a tree has a depth that grows like `log2(N)`. This means we expect the critical path to grow / FMAX to decrease in a way that in more prominent for smaller N and less for larger N.
+
+Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 
 ### Change code to divide loops among N instances
 
