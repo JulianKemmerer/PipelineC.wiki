@@ -274,7 +274,7 @@ Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 
 In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
 
-## Lower latency by dividing loop iteration into N parallel 'threads'
+## Lower latency by dividing loop iterations into N parallel 'threads'
 
 Designs are often limited in resources/space (and/or are not focusing exclusively on latency). In this situation smaller chunks of resources (combinatorial logic here) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time. These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. 
 
