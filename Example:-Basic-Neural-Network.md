@@ -284,6 +284,7 @@ These smaller chunks of combinatorial logic create shorter timing paths and can,
 
 ```
 code with more __clks()s
+build up to similar clocking as needed for 1 clk fsms shared resources
 ```
 
 Show latency just increases - not so bad since fmax up too.
