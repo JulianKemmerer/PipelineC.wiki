@@ -193,21 +193,85 @@ The above snippet shows invoking the `pixel_RAM` built in function twice. This d
 
 Instead, define structs to store in memory that each contain N values. That way a single instance of a single port RAM can be used instead.
 
-
-
-
-
-Simply using a second 'RAM' function call
-
-
-
-
-
-Consider how we can modify the existing example to do more in combinatorial logic per loop iteration
-
+```c
+typedef struct n_pixels_t
+{
+  pixel_t data[N_PIXELS_PER_ITER];
+}n_pixels_t;
+...
+for(j = 0; j < (MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER); j+=1)
+{
+  ...
+  n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0); // ROM lookup
+  ...
+}
 ```
-N time width of everything, increment inner loop by N, do N things in inner loop
+In the above code there are `N_PIXELS_PER_ITER` times fewer `j` loop iterations because each iteration reads `N_PIXELS_PER_ITER` pixel values from a single RAM instance at the same time.
+
+Similar structure is used for the weights RAM:
+
+```c
+n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0);
+n_floats_t weights = weight_RAM_SP_RF_0(i*(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER) + j, null_floats, 0);
 ```
+
+After having N pixels and weights read from memory a loop is used to do the `N` parallel `weight * pixel` multiplications:
+
+```c
+// Compute N activation increments, W*Pixel in parallel
+float act_increments[N_PIXELS_PER_ITER];
+uint32_t n_iter;
+for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
+{
+  float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
+  float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
+  act_increments[n_iter] = act_inc;
+}
+```
+
+Since there are now N activation increment values, those must be summed into the `activation[i]` array index similar to the original single increment `activation[i] = activation[i] + act_inc`.
+
+```c
+// Sum the increments (built in binary tree function)
+float act_inc_total = float_array_sum(act_increments);
+// And do the final Array RMW (FP add)
+activation[i] = activation[i] + act_inc_total;
+```
+
+The entire N-times wider code looks like:
+
+```c
+// Loop computing activation for each label
+for(i = 0; i < MNIST_LABELS; i+=1) 
+{
+    float b = bias_RAM_SP_RF_0(i, 0.0, 0); // ROM lookup
+    activation[i] = b; // Array write
+    for(j = 0; j < (MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER); j+=1)
+    {
+      __clk(); // Combinatorial logic dividing marker
+      n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0); // ROM lookup
+      // ROM lookup
+      n_floats_t weights = weight_RAM_SP_RF_0(i*(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER) + j, null_floats, 0); 
+      // Compute N activation increments, W*Pixel in parallel
+      float act_increments[N_PIXELS_PER_ITER];
+      uint32_t n_iter;
+      for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
+      {
+        float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
+        float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
+        act_increments[n_iter] = act_inc;
+      }
+      // Sum the increments (built in binary tree function)
+      float act_inc_total = float_array_sum(act_increments);
+      // And do the final Array RMW (FP add)
+      activation[i] = activation[i] + act_inc_total;
+    }
+}
+```
+
+#### Hardware Results
+
+TODO
 
 ### Change code to divide loops among N instances
 
