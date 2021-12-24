@@ -180,7 +180,7 @@ There are a few options to lower the latency of the current design:
 
 Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
-In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. For ex. code modification to read multiple pixels:
+In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. For ex. a _BAD_ code modification to read multiple pixels at the same time:
 
 ```c
 // 2 pixels at a time with two copies of the pixel RAM
