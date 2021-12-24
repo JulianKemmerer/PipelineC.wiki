@@ -305,7 +305,7 @@ thus `total latency` is not twice as long but instead only `~28ns*15680 cycles =
 
 With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well.
 
-However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. Consider in just this section of code the three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
+However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. In just this section of code the three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
 
 ```c
 float read_act = activation[i]; // Array read during clock 0
@@ -314,6 +314,33 @@ float write_act = read_act + act_inc; // FP Add during clock 1
 __clk(); 
 activation[i] = write_act; // Array write during clock 2
 ```
+
+The physical hardware for each step, ex. the FP adder, is sitting idle while the FSM is off doing other steps, ex. doing the reads and writes. Why not allow the sharing of those resources to be used during idle time?
+
+
+
+
+### Single Instance FSMs
+
+In order to share a resource you need to override PipelineC's default behavior of creating new duplicate hardware for each function call. Instead specify that certain functions exist as a [single instance](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) to be shared by many call locations.
+
+```c
+float rw_act(uint32_t i, float write_data, uint1_t write_enable)
+{
+  static float act[MNIST_LABELS]; // init to zeros
+  // RAM built in function
+  return act_RAM_SP_RF_0(i, write_data, write_enable);
+}
+// Only one fsm can run this func at a time
+// (only a single rw_act module will exist)
+#include "rw_act_SINGLE_INST.h"
+```
+
+As was mentioned before using `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / unexpected behavior. Instead, as above, the RAM exists only once inside the single instance function.
+
+
+
+
 
 Introduce shared instances/FSM pipelining shared resources.
 
