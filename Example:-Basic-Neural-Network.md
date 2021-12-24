@@ -279,14 +279,27 @@ In this way it is possible to lower latency by scaling up resource usage up to w
 
 ### Lower Latency via faster clock
 
-Designs are often limited in resources/space and/or are not focusing exclusively on latency. In this situation smaller chunks of resources (combinatorial logic) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication as mentioned above). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time.
+Designs are often limited in resources/space (and/or are not focusing exclusively on latency). In this situation smaller chunks of resources (combinatorial logic here) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time. These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. 
 
-These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. For example: consider adding extra clocks to the code so far:
+For example: consider the long read-modify-write path `activation[i] = activation[i] + act_inc; // Array RMW (FP add)` that showed up as the critical path limiting FMAX to ~22MHz in the original example. It is possible to split the read, modify(FP add), and write into separate cycles by moving+adding clock cycles:
 
+```c
+// j loop body
+pixel_t p = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
+float scaled_pixel = (float)p * (1.0/255.0); // FP mul
+float w = weight_RAM_SP_RF_0(i*MNIST_IMAGE_SIZE + j, 0.0, 0); // ROM lookup
+float act_inc = w * scaled_pixel; // FP mul
+float read_act = activation[i]; // Array read
+__clk(); 
+float write_act = read_act + act_inc; // FP Add
+__clk(); 
+activation[i] = write_act; // Array write
 ```
-code with more __clks()s
-build up to similar clocking as needed for 1 clk fsms shared resources
-```
+
+Doing so increases the latency of the inner `j` loop, now taking 2 cycles the total latency is ~7840*2=`15680 cycles`.
+
+
+
 
 Show latency just increases - not so bad since fmax up too.
 
