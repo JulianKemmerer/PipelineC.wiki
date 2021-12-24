@@ -375,6 +375,8 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
+NEED TO MAKE PIXEL,WEIGHTS single inst too
+
 
 Barrel processor like ish?
 
