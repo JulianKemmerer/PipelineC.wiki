@@ -278,9 +278,9 @@ In this way it is possible to lower latency by scaling up resource usage up to w
 
 ### Lower Latency via faster clock
 
-As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation a smaller chunk of resources (combinatorial logic) is used repeatedly over time to accomplish the same overall computation (ex. inner loop resused and opposed to unrolled/copied as mentioned above). Doing so accumulates extra latency measures in clock cycles but not necessarily in absolute time.
+Designs are often limited in resources/space and/or are not focusing exclusively on latency. In this situation smaller chunks of resources (combinatorial logic) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication as mentioned above). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time.
 
-These smaller chunks of combinatorial logic create shorter timing paths allow the design to run at a faster FMAX clock rate. For example: consider adding extra clocks to the code so far:
+These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. For example: consider adding extra clocks to the code so far:
 
 ```
 code with more __clks()s
