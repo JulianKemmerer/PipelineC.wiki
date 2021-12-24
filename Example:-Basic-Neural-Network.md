@@ -182,7 +182,7 @@ Consider how the existing inner loop does a single `w * scaled_pixel` multiplica
 
 In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. For ex. code modification to read multiple pixels:
 
-```
+```c
 // 2 pixels at a time with two copies of the pixel RAM
 pixel_t pixel0 = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
 pixel_t pixel1 = pixel_RAM_SP_RF_0(j+1, 0, 0); // ROM lookup
