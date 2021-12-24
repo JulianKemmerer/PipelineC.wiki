@@ -350,6 +350,12 @@ void set_act(uint32_t i, float val)
 {
   rw_act(i, val, 1);
 }
+void inc_act(uint32_t i, float inc)
+{
+  float act = get_act(i);
+  act += inc;
+  set_act(i, act);
+}
 ```
 
 The remaining code is rewritten with such helper functions like so: (finding of maximally activated neuron now shown too):
