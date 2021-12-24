@@ -367,9 +367,9 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
     {
       pixel_t pixel = get_pixel(j); // Memory lookup
-      float scaled_pixel = scale_pixel(pixel); // FP mult
+      float scaled_pixel = (float)pixel * (1.0/255.0); // FP mult
       float weight = get_weight(i, j); // Memory lookup
-      float act_inc = weight_mul(weight, scaled_pixel); // FP mul weight * scaled_pixel
+      float act_inc = weight * scaled_pixel; // FP mul weight * scaled_pixel
       inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
     }
 }
