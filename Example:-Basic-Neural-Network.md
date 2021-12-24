@@ -176,7 +176,7 @@ Computation can be spread out across space/time|resources/latency. The lowest po
 
 There are a few options to lower the latency of the current design:
 
-### Change code to do N times more work per loop
+### Lower latency via N times more combinatorial logic per loop iteration
 
 Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
@@ -276,9 +276,11 @@ Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 
 In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
 
-## Higher Latency (Higher Throughput/FMAX Too)
+### Lower Latency via faster clock
 
-As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation a smaller chunk of resources (combinatorial logic) is used repeatedly over time to accomplish the same overall computation (ex. inner loop resused and opposed to unrolled/copied as mentioned above). Doing so accumulates extra latency measures in clock cycles but not necessarily in absolute time. Each clock cycle can also becomes shorter (smaller combinatorial logic, shorter timing path, faster fmax clock). For example: consider adding extra clocks to the code so far:
+As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation a smaller chunk of resources (combinatorial logic) is used repeatedly over time to accomplish the same overall computation (ex. inner loop resused and opposed to unrolled/copied as mentioned above). Doing so accumulates extra latency measures in clock cycles but not necessarily in absolute time.
+
+These smaller chunks of combinatorial logic create shorter timing paths allow the design to run at a faster FMAX clock rate. For example: consider adding extra clocks to the code so far:
 
 ```
 code with more __clks()s
@@ -286,20 +288,20 @@ code with more __clks()s
 
 Show latency just increases - not so bad since fmax up too.
 
+
+
 Then introduce shared instances/FSM pipelining
 
 
-### Change code to divide loops among N instances
+### Lower latency via loops divided among N 'threads' sharing resources
+
 
 Introduce having N instances , init with loop bound consts
 ```
 Sharing resources using single inst FSMs
 ```
 
-
-### Add more clock function calls
-
-Might not help?
+## Higher Throughput
 
 ### Pipelined processing elements as shared resources
 
