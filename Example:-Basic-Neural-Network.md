@@ -336,20 +336,22 @@ float rw_act(uint32_t i, float write_data, uint1_t write_enable)
 #include "rw_act_SINGLE_INST.h"
 ```
 
-As was mentioned before using `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / unexpected behavior. Instead, as above, the RAM exists only once inside the single instance function.
+As was mentioned earlier code using `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / incorrect behavior. Instead, as defined above, only single `rw_act` function and `float act[MNIST_LABELS]` `act_RAM` RAM will exist.
 
-
-
-
-
-Introduce shared instances/FSM pipelining shared resources.
-
-### Lower latency via loops divided among N 'threads' sharing resources
-
-Introduce having N instances , init with loop bound consts
+Adding some helper functions:
+```c
+float get_act(uint32_t i)
+{
+  float unused_write_val;
+  float act = rw_act(i, unused_write_val, 0);
+  return act;
+}
+void set_act(uint32_t i, float val)
+{
+  rw_act(i, val, 1);
+}
 ```
-Sharing resources using single inst FSMs
-```
+
 
 ## Higher Throughput
 
