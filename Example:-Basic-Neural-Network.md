@@ -296,20 +296,21 @@ __clk();
 activation[i] = write_act; // Array write
 ```
 
-Doing so increases the latency of the inner `j` loop, now taking 2 cycles the total latency is ~7840*2=`15680 cycles`.
+Doing so increases the latency of the inner `j` loop, now taking 2 cycles the total latency is ~7840*2=`15680 cycles`. However the design can now run at an `FMAX of ~35MHz` (~28ns critical path):
 
+```
+Source:          ...[state_regs][i][3]/C
+Destination:     ...[state_regs][act_inc][28]/D
+Data Path Delay: 27.523ns  (logic 16.165ns (58.733%)  route 11.358ns (41.267%))
+Logic Levels:    24  (CARRY4=8 DSP48E1=4 LUT2=1 LUT5=7 LUT6=3 RAMS32=1)
+```
+The `total latency` is thus `~28ns*15680 cycles = 439.04 us`.
 
+With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well: `439.04 us @ ~35MHz` as opposed to original `352.8 us @ ~22MHz`.
 
-
-Show latency just increases - not so bad since fmax up too.
-
-
-
-Then introduce shared instances/FSM pipelining
-
+Then introduce shared instances/FSM pipelining shared resources.
 
 ### Lower latency via loops divided among N 'threads' sharing resources
-
 
 Introduce having N instances , init with loop bound consts
 ```
