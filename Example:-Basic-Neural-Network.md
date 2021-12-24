@@ -208,14 +208,7 @@ for(j = 0; j < (MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER); j+=1)
 ```
 In the above code there are `N_PIXELS_PER_ITER` times fewer `j` loop iterations because each iteration reads `N_PIXELS_PER_ITER` pixel values from a single RAM instance at the same time.
 
-Similar structure is used for the weights RAM:
-
-```c
-n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0);
-n_floats_t weights = weight_RAM_SP_RF_0(i*(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER) + j, null_floats, 0);
-```
-
-After having N pixels and weights read from memory a loop is used to do the `N` parallel `weight * pixel` multiplications:
+A similar structure is used for the weights RAM. After having N pixels and weights read from memory a loop is used to do the `N` parallel `weight * pixel` multiplications:
 
 ```c
 // Compute N activation increments, W*Pixel in parallel
