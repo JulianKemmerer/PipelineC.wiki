@@ -199,10 +199,13 @@ typedef struct n_pixels_t
   pixel_t data[N_PIXELS_PER_ITER];
 }n_pixels_t;
 ...
+static n_pixels_t pixel[(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER)];
+...
 for(j = 0; j < (MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER); j+=1)
 {
   ...
-  n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0); // ROM lookup
+  // ROM lookup
+  n_pixels_t pixels = pixel_RAM_SP_RF_0(j, null_pixels, 0); 
   ...
 }
 ```
