@@ -375,10 +375,13 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-## Higher Throughput
-
-### Pipelined processing elements as shared resources
 
 Barrel processor like ish?
+
+## Higher Throughput
+
+Pipelined processing elements as shared resources
+
+
 
 
