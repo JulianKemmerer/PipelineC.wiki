@@ -126,14 +126,14 @@ _Do take note that the activation array was not changed into a RAM/ROM structure
 
 # Initial Results 
 
-Simulation:
+## Simulation
 
 Starting up a [simulation](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) with `--sim --comb --modelsim` shows that the inner `j` loop takes 1 clock cycle each:
 ![sim1](https://imgur.com/AOw9ehL.png)
 
 Since `MNIST_LABELS*MNIST_IMAGE_SIZE=7840` it will take ~`7840 cycles` to complete the state machine. But how long is each clock cycle?
 
-Synthesis:
+## Synthesis
 
 When synthesized on a Xilinx `xc7a35ticsg324-1l` Artix 7 FPGA, the critical path has an `FMAX of ~22MHz`:
 ```
@@ -170,12 +170,11 @@ Report Cell Usage:
 Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (2800 frames per second?). 
 
 
-
 # Lower Latency
 
 Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. Instead consider the options available for lowering the latnecy of the current design:
 
-## Lower latency via slower clock (N times more combinatorial logic per loop)
+## Lower latency by doing N times more 'work' per loop
 
 Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
@@ -275,7 +274,7 @@ Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 
 In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
 
-## Lower latency via loop iterations divided into N parallel 'threads'
+## Lower latency by dividing loop iteration into N parallel 'threads'
 
 Designs are often limited in resources/space (and/or are not focusing exclusively on latency). In this situation smaller chunks of resources (combinatorial logic here) are used repeatedly over time to accomplish the same overall computation just in a longer time (ex. inner loop reused as opposed to unrolled/resource duplication). Doing so accumulates extra latency as measures in clock cycles but not necessarily in absolute time. These smaller chunks of combinatorial logic create shorter timing paths and can, if structured correctly, allow the design to run at a faster FMAX clock rate. 
 
@@ -302,11 +301,21 @@ Destination:     ...[state_regs][act_inc][28]/D
 Data Path Delay: 27.523ns  (logic 16.165ns (58.733%)  route 11.358ns (41.267%))
 Logic Levels:    24  (CARRY4=8 DSP48E1=4 LUT2=1 LUT5=7 LUT6=3 RAMS32=1)
 ```
-The `total latency` is thus `~28ns*15680 cycles = 439.04 us`.
+thus `total latency` is not twice as long but instead only `~28ns*15680 cycles = 439.04 us` ~1.2x longer then original `352.8 us @ ~22MHz`.
 
-With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well: `439.04 us @ ~35MHz` as opposed to original `352.8 us @ ~22MHz`.
+With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well.
 
-Then introduce shared instances/FSM pipelining shared resources.
+However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. Consider in just this section of code the three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
+
+```c
+float read_act = activation[i]; // Array read during clock 0
+__clk(); 
+float write_act = read_act + act_inc; // FP Add during clock 1
+__clk(); 
+activation[i] = write_act; // Array write during clock 2
+```
+
+Introduce shared instances/FSM pipelining shared resources.
 
 ### Lower latency via loops divided among N 'threads' sharing resources
 
