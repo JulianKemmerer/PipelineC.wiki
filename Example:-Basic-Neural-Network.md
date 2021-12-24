@@ -338,7 +338,7 @@ float rw_act(uint32_t i, float write_data, uint1_t write_enable)
 
 As was mentioned earlier, using some built in RAM function like `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / incorrect behavior. Instead, as signaled by the `#include` above, only a single `rw_act` function and `float act[MNIST_LABELS]` `act_RAM` RAM will exist.
 
-Adding some helper functions like:
+Helper functions were added to read/write/increment values using the single instance `rw_act`:
 ```c
 float get_act(uint32_t i)
 {
@@ -358,7 +358,7 @@ void inc_act(uint32_t i, float inc)
 }
 ```
 
-The remaining code is rewritten with such helper functions like so:
+The remaining code rewritten with such functions looks like so:
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
@@ -374,6 +374,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
+ 
 
 NEED TO MAKE PIXEL,WEIGHTS single inst too
 
