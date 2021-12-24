@@ -358,7 +358,7 @@ void inc_act(uint32_t i, float inc)
 }
 ```
 
-The remaining code is rewritten with such helper functions like so: (finding of maximally activated neuron now shown too):
+The remaining code is rewritten with such helper functions like so:
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
@@ -373,8 +373,6 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
     }
 }
-uint32_t max_act_label = find_max_act();
-return max_act_label;
 ```
 
 ## Higher Throughput
