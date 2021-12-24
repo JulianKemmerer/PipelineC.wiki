@@ -176,7 +176,7 @@ Computation can be spread out across space/time|resources/latency. The lowest po
 
 There are a few options to lower the latency of the current design:
 
-### Lower latency via N times more combinatorial logic per loop iteration
+### Lower latency via slower clock (N times more combinatorial logic per loop)
 
 Consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
