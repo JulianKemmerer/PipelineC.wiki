@@ -1,6 +1,7 @@
 **This page is a work in progress.**
 
 Need Diagram of code hardware when multiple instances makes more sense since fsms are comb logic blobs
+Comb logic drawing for inner loop, show duplicated N times
 
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm.c
 
