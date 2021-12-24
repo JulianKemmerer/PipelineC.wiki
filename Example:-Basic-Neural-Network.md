@@ -336,7 +336,7 @@ float rw_act(uint32_t i, float write_data, uint1_t write_enable)
 #include "rw_act_SINGLE_INST.h"
 ```
 
-As was mentioned earlier code using `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / incorrect behavior. Instead, as defined above, only single `rw_act` function and `float act[MNIST_LABELS]` `act_RAM` RAM will exist.
+As was mentioned earlier, using some built in RAM function like `act_RAM_SP_RF_0` multiple times to do read and writes would create multiple instances of the RAM / incorrect behavior. Instead, as signaled by the `#include` above, only a single `rw_act` function and `float act[MNIST_LABELS]` `act_RAM` RAM will exist.
 
 Adding some helper functions:
 ```c
