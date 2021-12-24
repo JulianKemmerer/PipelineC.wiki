@@ -274,6 +274,21 @@ Its not just the _amount_ of additional resources that is important but also the
 Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 ![nwide](https://imgur.com/qziJG8q.png)
 
+In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
+
+## Higher Latency (Higher Throughput/FMAX Too)
+
+As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation a smaller chunk of resources (combinatorial logic) is used repeatedly over time to accomplish the same overall computation (ex. inner loop resused and opposed to unrolled/copied as mentioned above). Doing so accumulates extra latency measures in clock cycles but not necessarily in absolute time. Each clock cycle can also becomes shorter (smaller combinatorial logic, shorter timing path, faster fmax clock). For example: consider adding extra clocks to the code so far:
+
+```
+code with more __clks()s
+```
+
+Show latency just increases - not so bad since fmax up too.
+
+Then introduce shared instances/FSM pipelining
+
+
 ### Change code to divide loops among N instances
 
 Introduce having N instances , init with loop bound consts
@@ -281,9 +296,6 @@ Introduce having N instances , init with loop bound consts
 Sharing resources using single inst FSMs
 ```
 
-## Higher Latency (Higher Throughput/FMAX Too!)
-
-As has been encountered, you are often limited in resources/space and/or are not focusing exclusively on latency. In this situation you allow additional latency in order to use the same chunks of combinatorial logic over time with different inputs (ex. inner loop mentioned above).
 
 ### Add more clock function calls
 
