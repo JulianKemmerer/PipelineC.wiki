@@ -449,6 +449,14 @@ Similar to the single threaded version, each inner `j loop takes four cycles`. H
 
 `MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that only `get_weight`, `get_bias`, `get_pixel`, and `rw_act` are actual single instance shared resources - `four shared resources`. Having fewer resources than threads ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '~2-stage/fsm pipeline' as seen above.
 
+Floating point multiply and add operations are resource heavy operations. Those can be wrapped into single instance functions like so:
+
+With additional resources to share now, `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms':
+
+<sim>
+
+
+<synthesis>
 
 ## Lower Latency using both methods
 
