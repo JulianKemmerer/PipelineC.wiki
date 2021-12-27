@@ -412,28 +412,27 @@ uint32_t inference_fsm_shared(
       {
 ```
 
-Up until now the top level 'wrapper' of the inference FSM was not shown. However at this point it becomes interest as there will be N instances of `inference_fsm_shared` setup to run in parallel:
+Up until now the top level 'wrapper' of the inference FSM was not shown. However at this point it becomes interesting as there will be N instances of `inference_fsm_shared` setup to run in parallel:
 
 ```c
 uint32_t inference_fsm_shared_wrapper()
 {
   static uint1_t thread_dones[N_THREADS];
-  inference_fsm_shared_INPUT_t thread_inputs[N_THREADS];
-  inference_fsm_shared_OUTPUT_t thread_outputs[N_THREADS];
   uint32_t tid;
   for(tid=0;tid<N_THREADS;tid+=1)
   {
-    thread_inputs[tid].thread_id = tid;
-    thread_inputs[tid].i_start = tid*(MNIST_LABELS/N_THREADS);
-    thread_inputs[tid].i_end = (tid+1)*(MNIST_LABELS/N_THREADS);
-    thread_inputs[tid].j_start = 0;
-    thread_inputs[tid].j_end = MNIST_IMAGE_SIZE;
-    thread_inputs[tid].input_valid = !thread_dones[tid];
-    thread_inputs[tid].output_ready = 1;
-    thread_outputs[tid] = inference_fsm_shared_FSM(thread_inputs[tid]);
-    if(thread_outputs[tid].output_valid)
+    inference_fsm_shared_INPUT_t thread_input;
+    thread_input.thread_id = tid;
+    thread_input.i_start = tid*(MNIST_LABELS/N_THREADS);
+    thread_input.i_end = (tid+1)*(MNIST_LABELS/N_THREADS);
+    thread_input.j_start = 0;
+    thread_input.j_end = MNIST_IMAGE_SIZE;
+    thread_input.input_valid = !thread_dones[tid];
+    thread_input.output_ready = 1;
+    inference_fsm_shared_OUTPUT_t thread_output = inference_fsm_shared_FSM(thread_input);
+    if(thread_output.output_valid)
     {
-      thread_dones[tid] = 1; 
+      thread_dones[tid] = 1;
     }
   }
   ...
