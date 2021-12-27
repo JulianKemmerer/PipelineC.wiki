@@ -382,6 +382,42 @@ Synthesizing this design shows a `critical path delay ~35ns ~= 28MHz FMAX`. maki
 
 ### Multiple 'Threads' of an FSM with Shared Resources
 
+As opposed to having one `inference_fsm_shared` function where `i` and `j` go from zero to their upper bounds as show below:
+
+```c
+uint32_t inference_fsm_shared()
+{
+  static uint32_t i; // Label
+  static uint32_t j; // Per image pixel
+  for(i = 0; i < MNIST_LABELS; i+=1) 
+  {
+      for(j = 0; j < MNIST_IMAGE_SIZE; j+=1)
+      {
+```
+
+The function signature can be modified to accept range bounds for the loops:
+
+```c
+uint32_t inference_fsm_shared(
+  uint32_t thread_id,
+  uint32_t i_start, uint32_t i_end,
+  uint32_t j_start, uint32_t j_end
+)
+{
+  static uint32_t i; // Label
+  static uint32_t j; // Per image pixel
+  for(i = i_start; i < i_end; i+=1) 
+  {
+      for(j = j_start; j < j_end; j+=1)
+      {
+```
+
+And then N instances of `inference_fsm_shared` are setup to run in parallel:
+
+```c
+todo
+```
+
 
 
 
