@@ -439,6 +439,8 @@ uint32_t inference_fsm_shared_wrapper()
 }
 ```
 
+The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain the same. Simulating with `N_THREADS=5`:
+
 
 ## Higher Throughput
 
