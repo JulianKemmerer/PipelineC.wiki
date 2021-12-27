@@ -443,7 +443,7 @@ uint32_t inference_fsm_shared_wrapper()
 
 The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain the same. Simulating with `N_THREADS=2`:
 
-`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that only `get_weight`, `get_bias`, `get_pixel`, and `rw_act` are actual single instance shared resources - _four_ shared resources. Having fewer resources than threads ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '2-cycle pipeline' as seen above.
+`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that only `get_weight`, `get_bias`, `get_pixel`, and `rw_act` are actual single instance shared resources - `four shared resources`. Having fewer resources than threads ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '2-cycle pipeline' as seen above.
 
 
 ## Lower Latency using both methods
