@@ -471,10 +471,12 @@ float act_inc = fp_mult(weight, scaled_pixel); // FP mul weight * scaled_pixel
 
 With additional resources to share now, `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms':
 
-<sim>
+sim (how long j loop?)
 
 
-<synthesis>
+synthesis
+
+
 
 ## Lower Latency using both methods
 
