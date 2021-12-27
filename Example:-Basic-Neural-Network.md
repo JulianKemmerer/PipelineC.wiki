@@ -301,7 +301,7 @@ Destination:     ...[state_regs][act_inc][28]/D
 Data Path Delay: 27.523ns  (logic 16.165ns (58.733%)  route 11.358ns (41.267%))
 Logic Levels:    24  (CARRY4=8 DSP48E1=4 LUT2=1 LUT5=7 LUT6=3 RAMS32=1)
 ```
-thus `total latency` is not twice as long but instead only `~28ns*15680 cycles = 439.04 us` ~1.2x longer then original `352.8 us @ ~22MHz`.
+thus `total latency is not twice as long` but instead only `~28ns*15680 cycles = 439.04 us ~1.2x longer` than original `352.8 us @ ~22MHz`.
 
 With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well.
 
