@@ -371,9 +371,11 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
- 
 
-NEED TO MAKE PIXEL,WEIGHTS single inst too
+![lineimage](https://imgur.com/1OMPDWcl.png)
+
+![sim2](https://imgur.com/eFETObS.png)
+
 
 
 Barrel processor like ish?
