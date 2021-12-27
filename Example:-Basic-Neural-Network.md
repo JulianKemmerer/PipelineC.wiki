@@ -305,7 +305,7 @@ thus `total latency is not twice as long` but instead only `~28ns*15680 cycles =
 
 With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well.
 
-However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. In just this section of code the three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
+However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. In just this section of code there are three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
 
 ```c
 float read_act = activation[i]; // Array read during clock 0
@@ -316,9 +316,6 @@ activation[i] = write_act; // Array write during clock 2
 ```
 
 The physical hardware for each step, ex. the FP adder, is sitting idle while the FSM is off doing other steps, ex. doing the reads and writes. Why not allow the sharing of those resources to be used during idle time?
-
-
-
 
 ### Single Instance FSMs
 
