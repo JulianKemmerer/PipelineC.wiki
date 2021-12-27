@@ -376,7 +376,9 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 
 ![sim2](https://imgur.com/eFETObS.png)
 
-In simulation it can be seen that the inner `j` loop now takes 4 cycles per iteration. Tracking the state by line numbers, the above image shows 1 clock each for `get_pixel|line 24` and `get_weight|line 126` (includes the comb logic in between those func calls too). `inc_act|line 128` contains a call to `get_act` and `set_act` and thus takes 2 cycles total.
+In a simulation of the still 'single threaded' code it can be seen that the inner `j` loop now takes 4 cycles per iteration. Tracking the state by line numbers, the above image shows 1 clock each for `get_pixel|line 24` and `get_weight|line 126` (includes the comb logic in between those func calls too). `inc_act|line 128` contains a call to `get_act` and `set_act` and thus takes 2 cycles total.
+
+Synthesizing the design ... 
 
 Barrel processor like ish?
 
