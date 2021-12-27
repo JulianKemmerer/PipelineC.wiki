@@ -172,7 +172,7 @@ Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` mean
 
 # Lower Latency
 
-Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. Instead consider the options available for lowering the latnecy of the current design:
+Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. Instead consider the options available for lowering the latency of the current design:
 
 ## Lower latency by doing N times more 'work' per loop
 
@@ -376,11 +376,14 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 
 ![sim2](https://imgur.com/eFETObS.png)
 
-In a simulation of the still 'single threaded' code it can be seen that the inner `j` loop now takes 4 cycles per iteration. Tracking the state by line numbers, the above image shows 1 clock each for `get_pixel|line 24` and `get_weight|line 126` (includes the comb logic in between those func calls too). `inc_act|line 128` contains a call to `get_act` and `set_act` and thus takes 2 cycles total.
+In a simulation of the still 'single threaded' code it can be seen that the inner `j` loop now takes 4 cycles per iteration. Tracking the state by line numbers, the above image shows 1 clock each for `get_pixel|line 24` and `get_weight|line 126` (includes the comb logic in between those func calls too). `inc_act|line 128` contains a call to `get_act` and `set_act` and thus takes 2 cycles.
 
-Synthesizing the design ... 
+Synthesizing this design shows a `critical path delay ~35ns ~= 28MHz FMAX`. making the total latency `~7840 j loops * 4 cycles = 31360 cycles @ 28MHz ~= 1097us` about ~3x longer than the original FSM design. However now resources are ready to be shared.
 
-Barrel processor like ish?
+### Multiple 'Threads' of an FSM with Shared Resources
+
+
+
 
 ## Higher Throughput
 
