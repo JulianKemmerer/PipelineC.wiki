@@ -443,6 +443,10 @@ uint32_t inference_fsm_shared_wrapper()
 
 The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain the same. Simulating with `N_THREADS=2`:
 
+![sim3](https://imgur.com/wYGudZ3.png)
+
+Similar to the single threaded version, each inner `j loop takes four cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only a `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle.
+
 `MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that only `get_weight`, `get_bias`, `get_pixel`, and `rw_act` are actual single instance shared resources - `four shared resources`. Having fewer resources than threads ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '~2-stage/fsm pipeline' as seen above.
 
 
