@@ -436,7 +436,7 @@ uint32_t inference_fsm_shared_wrapper()
       thread_dones[tid] = 1; 
     }
   }
-  return thread_outputs[0].return_output;
+  ...
 }
 ```
 
