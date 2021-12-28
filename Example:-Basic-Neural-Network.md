@@ -447,29 +447,9 @@ The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain
 
 Similar to the single threaded version, each inner `j loop takes four cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only a `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle.
 
-`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that only `get_weight`, `get_bias`, `get_pixel`, and `rw_act` are actual single instance shared resources - `four shared resources`. Having fewer resources than threads ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '~2-stage pipeline of state machines' as seen above.
+`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, ends up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) in waiting around for each thread to take its turn as opposed to natural '~2-stage pipeline of state machines' as seen above.
 
-Floating point multiply and add operations are resource heavy operations. Those can be wrapped into single instance functions to avoid any resource duplication like so:
-```c
-float fp_add(float x, float y)
-{
-  return x + y;
-}
-#include "fp_add_SINGLE_INST.h"
-float fp_mult(float x, float y)
-{
-  return x * y;
-}
-#include "fp_mult_SINGLE_INST.h"
-```
-and used in places like
-```c
-float scaled_pixel = fp_mult((float)pixel, (1.0/255.0)); // FP mult
-...
-float act_inc = fp_mult(weight, scaled_pixel); // FP mul weight * scaled_pixel
-```
-
-With additional resources to share now, `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms':
+With additional cycles between the same thread returning to the same shared resource, there is no additional latency accumulated and `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms':
 
 sim (how long j loop?)
 
