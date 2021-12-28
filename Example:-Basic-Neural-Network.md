@@ -451,7 +451,15 @@ Similar to the single threaded version, each inner `j loop takes four cycles`. H
 
 The 'logical states/steps' mentioned above come from looking at single instance shared resource use. But it is also possible to introduce steps via additional clock cycles. Consider this higher latency inner `j` loop with additional `__clk()` delays/markers:
 ```c
-todo
+pixel_t pixel = get_pixel(j); // Memory lookup
+__clk();
+float scaled_pixel = (float)pixel * (1.0/255.0); // FP mult
+__clk();
+float weight = get_weight(i, j); // Memory lookup
+__clk();
+float act_inc = weight * scaled_pixel; // FP mul weight * scaled_pixel
+__clk();
+inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
 ```
 
 With additional cycles between the same thread returning to the same shared resource, there is no additional latency accumulated in threads waiting on resources and `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms' similar to the behavior seen with two threads.
