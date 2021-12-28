@@ -447,9 +447,9 @@ The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain
 
 Similar to the single threaded version, each inner `j loop takes four cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle.
 
-`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that it takes just 3 logical steps `get_pixel`, `get_weight`, and `inc_act` to complete the inner `j` loop (4 clock cycles since `inc_act` takes 2 cycles). The same thread returns to use the same shared resource every ~3 steps. Having more threads than logical states/steps between resource access means threads end up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) waiting around to take their turn as opposed to natural round-robin style sharing that occurs otherwise (and as seen above in for two threads).
+`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that it takes just 3 logical steps `get_pixel`, `get_weight`, and `inc_act` to complete the inner `j` loop (4 clock cycles since `inc_act` takes 2 cycles). The same thread returns to use the same shared resource every ~3 steps. Having more threads than logical states/steps between resource access means threads compete for resources and end up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) waiting around to take their turn as opposed to natural round-robin style sharing that occurs otherwise (and as seen above in for two threads).
 
-The 'logical states/steps' mentioned above come from looking at single instance shared resource use. But it is also possible to introduce steps via additional clock cycles. Consider this higher latency inner `j` loop with additional `__clk()` delays/markers:
+The 'logical states/steps' mentioned above come from looking at single instance shared resource use. But it is also possible to introduce steps via additional clock cycles. Consider this higher latency `6 cycle` inner `j` loop with additional `__clk()` delays/markers:
 ```c
 pixel_t pixel = get_pixel(j); // Memory lookup
 __clk();
@@ -464,7 +464,7 @@ inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
 
 With additional cycles between the same thread returning to the same shared resource, there is no additional latency accumulated in threads waiting on resources and `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms' similar to the behavior seen with two threads.
 
-sim (how long j loop?)
+sim 
 
 
 synthesis
