@@ -468,6 +468,9 @@ Finally, it hasn't been mentioned that, instead of N threads trying to compute o
 
 ## Lower Latency using both methods
 
+Make 2 thread, 2x wider version
+
+
 ## Higher Throughput
 
 Pipelined processing elements as shared resources
