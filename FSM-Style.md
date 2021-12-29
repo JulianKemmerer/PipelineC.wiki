@@ -19,3 +19,5 @@ Adder/sum in a loop with clock before vs after
 
 
 # Single Instance FSMs / Shared Regions
+
+Sharing regions among N threads can be worst can ~1/N throughput /serialized access. Generally dont have more threads than stages/steps/ between returning to same shared resource.
