@@ -447,7 +447,7 @@ The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain
 
 ![sim3](https://imgur.com/wYGudZ3.png)
 
-Similar to the single threaded version, each inner `j loop takes 4 cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle. The total latency is `~7840 j loops * 4 cycles = 31360 cycles / N_THREADS=2 = 15680 cycles`. Synthesis shows a critical path delay of ~25 Ns ~= `40 MHz`, meaning that the total latency is `25 ns * 15680 cycles = 392 us`.
+Similar to the single threaded version, each inner `j loop takes 4 cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle. The total latency is `~7840 j loops * 4 cycles = 31360 cycles / N_THREADS=2 = 15680 cycles`. Synthesis shows a critical path delay of ~25 Ns ~= `40 MHz`, meaning that the total latency is `25 ns * 15680 cycles = 392 us`. About ~1.1x longer than the original FSM design.
 
 `MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, summarizing best practices for [FSM style shared resources](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style), consider that it takes just ~2 logical steps `get_act -> FP add -> set_act` 
 ```c
@@ -459,7 +459,7 @@ before the next step/clock `requires use of the same resource again`: the activa
 
 ![sim5thread](https://imgur.com/d74korK.png)
 
-As was expected with `N_THREADS=5` they spend many cycles all waiting for access to activation memory `rw_act` shared single instance via the `inc_act` function|`inc_act_FSM` state(which accesses the RAM twice). No longer does each thread's `j` loop take a fixed amount of time (4 cycles), instead, the threads repeatedly access the same activation memory shared resource, spending significant time waiting for other threads to finish. The `j` loop now takes on average `~11 clock cycles`.
+As was expected with `N_THREADS=5` they spend many cycles all waiting for access to activation memory `rw_act` shared single instance via the `inc_act` function|`inc_act_FSM` state(which accesses the RAM twice). No longer does each thread's `j` loop take a fixed amount of time (4 cycles), instead, the threads repeatedly access the same activation memory shared resource, spending significant time waiting for other threads to finish. The `j` loop now takes on average `~11 clock cycles`. The total latency is `~7840 j loops * 11 cycles = 86240 cycles / N_THREADS=5 = 17248 cycles`. Synthesis shows a critical path delay of ~_ Ns ~= `_ MHz`, meaning that the total latency is `_ ns * 17248 cycles = _ us`. About ~_x longer than the original FSM design.
 
 
 sim 'bad' 5 thread version how long is j loop, total throughput?
