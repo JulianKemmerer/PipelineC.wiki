@@ -468,7 +468,50 @@ Finally, it hasn't been mentioned that, instead of N threads trying to compute o
 
 ## Lower Latency using both methods
 
-Make 2 thread, 2x wider version
+Combining the 'N times wider inner j loop' code and the 'N threads' code looks like so:
+
+```c
+thread_input.i_start = tid*(MNIST_LABELS/N_THREADS);
+thread_input.i_end = (tid+1)*(MNIST_LABELS/N_THREADS);
+thread_input.j_start = 0;
+thread_input.j_end = MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER;
+```
+FSM threads split the `i` loop, while extra work is done per `j` loop iteration.
+
+
+```c
+for(i = i_start; i < i_end; i+=1) 
+{
+    float bias = get_bias(i); // Memory lookup
+    set_act(i, bias); // Memory write 
+    for(j = j_start; j < j_end; j+=1)
+    {
+      n_pixels_t pixels = get_pixels(j); // Memory lookup
+      n_floats_t weights = get_weights(i, j); // Memory lookup
+      // Compute N activation increments, W*Pixel in parallel
+      float act_increments[N_PIXELS_PER_ITER];
+      uint32_t n_iter;
+      for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
+      {
+        float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
+        float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
+        act_increments[n_iter] = act_inc;
+      }
+      // Sum the increments (built in binary tree function)
+      float act_inc_total = float_array_sum(act_increments);
+      inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
+    }
+}
+```
+
+With `N_THREADS=2` and `N_PIXELS_PER_ITER=16`
+
+Sim
+
+Synth
+
+Latency tuning
+
 
 
 ## Higher Throughput
