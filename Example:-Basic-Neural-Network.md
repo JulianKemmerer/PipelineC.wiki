@@ -448,22 +448,18 @@ The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain
 
 Similar to the single threaded version, each inner `j loop takes four cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle.
 
-`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, summarizing best practices for [FSM style shared resources](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style), consider that it takes just ~2 logical steps
+`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, summarizing best practices for [FSM style shared resources](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style), consider that it takes just ~2 logical steps `get_act -> FP add -> set_act` 
 ```c
 float read_act = get_act(i); // rw_act RAM read
-__clk(); 
 float write_act = read_act + inc; // FP Add
-__clk(); 
 set_act(i, write_act); // rw_act RAM write
 ```
-`get_act -> FP add -> set_act` before the next step/clock `requires use of the same resource again` (the activation RAM). Having more threads than logical states/steps between resources does not leave room for all threads to be running at the same time. Instead threads compete for resources and end up accumulating extra latency waiting around to take their turn. The additional latency decreases overall throughput down from an the ideal, 5x improvement expected. This is as opposed to how the `N_THREADS=2` example can 'fit' round-robin style into sharing the `inc_act` functionality without accumulating excess latency waiting to share resources.
+before the next step/clock `requires use of the same resource again`: the activation RAM. Having more threads than logical states/steps between resource access does not leave room for all threads to be running at the same time. Instead threads compete for resources and end up accumulating extra latency waiting around to take their turn. The additional latency decreases overall throughput down from an the ideal, 5x improvement expected. This is as opposed to how the `N_THREADS=2` example can 'fit' round-robin style into sharing the `inc_act` functionality without accumulating excess latency waiting to share resources.
+
+sim 'bad' 5 thread version how long is j loop, total throughput?
 
 
-sim 
-
-
-synthesis
-
+synthesis (of which ever, prob 2 thread) with lower latency
 
 
 ## Lower Latency using both methods
