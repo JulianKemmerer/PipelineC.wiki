@@ -459,13 +459,10 @@ before the next step/clock `requires use of the same resource again`: the activa
 
 ![sim5thread](https://imgur.com/d74korK.png)
 
-As was expected with `N_THREADS=5` they spend many cycles all waiting for access to activation memory `rw_act` shared single instance via the `inc_act` function|`inc_act_FSM` state(which accesses the RAM twice). No longer does each thread's `j` loop take a fixed amount of time (4 cycles), instead, the threads repeatedly access the same activation memory shared resource, spending significant time waiting for other threads to finish. The `j` loop now takes on average `~11 clock cycles`. The total latency is `~7840 j loops * 11 cycles = 86240 cycles / N_THREADS=5 = 17248 cycles`. Synthesis shows a critical path delay of ~_ Ns ~= `_ MHz`, meaning that the total latency is `_ ns * 17248 cycles = _ us`. About ~_x longer than the original FSM design.
+As was expected with `N_THREADS=5` they spend many cycles all waiting for access to activation memory `rw_act` shared single instance via the `inc_act` function|`inc_act_FSM` state(which accesses the RAM twice). No longer does each thread's `j` loop take a fixed amount of time (4 cycles), instead, the threads repeatedly access the same activation memory shared resource, spending significant time waiting for other threads to finish. The `j` loop now takes on average `~11 clock cycles`. The total latency is `~7840 j loops * 11 cycles = 86240 cycles / N_THREADS=5 = 17248 cycles`. Synthesis shows a critical path delay of ~40 Ns ~= `25 MHz`, meaning that the total latency is `40 ns * 17248 cycles = 689.92 us`. About ~1.96x longer than the original FSM design.
 
+What this shows
 
-sim 'bad' 5 thread version how long is j loop, total throughput?
-
-
-synthesis (of which ever, prob 2 thread) with lower latency
 
 
 ## Lower Latency using both methods
