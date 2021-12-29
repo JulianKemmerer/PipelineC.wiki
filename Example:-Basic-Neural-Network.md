@@ -305,7 +305,7 @@ thus `total latency is not twice as long` but instead only `~28ns*15680 cycles =
 
 With no further changes, this is not really beneficial. There is a faster clock, but it takes an overall longer latency to perform the inference calculation lowering overall throughput as well.
 
-However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. In just this section of code there are three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
+However, consider the current wastefulness of having just a single 'thread' of the finite state machine existing in the design. In the code below there are three chunks of combinatorial logic that are used sequentially, array read, FP add, array write.
 
 ```c
 float read_act = activation[i]; // Array read during clock 0
@@ -349,9 +349,11 @@ void set_act(uint32_t i, float val)
 }
 void inc_act(uint32_t i, float inc)
 {
-  float act = get_act(i);
-  act += inc;
-  set_act(i, act);
+  float read_act = get_act(i); // rw_act RAM read
+  __clk(); 
+  float write_act = read_act + inc; // FP Add
+  __clk(); 
+  set_act(i, write_act); // rw_act RAM write
 }
 ```
 
@@ -447,35 +449,16 @@ The `i` loop has been divided `N_THREADS` times while the `j` loop bounds remain
 
 Similar to the single threaded version, each inner `j loop takes four cycles`. However there are now `two instances` of the FSM. One with `i` bounds 0->4, and the other other 5->10. The two threads start in lock step, upon reaching a shared resource `get_bias|line 124` only `Thread 1` enters/returns from that FSM and moves onto `set_act|line 125`. `Thread 0` waits doing `get_bias|line 124` until it gets its turn in the following cycle.
 
-`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, consider that it takes just ~3 logical steps `get_pixel`, `get_weight`, and `inc_act` to complete the inner `j` loop (4 clock cycles since `inc_act` takes 2 cycles). The same thread returns to use the same shared resource every ~3 steps. Having more threads than logical states/steps between resource access means threads compete for resources and end up accumulating extra latency/decreased throughput(i.e. less than 5x improvement wanted) waiting around to take their turn as opposed to natural round-robin style sharing that occurs otherwise (and as seen above in for two threads).
-
-The 'logical states/steps' mentioned above come from looking at single instance shared resource use. As such it is important to note that the `inc_act` function actually contains two function calls/logical steps: first `get_act` (a read from activation memory) and `set_act` (a write to activation memory). In order to not have threads competing among themselves as they rapidly reuse the activation memory the entire `inc_act` function is made into a single instance. Only one thread at a time will be performing the read+modify+write.
+`MNIST_LABELS=10` is also divisible by `N_THREADS=5`. However, summarizing best practices for [FSM style shared resources](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style), consider that it takes just ~2 logical steps
 ```c
-void inc_act(uint32_t i, float inc)
-{
-  float act = get_act(i);
-  act += inc;
-  set_act(i, act);
-}
-#include "inc_act_SINGLE_INST.h"
+float read_act = get_act(i); // rw_act RAM read
+__clk(); 
+float write_act = read_act + inc; // FP Add
+__clk(); 
+set_act(i, write_act); // rw_act RAM write
 ```
+`get_act + FP add` or `FP add + set_act` before the next step/clock `requires use of the same resource again`. Having more threads than logical states/steps between resource access means threads compete for resources and end up accumulating extra latency waiting around to take their turn. The additional latency decreases overall throughput down from an the ideal, 5x improvement expected. This is as opposed to how the `N_THREADS=2` example can 'fit round-robin style' into sharing the `inc_act` functionality without accumulating excess latency waiting to share resources.
 
-Now there are truely 3 logical steps/resources being used in the inner loop `get_pixel`, `get_weight`, and `inc_act` - all single instance functions. There needs to be at least two more steps/resources added to the inner loop to avoid thread congestion when using `N_THREADS=5`.
-
-It is also possible to introduce steps via additional clock cycles. Consider this higher latency `6 cycle` inner `j` loop with additional `__clk()` delays/markers:
-```c
-pixel_t pixel = get_pixel(j); // Memory lookup
-__clk();
-float scaled_pixel = (float)pixel * (1.0/255.0); // FP mult
-__clk();
-float weight = get_weight(i, j); // Memory lookup
-__clk();
-float act_inc = weight * scaled_pixel; // FP mul weight * scaled_pixel
-__clk();
-inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
-```
-
-With additional cycles between the same thread returning to the same shared resource, there is no additional latency accumulated in threads waiting on resources and `N_THREADS=5` behaves as expected creating a five stage ~'pipeline of fsms' similar to the behavior seen with two threads.
 
 sim 
 
