@@ -458,6 +458,7 @@ before the next step/clock `requires use of the same resource again`: the activa
 
 ![sim5thread](https://imgur.com/d74korK.png)
 
+As was expected, the threads spend many cycles all waiting for access to activation memory `rw_act` shared single instance via the `inc_act` function|`inc_act_FSM` state(which accesses the RAM twice). No longer does each thread's `j` loop take a fixed amount of time (4 cycles), instead, the excess threads repeatedly access the same resource and spend significant time waiting for other threads to finish with the activation memory.
 
 
 sim 'bad' 5 thread version how long is j loop, total throughput?
