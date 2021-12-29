@@ -322,6 +322,7 @@ The physical hardware for each step, ex. the FP adder, is sitting idle while the
 In order to share a resource you need to override PipelineC's default behavior of creating new duplicate hardware for each function call. Instead specify that certain functions exist as a [single instance](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) to be shared by many call locations.
 
 ```c
+// Read or write activation RAM
 float rw_act(uint32_t i, float write_data, uint1_t write_enable)
 {
   static float act[MNIST_LABELS]; // init to zeros
