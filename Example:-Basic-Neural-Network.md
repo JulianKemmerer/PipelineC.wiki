@@ -436,6 +436,7 @@ uint32_t inference_fsm_shared_wrapper()
     if(thread_output.output_valid)
     {
       thread_dones[tid] = 1;
+      ...
     }
   }
   ...
