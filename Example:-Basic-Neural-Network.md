@@ -349,11 +349,9 @@ void set_act(uint32_t i, float val)
 }
 void inc_act(uint32_t i, float inc)
 {
-  float read_act = get_act(i); // rw_act RAM read
-  __clk(); 
-  float write_act = read_act + inc; // FP Add
-  __clk(); 
-  set_act(i, write_act); // rw_act RAM write
+  float act = get_act(i); // rw_act RAM read
+  act += inc; // FP Add
+  set_act(i, act); // rw_act RAM write
 }
 ```
 
