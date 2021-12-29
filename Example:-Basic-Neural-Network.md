@@ -457,7 +457,7 @@ float write_act = read_act + inc; // FP Add
 __clk(); 
 set_act(i, write_act); // rw_act RAM write
 ```
-`get_act + FP add` or `FP add + set_act` before the next step/clock `requires use of the same resource again`. Having more threads than logical states/steps between resource access means threads compete for resources and end up accumulating extra latency waiting around to take their turn. The additional latency decreases overall throughput down from an the ideal, 5x improvement expected. This is as opposed to how the `N_THREADS=2` example can 'fit round-robin style' into sharing the `inc_act` functionality without accumulating excess latency waiting to share resources.
+`get_act -> FP add -> set_act` before the next step/clock `requires use of the same resource again` (the activation RAM). Having more threads than logical states/steps between resources does not leave room for all threads to be running at the same time. Instead threads compete for resources and end up accumulating extra latency waiting around to take their turn. The additional latency decreases overall throughput down from an the ideal, 5x improvement expected. This is as opposed to how the `N_THREADS=2` example can 'fit' round-robin style into sharing the `inc_act` functionality without accumulating excess latency waiting to share resources.
 
 
 sim 
