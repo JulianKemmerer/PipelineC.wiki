@@ -502,37 +502,17 @@ for(i = i_start; i < i_end; i+=1)
     }
 }
 ```
-As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~90 Ns ~= `11MHz`, meaning that the total latency is `90 ns * 1960 cycles = 176.4 us`. About `2x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=8` times wider inner loop duplicated `N_THREADS=2` times for each FSM thread consumes many resources, especially for the duplicated FP adders inside `float_array_sum`.
+As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~90 Ns ~= `11MHz`, meaning that the total latency is `90 ns * 1960 cycles = 176.4 us`. About `2x faster` than the original FSM design.
 
-The expensive `N_PIXELS_PER_ITER=8` times wider FP adders used for summing the activation increments  can be de-duplicated by creating a shared single instance:
-```c
-float sum_act_increments(float act_increments[N_PIXELS_PER_ITER])
-{
-  // Sum the increments (built in binary tree function)
-  float act_inc_total = float_array_sum(act_increments);
-  return act_inc_total;
-}
-#include "sum_act_increments_SINGLE_INST.h"
+Having ~'maxed out' resource usage with `N_THREADS=2` and `N_PIXELS_PER_ITER=8`, any remaining latency reduction needs to come from increasing operating frequency. The critical path of the current design looks like so:
 ```
-
-Used in the `j` loop like so:
-```c
-float act_inc_total = sum_act_increments(act_increments);
-inc_act(i, act_inc_total); // Memory RMW
-```
-
-Resources now?
-
-Additionally, the FP adder duplicated inside of `inc_act` was made into a single instance as well (inc_act now has three steps, read act, increment, write back).
-
-
-
-Make pixel+weight lookup one step, also make find max single instance
-
+Source:          ...[FSM_STATE][2]/C            
+Destination:     ...[act_inc_total][20]/D                     
+Data Path Delay: 69.197ns  (logic 21.659ns (31.301%)  route 47.538ns (68.700%))
+Logic Levels:    101  (CARRY4=26 LUT1=3 LUT2=11 LUT3=3 LUT4=10 LUT5=11 LUT6=37)
 
 
 Latency tuning via look at critical path
-
 
 
 ## Higher Throughput
