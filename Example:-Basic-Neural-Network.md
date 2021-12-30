@@ -507,6 +507,24 @@ for(i = i_start; i < i_end; i+=1)
 As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=16` the total latency is `~7840/N_PIXELS_PER_ITER=16 j loops * 4 cycles = 1960 cycles / N_THREADS=2 = 980 cycles`. Synthesis shows a critical path delay of ~105 Ns ~= `9.5MHz`, meaning that the total latency is `105 ns * 980 cycles = 102.9 us`. More than `3x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=16` times wider inner loop duplicated twice for each FSM thread `consumes more resources than are available, ~142% LUTs as logic`.
 
 The expensive `N_PIXELS_PER_ITER=16` times wider operations can be de-duplicated by creating a shared single instance:
+```c
+float n_wide_math(n_pixels_t pixels, n_floats_t weights)
+{
+  // Compute N activation increments, W*Pixel in parallel
+  float act_increments[N_PIXELS_PER_ITER];
+  uint32_t n_iter;
+  for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
+  {
+    float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
+    float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
+    act_increments[n_iter] = act_inc;
+  }
+  // Sum the increments (built in binary tree function)
+  float act_inc_total = float_array_sum(act_increments);
+  return act_inc_total;
+}
+#include "n_wide_math_SINGLE_INST.h"
+```
 
 
 
