@@ -504,7 +504,7 @@ for(i = i_start; i < i_end; i+=1)
 }
 ```
 
-With `N_THREADS=2` and `N_PIXELS_PER_ITER=16`
+As written the inner `j` loop takes four cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=16` the total latency is `~7840/N_PIXELS_PER_ITER=16 j loops * 4 cycles = 1960 cycles / N_THREADS=2 = 980 cycles`. When synthesized 
 
 Sim
 
