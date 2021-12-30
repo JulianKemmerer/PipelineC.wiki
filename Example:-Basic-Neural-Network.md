@@ -504,9 +504,9 @@ for(i = i_start; i < i_end; i+=1)
 }
 ```
 
-As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=16` the total latency is `~7840/N_PIXELS_PER_ITER=16 j loops * 4 cycles = 1960 cycles / N_THREADS=2 = 980 cycles`. Synthesis shows a critical path delay of ~105 Ns ~= `9.5MHz`, meaning that the total latency is `105 ns * 980 cycles = 102.9 us`. More than `3x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=16` times wider inner loop duplicated twice for each FSM thread `consumes more resources than are available, ~142% LUTs as logic`.
+As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~_ Ns ~= `_MHz`, meaning that the total latency is `_ ns * 1960 cycles = _ us`. More than `_x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=8` times wider inner loop duplicated `N_THREADS=2` times for each FSM thread `consumes more resources than are available, ~_% LUTs as logic`.
 
-The expensive `N_PIXELS_PER_ITER=16` times wider operations can be de-duplicated by creating a shared single instance:
+The expensive `N_PIXELS_PER_ITER=8` times wider multiply and accumulate operations can be de-duplicated by creating a shared single instance:
 ```c
 float n_wide_math(n_pixels_t pixels, n_floats_t weights)
 {
