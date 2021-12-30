@@ -504,7 +504,7 @@ for(i = i_start; i < i_end; i+=1)
 }
 ```
 
-As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=16` the total latency is `~7840/N_PIXELS_PER_ITER=16 j loops * 4 cycles = 1960 cycles / N_THREADS=2 = 980 cycles`. Synthesis shows a critical path delay of ~_ Ns ~= _ MHz, meaning that the total latency is _ ns * 980 cycles = _ us. About ~_x longer than the original FSM design.
+As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=16` the total latency is `~7840/N_PIXELS_PER_ITER=16 j loops * 4 cycles = 1960 cycles / N_THREADS=2 = 980 cycles`. Synthesis shows a critical path delay of ~105 Ns ~= `9.5MHz`, meaning that the total latency is `105 ns * 980 cycles = 102.9 us`. More than `3x faster` than the original FSM design.
 
 
 Latency tuning
