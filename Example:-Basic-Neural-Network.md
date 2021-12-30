@@ -526,12 +526,23 @@ float n_wide_math(n_pixels_t pixels, n_floats_t weights)
 #include "n_wide_math_SINGLE_INST.h"
 ```
 
+Used in the `j` loop like so:
+```c
+n_pixels_t pixels = get_pixels(j); // Memory lookup
+n_floats_t weights = get_weights(i, j); // Memory lookup
+// N_PIXELS_PER_ITER wide chunk of math
+float act_inc_total = n_wide_math(pixels, weights);
+inc_act(i, act_inc_total); // Memory RMW
+```
+
+resources now?
 
 
-The critical path of this design 
+Make pixel+weight lookup one step, also make find max single instance
 
 
-Latency tuning
+
+Latency tuning via look at critical path
 
 
 
