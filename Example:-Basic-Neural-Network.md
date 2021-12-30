@@ -535,7 +535,9 @@ float act_inc_total = n_wide_math(pixels, weights);
 inc_act(i, act_inc_total); // Memory RMW
 ```
 
-resources now?
+resources now? still too much? redo with n per iter = 8?
+Shared regions with multiple threads inside? just multiple instances using single instances?
+exspensive muxing for arb path ports?
 
 
 Make pixel+weight lookup one step, also make find max single instance
