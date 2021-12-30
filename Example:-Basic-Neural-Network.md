@@ -554,11 +554,32 @@ This lowers the latency of a single thread's inner `j` loop down to 3 cycles.
 
 Having ~'maxed out' resource usage with `N_THREADS=2` and `N_PIXELS_PER_ITER=8`, any remaining latency reduction needs to come from increasing operating frequency. The critical path of the current design looks like so:
 ```
-Source:           
-Destination:                        
-Data Path Delay: 
-Logic Levels:    
+Source:          ...[FSM_STATE][4]/C
+Destination:     ...[act_inc_total][21]/D           
+Data Path Delay: 83.945ns  (logic 31.660ns (37.715%)  route 52.285ns (62.285%))
+Logic Levels:    109  (CARRY4=31 DSP48E1=3 LUT1=3 LUT2=2 LUT3=5 LUT4=6 LUT5=9 LUT6=49 RAMS32=1)
 ```
+meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `N_PIXELS_PER_ITER=8` chunk of math multiplying pixels by weights and accumulating.
+
+Splitting the computation path between the pixel*weight multiply and accumulation with a `__clk()` like so:
+```c
+// Compute N activation increments, W*Pixel in parallel
+float act_increments[N_PIXELS_PER_ITER];
+uint32_t n_iter;
+for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
+{
+  float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
+  float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
+  act_increments[n_iter] = act_inc;
+}
+__clk();
+// Sum the increments (built in binary tree function)
+float act_inc_total = float_array_sum(act_increments);
+inc_act(i, act_inc_total); // Memory RMW
+```
+bring the latency back to 4 cycles per `j` iteration, but reduces the critical path, increasing the operating frequency  to ~`_MHz`.
+
+
 
 ## Higher Throughput
 
