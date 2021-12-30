@@ -507,11 +507,48 @@ As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_P
 Looking to reduce latency, the ROM lookups for `get_pixels` and  `get_weights` can occur in parallel. As written above they are two sequential FSM function calls taking at least 1 clock cycle each. The can be combine into a single FSM function call accessing both memory instances in parallel:
 
 ```c
-todo
-
+typedef struct n_floats_and_pixels_t
+{
+  n_floats_t floats;
+  n_pixels_t pixels;
+}n_floats_and_pixels_t;
+n_floats_and_pixels_t get_weights_and_pixels(uint32_t i, uint32_t j)
+{
+  n_floats_and_pixels_t rv;
+  
+  // Weights lookup
+  // Flatten two indicies into one dimensional array
+  uint32_t addr = i*(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER) + j;
+  static n_floats_t weight[MNIST_LABELS*(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER)] = 
+    #include "random_weights_by_8.c"
+  ;
+  // RAM built in function
+  n_floats_t unused_float_write_data;
+  rv.floats = weight_RAM_SP_RF_0(addr, unused_float_write_data, 0);
+  //return weight[i][j];
+  
+  // Pixel lookup
+  static n_pixels_t pixel[(MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER)] = 
+    #include "random_pixels_by_8.c"
+  ;
+  // RAM built in function
+  n_pixels_t unused_pixel_write_data;
+  rv.pixels = pixel_RAM_SP_RF_0(j, unused_pixel_write_data, 0);
+  //return pixel[j];
+  
+  return rv;
+}
+#include "get_weights_and_pixels_SINGLE_INST.h"
 ```
-
-
+and used in code as such:
+```c
+// Memory lookups, two in parallel
+n_floats_and_pixels_t weight_and_pixels = 
+  get_weights_and_pixels(i, j);
+n_floats_t weights = weight_and_pixels.floats;
+n_pixels_t pixels = weight_and_pixels.pixels;
+```
+This lowers the latency of a single thread's inner `j` loop down to 3 cycles.
 
 ### Lower latency via reducing delay of critical path
 
