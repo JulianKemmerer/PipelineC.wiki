@@ -504,16 +504,24 @@ for(i = i_start; i < i_end; i+=1)
 ```
 As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~90 Ns ~= `11MHz`, meaning that the total latency is `90 ns * 1960 cycles = 176.4 us`. About `2x faster` than the original FSM design.
 
+Looking to reduce latency, the ROM lookups for `get_pixels` and  `get_weights` can occur in parallel. As written above they are two sequential FSM function calls taking at least 1 clock cycle each. The can be combine into a single FSM function call accessing both memory instances in parallel:
+
+```c
+todo
+
+```
+
+
+
+### Lower latency via reducing delay of critical path
+
 Having ~'maxed out' resource usage with `N_THREADS=2` and `N_PIXELS_PER_ITER=8`, any remaining latency reduction needs to come from increasing operating frequency. The critical path of the current design looks like so:
 ```
-Source:          ...[FSM_STATE][2]/C            
-Destination:     ...[act_inc_total][20]/D                     
-Data Path Delay: 69.197ns  (logic 21.659ns (31.301%)  route 47.538ns (68.700%))
-Logic Levels:    101  (CARRY4=26 LUT1=3 LUT2=11 LUT3=3 LUT4=10 LUT5=11 LUT6=37)
-
-
-Latency tuning via look at critical path
-
+Source:           
+Destination:                        
+Data Path Delay: 
+Logic Levels:    
+```
 
 ## Higher Throughput
 
