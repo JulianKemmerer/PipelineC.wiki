@@ -368,7 +368,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
       float scaled_pixel = (float)pixel * (1.0/255.0); // FP mult
       float weight = get_weight(i, j); // Memory lookup
       float act_inc = weight * scaled_pixel; // FP mul weight * scaled_pixel
-      inc_act(i, act_inc); // Memory RMW act[i] += weight * scaled_pixel;
+      inc_act(i, act_inc); // Memory RMW
     }
 }
 ```
@@ -499,7 +499,7 @@ for(i = i_start; i < i_end; i+=1)
       }
       // Sum the increments (built in binary tree function)
       float act_inc_total = float_array_sum(act_increments);
-      inc_act(i, act_inc_total); // Memory RMW act[i] += weight * scaled_pixel;
+      inc_act(i, act_inc_total); // Memory RMW
     }
 }
 ```
