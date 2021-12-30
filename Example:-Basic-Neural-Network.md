@@ -478,7 +478,6 @@ thread_input.j_end = MNIST_IMAGE_SIZE/N_PIXELS_PER_ITER;
 ```
 FSM threads split the `i` loop, while extra work is done per `j` loop iteration.
 
-
 ```c
 for(i = i_start; i < i_end; i+=1) 
 {
@@ -503,41 +502,29 @@ for(i = i_start; i < i_end; i+=1)
     }
 }
 ```
+As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~90 Ns ~= `11MHz`, meaning that the total latency is `90 ns * 1960 cycles = 176.4 us`. About `2x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=8` times wider inner loop duplicated `N_THREADS=2` times for each FSM thread consumes many resources, especially for the duplicated FP adders inside `float_array_sum`.
 
-As written the inner `j` loop takes 4 cycles. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. Synthesis shows a critical path delay of ~_ Ns ~= `_MHz`, meaning that the total latency is `_ ns * 1960 cycles = _ us`. More than `_x faster` than the original FSM design. However having a `N_PIXELS_PER_ITER=8` times wider inner loop duplicated `N_THREADS=2` times for each FSM thread `consumes more resources than are available, ~_% LUTs as logic`.
-
-The expensive `N_PIXELS_PER_ITER=8` times wider multiply and accumulate operations can be de-duplicated by creating a shared single instance:
+The expensive `N_PIXELS_PER_ITER=8` times wider FP adders used for summing the activation increments  can be de-duplicated by creating a shared single instance:
 ```c
-float n_wide_math(n_pixels_t pixels, n_floats_t weights)
+float sum_act_increments(float act_increments[N_PIXELS_PER_ITER])
 {
-  // Compute N activation increments, W*Pixel in parallel
-  float act_increments[N_PIXELS_PER_ITER];
-  uint32_t n_iter;
-  for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
-  {
-    float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
-    float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
-    act_increments[n_iter] = act_inc;
-  }
   // Sum the increments (built in binary tree function)
   float act_inc_total = float_array_sum(act_increments);
   return act_inc_total;
 }
-#include "n_wide_math_SINGLE_INST.h"
+#include "sum_act_increments_SINGLE_INST.h"
 ```
 
 Used in the `j` loop like so:
 ```c
-n_pixels_t pixels = get_pixels(j); // Memory lookup
-n_floats_t weights = get_weights(i, j); // Memory lookup
-// N_PIXELS_PER_ITER wide chunk of math
-float act_inc_total = n_wide_math(pixels, weights);
+float act_inc_total = sum_act_increments(act_increments);
 inc_act(i, act_inc_total); // Memory RMW
 ```
 
-resources now? still too much? redo with n per iter = 8?
-Shared regions with multiple threads inside? just multiple instances using single instances?
-exspensive muxing for arb path ports?
+Resources now?
+
+Additionally, the FP adder duplicated inside of `inc_act` was made into a single instance as well (inc_act now has three steps, read act, increment, write back).
+
 
 
 Make pixel+weight lookup one step, also make find max single instance
