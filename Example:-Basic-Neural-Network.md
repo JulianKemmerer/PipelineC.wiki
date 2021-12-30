@@ -559,24 +559,15 @@ Destination:     ...[act_inc_total][21]/D
 Data Path Delay: 83.945ns  (logic 31.660ns (37.715%)  route 52.285ns (62.285%))
 Logic Levels:    109  (CARRY4=31 DSP48E1=3 LUT1=3 LUT2=2 LUT3=5 LUT4=6 LUT5=9 LUT6=49 RAMS32=1)
 ```
-meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `N_PIXELS_PER_ITER=8` chunk of math multiplying pixels by weights and accumulating.
+meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `float act_inc_total = float_array_sum(act_increments)` operation done as combinatorial logic.
 
-Splitting the computation path between the pixel*weight multiply and accumulation with a `__clk()` like so:
-```c
-// Compute N activation increments, W*Pixel in parallel
-float act_increments[N_PIXELS_PER_ITER];
-uint32_t n_iter;
-for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)
-{
-  float scaled_pixel = (float)pixels.data[n_iter] * (1.0/255.0); // FP mul
-  float act_inc = weights.data[n_iter] * scaled_pixel; // FP mul
-  act_increments[n_iter] = act_inc;
-}
-__clk();
-// Sum the increments (built in binary tree function)
-float act_inc_total = float_array_sum(act_increments);
-inc_act(i, act_inc_total); // Memory RMW
+Instead the array sum can be done in two clock cycles, using a smaller binary tree of adders twice.
+
 ```
+todo
+```
+
+
 bring the latency back to 4 cycles per `j` iteration, but reduces the critical path, increasing the operating frequency  to ~`_MHz`.
 
 
