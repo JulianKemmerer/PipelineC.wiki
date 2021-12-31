@@ -561,7 +561,7 @@ Logic Levels:    109  (CARRY4=31 DSP48E1=3 LUT1=3 LUT2=2 LUT3=5 LUT4=6 LUT5=9 LU
 ```
 meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `float act_inc_total = float_array_sum(act_increments)` operation done as combinatorial logic.
 
-Instead the array sum can be done in two clock cycles, using a smaller binary tree of adders twice.
+Instead the array sum can be done in two clock cycles, split to use a ~Nx smaller binary tree of adders N times in parallel producing 4 partial sums in one clock followed by a final N-element binary tree sum of partial sums in the next clock.
 
 ```
 todo
