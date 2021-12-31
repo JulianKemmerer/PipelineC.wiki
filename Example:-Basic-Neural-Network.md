@@ -561,15 +561,35 @@ Logic Levels:    109  (CARRY4=31 DSP48E1=3 LUT1=3 LUT2=2 LUT3=5 LUT4=6 LUT5=9 LU
 ```
 meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `float act_inc_total = float_array_sum(act_increments)` operation done as combinatorial logic.
 
-Instead the array sum can be done in two clock cycles, split to use a ~Nx smaller binary tree of adders N times in parallel producing 4 partial sums in one clock followed by a final N-element binary tree sum of partial sums in the next clock.
-
+To reduce that path, the array sum can be done in two clock cycles, split to use a ~4x smaller binary tree of adders 4 times in parallel producing 4 partial sums in one clock followed by a final 4-element binary tree sum of partial sums in the next clock:
 ```
+float quarter_size_array_sum(float act_increments[N_PIXELS_PER_ITER])
+{
+  float quarter_of_increments[N_PIXELS_PER_ITER/4];
+  float partial_sums[4];
+  uint32_t i;
+  for(i=0;i<4;i+=1)
+  {
+    uint32_t j;
+    // Copy into quarter sized buff
+    for(j=0;j<N_PIXELS_PER_ITER/4;j+=1)
+    {
+      quarter_of_increments[j] = act_increments[i*(N_PIXELS_PER_ITER/4) + j];
+    }
+    // Use quarter sized array sum   
+    partial_sums[i] = float_array_sum_quarter(quarter_of_increments);
+  }
+  __clk();
+  float rv = float_array_sum4(partial_sums);
+  return rv;  
+}
+```
+this brings the latency back to 4 cycles per `j` iteration, but reduces the critical path to ~`45ns`, increasing the operating frequency to ~`22MHz`. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. The total latency is `45 ns * 1960 cycles = 88.2 us`. About `4x faster` than the original FSM design. However, the critical path in the design is still inside this `quarter_size_array_sum` accumulating function. 
+
+The path can be split again further, adding another clock, making the `j` loop now take `5 cycles`.
+```c
 todo
 ```
-
-
-bring the latency back to 4 cycles per `j` iteration, but reduces the critical path, increasing the operating frequency  to ~`_MHz`.
-
 
 
 ## Higher Throughput
