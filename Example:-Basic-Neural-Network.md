@@ -54,7 +54,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
-However, as one would _very slowly_ find out running the tool on that code: PipelineC `unrolls all loops by default`. Essentially the PipelineC tool is preparing [combinatorial logic](https://en.wikipedia.org/wiki/Pure_function) for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive: `MNIST_LABELS*MNIST_IMAGE_SIZE=7840`. That means ex. `7840 FP multipliers` for just the `w * scaled_pixel` inner loop operation. (again not shown after the above loop is a softmax like loop to return the `i` of the maximum value in the `activation` array).
+However, as one would _very slowly_ find out running the tool on [that code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_comb.c): PipelineC `unrolls all loops by default`. Essentially the PipelineC tool is preparing [combinatorial logic](https://en.wikipedia.org/wiki/Pure_function) for pipelining. But in this case - the pipeline of the entirely unrolled above functionality is massive: `MNIST_LABELS*MNIST_IMAGE_SIZE=7840`. That means ex. `7840 FP multipliers` for just the `w * scaled_pixel` inner loop operation. (again not shown after the above loop is a softmax like loop to return the `i` of the maximum value in the `activation` array).
 
 Because of the scale of this computation, and limited FPGA resources, it becomes apparent that some sort of iterative approach, dividing the computation into chunks that execute on fewer resources repeatedly over time is appropriate. Thus introducing the [finite state machine style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) of writing PipelineC code.
 
@@ -111,7 +111,7 @@ weight_i_j = weight_RAM_SP_RF_0(addr, 0.0, 0);
 // RAM Single Port Read First 0 Cycle (comb. logic)
 // Write port is unused - is actually a ROM
 ```
-doing something similar for bias and pixel lookups make this design practical to synthesize now.
+doing something similar for bias and pixel lookups make [this design](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm_basic.c) practical to synthesize now.
 
 ```c
 // Loop computing activation for each label
@@ -181,10 +181,11 @@ Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` mean
 
 Computation can be spread out across space/time|resources/latency. The lowest possible latency implementation would have the entire unrolled computation in combinatorial logic - however this also uses prohibitively many resources for implementation in hardware. 
 
-Instead how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
+Instead consider how the existing inner loop does a single `w * scaled_pixel` multiplication per `j` loop iteration. If instead `each j loop does N times more work`, i.e. N weight*pixel multiplications, then it would take N times fewer iterations of the `j` loop to complete the computation.
 
-In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. For ex. a _BAD_ code modification to read multiple pixels at the same time:
+In order to do N weight*pixel multiplications in parallel you must change the code to operate on N pixels and weights at a time. 
 
+For ex. one resource intensive way to read multiple pixels at the same time:
 ```c
 // 2 pixels at a time with two copies of the pixel RAM
 pixel_t pixel0 = pixel_RAM_SP_RF_0(j, 0, 0); // ROM lookup
@@ -192,7 +193,7 @@ pixel_t pixel1 = pixel_RAM_SP_RF_0(j+1, 0, 0); // ROM lookup
 ...
 // loop j+=2
 ```
-The above snippet shows invoking the `pixel_RAM` built in function twice. This does read two pixel values in parallel, but wastefully uses two copies of the same single port RAM.
+The above snippet shows invoking the `pixel_RAM_SP_RF_0` built in function twice. This does read two pixel values in parallel, but wastefully uses two copies of the same single port RAM.
 
 Instead divide memory into groups of N values at a time. I.e. Use structs that each contain N values, this way a single instance of a single port RAM can be used instead.
 
@@ -237,7 +238,7 @@ float act_inc_total = float_array_sum(act_increments);
 activation[i] = activation[i] + act_inc_total;
 ```
 
-The entire N-times wider code looks like:
+The [entire N-times wider code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_fsm_n_wide.c) looks like:
 
 ```c
 // Loop computing activation for each label
@@ -270,14 +271,14 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 
 ### Hardware Results
 
-Since there are now N weight*pixel multiplications existing as parallel combinatorial logic (used in each `j` loop iteration) it is expected that resources will scale `linearly with N`. However there are also more addition operators used to sum the N activation increments: a binary tree via built in `float_array_sum` function; expected to grow in resources like `log2(N)`.
+Since there are now N weight*pixel multiplications existing as parallel combinatorial logic (used in each `j` loop iteration) it is expected that `resources` will scale `linearly with N`. However there are also more addition operators used to sum the N activation increments: a binary tree via built in `float_array_sum` function; expected to `also grow in resources like log2(N)`.
 
-Its not just the _amount_ of additional resources that is important but also the _structure/dataflow_ of the resources: Each of the N weight*pixel multiplications occurs in parallel, meaning the total delay/depth of the combinatorial logic for the entire `for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)` loop does not vary (~in theory) with increasing N - it is always as deep/long as one multiply operation. That would mean the depth/critical path/FMAX of the circuit to be roughly the same as N increases. _However_ the extra addition operators used in `float_array_sum` do not all occur in parallel, they are arranged in a binary tree, and such a tree has a depth that grows like `log2(N)`. This means we expect the critical path to grow / FMAX to decrease in a way that in more prominent for smaller N and less for larger N.
+Its not just the _amount_ of additional resources that is important but also the _structure/dataflow_ of the resources: Each of the N weight*pixel multiplications occurs in parallel, meaning the `total delay/depth of the weight*pixel combinatorial logic` for the entire `for(n_iter=0; n_iter<N_PIXELS_PER_ITER; n_iter+=1)` loop does not vary (~in theory) with increasing N - it is always as deep/long as one multiply operation. That would mean the depth/critical path/FMAX of the circuit to be roughly the same as N increases. _However_ the extra addition operators used in `float_array_sum` do not all occur in parallel, they are arranged in a binary tree, and such a tree has a depth that grows like `log2(N)`. This means we expect the critical path to grow / FMAX to decrease in a way that in more prominent for smaller N and less for larger N.
 
 Below is a table of trying various N `N_PIXELS_PER_ITER` values:
 ![nwide](https://imgur.com/qziJG8q.png)
 
-In this way it is possible to lower latency by scaling up resource usage up to what chip resources allow.
+In this way it is possible to lower latency by scaling up resource usage up to as much combinatorial logic as chip resources allow. More complex designs can use [advanced FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) concepts like shared resources and multiple FSM 'threads'  to utilize additional parallelism across limited shared resources.
 
 ## Higher Throughput
 
