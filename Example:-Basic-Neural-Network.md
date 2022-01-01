@@ -561,36 +561,27 @@ Logic Levels:    109  (CARRY4=31 DSP48E1=3 LUT1=3 LUT2=2 LUT3=5 LUT4=6 LUT5=9 LU
 ```
 meaning that the current operating frequency limiting computation involves using the `FSM_STATE` (i.e. what line of code is executing) to determine the `act_inc_total` value. This is certainly the large `float act_inc_total = float_array_sum(act_increments)` operation done as combinatorial logic.
 
-To reduce that path, the array sum can be done in two clock cycles, ex. split to use a ~4x smaller binary tree of adders 4 times in parallel producing 4 partial sums in one clock followed by a final 4-element binary tree sum of partial sums in the next clock:
+To reduce that path, the array sum can be rewritten to spit the computation into two combinatorial logic chunks ex:
 ```c
-float quarter_size_array_sum(float act_increments[N_PIXELS_PER_ITER])
+float two_clock_array_sum8(float act_increments[8])
 {
-  float quarter_of_increments[N_PIXELS_PER_ITER/4];
   float partial_sums[4];
-  uint32_t i;
-  for(i=0;i<4;i+=1)
-  {
-    uint32_t j;
-    // Copy into quarter sized buff
-    for(j=0;j<N_PIXELS_PER_ITER/4;j+=1)
-    {
-      quarter_of_increments[j] = act_increments[i*(N_PIXELS_PER_ITER/4) + j];
-    }
-    // Use quarter sized array sum   
-    partial_sums[i] = float_array_sum_quarter(quarter_of_increments);
-  }
+  partial_sums[0] = act_increments[0] + act_increments[1];
+  partial_sums[1] = act_increments[2] + act_increments[3];
+  partial_sums[2] = act_increments[4] + act_increments[5];
+  partial_sums[3] = act_increments[6] + act_increments[7];
   __clk();
-  float rv = float_array_sum4(partial_sums);
-  return rv;  
+  float next_partial_sums[2];
+  next_partial_sums[0] = partial_sums[0] + partial_sums[1];
+  next_partial_sums[1] = partial_sums[2] + partial_sums[3];
+  // Could alternatively do __clk(); here
+  float rv = next_partial_sums[0] + next_partial_sums[1];
+  return rv;
 }
 ```
-this brings the latency back to 4 cycles per `j` iteration, but reduces the critical path to ~`45ns`, increasing the operating frequency to ~`22MHz`. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. The total latency is `45 ns * 1960 cycles = 88.2 us`. About `4x faster` than the original FSM design. However, the critical path in the design is still inside this `quarter_size_array_sum` accumulating function. 
+this brings the latency back to 4 cycles per `j` iteration, but reduces the critical path to ~`45ns`, increasing the operating frequency to ~`22MHz`. With `N_THREADS=2` and `N_PIXELS_PER_ITER=8` the total latency is `~7840/N_PIXELS_PER_ITER=8 j loops * 4 cycles = 3920 cycles / N_THREADS=2 = 1960 cycles`. The total latency is `45 ns * 1960 cycles = 88.2 us`. About `4x faster` than the original FSM design.
 
-The path can be split again further, adding another clock, making the `j` loop now take `5 cycles`.
-```c
-todo
-```
-
+There are still slight improvements in FMAX that can come from down getting down to a critical path of ~1 operations ~= 1 FP adder ~= 20ns. However, each time the path length is reduced by inserting a `__clk()`, the latency increases as well. The conclusion of these latency focused sections being that, it is possible to do low latency designs with multiple FSM threads operating over multiple clock cycles but ultimately the lowest latency design will always be dumb, simply, big, combinatorial logic chunks. As was discussed for this example: in theory you'd want to unroll all loops to combinatorial logic but the chip isn't large enough, instead 16-wide single threaded FSM version is the next best thing given resource constraints, reaching a lowest latency of ~`_ us`. per inference.
 
 ## Higher Throughput
 
