@@ -8,7 +8,7 @@ https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/
 
 ***
 
-This page describes design iterations from basic C code to working FPGA implementation of a basic single layer neural net inference computation (MNIST).
+This page describes design iterations from basic C code to working FPGA implementation of a basic single layer neural net inference computation (MNIST). This is meant to be an easy to understand demo, not a state of the art/optimized design.
 
 * [C Code](#c-code)
 * [PipelineC Code](#pipelinec-code)
@@ -131,7 +131,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 }
 ```
 
-_Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here**. Instead, for now, the relatively small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
+_Do take note that the activation array was not changed into a RAM/ROM structure._ All combinatorial logic (ex. built in RAM functions) create a new function instance per invocation/call in code. **Using some `activation_RAM_SP_RF_0()` function multiple times, first for reads, then for later writes does not work as expected / is not yet addressed here** (See more advanced [single instance shared resources](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style)in FSM style docs). Instead, for now, the relatively small `activation` `MNIST_LABELS=10 to one de/multiplexing` logic written using basic C arrays is fine to use.
 
 # Initial Results 
 
