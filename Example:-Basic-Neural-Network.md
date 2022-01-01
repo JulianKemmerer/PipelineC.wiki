@@ -279,6 +279,9 @@ In this way it is possible to lower latency by scaling up resource usage up to a
 
 ## Higher Throughput
 
+
+Pipeline the N wide logic, use it to do multiple of these J loops at once
+
 Pipelined processing elements as shared resources
 
 
