@@ -16,7 +16,8 @@ This page describes design iterations from basic C code to working FPGA implemen
   * [Memory, Arrays, RAMs, ROMs, etc]
 * [Initial Results]
 * [Lower Latency]
-* [Higher Throughput] 
+* [Higher Throughput]
+  * [Auto-pipelining]
 
 # C Code
 
