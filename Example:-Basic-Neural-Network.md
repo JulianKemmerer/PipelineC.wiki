@@ -10,6 +10,14 @@ https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/
 
 This page describes design iterations from basic C code to working FPGA implementation of a basic single layer neural net inference computation (MNIST).
 
+* [C Code]
+* [PipelineC Code]
+  * [Basic FSMs
+  * [Memory, Arrays, RAMs, ROMs, etc]
+* [Initial Results]
+* [Lower Latency]
+* [Higher Throughput] 
+
 # C Code
 
 Beginning with [Andrew Carter](https://github.com/AndrewCarterUK)'s [MNIST Neural Network in Plain C](https://github.com/AndrewCarterUK/mnist-neural-network-plain-c) the [inference/hypothesis loop](https://github.com/AndrewCarterUK/mnist-neural-network-plain-c/blob/57f00a26fbd4b57be4c81e06d40671fe615d5148/neural_network.c#L60) looks like so:
