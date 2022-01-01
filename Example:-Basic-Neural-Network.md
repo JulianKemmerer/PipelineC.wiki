@@ -175,9 +175,7 @@ Report Cell Usage:
 |14    |FDRE      |   489|
 +------+----------+------+
 ```
-
-Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (2800 frames per second?). 
-
+Rounding to a `~22MHz = 45 ns period` clock, this FSM taking ~`7840 cycles` means the `total latency` of the state machine, the time to infer one MNIST image->label, is ~`45ns*7840=352.8 us` (~2800 frames per second). 
 
 # Lower Latency
 
