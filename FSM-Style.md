@@ -36,6 +36,8 @@ uint32_t test2(uint32_t x)
   return rv;
 }
 ```
+and how they behave over time:
+![sim0](https://imgur.com/ZRvcXwY.png)
 
 Comb adder
 
