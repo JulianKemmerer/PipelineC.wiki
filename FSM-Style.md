@@ -44,7 +44,7 @@ Adder/sum in a loop with clock before vs after
 
 # Syntax
 
-Need wrapper for top level, need _FSM.h include
+Need wrapper for top level, input valid and ready, output valid and ready signals, need _FSM.h include
 
 
 # IO Functions / Yield
