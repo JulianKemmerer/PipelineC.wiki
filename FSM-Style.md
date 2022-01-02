@@ -83,7 +83,47 @@ Using the generated `_FSM()` function and handshake signals is only needed when 
 
 # Loops
 
-Need manual __clk() if not using funcs that use __clk()
+Consider the below function that first waits for 5 clocks, then 4, ... down to 1. It does this via a `wait` function the pressuably does `__clk()` a number of times specified by the input argument. This code compiles fine.
+```c
+uint32_t wait_test()
+{
+  uint32_t clocks_to_wait = 5;
+  while(clocks_to_wait > 0)
+  {
+    wait(clocks_to_wait);
+    clocks_to_wait -= 1;
+  }
+  return clocks_to_wait;
+}
+```
+
+This implementation of the `wait()` function `will not compile`:
+```c 
+uint32_t wait(uint32_t clocks)
+{
+  while(clocks > 0)
+  {
+    clocks -= 1;
+  }
+  return clocks;
+}
+```
+
+By default all loops are unrolled, i.e. could decrement the `clocks` value any number of times in one clock cycle by concatentating subtractors in combinatorial logic. The tool does not know how to spread the loop across multiple clock cycles unless instructed how to do so. A `__clk()` can be added to the loop body and the code now `compiles fine`.
+```c
+uint32_t wait(uint32_t clocks)
+{
+  while(clocks > 0)
+  {
+    __clk();
+    clocks -= 1;
+  }
+  return clocks;
+}
+```
+
+todo sim
+
 
 # Multiple IO Functions / Yield
 
