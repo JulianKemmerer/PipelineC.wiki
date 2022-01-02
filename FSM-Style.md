@@ -51,15 +51,13 @@ In `test2` the `x` input value is used before the `__clk()`. This means the data
 
 `__clk()` is essentially used as dividing marker for how combinatorial logic should be divided / where registers will be used.
 
-Comb adder
-
-Add fsm with clock before Vs. clock after add
-Adder/sum in a loop with clock before vs after
-
 # Syntax
 
 Need wrapper for top level, input valid and ready, output valid and ready signals, need _FSM.h include (mention .h included generated pipelinec FSM code)
 
+# Loops
+
+Need manual __clk() if not using funcs that use __clk()
 
 # IO Functions / Yield
 
