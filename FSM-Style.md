@@ -75,7 +75,7 @@ uint32_t test1_wrapper()
   return o.return_output;
 }
 ```
-The `#include "test1_FSM.h"` signals that the `test1` function is a finite state machine, and is also the name of generated file where PipelineC code describing the derived FSM will go.
+The `#include "test1_FSM.h"` signals that the `test1` function is a finite state machine, and is also the name of the generated file where PipelineC code describing the derived FSM will go.
 
 These FSM style functions include input and output handshaking signals `_valid/_ready` - for function entry and return. As such, inside the generated `_FSM.h` are structs that define input and output types like `test1_INPUT_t` and `test1_OUTPUT_t`. These types are used for the generated `test1_FSM` function, which is used when instantiating the module in the top level `MAIN` of the design.
 
