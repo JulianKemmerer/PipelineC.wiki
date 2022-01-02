@@ -10,7 +10,7 @@ This page describes the 'finite state machine style' of writing PipelineC code. 
 
 # Basic Example
 
-Consider these three examples(todo link)
+Consider these [three examples](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fsm_style.c):
 
 ```c
 // No clock cycles, combinatorial logic
