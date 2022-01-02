@@ -45,9 +45,9 @@ These test cases drive the input `x` with `2`, thus expecting `3` as the returne
 
 However note the return value output of the function `return_output.return_output` and its associated handshake valid signal `return_output.output_valid`: In both `test1` and `test2` the returned value is `3` during the second cycle. This is because both functions are describing two clock cycles of computation, only slightly different combinatorial logic data paths.
 
-In `test1` the `x` input value is registers and saved for after the `__clk()`. Meaning the data path for `test1` is from an `x` register through an adder as pure combinatorial logic to the output return value port. (the `rv` register is actually unused and optimizes away in synthesis)
+In `test1` the `x` input value is registers and saved for after the `__clk()`. Meaning the data path for `test1` is from an `x` register through an adder  to the output return value port. (the `rv` register is actually unused and optimizes away in synthesis)
 
-In `test2` the `x` input value is used before the `__clk()`. This means the data path for `test2` is from an input port `x` (no register) to an `rv` register. In the second cycle the `rv` register drives the output return value port.
+In `test2` the `x` input value is used before the `__clk()`. This means the data path for `test2` is from an input port `x` (no register) through an adder as combinatorial logic to an `rv` register. In the second cycle the `rv` register drives the output return value port.
 
 `__clk()` is essentially used as dividing marker for how combinatorial logic should be divided / where registers will be used.
 
