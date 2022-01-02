@@ -53,7 +53,33 @@ In `test2` the `x` input value is used before the `__clk()`. This means the data
 
 # Syntax
 
-Need wrapper for top level, input valid and ready, output valid and ready signals, need _FSM.h include (mention .h included generated pipelinec FSM code)
+It is possible to write a state machine in 'regular' PipelineC without `__clk()` operators. Instead each FSM state and transition logic is explicitly written as PipelineC code - this is verbose but works. Instead, the FSM style discussed  here is essentially a layer of code generation creating that verbose code for the user, states are derived from `__clk()` use.
+
+The full syntax for declaring an instance of the `test1` FSM looks like so:
+```c
+uint32_t test1(uint32_t x)
+{
+  __clk();
+  uint32_t rv = x + 1;
+  return rv;
+}
+#include "test1_FSM.h"
+#pragma MAIN test1_wrapper
+uint32_t test1_wrapper()
+{
+  test1_INPUT_t i;
+  i.x = 2;
+  i.input_valid = 1;
+  i.output_ready = 1;
+  test1_OUTPUT_t o = test1_FSM(i);
+  return o.return_output;
+}
+```
+The `#include "test1_FSM.h"` signals that the `test1` function is a finite state machine, and is also the name of generated file where PipelineC code describing the derived FSM will go.
+
+These FSM style functions include input and output handshaking signals `_valid/_ready` - for function entry and return. As such, inside the generated `_FSM.h` are structs that define input and output types like `test1_INPUT_t` and `test1_OUTPUT_t`. These types are used for the generated `test1_FSM` function, which is used when instantiating the module in the top level `MAIN` of the design.
+
+Using the generated `_FSM()` function and handshake signals is only needed when the function is at the top level of the design or connecting with other non-FSM style PipelineC. I.e. Calling other FSM style functions from an FSM function looks as expected, regular C function syntax.
 
 # Loops
 
