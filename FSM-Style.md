@@ -38,6 +38,18 @@ uint32_t test2(uint32_t x)
 ```
 and how they behave over time:
 ![sim0](https://imgur.com/ZRvcXwY.png)
+These test cases drive the input `x` with `2`, thus expecting `3` as the returned output.
+`test0` is combinatorial logic. The output is immediately, in the same cycle, available at the output.
+
+`test1` introduces a clock cycle `__clk()` of delay. Notice how the return value `registers_r.state_regs.rv` for `test1` compares with `test2`: there is a one clock cycle delay in `test1` before the `rv` state register takes its value.
+
+However note the return value output of the function `return_output.return_output` and its associated handshake valid signal `return_output.output_valid`: In both `test1` and `test2` the returned value is `3` during the second cycle. This is because both functions are describing two clock cycles of computation, only slightly different combinatorial logic data paths.
+
+In `test1` the `x` input value is registers and saved for after the `__clk()`. Meaning the data path for `test1` is from an `x` register through an adder as pure combinatorial logic to the output return value port. (the `rv` register is actually unused and optimizes away in synthesis)
+
+In `test2` the `x` input value is used before the `__clk()`. This means the data path for `test2` is from an input port `x` (no register) to an `rv` register. In the second cycle the `rv` register drives the output return value port.
+
+`__clk()` is essentially used as dividing marker for how combinatorial logic should be divided / where registers will be used.
 
 Comb adder
 
