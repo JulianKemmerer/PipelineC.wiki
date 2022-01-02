@@ -59,7 +59,7 @@ Need wrapper for top level, input valid and ready, output valid and ready signal
 
 Need manual __clk() if not using funcs that use __clk()
 
-# IO Functions / Yield
+# Multiple IO Functions / Yield
 
 
 # Single Instance FSMs / Shared Regions
