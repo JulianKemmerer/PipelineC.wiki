@@ -10,10 +10,39 @@ make diagram of comb logic -> regualr state cmahine -> to both auto pipelined an
 
 # Basic Example
 
+Consider these three examples(todo link)
+
+```c
+uint32_t test0(uint32_t x)
+{
+  uint32_t rv = x + 1;
+  return rv;
+}
+
+uint32_t test1(uint32_t x)
+{
+  __clk();
+  uint32_t rv = x + 1;
+  return rv;
+}
+
+uint32_t test2(uint32_t x)
+{
+  uint32_t rv = x + 1;
+  __clk();
+  return rv;
+}
+```
+
 Comb adder
 
 Add fsm with clock before Vs. clock after add
 Adder/sum in a loop with clock before vs after
+
+# Syntax
+
+Need wrapper for top level, need _FSM.h include
+
 
 # IO Functions / Yield
 
