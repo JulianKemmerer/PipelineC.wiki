@@ -13,12 +13,14 @@ make diagram of comb logic -> regualr state cmahine -> to both auto pipelined an
 Consider these three examples(todo link)
 
 ```c
+// No __clk()'s
 uint32_t test0(uint32_t x)
 {
   uint32_t rv = x + 1;
   return rv;
 }
 
+// One clock before add
 uint32_t test1(uint32_t x)
 {
   __clk();
@@ -26,6 +28,7 @@ uint32_t test1(uint32_t x)
   return rv;
 }
 
+// One clock after add
 uint32_t test2(uint32_t x)
 {
   uint32_t rv = x + 1;
