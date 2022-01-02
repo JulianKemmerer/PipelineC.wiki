@@ -14,7 +14,7 @@ This page describes design iterations from basic C code to working FPGA implemen
 * [Initial Simulation and Synthesis Results](#initial-results)
 * [Lower Latency](#lower-latency)
 * [Higher Throughput](#higher-throughput)
-  * [Auto-pipelining]
+  * [Auto-pipelining](#autopipelining)
 
 # C Code
 
