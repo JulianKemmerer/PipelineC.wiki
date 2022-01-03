@@ -129,7 +129,7 @@ The `wait_test()` function does not need a `__clk()` in it's loop body since use
 
 # Single Instance FSMs / Shared Regions
 
-By default multiple function calls at multiple times/places in code does not refer to the same hardware. Typically a new duplicate instances the subroutine FSM logic are created.
+By default in PipelineC, multiple function calls at multiple times/places in code does not refer to the same hardware. Instead, typically new duplicate instances of the subroutine FSM logic are created for each ~'call location'.
 
 This can be overridden by signalling that a certain function call should not be duplicated, and only a single instance will be shared among many calling locations in code.
 
