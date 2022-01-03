@@ -281,7 +281,7 @@ In this way it is possible to lower latency by scaling up resource usage up to a
 
 ### Autopipelining
 
-Future work can take advantage of PipelineC's built in autopipelining functionality. Pipeline the N wide logic, use it to do multiple of these J loops at once.
+Future work can take advantage of PipelineC's built in autopipelining functionality. Pipeline the N times wider logic, use it to do multiple of these `j` loop iterations at once.
 
 
 
