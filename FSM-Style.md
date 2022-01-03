@@ -127,9 +127,11 @@ The `wait_test()` function does not need a `__clk()` in it's loop body since use
 ![sim1](https://imgur.com/BoTyVHV.png)
 
 
-# Multiple IO Functions / Yield
-
-
 # Single Instance FSMs / Shared Regions
 
 Sharing regions among N threads can be worst can ~1/N throughput /serialized access. Generally dont have more threads than stages/steps/ between returning to same shared resource. Adding a shared resource incurs resource cost too, width of inputs x number of arbitration inputs of muxes. Whats more util 2 resources or 1 resource + arb muxing to share?
+
+
+# Multiple IO Functions / Yield
+
+Only works/makes sense for FSMs wired to non-FSM code. I.e. using `_FSM()` functions from generated headers.
