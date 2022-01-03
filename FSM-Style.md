@@ -79,7 +79,7 @@ The `#include "test1_FSM.h"` signals that the `test1` function is a finite state
 
 These FSM style functions include input and output handshaking signals `_valid/_ready` - for function entry and return. As such, inside the generated `_FSM.h` are structs that define input and output types like `test1_INPUT_t` and `test1_OUTPUT_t`. These types are used for the generated `test1_FSM` function, which is used when instantiating the module in the top level `MAIN` of the design.
 
-Using the generated `_FSM()` function and handshake signals is only needed when the function is at the top level of the design or connecting with other non-FSM style PipelineC. I.e. Calling other FSM style functions from an FSM function looks as expected, regular C function syntax.
+Using the generated `_FSM()` function and handshake signal structs from generated code is only needed when the function is at the top level of the design or connecting with other non-FSM style PipelineC. I.e. Calling other FSM functions from in an FSM looks as expected, regular C function call syntax.
 
 # Loops
 
