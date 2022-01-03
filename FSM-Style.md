@@ -124,7 +124,7 @@ uint32_t wait(uint32_t clocks)
 
 The `wait_test()` function does not need a `__clk()` in it's loop body since use of the FSM style `wait` function now includes the clock delay markers.
 
-todo sim
+![sim1](https://imgur.com/BoTyVHV.png)
 
 
 # Multiple IO Functions / Yield
