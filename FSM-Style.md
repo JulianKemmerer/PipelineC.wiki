@@ -197,7 +197,7 @@ n_thread_outputs_t main()
 ```
 
 The above code has the following behavior in simulation:
-![https://imgur.com/8tD74g4.png](sim4)
+![sim4](https://imgur.com/8tD74g4.png)
 ![sim5text](https://imgur.com/5cOuHeAl.png)
 
 
