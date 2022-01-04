@@ -84,7 +84,7 @@ cd PipelineC/
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
-![DIAGRAM](https://i.imgur.com/lB5hRIH.png)
+![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 ```c
 // Example foo() blinking LEDs with counter state registers
