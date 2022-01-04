@@ -245,3 +245,8 @@ uint4_t main_wrapper()
   return o.return_output;
 }
 ```
+
+# Example Projects
+
+See the recent [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network) FSM demo that creates a state machine with just a few states - but those are used iteratively many times via a double nested loop.
+
