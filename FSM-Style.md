@@ -250,7 +250,7 @@ uint4_t main_wrapper()
 
 See the recent [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network) FSM demo that creates a state machine with just a few states - but those are used iteratively many times via a double nested loop.
 
-For a dive into more complex state machines checkout the advanced [POSIX-like](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) function calls to `open,read,write` files on a host OS to [play a guessing game](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/main_game_clk_step.c) with the user `using stdin and stdout`.
+For a dive into more complex state machines checkout the advanced [POSIX-like](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) function calls to `open,read,write` files on a host OS to [play a guessing game](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fosix/main_game_clk_step.c) with the user `using stdin and stdout`. (See [a tweet](https://twitter.com/pipelinec_hdl/status/1415465819505627141?s=20) about old version of code)
 
 Feel free to reach out for help!
 
