@@ -150,7 +150,7 @@ uint8_t atomic_add(uint8_t val, uint8_t tid)
 ```
 The above function FSM only exists once in the design, arbitration logic/muxing/etc is added to share the valid/ready FSM entry/return handshaking signals.
 
-A setup of N instances of a `incrementer_thread` FSM (function that repeatedly calls `atomic_add`) is seen below:
+A setup of N 'thread' instances of a `incrementer_thread` FSM (function that repeatedly calls `atomic_add`) is seen below:
 ```c
 // Top level N parallel instances of incrementer_thread
 #define N_THREADS 10
@@ -200,7 +200,7 @@ The above code has the following behavior in simulation:
 ![sim4](https://imgur.com/8tD74g4.png)
 ![sim5text](https://imgur.com/5cOuHeAl.png)
 
-As expected, only a single calling thread at a time is able to have access and ~'atomically increment' the register value inside the `atomic_add` function. The rest of the threads block, waiting for their turn for access to the FSM in a later cycle.
+As expected, only a single calling FSM 'thread' at a time is able to have access and ~'atomically increment' the register value inside the `atomic_add` function. The rest of the threads block, waiting for their turn for access to the FSM in a later cycle.
 
 Sharing a single FSM among N calling threads can at worst be `1/N times slower` than having a not-shared duplicate copied of the FSM nearby to invoke whenever the calling threads needs. Additionally, there is a cost to arbitrating between the N calling threads: `1-to-N and N-to-1 muxes` for both the input arguments and output return value of the function (ex. if the function takes alot of inputs or outputs then sharing becomes costly quickly). Finally if trying to round-robin/pipeline/time-share single instance FSMs among N calling threads, it is best to have N or more other single instance resources/'steps of the computation' in sequence before returning to the same shared resource again. Ex. having a thread that just repeatedly in a tight loop invoked a shared resource is not efficient. Instead invoke single instance functions and move on to do some work elsewhere, giving other threads the chance to access the resource with less competition. 
 
