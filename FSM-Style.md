@@ -200,8 +200,9 @@ The above code has the following behavior in simulation:
 ![sim4](https://imgur.com/8tD74g4.png)
 ![sim5text](https://imgur.com/5cOuHeAl.png)
 
+As expected, only a single calling thread at a time is able to have access and ~'atomically increment' the register value inside the `atomic_add` function. The rest of the threads block, waiting for their turn for access to the FSM in a later cycle.
 
-Sharing regions among N threads can be worst can ~1/N throughput /serialized access. Generally dont have more threads than stages/steps/ between returning to same shared resource. Adding a shared resource incurs resource cost too, width of inputs x number of arbitration inputs of muxes. Whats more util 2 resources or 1 resource + arb muxing to share?
+Sharing a single FSM among N calling threads can at worst be `1/N times slower` than having a not-shared duplicate copied of the FSM nearby to invoke whenever the calling threads needs. Additionally, there is a cost to arbitrating between the N calling threads: `1-to-N and N-to-1 muxes` for both the input arguments and output return value of the function (ex. if the function takes alot of inputs or outputs then sharing becomes costly quickly). Finally if trying to round-robin/pipeline/time-share single instance FSMs among N calling threads, it is best to have N or more other single instance resources/'steps of the computation' in sequence before returning to the same shared resource again. Ex. having a thread that just repeatedly in a tight loop invoked a shared resource is not efficient. Instead invoke single instance functions and move on to do some work elsewhere, giving other threads the chance to access the resource with less competition. 
 
 
 # Multiple IO Functions / Yield
