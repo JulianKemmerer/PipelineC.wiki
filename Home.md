@@ -161,11 +161,9 @@ multi_cycle_pipeline(i)
 
 Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
-[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()`, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies.
+[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()`, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies. [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
 
 Complex 'clock-by-clock' derived state machines can be written using functions like the `__clk()` clock step operator in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) code.
-
-[Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
 
 [Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately" in order to pass information between main functions.
 
