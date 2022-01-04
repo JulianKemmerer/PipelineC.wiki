@@ -221,3 +221,35 @@ Similarly `__out()` takes an argument that is the same as the `return` type of t
 Finally `__io()` does both `__in()` and `__out()` functionality in one or more clock cycles. (Calling `__in()` then `__out()` would take two or more clock cycles).
 
 These functions explicitly invoke the built in handshaking signals for function calls in ways that are not captured by regular C function call syntax (ex. no concept of yielding values from functions). Instead it only makes sense to use these IO functions when instantiating the generated `_FSM()` wrapper function, i.e. when manually wiring/controlling handshaking signals for multiple inputs and outputs over time.
+
+For example, blinking an LED can be done with a while loop outputting the LED value with `__out()` each clock cycle:
+```c
+// Output 4b wired to LEDs
+// Derived FSM style
+uint4_t main()
+{
+  // a 28 bits unsigned integer register
+  uint28_t counter = 0;
+  while (1) {
+    // LEDs updated every clock
+    // with the 4 most significant bits
+    uint4_t led = uint28_27_24(counter);
+    counter = counter + 1;
+    __out(led);
+  }
+}
+// Including this header auto generates a derived
+// finite state machine (in PipelineC) from main
+#include "main_FSM.h"
+// The top level 'main' wrapper instantiation
+// IO port types from generated code
+#pragma MAIN_MHZ main_wrapper 100.0
+uint4_t main_wrapper()
+{
+  main_INPUT_t i;
+  i.input_valid = 1;
+  i.output_ready = 1;
+  main_OUTPUT_t o = main_FSM(i);
+  return o.return_output;
+}
+```
