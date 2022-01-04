@@ -134,8 +134,72 @@ By default in PipelineC, multiple function calls at multiple times/places in cod
 This can be overridden by signalling that a certain function call should not be duplicated, and only a single instance will be shared among many calling locations in code.
 
 ```c
-todo
+uint8_t atomic_add(uint8_t val, uint8_t tid)
+{
+  static uint8_t the_reg;
+  uint8_t new_reg_val = the_reg + val;
+  printf("Thread %d incremented value from %d -> %d.\n",
+    tid, the_reg, new_reg_val);
+  the_reg = new_reg_val;
+  return the_reg;
+}
+// Signal to tool to derive a single instance
+// FSM region, ex. only one 8b the_reg in the design
+// shared among N calling instances
+#include "atomic_add_SINGLE_INST.h"
 ```
+The above function FSM only exists once in the design, arbitration logic/muxing/etc is added to share the valid/ready FSM entry/return handshaking signals.
+
+A setup of N instances of a `incrementer_thread` FSM (function that repeatedly calls `atomic_add`) is seen below:
+```c
+// Top level N parallel instances of incrementer_thread
+#define N_THREADS 10
+// Connect FSM outputs to top level output
+// So doesnt synthesize away
+typedef struct n_thread_outputs_t
+{
+  incrementer_thread_OUTPUT_t data[N_THREADS];
+}n_thread_outputs_t;
+#pragma MAIN_MHZ main 100.0
+n_thread_outputs_t main()
+{
+  // Registers keeping time count and knowning when done
+  static uint32_t clk_cycle_count;
+  
+  // N parallel instances of incrementer_thread
+  uint8_t tid;
+  incrementer_thread_INPUT_t inputs[N_THREADS];
+  n_thread_outputs_t outputs;
+  for(tid=0; tid<N_THREADS; tid+=1)
+  {
+    inputs[tid].tid = tid;
+    inputs[tid].input_valid = 1;
+    inputs[tid].output_ready = 1;
+    outputs.data[tid] = incrementer_thread_FSM(inputs[tid]);
+    if(outputs.data[tid].input_ready)
+    {
+      printf("Clock# %d: Thread %d starting.\n",
+        clk_cycle_count, tid);  
+    }
+    if(outputs.data[tid].output_valid)
+    {
+      printf("Clock# %d: Thread %d output value = %d.\n",
+        clk_cycle_count, tid, outputs.data[tid].return_output);
+    }
+  }
+  
+  // Func occuring each clk cycle
+  clk_cycle_count += 1;
+  
+  // Wire up outputs
+  return outputs;
+}
+```
+
+The above code has the following behavior in simulation:
+![https://imgur.com/8tD74g4.png](sim4)
+![sim5text](https://imgur.com/5cOuHeAl.png)
+
 
 Sharing regions among N threads can be worst can ~1/N throughput /serialized access. Generally dont have more threads than stages/steps/ between returning to same shared resource. Adding a shared resource incurs resource cost too, width of inputs x number of arbitration inputs of muxes. Whats more util 2 resources or 1 resource + arb muxing to share?
 
