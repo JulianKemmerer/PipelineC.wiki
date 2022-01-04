@@ -1,12 +1,4 @@
-**This is a work in progress.**
-
-make diagram of comb logic -> regular state machine -> to both auto pipelined and clock-marked fsm style (root is comb logic)
-
-***
-
-
 This page describes the 'finite state machine style' of writing PipelineC code. Inspired by [Silice's](https://github.com/sylefeb/Silice) clock step operator, PipelineC introduced a `__clk()` function that allows the generation of complex derived finite state machines.
-
 
 # Basic Example
 
