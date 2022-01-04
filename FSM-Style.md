@@ -207,4 +207,17 @@ Sharing a single FSM among N calling threads can at worst be `1/N times slower` 
 
 # Multiple IO Functions / Yield
 
-Only works/makes sense for FSMs wired to non-FSM code. I.e. using `_FSM()` functions from generated headers.
+In addition to the fundamental `__clk()` function/operator, FSM style comes with three more functions:
+```c
+void __in();
+void __out(<return type> return_value);
+void __io(<return type> return_value);
+```
+
+When `__in()` is invoked the function entry is repeated: the input valid+ready handshake is repeated. This function takes one or more cycles to return (is waiting to redo handshake), once complete the input argument variables have been updated with new input values (overrides user values).
+
+Similarly `__out()` takes an argument that is the same as the `return` type of the function. When invoked the output valid+ready handshake is repeated, a value is 'returned', and function execution continues instead of ending. Again, this takes one or more cycles to complete depending on if ready for output in the handshake.
+
+Finally `__io()` does both `__in()` and `__out()` functionality in one or more clock cycles. (Calling `__in()` then `__out()` would take two or more clock cycles).
+
+These functions explicitly invoke the built in handshaking signals for function calls in ways that are not captured by regular C function call syntax (ex. no concept of yielding values from functions). Instead it only makes sense to use these IO functions when instantiating the generated `_FSM()` wrapper function, i.e. when manually wiring/controlling handshaking signals for multiple inputs and outputs over time.
