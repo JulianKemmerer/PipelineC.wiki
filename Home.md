@@ -159,9 +159,11 @@ multi_cycle_pipeline(i)
 
 # Basic concepts
 
-Functions = pipelines (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
+Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
 [Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()`, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies.
+
+Complex 'clock-by-clock' derived state machines can be written using functions like the `__clk()` clock step operator in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) code.
 
 [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
 
@@ -222,9 +224,5 @@ Any function that follows these rules should work - only the most basic C stuff 
 10. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 11. Only hex, binary, and base-10 integer literals. Decimals literals are assumed to be float. *Can add other literal types in time
 
-Pretty much only function calls, simple binary operations, local variables, loops, IF statements, and global/static local variables are available right now. Additional hardware description specific functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
-
-**Woah, static local variables, how do they work?**
-[Well they're pretty neat](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and are what help bring PipelineC from a pipelining-tool-only to a full HDL.
-
+Additional hardware description specific functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
