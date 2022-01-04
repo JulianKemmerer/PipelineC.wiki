@@ -126,6 +126,22 @@ float bar(float a, float b)
 ```
 
 ```c
+// Example generated state machine for blinking four leds
+uint4_t main()
+{
+  // a 28 bits unsigned integer register
+  uint28_t counter = 0;
+  while (1) {
+    // LEDs updated every clock
+    // with the 4 most significant bits
+    uint4_t led = uint28_27_24(counter);
+    counter = counter + 1;
+    __out(led); // Makes loop body take 1 clock
+  }
+}
+```
+
+```c
 // Pseudo code of a multi cycle feed forward dataflow pipeline
 // Composed of
 //     pure,variable compile time latency,autopipelined pipelines
