@@ -266,6 +266,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
     }
 }
 ```
+![https://imgur.com/2PyDMevl.png](comb1)
 
 ### Hardware Results
 
