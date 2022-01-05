@@ -1,10 +1,3 @@
-**This page is a work in progress.**
-
-Need Diagrams
-Comb logic drawing for inner loop, show duplicated N times
-
-***
-
 This page describes design iterations from basic C code to working FPGA implementation of a basic single layer neural net inference computation (MNIST). This is meant to be an easy to understand demo, not a state of the art/optimized design.
 
 * [C Code](#c-code)
