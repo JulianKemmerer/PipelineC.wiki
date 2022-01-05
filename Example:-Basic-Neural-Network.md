@@ -90,6 +90,7 @@ float act_inc = w * scaled_pixel; // FP mul
 activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 (and the not shown final maximum finding operation after the loop) are `combinatorial logic`.
+![comb0](https://imgur.com/o3PVVvAl.png)
 
 However, there is yet one more step regarding memory/arrays/RAMs/etc before the design is really practical for synthesis.
 
