@@ -206,9 +206,9 @@ void __out(<return type> return_value);
 void __io(<return type> return_value);
 ```
 
-When `__in()` is invoked the function entry is repeated: the input valid+ready handshake is repeated. This function takes one or more cycles to return (is waiting to redo handshake), once complete the input argument variables have been updated with new input values (overrides user values).
+When `__in()` is invoked the function can receive new inputs: the input valid+ready handshake is repeated. This function takes one or more cycles to return (is waiting to redo handshake), once complete the input argument variables have been updated with new input values (overrides user values) and execution continues.
 
-Similarly `__out()` takes an argument that is the same as the `return` type of the function. When invoked the output valid+ready handshake is repeated, a value is 'returned', and function execution continues instead of ending. Again, this takes one or more cycles to complete depending on if ready for output in the handshake.
+Similarly `__out()` takes an argument that is the same as the `return` type of the function. When invoked the output valid+ready handshake is repeated, a value is 'returned' except function execution continues instead of ending. Again, this takes one or more cycles to complete depending on if ready for output in the handshake.
 
 Finally `__io()` does both `__in()` and `__out()` functionality in one or more clock cycles. (Calling `__in()` then `__out()` would take two or more clock cycles).
 
