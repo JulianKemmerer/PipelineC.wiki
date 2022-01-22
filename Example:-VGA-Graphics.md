@@ -296,6 +296,7 @@ Walk through code
 
 custom FP format
 
+compare to non vol state in pong
 use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
 
 
