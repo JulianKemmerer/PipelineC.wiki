@@ -222,7 +222,7 @@ Pretty device picture - look at that little chunk of logic, aw :)
 
 The above examples were quite simple in terms of the computation required to produce the image on screen. In fact, neither above example uses PipelineC's autopipelining capability since all operations can be completed in a single cycle (no pipelining required).
 
-[Computing the Mandelbrot set image](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set#Optimized_escape_time_algorithms) on the other hand requires use of complex fractional/floating point numbers and requires many multiply and addition operations. The extent of the computation can be scaled to as many loop iterations as you desire (pseudo code):
+[Computing the Mandelbrot set image](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set#Optimized_escape_time_algorithms) on the other hand requires use of complex fractional/floating point numbers and requires many multiply and addition operations. The extent of the computation can be scaled to as many loop iterations as you desire (wiki pseudo code):
 ```
 while (x2 + y2 ≤ 4 and iteration < max_iteration) do
     y := 2 × x × y + y0
