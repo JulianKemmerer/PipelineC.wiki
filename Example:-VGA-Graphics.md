@@ -364,7 +364,7 @@ top_inst : entity work.top port map (
 ```
 
 ### Verilator
-show verilated screenshot
+show verilated screenshot, mention how to --sim verilator , extra steps to compile with SDL from aboe
 
 ### Autopipelining
 How many clocks for each func?
