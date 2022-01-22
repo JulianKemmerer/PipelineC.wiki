@@ -9,10 +9,10 @@ This page describes using an [Arty](https://reference.digilentinc.com/programmab
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
 
-* [Setup)(#setup)
-* [Bouncing Images)(#bouncing-images)
+* [Setup](#setup)
+* [Bouncing Images](#bouncing-images)
 * [Pong](#pong)
-* [Mandelbrot](#mandelbrot)
+* [Mandelbrot Viewer](#mandelbrot-viewer)
 
 # Setup
 Digilent provides reference files: Here is the [.xdc](https://github.com/Digilent/Arty-Pmod-VGA/blob/8341f622a13324fc59ab69d595b16e32a9519029/src/constraints/Arty_Master.xdc#L58) file describing the PMOD ports for the VGA adapter. Connecting internal VGA signal to the external VGA PMOD is handled in [vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_pmod.c).
