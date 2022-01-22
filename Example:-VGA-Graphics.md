@@ -266,7 +266,7 @@ while (x2 + y2 ≤ 4 and iteration < max_iteration) do
 return iteration
 ```
 
-In PipelineC to pipeline a loop it must be a fixed number of iterations (for unrolling). [The code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) written using a for loop instead:
+In PipelineC to pipeline a loop it must be a fixed number of iterations (for unrolling). [The code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) written using a `for` loop instead:
 ```c
 uint1_t not_found_n = 1;
 for(i=0;i<MAX_ITER;i+=1)
@@ -297,5 +297,18 @@ require autopipelining by the compiler to meet the VGA pixel clock requirement (
 
 for fancy use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
 
+
+
+## Results
+
+Verilator
+
+fmax and resources
+
+demo images
+
+# Want Help?
+
 Reach out to say hello if you are trying things like this yourself! I want to help :)
+
 
