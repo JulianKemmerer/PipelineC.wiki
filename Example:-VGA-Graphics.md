@@ -286,7 +286,7 @@ uint32_t m = mandelbrot(c);
 uint8_t color = 255 - (int32_t)((float)m *(255.0/(float)MAX_ITER));
 ```
 
-Similar to how Pong used buttons to control the state of paddle positions, this demo uses buttons and switches to move the `state` complex plane window bounds of the displayed image. However, unlike Pong, the state update computation requires pipelining as the floating point add and multiply operations cannot complete in a single pixel clock cycle. The the `state_t` registers below are marked `volatile` so pipelining can still occur in this function maintaining state:
+Similar to how Pong used buttons to control the state of paddle positions, this demo uses buttons and switches to move the `state` complex plane window bounds of the displayed image. However, unlike Pong, the state update computation requires pipelining as the floating point add and multiply operations cannot complete in a single pixel clock cycle. The `state_t` registers below are declared `volatile` so pipelining can still occur in this non-pure function that maintains state:
 ```c
 // Logic to update the state in a multiple cycle volatile feedback pipeline
 inline state_t do_state_update(uint1_t reset, uint1_t end_of_frame)
