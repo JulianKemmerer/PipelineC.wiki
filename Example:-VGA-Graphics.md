@@ -327,8 +327,12 @@ The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wik
 
 ## Results
 
+### SDL C Prototype
+
+Use preprocessor to run pipelinec code as real c, sdl, link main.cpp
+
 ### Generated VHDL
-Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
+Top level instantiation of the PipelineC entity inside top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
 ```vhdl
 -- The PipelineC generated entity
 top_inst : entity work.top port map (   
@@ -361,6 +365,9 @@ top_inst : entity work.top port map (
 
 ### Verilator
 show verilated screenshot
+
+### Autopipelining
+How many clocks for each func?
 
 ### Vivado
 fmax and resources, device pic
