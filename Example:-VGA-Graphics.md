@@ -363,7 +363,7 @@ top_inst : entity work.top port map (
 show verilated screenshot
 
 ### Vivado
-fmax and resources
+fmax and resources, device pic
 
 ### Demo
 show monitor
