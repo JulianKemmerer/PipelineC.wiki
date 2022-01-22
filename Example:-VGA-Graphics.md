@@ -286,20 +286,43 @@ uint32_t m = mandelbrot(c);
 uint8_t color = 255 - (int32_t)((float)m *(255.0/(float)MAX_ITER));
 ```
 
-Similar to how Pong used buttons to control the state of paddle positions, this demo uses buttons and switches to move the `state` complex plane window bounds of the displayed image. However, unlike Pong, the state update computations are
+Similar to how Pong used buttons to control the state of paddle positions, this demo uses buttons and switches to move the `state` complex plane window bounds of the displayed image. However, unlike Pong, the state update computation requiring pipelining as the floating point add and multiply operations cannot complete in a single pixel clock cycle. Thus the `state_t` registers are marked `volatile` so pipelining can still occur:
+```c
+// Logic to update the state in a multiple cycle volatile feedback pipeline
+inline state_t do_state_update(uint1_t reset, uint1_t end_of_frame)
+{
+  // Volatile state registers
+  volatile static state_t state;
+  
+  // Use 'slow' end of frame pulse as 'now' valid flag occuring 
+  // every N cycles > pipeline depth/latency
+  uint1_t update_now = end_of_frame | reset;
 
+  // Update state
+  if(reset)
+  {
+    // Reset condition?
+    state = reset_values();
+  }
+  else if(end_of_frame)
+  {
+    // Normal next state update
+    state = next_state_func(reset, state);
+  }  
+  
+  // Buffer/save state as it periodically is updated/output from above
+  state_t curr_state = curr_state_buffer(state, update_now);
+  
+  // Overwrite potententially invalid volatile 'state' circulating in feedback
+  // replacing it with always valid buffered curr state. 
+  // This way state will be known good when the next frame occurs
+  state = curr_state;
+         
+  return curr_state;
+}
+```
 
-
-Walk through code
-
-compare to non vol state in pong
-use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
-
-
-require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). 
-
- 
-
+The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variable called `state`. If the above code omitted the `volatile` keyword while keeping the `static` state then this function (which includes calling next_state_func(), floating point mults+adds, etc) would not be pipelined. The entire function logic would be squeezed into one long clock cycle - far too long to meet the pixel clock requirement. Instead `volatile` allows pipelining to occur and the user is responsible for maintaining non-volatile state via the `curr_state_buffer()` function. 
 
 
 ## Results
@@ -336,11 +359,15 @@ top_inst : entity work.top port map (
 );
 ```
 
-Verilator
+### Verilator
+show verilated screenshot
 
+### Vivado
 fmax and resources
 
-demo images
+### Demo
+show monitor
+
 
 # Want Help?
 
