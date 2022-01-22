@@ -9,6 +9,11 @@ This page describes using an [Arty](https://reference.digilentinc.com/programmab
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
 
+* [Setup)(#setup)
+* [Bouncing Images)(#bouncing-images)
+* [Pong](#pong)
+* [Mandelbrot](#mandelbrot)
+
 # Setup
 Digilent provides reference files: Here is the [.xdc](https://github.com/Digilent/Arty-Pmod-VGA/blob/8341f622a13324fc59ab69d595b16e32a9519029/src/constraints/Arty_Master.xdc#L58) file describing the PMOD ports for the VGA adapter. Connecting internal VGA signal to the external VGA PMOD is handled in [vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/vga_pmod.c).
 
@@ -246,8 +251,13 @@ There absolutely exists optimizations that can be made for better resource utili
 Pretty device picture - look at that little chunk of logic, aw :)
 ![device](https://imgur.com/lkMFUik.png)
 
-# What about an autopipelined graphics demo!?
-Pong isn't very complicated and did not require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). But check out [pong_volatile.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/pong_volatile.c) for fancy use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex game animation. In this `pong_volatile.c` example an intentionally complex FP32 `float` multiply was added to the `ball_paddle_inc_vel()` function to force the tool into autopipelining the now larger design.
+# Mandelbrot Viewer 
 
-Reach out to say hello if you are trying complex things like this yourself! I want to help :)
+TODO
+
+require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). 
+
+for fancy use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
+
+Reach out to say hello if you are trying things like this yourself! I want to help :)
 
