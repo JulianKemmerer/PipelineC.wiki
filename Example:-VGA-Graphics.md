@@ -259,7 +259,7 @@ return n;
 ```
 Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation. Additionally making use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources.
 
-In order to reduce resource usage, a reduced width floating point format is used. Traditinoal `FP32 is a 8b exponent and 23b mantissa`. An alias for this type in PipelineC is `float_8_23_t`. In this demo mantissa bits are dropped:
+C language FP32 `float` has an `8b exponent and 23b mantissa`. An alias for this type in PipelineC is `float_8_23_t`. In order to reduce resource usage, a reduced width floating point format is used:
 ```c
 #define float float_8_10_t // 8b exponent, 10b mantissa
 ```
