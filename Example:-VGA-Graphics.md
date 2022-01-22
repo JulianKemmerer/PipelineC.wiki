@@ -292,10 +292,16 @@ return n;
 ```
 Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation. Additionally making use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources.
 
+Walk through code
+
+custom FP format
+
+use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
+
 
 require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). 
 
-for fancy use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
+ 
 
 
 
