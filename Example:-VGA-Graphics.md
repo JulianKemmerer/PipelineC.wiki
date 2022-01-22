@@ -212,8 +212,99 @@ On each clock cycle the current `game_state_t` object (ball position+velocity, p
   }
 ```
 
+There absolutely exists optimizations that can be made for better resource utilization - but I did not feel the need as its already quite small:
+![resources](https://imgur.com/F8BKK7R.png)
 
-# Generated VHDL (Pong)
+Pretty device picture - look at that little chunk of logic, aw :)
+![device](https://imgur.com/lkMFUik.png)
+
+# Mandelbrot Viewer 
+
+The above examples were quite simple in terms of the computation required to produce the image on screen. In fact, neither above example uses PipelineC's autopipelining capability since all operations can be completed in a single cycle (no pipelining required).
+
+[Computing the Mandelbrot set image](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set#Optimized_escape_time_algorithms) on the other hand requires use of complex fractional/floating point numbers and requires many multiply and addition operations. The extent of the computation can be scaled to as many iterations loop as you desire (pseudo code):
+```
+while (x2 + y2 ≤ 4 and iteration < max_iteration) do
+    y := 2 × x × y + y0
+    x := x2 - y2 + x0
+    x2 := x × x
+    y2 := y × y
+    iteration := iteration + 1
+return iteration
+```
+
+To pipeline a loop it must be a fixed number of iterations (for unrolling). [The code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) written using a `for` loop instead:
+```c
+uint1_t not_found_n = 1;
+for(i=0;i<MAX_ITER;i+=1)
+{
+  // Mimic while loop
+  if(not_found_n) 
+  {
+    if((z_squared.re+z_squared.im) <= (ESCAPE*ESCAPE))
+    {
+      z.im = ((z.re*z.im)<< 1) + c.im;
+      z.re = z_squared.re - z_squared.im + c.re;
+      z_squared.re = z.re * z.re;
+      z_squared.im = z.im * z.im;
+      n += 1;
+    }
+    else
+    {
+      not_found_n = 0;
+    }
+  }
+}
+return n;
+```
+Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation. Additionally making use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources.
+
+In order to reduce resource usage, a reduced width floating point format is used. Traditinoal `FP32 is a 8b exponent and 23b mantissa`. An alias for this type in PipelineC is `float_8_23_t`. In this demo mantissa bits are dropped:
+```c
+#define float float_8_10_t // 8b exponent, 10b mantissa
+```
+
+Similar to above examples, there is a `state_t` struct holding state maintained from frame to frame. In this case, the bounds of the real and imaginary window:
+```c
+typedef struct state_t
+{
+  // Plot window
+  float re_start;
+  float re_width;
+  float im_start;
+  float im_height;
+}state_t;
+```
+Rendering a pixel involves using this state to compute the coordinate in the complex plane to run Mandelbrot iterations on.
+```c
+// Convert pixel coordinate to complex number
+complex_t c = {state.re_start + ((float)pos.x * (1.0f/(float)FRAME_WIDTH)) * state.re_width,
+              state.im_start + ((float)pos.y * (1.0f/(float)FRAME_HEIGHT)) * state.im_height};
+// Compute the number of iterations
+uint32_t m = mandelbrot(c);
+// The color depends on the number of iterations
+uint8_t color = 255 - (int32_t)((float)m *(255.0/(float)MAX_ITER));
+```
+
+Similar to how Pong used buttons to control the state of paddle positions, this demo uses buttons and switches to move the `state` complex plane window bounds of the displayed image. However, unlike Pong, the state update computations are
+
+
+
+Walk through code
+
+compare to non vol state in pong
+use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
+
+
+require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). 
+
+ 
+
+
+
+## Results
+
+### Generated VHDL
 Top level instantiation of the PipelineC entity inside VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
 ```vhdl
 -- The PipelineC generated entity
@@ -244,69 +335,6 @@ top_inst : entity work.top port map (
     pmod_jc_return_output.jc7(0) => jc(7)  
 );
 ```
-
-There absolutely exists optimizations that can be made for better resource utilization - but I did not feel the need as its already quite small:
-![resources](https://imgur.com/F8BKK7R.png)
-
-Pretty device picture - look at that little chunk of logic, aw :)
-![device](https://imgur.com/lkMFUik.png)
-
-# Mandelbrot Viewer 
-
-The above examples were quite simple in terms of the computation required to produce the image on screen. In fact, neither above example uses PipelineC's autopipelining capability since all operations can be completed in a single cycle (no pipelining required).
-
-[Computing the Mandelbrot set image](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set#Optimized_escape_time_algorithms) on the other hand requires use of complex fractional/floating point numbers and requires many multiply and addition operations. The extent of the computation can be scaled to as many iterations loop as you desire (pseudo code):
-```
-while (x2 + y2 ≤ 4 and iteration < max_iteration) do
-    y := 2 × x × y + y0
-    x := x2 - y2 + x0
-    x2 := x × x
-    y2 := y × y
-    iteration := iteration + 1
-return iteration
-```
-
-In PipelineC to pipeline a loop it must be a fixed number of iterations (for unrolling). [The code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) written using a `for` loop instead:
-```c
-uint1_t not_found_n = 1;
-for(i=0;i<MAX_ITER;i+=1)
-{
-  // Mimic while loop
-  if(not_found_n) 
-  {
-    if((z_squared.re+z_squared.im) <= (ESCAPE*ESCAPE))
-    {
-      z.im = ((z.re*z.im)<< 1) + c.im;
-      z.re = z_squared.re - z_squared.im + c.re;
-      z_squared.re = z.re * z.re;
-      z_squared.im = z.im * z.im;
-      n += 1;
-    }
-    else
-    {
-      not_found_n = 0;
-    }
-  }
-}
-return n;
-```
-Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation. Additionally making use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources.
-
-Walk through code
-
-custom FP format
-
-compare to non vol state in pong
-use of [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variables. These volatile stateful static local variables allow pipelining of functions with feedback/state. Such functionality is required for complex animation. 
-
-
-require autopipelining by the compiler to meet the VGA pixel clock requirement (~74MHz in this demo). 
-
- 
-
-
-
-## Results
 
 Verilator
 
