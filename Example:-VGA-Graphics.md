@@ -329,7 +329,7 @@ The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wik
 
 ### SDL C Prototype
 
-Use preprocessor to run pipelinec code as real c, sdl, link main.cpp
+With some preprocessor macros it is possible to compile the PipelineC per pixel `app()` calculation as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
 
 ### Generated VHDL
 Top level instantiation of the PipelineC entity inside top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
@@ -367,7 +367,11 @@ top_inst : entity work.top port map (
 ```
 
 ### Verilator
-show verilated screenshot, mention how to --sim verilator , extra steps to compile with SDL from aboe
+It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use the `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` proprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation and build instructions at the top of the file.
+
+TODO verilator pics fp32 C code
+and fp 10b man verilation
+
 
 ### Autopipelining
 How many clocks for each func?
