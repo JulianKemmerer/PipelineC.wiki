@@ -337,7 +337,10 @@ Top level instantiation of the PipelineC entity inside top level VHDL file [boar
 -- The PipelineC generated entity
 top_inst : entity work.top port map (   
     -- Main function clocks
-    clk_74p25 => vga_pixel_clk,
+    clk_148p5 => vga_pixel_clk,
+    
+    -- Switches
+    switches_module_sw => unsigned(sw),
     
     -- Buttons
     buttons_module_btn => unsigned(btn),
