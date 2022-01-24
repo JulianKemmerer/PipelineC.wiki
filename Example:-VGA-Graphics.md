@@ -367,7 +367,7 @@ top_inst : entity work.top port map (
 ```
 
 ### Verilator
-It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use the `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` proprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation and build instructions at the top of the file.
+It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use the `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` proprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation. Build instructions are at the top of the file.
 
 TODO verilator pics fp32 C code
 and fp 10b man verilation
