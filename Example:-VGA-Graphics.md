@@ -257,7 +257,7 @@ for(i=0;i<MAX_ITER;i+=1)
 }
 return n;
 ```
-Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation. Additionally making use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources.
+Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation and makes use use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources. `MAX_ITER` can be increased as FPGA resources allow, in this demo `MAX_ITER=15 iterations` is used.
 
 C language FP32 `float` has an `8b exponent and 23b mantissa`. An alias for this type in PipelineC is `float_8_23_t`. In order to reduce resource usage, a reduced width floating point format is used:
 ```c
