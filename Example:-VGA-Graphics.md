@@ -383,8 +383,8 @@ fmax and resources, device pic
 show monitor
 
 
-# Want Help?
+# Next Steps
 
-Reach out to say hello if you are trying things like this yourself! I want to help :)
+Want to add color? More iterations? Math optimizations? There are so many options for improvement. Reach out to say hello! I want to help :)
 
 
