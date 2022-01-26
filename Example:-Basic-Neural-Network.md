@@ -94,6 +94,8 @@ Summarizing documentation on [how arrays work](https://github.com/JulianKemmerer
 As opposed to [massive arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) it is best to put  weights, biases, etc into more appropriate RAMs/ROMs. PipelineC has [built in RAM/ROM functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) that are structured to map directly to RAMs/ROMs synthesis tools expect. For example, the weight lookup related code looks like:
 ```c
 // Flatten two indices into one dimensional array
+static float weight[MNIST_LABELS*MNIST_IMAGE_SIZE] = ...;
+...
 uint32_t addr = i*MNIST_IMAGE_SIZE + j;
 ...
 // RAM built in function
