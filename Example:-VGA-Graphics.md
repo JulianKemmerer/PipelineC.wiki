@@ -390,8 +390,10 @@ top_inst : entity work.top port map (
     pmod_jc_return_output.jc7(0) => jc(7)  
 );
 ```
+Resource utilization:
 ![resources](https://imgur.com/X9LG2na.png)
 ![device](https://imgur.com/g7pE5VZ.png)
+Autopipelined design critical path meets timing:
 ![timereport](https://imgur.com/8e8mek1.png)
 
 
