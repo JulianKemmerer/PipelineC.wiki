@@ -344,7 +344,7 @@ Reduced 10b mantissa floating point format Verilator based simulation of the Pip
 ![ver](https://imgur.com/VXyXkP2.png)
 
 ### Autopipelining
-As was mentioned earlier, this design is complex enough to require autopipelining from the PipelineC to meet timing at the `148.5 MHz` target operating frequency. A summary of design pipelining:
+This design is complex enough to require autopipelining from the PipelineC tool to meet timing at the `148.5 MHz` target operating frequency. A summary of design autopipelining:
 ```
 * render_pixel() : 252 stages
   * float_8_11_t adders : 6 stages each
