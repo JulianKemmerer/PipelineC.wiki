@@ -339,7 +339,9 @@ Full 32b floating point software compile of the PipelineC code:
 
 ### Verilator
 It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above, the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` preprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation. Build instructions are at the top of the file.
-<IMAGE>
+
+Reduced 10b mantissa floating point format Verilator based simulation of the PipelineC code:
+![ver](https://imgur.com/VXyXkP2.png)
 
 ### Autopipelining
 As was mentioned earlier, this design is complex enough to require autopipelining from the PipelineC to meet timing at the `148.5 MHz` target operating frequency. A summary of design pipelining:
