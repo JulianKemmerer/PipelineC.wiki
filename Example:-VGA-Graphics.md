@@ -341,7 +341,11 @@ It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/
 <IMAGE>
 
 ### Autopipelining
-How many clocks for each func?
+As was mentioned earlier, this design is complex enough to require autopipelining from the PipelineC to meet timing. To meet the `148.5 MHz` target operating frequency the follow pipelining was needed:
+```
+* 
+```
+
 
 ### Vivado
 Instantiation of the PipelineC entity inside the dev board top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
@@ -377,7 +381,10 @@ top_inst : entity work.top port map (
     pmod_jc_return_output.jc7(0) => jc(7)  
 );
 ```
-fmax and resources, device pic
+![resources](https://imgur.com/X9LG2nal.png)
+![device](https://imgur.com/g7pE5VZ.png)
+![timereport](https://imgur.com/8e8mek1.png)
+
 
 ### Demo
 show monitor
