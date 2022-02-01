@@ -233,7 +233,7 @@ while (x2 + y2 ≤ 4 and iteration < max_iteration) do
 return iteration
 ```
 
-To pipeline a loop it must be a fixed number of iterations (for unrolling). [The code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) written using a `for` loop instead:
+To pipeline a loop it must be a fixed number of iterations (for unrolling). [mandelbrot.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) is written using a `for` loop instead:
 ```c
 uint1_t not_found_n = 1;
 for(i=0;i<MAX_ITER;i+=1)
@@ -257,14 +257,14 @@ for(i=0;i<MAX_ITER;i+=1)
 }
 return n;
 ```
-Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation and makes use use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources. `MAX_ITER` can be increased as FPGA resources allow, in this demo `MAX_ITER=15 iterations` is used.
+Note the 'body of the loop' uses the optimized Mandelbrot escape time calculation and makes use use of the built in floating point shift `<<` operation for power of two operations that do not consume an entire multiplier/divider of resources. `MAX_ITER` can be increased as FPGA resources allow, in this demo `MAX_ITER=14 iterations` is used.
 
 C language FP32 `float` has an `8b exponent and 23b mantissa`. An alias for this type in PipelineC is `float_8_23_t`. In order to reduce resource usage, a reduced width floating point format is used:
 ```c
-#define float float_8_10_t // 8b exponent, 10b mantissa
+#define float float_8_11_t // 8b exponent, 11b mantissa
 ```
 
-Similar to above examples, there is a `state_t` struct holding state maintained from frame to frame. In this case, the bounds of the real and imaginary window:
+There is a `state_t` struct holding state maintained from frame to frame. In this case, the bounds of the real and imaginary window:
 ```c
 typedef struct state_t
 {
@@ -329,10 +329,22 @@ The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wik
 
 ### SDL C Prototype
 
-With some preprocessor macros it is possible to compile the PipelineC per pixel `app()` calculation as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
+With some preprocessor macros it is possible to compile the PipelineC per pixel [mandelbrot.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) `app()` function as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
+
+Full 32b floating point software compile of the PipelineC code:
+<IMAGE>
 
 ### Generated VHDL
-Top level instantiation of the PipelineC entity inside top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
+
+### Verilator
+It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above, the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` preprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation. Build instructions are at the top of the file.
+<IMAGE>
+
+### Autopipelining
+How many clocks for each func?
+
+### Vivado
+Instantiation of the PipelineC entity inside the dev board top level VHDL file [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd):
 ```vhdl
 -- The PipelineC generated entity
 top_inst : entity work.top port map (   
@@ -365,18 +377,6 @@ top_inst : entity work.top port map (
     pmod_jc_return_output.jc7(0) => jc(7)  
 );
 ```
-
-### Verilator
-It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and use the `--sim --comb --verilator` arguments to prepare a Verilator simulation (VHDL->GHDL->Yosys->Verilator flow). Similar to above the SDL library is used in [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) to display pixels. See the `#define USE_VERILATOR` proprocessor directive to switch between compiling PipelineC as C vs running the C++ based Verilator simulation. Build instructions are at the top of the file.
-
-TODO verilator pics fp32 C code
-and fp 10b man verilation
-
-
-### Autopipelining
-How many clocks for each func?
-
-### Vivado
 fmax and resources, device pic
 
 ### Demo
