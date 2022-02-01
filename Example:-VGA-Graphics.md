@@ -332,7 +332,7 @@ The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wik
 With some preprocessor macros it is possible to compile the PipelineC per pixel [mandelbrot.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) `app()` function as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
 
 Full 32b floating point software compile of the PipelineC code:
-<IMAGE>
+![ccodesim](https://i.imgur.com/qrXq4N5.png)
 
 ### Generated VHDL
 
