@@ -341,9 +341,18 @@ It is possible to [setup PipelineC](https://github.com/JulianKemmerer/PipelineC/
 <IMAGE>
 
 ### Autopipelining
-As was mentioned earlier, this design is complex enough to require autopipelining from the PipelineC to meet timing. To meet the `148.5 MHz` target operating frequency the follow pipelining was needed:
+As was mentioned earlier, this design is complex enough to require autopipelining from the PipelineC to meet timing at the `148.5 MHz` target operating frequency. A summary of design pipelining:
 ```
-* 
+* render_pixel() : 252 stages
+  * float_8_11_t adders : 6 stages each
+  * float_8_11_t multipliers : 5 stages each
+  * mandelbrot() : 222 stages
+    * float_8_11_t adders : 6 stages each
+    * float_8_11_t multipliers : 5 stages each
+* do_state_update() : 15 stages
+  * next_state_func() : 13 stages:
+    * float_8_11_t adders : 6 stages each
+    * float_8_11_t multipliers : 4,5 stages each
 ```
 
 
