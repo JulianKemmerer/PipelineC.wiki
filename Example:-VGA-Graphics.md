@@ -401,7 +401,8 @@ Autopipelined design critical path meets timing:
 
 
 ### Demo
-show monitor
+Check out the [demo](https://twitter.com/pipelinec_hdl/status/1488693826524962823?s=20&t=C54_m8W2mhCORMcAwd5w0Q)!
+![monitor](https://imgur.com/ARe4cCs.png)
 
 
 # Next Steps
