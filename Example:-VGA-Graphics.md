@@ -4,6 +4,8 @@
 
 ![pong](https://imgur.com/bH53oVIl.png)
 
+![mandelbrot](https://imgur.com/ARe4cCs.png)
+
 
 This page describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
@@ -402,7 +404,6 @@ Autopipelined design critical path meets timing:
 
 ### Demo
 Check out the [demo](https://twitter.com/pipelinec_hdl/status/1488693826524962823?s=20&t=C54_m8W2mhCORMcAwd5w0Q)!
-![monitor](https://imgur.com/ARe4cCs.png)
 
 
 # Next Steps
