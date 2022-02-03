@@ -18,12 +18,10 @@ PipelineC is pure python other than calls to the synthesis+simulation tools whic
     * **Verilator or CXXRTL**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16). Otherwise defaults to executables in user path. Use `--verilator` or `--cxxrtl` command line options.
     
     _Use `--sim` or `--sim_comb` for starting simulations._
-    _See `./src/pipelinec -h` for all command line options._
+    **WARNING: The default tool for Lattice ECP5U+iCE40 parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
 
 
-**WARNING: The default tool for Lattice ECP5U+iCE40 parts is set to the GHDL+Yosys+NextPNR flow. 
-
-See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
+_See `./src/pipelinec -h` for all command line options._ 
 
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
