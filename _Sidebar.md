@@ -6,3 +6,4 @@
 * [Clock Crossings](Main-Function-Clock-Crossings)
 * [Existing VHDL/IP Use](Raw-HDL-Insertion)
 * [All Examples](Examples)
+* [How does the compiler work?](How-does-the-compiler-work%3F)
