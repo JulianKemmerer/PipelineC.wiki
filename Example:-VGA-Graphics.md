@@ -331,7 +331,9 @@ The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wik
 
 ### SDL C Prototype
 
-With some preprocessor macros it is possible to compile the PipelineC per pixel [mandelbrot.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) `app()` function as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
+Prior examples were small enough to need minimal debug if any at all. However, the scope of design iterations and debug needed for more complicated graphics demos is substantial. This work would not have been possible with the help of [Victor Rovere @suarezvictor](https://twitter.com/suarezvictor). [Beginning many months ago](https://github.com/JulianKemmerer/PipelineC/discussions/22) he was invaluable in working together to expand the verification/simulation capabilities of PipelineC, together we found many bugs. His [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) PipelineC-as-C OR Verilator code structure is the core of the simulation environment of this work. Thanks Victor!
+
+With some preprocessor use it is possible to compile the PipelineC per pixel [mandelbrot.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/vga/mandelbrot.c) `app()` function as regular C code. The resulting pixels are drawn to the screen using the [Simple DirectMedia Layer](http://www.libsdl.org/) library. This same [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/verilator/vga/main.cpp) is used for running Verilator based simulations as well. See the top of that `.cpp` file for how to build and run.
 
 Full 32b floating point software compile of the PipelineC code:
 ![ccodesim](https://i.imgur.com/qrXq4N5.png)
