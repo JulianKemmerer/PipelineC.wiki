@@ -123,7 +123,7 @@ Clock domain crossings are the general mechanism for moving data between main fu
 
 # Feedback / Backwards propagating signals / Flow control 
 
-In PipelineC signal flow is from inputs to return output. However, in digital logic it is often necessary to send signals in the opposite direction of data flow. `FEEDBACK` wires can be used to construct backwards flowing wires as described below.
+In PipelineC signal flow is from inputs to return output. However, in digital logic it is often necessary to send signals in the opposite direction of data flow. `FEEDBACK` wires can be used to construct backwards flowing wires as described below. (All assignments to a variable prior to it's `FEEDBACK` pragma are removed/ignored, do reads to variable before writes).
 
 Pseudo Code Example 1:
 
