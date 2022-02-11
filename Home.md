@@ -39,6 +39,8 @@ Writing finalized comb. logic files...
 Output VHDL files: /home/julian/pipelinec_syn_output/vhdl_files.txt
 ```
 
+![DIAGRAM](https://imgur.com/QD3nKyt.png)
+
 * [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool for synthesis and simulation.
 * Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
@@ -84,7 +86,6 @@ cd PipelineC/
 **Everyone wants to blink LEDs right? Check out this intro video!**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
-![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 ```c
 // Example foo() blinking LEDs with counter state registers
