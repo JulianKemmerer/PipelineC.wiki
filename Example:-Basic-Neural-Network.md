@@ -441,7 +441,7 @@ inference_fsm_basic_OUTPUT_t o = inference_fsm_basic_FSM(i);
 pred_resp_t resp[1];
 resp[0].pred = o.return_output;
 outputs_fifo_write_t output_write = outputs_fifo_WRITE_1(resp, o.output_valid);
-// (overflow ignored since writes are constant)
+// (overflow ignored since writes are continuously occuring)
 ```
 
 ## Running the Demo
