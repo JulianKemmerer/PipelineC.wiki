@@ -317,6 +317,8 @@ The FPGA is constantly outputting its current prediction once pixels begin flowi
 
 The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as earlier Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some neural network specific logic as well:
 
+#### Input FIFO
+
 Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an [async FIFO](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings):
 ```c
 // FIFO to hold inputs buffered from the TEMAC AXIS stream
@@ -413,6 +415,14 @@ void pixel_writer()
 }
 ```
 
+In a slightly modified version of the original neural network code [neural_network_eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_eth_app.c). The read from pixel ROM is now replaced with use of the helper function:
+```c
+pixel_t p = pixel_mem_read(j); // RAM lookup
+```
+
+#### Output FIFO
+
+Finally, output predictions from the neural network are written into an output async FIFO
 
 ## Running the Demo
 
