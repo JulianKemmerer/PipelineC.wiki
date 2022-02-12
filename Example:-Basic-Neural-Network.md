@@ -10,6 +10,7 @@ This page describes design iterations from basic C code to working FPGA implemen
   * [Auto-pipelining](#autopipelining)
 * [Hardware Demo](#hardware-demo)
   * [Setup](#setup)
+  * [Code Structure](#code-structure)
   * [Running the Demo](#running-the-demo)
 
 # C Code
