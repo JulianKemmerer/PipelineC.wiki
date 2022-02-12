@@ -313,11 +313,11 @@ Accessing a webcam video stream is most easily done in a high level language lik
 The FPGA is constantly outputting its current prediction once pixels begin flowing. These predictions are sent out over Ethernet to the host PC where a C program [eth_to_prediction.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_to_prediction.c) reads the predictions and prints them to the console.
 
 
-### Code Structure
+## Code Structure
 
 The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as earlier Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some neural network specific logic as well:
 
-#### Input FIFO
+### Input FIFO
 
 Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an [async FIFO](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings):
 ```c
@@ -327,7 +327,7 @@ pixels_update_t inputs_fifo[16];
 ```
 On the other side of that FIFO (in the user configured 'Neural Net' clock domain) resides the frame buffer RAM to hold pixel while the inference is happening.
 
-#### Shared Dual Port Pixel Memory
+### Shared Dual Port Pixel Memory
 
 In the original above neural network code pixel memory was not really addressed beyond it a RAM that pixels were read from during inference. But of course pixels needs to get into this RAM somehow (weights+biases are still hard coded into ROM). For this reason the pixel memory needs a little extra work to support being written with data received other Ethernet while simultaneously being read by the neural net FSM doing its work.
 
@@ -420,7 +420,7 @@ In a slightly modified version of the original neural network code [neural_netwo
 pixel_t p = pixel_mem_read(j); // RAM lookup
 ```
 
-#### Output FIFO
+### Output FIFO
 
 Finally, output predictions from the neural network are written into an output async FIFO
 
