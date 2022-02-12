@@ -75,6 +75,7 @@ float b = bias[i]; // Array lookup
 activation[i] = b; // Array write
 ```
 the inner section of loop
+![comb0](https://imgur.com/o3PVVvAl.png)
 ```c
 pixel_t p = pixel[j]; // Array lookup
 float scaled_pixel = (float)p * (1.0/255.0); // FP mul
@@ -83,7 +84,7 @@ float act_inc = w * scaled_pixel; // FP mul
 activation[i] = activation[i] + act_inc; // Array RMW (FP add)
 ```
 (and the not shown final maximum finding operation after the loop) are `combinatorial logic`.
-![comb0](https://imgur.com/o3PVVvAl.png)
+
 
 However, there is yet one more step regarding memory/arrays/RAMs/etc before the design is really practical for synthesis.
 
