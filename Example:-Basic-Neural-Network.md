@@ -286,7 +286,7 @@ Future work can take advantage of PipelineC's built in autopipelining functional
 
 # Hardware Demo
 
-This page describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) dev board and free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html) to do basic "real time" inference on MNIST images.
+This section describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) dev board and free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html) to do basic "real time" inference on MNIST images using the above described NN design.
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for general instructions on using the Arty board with PipelineC generated files.
 
