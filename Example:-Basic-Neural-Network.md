@@ -446,4 +446,18 @@ outputs_fifo_write_t output_write = outputs_fifo_WRITE_1(resp, o.output_valid);
 
 ## Running the Demo
 
-Include command lines/build and pictures/video of demo
+Follow general steps for [running the PipelineC tool generating VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) and [getting[Arty board bitstreams built](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
+
+Build instructions for the C programs can be found at the top of each source file.
+
+One programs are built, in one console begin the process that shows the video stream and sends pixels to the FPGA:
+```
+$ ./video_to_pixels.py | ./pixels_to_eth
+```
+
+In another console start the process that reads predictions back from the FPGA:
+```
+$ ./eth_to_pred
+
+TODO INCLUDE DEMO VIDEO/PICTURE
+
