@@ -458,6 +458,7 @@ $ ./video_to_pixels.py | ./pixels_to_eth
 In another console start the process that reads predictions back from the FPGA:
 ```
 $ ./eth_to_pred
+```
 
 TODO INCLUDE DEMO VIDEO/PICTURE
 
