@@ -8,6 +8,7 @@ This page describes design iterations from basic C code to working FPGA implemen
 * [Lower Latency](#lower-latency)
 * [Higher Throughput](#higher-throughput)
   * [Auto-pipelining](#autopipelining)
+* [Hardware Demo](#hardware-demo)
 
 # C Code
 
