@@ -283,5 +283,13 @@ In this way it is possible to lower latency by scaling up resource usage up to a
 Future work can take advantage of PipelineC's built in autopipelining functionality. Pipeline the N times wider logic, use it to do multiple of these `j` loop iterations at once.
 
 
+# Hardware Demo
 
+This page describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) dev board and free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html) to do basic "real time" inference on MNIST images.
+
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for general instructions on using the Arty board with PipelineC generated files.
+
+## Setup
+
+TODO
 
