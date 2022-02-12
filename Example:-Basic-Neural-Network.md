@@ -313,5 +313,19 @@ The FPGA is constantly outputting its current prediction once pixels begin flowi
 
 ### Code Structure
 
-The main file for this demo is [eth_app.c]( top level main function
+The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as early Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some demo specific logic as well:
 
+Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an async FIFO:
+```c
+// FIFO to hold inputs buffered from the TEMAC AXIS stream
+pixels_update_t inputs_fifo[16];
+#include "clock_crossing/inputs_fifo.h"
+```
+On the other side of that FIFO (in the user configured 'Neural Net' clock domain) resides the frame buffer RAM to hold pixel while the inference is happening. This differs from the 
+
+
+ and buffer side of  `eth_app.c` 
+
+## Running the Demo
+
+Include command lines/build and pictures/video of demo
