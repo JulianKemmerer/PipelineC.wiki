@@ -315,7 +315,7 @@ The FPGA is constantly outputting its current prediction once pixels begin flowi
 
 ### Code Structure
 
-The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as earlier Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some demo specific logic as well:
+The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as earlier Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some neural network specific logic as well:
 
 Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an [async FIFO](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings):
 ```c
