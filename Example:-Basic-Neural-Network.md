@@ -430,7 +430,7 @@ pred_resp_t outputs_fifo[16];
 #include "clock_crossing/outputs_fifo.h"
 ```
 
-The instantiaiton of the neural net state machine is wire up to repeatedly run, putting its rediciton respones into the output FIFO like so:
+The instantiation of the neural net state machine is wire up to repeatedly run, putting its prediction responses into the output FIFO like so:
 ```c
 // Run repeatedly
 inference_fsm_basic_INPUT_t i;
