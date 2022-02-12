@@ -423,7 +423,26 @@ pixel_t p = pixel_mem_read(j); // RAM lookup
 
 ### Output FIFO
 
-Finally, output predictions from the neural network are written into an output async FIFO
+Finally, predictions from the neural network need to be queued up for transmission to the host PC. An async FIFO is used to hold 'prediction response' outputs crossing from the user 'Neural Net' clock domain to the Ethernet transmit clock domain.
+```c
+// Outputs fifo of prediction responses
+pred_resp_t outputs_fifo[16];
+#include "clock_crossing/outputs_fifo.h"
+```
+
+The instantiaiton of the neural net state machine is wire up to repeatedly run, putting its rediciton respones into the output FIFO like so:
+```c
+// Run repeatedly
+inference_fsm_basic_INPUT_t i;
+i.input_valid = 1; 
+i.output_ready = 1;
+inference_fsm_basic_OUTPUT_t o = inference_fsm_basic_FSM(i);
+// Write output predictions into fifo
+pred_resp_t resp[1];
+resp[0].pred = o.return_output;
+outputs_fifo_write_t output_write = outputs_fifo_WRITE_1(resp, o.output_valid);
+// (overflow ignored since writes are constant)
+```
 
 ## Running the Demo
 
