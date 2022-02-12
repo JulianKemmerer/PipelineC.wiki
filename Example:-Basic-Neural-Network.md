@@ -9,6 +9,8 @@ This page describes design iterations from basic C code to working FPGA implemen
 * [Higher Throughput](#higher-throughput)
   * [Auto-pipelining](#autopipelining)
 * [Hardware Demo](#hardware-demo)
+  * [Setup](#setup)
+  * [Running the Demo](#running-the-demo)
 
 # C Code
 
