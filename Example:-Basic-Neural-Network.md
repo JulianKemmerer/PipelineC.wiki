@@ -265,7 +265,7 @@ for(i = 0; i < MNIST_LABELS; i+=1)
 ```
 ![comb1](https://imgur.com/2PyDMevl.png)
 
-### Hardware Results
+### Synthesis Results
 
 Since there are now N weight*pixel multiplications existing as parallel combinatorial logic (used in each `j` loop iteration) it is expected that `resources` will scale `linearly with N`. However there are also more addition operators used to sum the N activation increments: a binary tree via built in `float_array_sum` function; expected to `also grow in resources like log2(N)`.
 
