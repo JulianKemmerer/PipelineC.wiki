@@ -13,7 +13,7 @@ This page is a table of contents for all examples.
   * [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet)
   * [I2S Audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio)
   * [VGA Graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics)
-* [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
+  * [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
 * [Zybo Board blinky example](https://nuclearrambo.com/wordpress/pipelinec-brings-hls-to-non-xilinx-fpgas/) very nicely put together by friend over at [Nuclearambo](https://nuclearrambo.com/wordpress/)
 * [AWS F1 FPGA Instance AXI DMA Example](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example)
 * A weird [POSIX-like Hello World example](https://github.com/JulianKemmerer/PipelineC/wiki/%22Hello,-World!%22-in-PipelineC.-A-Big-Lie)
