@@ -339,7 +339,7 @@ static pixel_t pixel[MNIST_IMAGE_SIZE];
 uint8_t rdata = pixel_RAM_DP_RF_0(raddr, waddr, wdata, we); // ROM lookup, built in function template
 ```
 
-Then in order to easily share this single `pixel_RAM_DP_RF_0` instance simultaneously among multiple 'calling sites' in code (i.e. read side vs write side, Ethernet data loading vs. neural net inference sides) the RAM can be [globally wired](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#point-to-point-wires-between-modules) into easy to use anywhere helper functions:
+Then in order to easily share this single `pixel_RAM_DP_RF_0` instance simultaneously among multiple 'calling sites' in code (i.e. read side vs write side, Ethernet data loading vs. neural net inference sides) the RAM can be [globally wired](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#point-to-point-wires-between-modules) into easy to use anywhere helper functions (design practices like wrapping a dual port RAM globally like this should be built-in someday...)
 ```c
 // A shared single instance main function for the dual port pixel memory
 // With global wires and helper functions for individual ports
