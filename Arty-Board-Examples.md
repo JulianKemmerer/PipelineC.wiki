@@ -8,6 +8,7 @@ These examples have been crafted for the [Digilent Arty Artix-35T board](https:/
 * [Ethernet Packets](#eth)
 * [I2S Audio](#i2s)
 * [VGA Graphics](#vga)
+* [Basic Neural Network](#nn)
 
 # PipelineC -> Bitstream
 
@@ -59,3 +60,8 @@ The source for this example can be found [here](https://github.com/JulianKemmere
 
 The source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/vga). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics).
 
+<a name="nn"/>
+
+# Basic Neural Network
+
+All the source for this example can be found [here](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty/src/mnist). A full break down can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network).
