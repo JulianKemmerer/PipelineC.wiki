@@ -317,7 +317,7 @@ The FPGA is constantly outputting its current prediction once pixels begin flowi
 
 The main file for this work is [eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_app.c). It follows the same RX and TX main function structure as earlier Ethernet work (includes some filtering/buffering) like the [loopback demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/loopback_app.c) but includes some demo specific logic as well:
 
-Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an async FIFO:
+Pixel updates are received over Ethernet (in the RX clock domain) and buffered inside of an [async FIFO](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings):
 ```c
 // FIFO to hold inputs buffered from the TEMAC AXIS stream
 pixels_update_t inputs_fifo[16];
@@ -327,12 +327,17 @@ On the other side of that FIFO (in the user configured 'Neural Net' clock domain
 
 #### Shared Dual Port Pixel Memory
 
-In the original above neural network code, pixel memory was 
+In the original above neural network code pixel memory was not really addressed beyond it a RAM that pixels were read from during inference. But of course pixels needs to get into this RAM somehow (weights+biases are still hard coded into ROM). For this reason the pixel memory needs a little extra work to support being written with data received other Ethernet while simultaneously being read by the neural net FSM doing its work.
 
-This differs from the 
+First the pixel memory must be declared as having two ports (a separate read and write):
+```c
+static pixel_t pixel[MNIST_IMAGE_SIZE];
+...
+uint8_t rdata = pixel_RAM_DP_RF_0(raddr, waddr, wdata, we); // ROM lookup, built in function template
+```
 
+In order to easily share this single `pixel_RAM_DP_RF_0` instance simultaneously among multiple 'calling sites' in code (i.e. read side vs write side, Ethernet data loading vs. neural net inference sides) it can be [globally wired](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#point-to-point-wires-between-modules) into helper easy to use functions:
 
- and buffer side of  `eth_app.c` 
 
 ## Running the Demo
 
