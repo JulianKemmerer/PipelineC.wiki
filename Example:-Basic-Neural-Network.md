@@ -323,7 +323,13 @@ Pixel updates are received over Ethernet (in the RX clock domain) and buffered i
 pixels_update_t inputs_fifo[16];
 #include "clock_crossing/inputs_fifo.h"
 ```
-On the other side of that FIFO (in the user configured 'Neural Net' clock domain) resides the frame buffer RAM to hold pixel while the inference is happening. This differs from the 
+On the other side of that FIFO (in the user configured 'Neural Net' clock domain) resides the frame buffer RAM to hold pixel while the inference is happening.
+
+#### Shared Dual Port Pixel Memory
+
+In the original above neural network code, pixel memory was 
+
+This differs from the 
 
 
  and buffer side of  `eth_app.c` 
