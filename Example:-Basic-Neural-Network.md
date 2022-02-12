@@ -75,6 +75,7 @@ float b = bias[i]; // Array lookup
 activation[i] = b; // Array write
 ```
 the inner section of loop
+
 ![comb0](https://imgur.com/o3PVVvAl.png)
 ```c
 pixel_t p = pixel[j]; // Array lookup
