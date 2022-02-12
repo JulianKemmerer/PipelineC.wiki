@@ -416,7 +416,7 @@ void pixel_writer()
 }
 ```
 
-In a slightly modified version of the original neural network code [neural_network_eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_eth_app.c). The read from pixel ROM is now replaced with use of the helper function:
+This Ethernet based demo uses a slightly modified version of the original neural network code called [neural_network_eth_app.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/neural_network_eth_app.c). It has been modified such that the read from pixel ROM is now replaced with use of the helper function:
 ```c
 pixel_t p = pixel_mem_read(j); // RAM lookup
 ```
