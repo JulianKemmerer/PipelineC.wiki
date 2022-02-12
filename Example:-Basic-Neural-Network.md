@@ -336,7 +336,82 @@ static pixel_t pixel[MNIST_IMAGE_SIZE];
 uint8_t rdata = pixel_RAM_DP_RF_0(raddr, waddr, wdata, we); // ROM lookup, built in function template
 ```
 
-In order to easily share this single `pixel_RAM_DP_RF_0` instance simultaneously among multiple 'calling sites' in code (i.e. read side vs write side, Ethernet data loading vs. neural net inference sides) it can be [globally wired](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#point-to-point-wires-between-modules) into helper easy to use functions:
+Then in order to easily share this single `pixel_RAM_DP_RF_0` instance simultaneously among multiple 'calling sites' in code (i.e. read side vs write side, Ethernet data loading vs. neural net inference sides) the RAM can be [globally wired](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#point-to-point-wires-between-modules) into helper easy to use functions:
+```c
+// A shared single instance main function for the dual port pixel memory
+// With global wires and helper functions for individual ports
+// Read port
+uint16_t pixel_mem_raddr;
+#include "clock_crossing/pixel_mem_raddr.h"
+pixel_t pixel_mem_rdata;
+#include "clock_crossing/pixel_mem_rdata.h"
+// Write port
+uint16_t pixel_mem_waddr;
+#include "clock_crossing/pixel_mem_waddr.h"
+pixel_t pixel_mem_wdata;
+#include "clock_crossing/pixel_mem_wdata.h"
+uint1_t pixel_mem_we;
+#include "clock_crossing/pixel_mem_we.h"
+MAIN_MHZ(shared_pixel_mem, NN_CLOCK_MHZ)
+void shared_pixel_mem()
+{
+    static pixel_t pixel[MNIST_IMAGE_SIZE];
+    // Read port
+    uint16_t raddr;
+    pixel_t rdata;
+    // Write port
+    uint16_t waddr;
+    pixel_t wdata;
+    uint1_t we;
+    WIRE_READ(uint16_t, raddr, pixel_mem_raddr)
+    WIRE_READ(uint16_t, waddr, pixel_mem_waddr)
+    WIRE_READ(pixel_t, wdata, pixel_mem_wdata)
+    WIRE_READ(uint1_t, we, pixel_mem_we)
+    uint8_t rdata = pixel_RAM_DP_RF_0(raddr, waddr, wdata, we); // ROM lookup, built in function template
+    WIRE_WRITE(pixel_t, pixel_mem_rdata, rdata)
+}
+void pixel_mem_write(uint16_t addr, pixel_t data, uint1_t enable)
+{
+    WIRE_WRITE(uint16_t, pixel_mem_waddr, addr)
+    WIRE_WRITE(pixel_t, pixel_mem_wdata, data)
+    WIRE_WRITE(uint1_t, pixel_mem_we, enable)
+}
+pixel_t pixel_mem_read(uint16_t addr)
+{
+    WIRE_WRITE(uint16_t, pixel_mem_raddr, addr)
+    pixel_t rdata;
+    WIRE_READ(pixel_t, rdata, pixel_mem_rdata)
+    return rdata;
+}
+```
+
+The `pixel_mem_write` helper function is used by a new `pixel_writer()` state machine. This state machine waits for pixel updates to arrive in the receive FIFO, reads them out, and then writes them into pixel memory.
+```c
+// Logic to read from inputs fifo and use the write port to write to pixel memory
+void pixel_writer()
+{
+    // Inf loop
+    while(1)
+    {
+        // Wait to get pixels update from FIFO
+        pixels_update_t pixels_update;
+        uint1_t got_pixels_update = 0;
+        while(!got_pixels_update)
+        {
+            // Read incoming inputs from rx_main
+            inputs_fifo_read_t input_read = inputs_fifo_READ_1(1); 
+            pixels_update = input_read.data[0]; 
+            got_pixels_update = input_read.valid;
+            __clk();   
+        }
+
+        // Then write updated pixels
+        // Ex. something like
+        pixel_mem_write(addr, pixels_update.pixels, 1);
+        __clk();    
+    }
+}
+```
 
 
 ## Running the Demo
