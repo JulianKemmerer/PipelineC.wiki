@@ -450,7 +450,7 @@ Follow general steps for [running the PipelineC tool generating VHDL](https://gi
 
 Build instructions for the C programs can be found at the top of each source file.
 
-One the bitstream has been loaded on the FPGA and C programs compiled: in one console begin the process that shows the video stream and sends pixels to the FPGA:
+Once your IP webcam is online, the FPGA bitstream has been loaded, and C programs compiled: in one console begin the process that shows the video stream and sends pixels to the FPGA:
 ```
 $ ./video_to_pixels.py | ./pixels_to_eth
 ```
