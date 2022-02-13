@@ -332,7 +332,7 @@ On the other side of that FIFO (in the user configured 'Neural Net' clock domain
 
 In the original above neural network code pixel memory was not really addressed beyond being a RAM that pixels were read from during inference. But of course pixels needs to get into this RAM somehow (weights+biases are still hard coded into ROM). For this reason the pixel memory needs a little extra work to support being written with data received other Ethernet while simultaneously being read by the neural net FSM doing its work.
 
-First the pixel memory must be declared as having two ports (a separate read and write):
+First the pixel memory must be declared as being a [two port RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) (a separate read and write port):
 ```c
 static pixel_t pixel[MNIST_IMAGE_SIZE];
 ...
