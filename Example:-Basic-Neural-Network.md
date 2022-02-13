@@ -311,7 +311,7 @@ Accessing a webcam video stream is most easily done in a high level language lik
 
 ### Prediction Data:
 
-The FPGA is constantly outputting its current prediction once pixels begin flowing. These predictions are sent out over Ethernet to the host PC where a C program [eth_to_prediction.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_to_prediction.c) reads the predictions and prints them to the console.
+Once pixels begin flowing the FPGA is constantly repeating its inference state machine. The output predictions are sent out over Ethernet to the host PC where a C program [eth_to_prediction.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/mnist/eth_to_prediction.c) reads frames from the FPGA and prints predictions to the console.
 
 
 ## Code Structure
