@@ -297,7 +297,7 @@ This example is from a [series of examples](https://github.com/JulianKemmerer/Pi
 
 ### Camera
 
-The Arty dev board does not have a camera interface built in/easily available. For that reason an Android Phone [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam&hl=en_US&gl=US) connected to a host PC streams pixels to the FPGA over a basic data-link layer only 10/100Mbps Ethernet connection.
+The Arty dev board does not have a camera interface built in/easily available. For that reason an [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam&hl=en_US&gl=US) connected to a host PC is used to streams pixels to the FPGA over a basic data-link layer only 10/100Mbps Ethernet connection (included on dev board).
 
 ### Ethernet
 
