@@ -452,12 +452,12 @@ Build instructions for the C programs can be found at the top of each source fil
 
 Once your IP webcam is online, the FPGA bitstream has been loaded, and C programs compiled: in one console begin the process that shows the video stream and sends pixels to the FPGA:
 ```
-$ ./video_to_pixels.py | ./pixels_to_eth
+./video_to_pixels.py | ./pixels_to_eth
 ```
 
 In another console start the process that reads predictions back from the FPGA:
 ```
-$ ./eth_to_pred
+./eth_to_pred
 ```
 
 TODO INCLUDE DEMO VIDEO/PICTURE
