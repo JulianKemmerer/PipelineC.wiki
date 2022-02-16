@@ -459,6 +459,6 @@ In another console start the process that reads predictions back from the FPGA:
 ```
 ./eth_to_pred
 ```
-
+[Check out the demo video on Twitter!](https://twitter.com/pipelinec_hdl/status/1493762055282827265?s=20&t=57ne4_Y_sALHPrgQbigDeA)
 ![demoimg](https://imgur.com/W1QkKFI.png)
-https://twitter.com/pipelinec_hdl/status/1493762055282827265?s=20&t=57ne4_Y_sALHPrgQbigDeA
+
