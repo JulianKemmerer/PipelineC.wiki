@@ -56,7 +56,7 @@ Because of the scale of this computation, and limited FPGA resources, it becomes
 
 Writing in [FSM style PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) requires at some point using the `__clk()` function to control what is happening sequentially over time in one clock cycle to the next. See FSM style docs for how this works, but summarizing: 
 
-If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic of each loop iteration (otherwise could have combinatorial loops). This essentially means somewhere in the loop body(s) there needs to be one or more `_clk()` function. For example:
+If a for loop is not unrolled, then there must be some marker of where 'this clock' ends when forming the combinatorial logic of each loop iteration (otherwise could have combinatorial loops). This essentially means somewhere in the loop body(s) there needs to be one or more `__clk()` function. For example:
 ```c
 for(i = 0; i < MNIST_LABELS; i+=1) 
 {
