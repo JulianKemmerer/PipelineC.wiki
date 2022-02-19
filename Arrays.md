@@ -36,12 +36,12 @@ Multiple dimension arrays have their 'address'/'index'/'mux select' bits concate
 For example:
 ```c
 // 64 byte 2D array
-uint8_t my_array[8][8]; // 3b values for array indices
+uint8_t my_array[8][8]; // two 3b values for array indices
 ```
 The two array indices each need three bits each, to hold values 0-7. The two array indices are concatenated to form a six bit address. Equivalent to:
 ```c
 // 64 byte 1 array
-uint8_t my_array[64]; // 6b values for array indices
+uint8_t my_array[64]; // one 6b value for array index
 ```
 
 For arrays of non-power-of-two sizes this address/index concatenation can become wasteful. Ex. an array of 33 elements uses just as many address bits as an array of 64.
