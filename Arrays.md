@@ -30,10 +30,23 @@ my_array = ARRAY_WRITE(my_array, my_val, my_variable);
 ```
 The logic inside of ~`ARRAY_WRITE` is implemented with compares and muxes. For each element at `index` comparison of `my_variable==index` and if so that element in the array gets the write `my_val` (all other elements are returned unmodified).
 
+## Multiple Dimension
+
+Multiple dimension arrays have their 'address'/'index'/'mux select' bits concatenated to form a single dimensional array.
+For example:
+```c
+// 64 byte 2D array
+uint8_t my_array[8][8]; // 3b values for array indices
+```
+The two array indices each need three bits each, to hold values 0-7. The two array indices are concatenated to form a six bit address. Equivalent to:
+```c
+// 64 byte 1 array
+uint8_t my_array[64]; // 6b values for array indices
+```
+
+For arrays of non-power-of-two sizes this address/index concatenation can become wasteful. Ex. an array of 33 elements uses just as many address bits as an array of 64.
 
 
-Multi dim arrays are pow2 extended muxing
-
-# RAM
+# RAMs / ROMs
 
 Use built in ram prim instead
