@@ -69,7 +69,7 @@ Simulation:
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
-./src/pipelinec ./examples/edaplay.c --sim_comb --edaplay
+./src/pipelinec ./examples/edaplay.c --comb --sim --edaplay
 # Drag output files into EDAPlayground window
 ```
 
@@ -78,7 +78,7 @@ cd PipelineC/
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
-./src/pipelinec ./examples/verilator/blink.c --sim_comb --verilator
+./src/pipelinec ./examples/verilator/blink.c --comb --sim --verilator
 # Template 10 cycle simulation will compile+run
 ```
 
