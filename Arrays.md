@@ -9,7 +9,7 @@ For those reasons `PipelineC does not decide if/when arrays should be implemente
 
 # Arrays 
 
-An array read of an `read from N element array` can be thought of as a `N to 1 mux`. Where the mux select bits are the address/position in the array. Such a mux function is pure, and can be autopipelined.
+A `read from N element array` can be thought of as a `N to 1 mux`. Where the mux select bits are the address/position in the array. Such a mux function is pure, and can be autopipelined.
 
 ```c
 my_val = my_array[my_variable];
