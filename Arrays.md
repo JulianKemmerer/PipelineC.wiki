@@ -39,4 +39,4 @@ The two array indices each need three bits each, to hold values 0-7. The two arr
 uint8_t my_array[64]; // one 6b value for array index
 ```
 
-For arrays of non-power-of-two sizes this address/index concatenation can become wasteful. Ex. an array of 33 elements uses just as many address bits as an array of 64. Users can save resources and flatten odd size multiple dimensional arrays into a single dimension uses the typical `i*constant + j` multiply and add of two indices.
+For arrays of non-power-of-two sizes this address/index concatenation can become wasteful. Ex. an array of 33 elements uses just as many address bits as an array of 64. Users can save resources and flatten odd size multiple dimensional arrays into a single dimension using the typical `i*constant + j` multiply and add of two indices operations.
