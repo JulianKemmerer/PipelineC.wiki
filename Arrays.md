@@ -25,7 +25,7 @@ my_array = ARRAY_WRITE(my_array, my_index, my_val);
 ```
 The logic inside of ~`ARRAY_WRITE` is implemented with compares and muxes. For each element at `index` comparison of `my_index==index` and if so that element in the array gets the write `my_val` (all other elements are returned unmodified).
 
-## Multiple Dimension
+## Multiple Dimensions
 
 Multiple dimension arrays have their 'address'/'index'/'mux select' bits concatenated to form a single dimensional array.
 For example:
