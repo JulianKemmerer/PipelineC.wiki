@@ -1,4 +1,4 @@
-The basic C concept of 'an array of elements' does not map directly to FPGA resources. Arrays in C can range from a few bytes to gigabytes in size. What size arrays should be implemented in registers v.s. what size in block RAM v.s. should there be more advanced memory interfaces too?
+The basic C concept of 'an array of elements' does not map directly to FPGA resources. Arrays in C can range from a few bytes to gigabytes in size. What size arrays should be implemented in registers v.s. what size in block RAM? How many ports should the RAM have? Should there be more advanced memory interfaces too?
 
 Its possible to imagine some dividing line, ~any array >X bytes in size is implemented an RAM, etc. But then on FPGA this is particularly complicated since block ram resources also require input/output registers, bringing in multi cycle behavior based on your array size choices is outside of the basic 'C array of elements' expectation.
 
