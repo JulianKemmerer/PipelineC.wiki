@@ -12,18 +12,18 @@ For those reasons `PipelineC does not decide if/when arrays should be implemente
 A `read from N element array` can be thought of as a `N to 1 mux`. Where the mux select bits are the address/position in the array. Such a mux function is pure, and can be autopipelined.
 
 ```c
-my_val = my_array[my_variable];
+my_val = my_array[my_index];
 // same as made up pure 'MUX' function
-my_val = MUX(my_array, my_variable);
+my_val = MUX(my_array, my_index);
 ```
 
 A `write to an N element array` can be thought of as a pure function as well. It takes the entire array as an input, and outputs the entire array with a single element modified.
 ```c
-my_array[my_variable] = my_val;
+my_array[my_index] = my_val;
 // same as made up pure 'ARRAY_WRITE' function
-my_array = ARRAY_WRITE(my_array, my_val, my_variable);
+my_array = ARRAY_WRITE(my_array, my_index, my_val);
 ```
-The logic inside of ~`ARRAY_WRITE` is implemented with compares and muxes. For each element at `index` comparison of `my_variable==index` and if so that element in the array gets the write `my_val` (all other elements are returned unmodified).
+The logic inside of ~`ARRAY_WRITE` is implemented with compares and muxes. For each element at `index` comparison of `my_index==index` and if so that element in the array gets the write `my_val` (all other elements are returned unmodified).
 
 ## Multiple Dimension
 
