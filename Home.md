@@ -179,7 +179,7 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 4. Only loops that can be unrolled are able to be autopipelined by the tool. (otherwise is likely a finite state machine)
-5. One return statement per function (or none). 
+5. One return statement for a function to be pipelined (or none). Not pipelined state machines can have multiple return statements.
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
 
