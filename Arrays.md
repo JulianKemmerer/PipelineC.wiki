@@ -2,7 +2,7 @@ The basic C concept of 'an array of elements' does not map directly to FPGA reso
 
 Its possible to imagine some dividing line, ~any array >X bytes in size is implemented as a RAM, etc. But then on FPGA this is particularly complicated since block ram resources also require input/output registers. Introducing multi cycle behavior based on your array size is outside of the simple 'C array of elements' expectation.
 
-Additionally, array reads and writes are seen as pure functions, and can be autopipelined by the tool. If arrays were being inferred as an efficient block/RAM structure by default, then upon conversion to LUTs for autopipelining, resource usage and timing characteristic of the design would change drastically (where once there was a RAM, now there are a bunch of LUTs?).
+Additionally, array reads and writes are seen as pure functions, and can be autopipelined by the tool. If arrays were being inferred as an efficient block/RAM structure by default, then upon conversion to LUTs for autopipelining, resource usage and timing characteristic of the design would change drastically (where once there was a RAM, now there are a bunch of LUTs? or vice versa).
 
 For those reasons `PipelineC does not decide if/when arrays should be implemented as RAMs`. Instead `all arrays/array access is implemented in LUTs by default`. The user is required to [explicitly call out when RAM structures](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) are to be inferred by synthesis tools.
 
