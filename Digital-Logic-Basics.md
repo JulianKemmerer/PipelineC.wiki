@@ -56,7 +56,7 @@ For more information on modules check out [this page](https://github.com/JulianK
 
 # Wires
 
-These wires are contained within a single function/module/process. As in C, data flows from inputs to return, thus these wires are all unidirectional (typical C 'execution order'). These wires differ from the 'global clock crossing wires' and 'feedback wires discussed below.
+These wires are contained within a single function/module/process. As in C, data flows from inputs to return, thus these wires are all unidirectional (typical C 'execution order'). These wires differ from the 'global clock crossing wires' and 'feedback wires' discussed below.
 
 ```c
 ... 
