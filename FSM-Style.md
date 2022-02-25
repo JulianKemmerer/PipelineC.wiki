@@ -79,7 +79,7 @@ Using the generated `_FSM()` function and handshake signal structs from generate
 
 # Loops
 
-Consider the below function that first waits for 5 clocks, then 4, ... down to 1. It does this via a `wait` function the pressuably does `__clk()` a number of times specified by the input argument. This code compiles fine.
+Consider the below function that first waits for 5 clocks, then 4, ... down to 1. It does this via a `wait` function the presumably does `__clk()` a number of times specified by the input argument. This code compiles fine.
 ```c
 uint32_t wait_test()
 {
@@ -105,7 +105,7 @@ uint32_t wait(uint32_t clocks)
 }
 ```
 
-`By default all loops are unrolled`, i.e. could decrement the `clocks` value any number of times in one clock cycle by concatentating subtractors in combinatorial logic. The tool does not know how to spread the loop across multiple clock cycles unless instructed how to do so. A `__clk()` can be added to the loop body and the code now `compiles fine`.
+`By default all loops are unrolled`, i.e. could decrement the `clocks` value any number of times in one clock cycle by concatenating subtractors in combinatorial logic. The tool does not know how to spread the loop across multiple clock cycles unless instructed how to do so. A `__clk()` can be added to the loop body and the code now `compiles fine`.
 ```c
 uint32_t wait(uint32_t clocks)
 {
