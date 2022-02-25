@@ -30,6 +30,7 @@ uint32_t test2(uint32_t x)
 ```
 and how they behave over time:
 ![sim0](https://imgur.com/ZRvcXwY.png)
+
 These test cases drive the input `x` with `2`, thus expecting `3` as the returned output.
 `test0` is combinatorial logic. The output is immediately, in the same cycle, available at the output.
 
