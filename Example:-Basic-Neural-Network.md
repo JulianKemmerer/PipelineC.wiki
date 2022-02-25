@@ -301,7 +301,7 @@ The Arty dev board does not have a camera interface built in/easily available. F
 
 ### Ethernet
 
-In [previous work](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) FPGA logic was developed that would allow receiving+filtering+sending of basic Ethernet frames. See 'software' Ethernet helper code in [eth_sw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/eth_sw.c) that specifies the network interface and how to send and receive frames. The FPGA design uses a free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html).
+In [previous work](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) FPGA logic was developed that would allow receiving+filtering+sending of basic Ethernet frames. See 'software' Ethernet helper code in [eth_sw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/eth/eth_sw.c) that specifies the network interface to use and how to send and receive frames. The FPGA design uses a free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html).
 
 In this demo, "video" of MNIST image pixels is sent to the FPGA, and a stream of inference output predictions is sent back to the host PC. Typically ~'streaming video' would not be suitable to for this bandwidth, however, the small 8 bit grayscale MNIST image size of 28x28 pixels makes this possible.
 
