@@ -34,7 +34,7 @@ and how they behave over time:
 These test cases drive the input `x` with `2`, thus expecting `3` as the returned output.
 `test0` is combinatorial logic. The output is immediately, in the same cycle, available at the output.
 
-`test1` introduces a clock cycle `__clk()` of delay. Notice how the return value `registers_r.state_regs.rv` for `test1` compares with `test2`: there is a one clock cycle delay in `test1` before the `rv` state register takes its value.
+`test1` introduces a clock cycle `__clk()` of delay. Notice how the return value register `registers_r.state_regs.rv` for `test1` compares with `test2`: there is a one clock cycle delay in `test1` before the `rv` state register takes its value.
 
 However note the return value output of the function `return_output.return_output` and its associated handshake valid signal `return_output.output_valid`: In both `test1` and `test2` the returned value is `3` during the second cycle. This is because both functions are describing two clock cycles of computation, only slightly different combinatorial logic data paths.
 
