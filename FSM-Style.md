@@ -135,7 +135,7 @@ uint8_t atomic_add(uint8_t val, uint8_t tid)
   static uint8_t the_reg;
   uint8_t new_reg_val = the_reg + val;
   printf("Thread %d incremented value from %d -> %d.\n",
-    tid, the_reg, new_reg_val);
+         tid, the_reg, new_reg_val);
   the_reg = new_reg_val;
   return the_reg;
 }
