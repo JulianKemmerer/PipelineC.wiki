@@ -159,7 +159,7 @@ typedef struct n_thread_outputs_t
 #pragma MAIN_MHZ main 100.0
 n_thread_outputs_t main()
 {
-  // Registers keeping time count and knowning when done
+  // Registers keeping time count, knowing when done
   static uint32_t clk_cycle_count;
   
   // N parallel instances of incrementer_thread
