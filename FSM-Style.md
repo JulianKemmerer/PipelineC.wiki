@@ -48,7 +48,9 @@ In `test2` the `x` input value is used before the `__clk()`. This means the data
 
 It is possible to write a state machine in 'regular' PipelineC without `__clk()` operators. Instead each FSM state and transition logic is explicitly written as PipelineC code (similar to regular HDL) - this is verbose but works. Instead, the FSM style discussed here is essentially `a layer of code generation creating that verbose code for the user`, states are derived from `__clk()` use.
 
-The full syntax for declaring an instance of the `test1` FSM looks like so:
+Calling other FSM style functions from within an FSM style function looks exactly like expected C funciton syntax. 
+
+However the full syntax for declaring an FSM instance _not inside another FSM function_ looks like so:
 ```c
 uint32_t test1(uint32_t x)
 {
