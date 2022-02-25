@@ -60,6 +60,7 @@ uint32_t test1(uint32_t x)
 #pragma MAIN test1_wrapper
 uint32_t test1_wrapper()
 {
+  // The instance
   test1_INPUT_t i;
   i.x = 2;
   i.input_valid = 1;
