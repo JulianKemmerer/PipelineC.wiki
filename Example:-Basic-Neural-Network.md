@@ -1,4 +1,4 @@
-This page describes design iterations from basic C code to working FPGA implementation of a basic single layer neural net inference computation (MNIST). This is meant to be an easy to understand demo, not a state of the art/optimized design.
+This page describes design iterations from basic C code to working FPGA implementation of a simple single layer neural net inference computation (MNIST). This is meant to be an easy to understand demo, not a state of the art/optimized design.
 
 * [C Code](#c-code)
 * [PipelineC Code](#pipelinec-code)
