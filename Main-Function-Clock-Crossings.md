@@ -3,7 +3,7 @@ _Clock crossings are being incrementally implemented..._
 | Clock Cross Type | Vivado | Quartus | Diamond | GHDL+Yosys+NextPNR | Efinity |
 | --- | --- | --- | --- | --- | --- |
 | Same clock domain 'global wires' (not a clock crossing, looks like one) | X | X | X | X | X |
-| Integer ratio freq, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X |  |  |
+| Integer ratio freq, synchronous, streaming unidirectional 'volatile' (de)serializer buffers | X | X | X | X |  |
 | Non-integer ratio freq, streaming unidirectional 'volatile' (de)serializer buffers (async fifo based) |  |  |  |  |  |
 | Flow controlled (async fifos) | X |  |  |  |  |
 
