@@ -14,7 +14,7 @@ Each PipelineC function is a single clock domain. So crossing between clock doma
 If moving data between main functions of the same frequency then the connection is just a wire and can be used for [composing structure outside of normal hierarchical nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 Ex. Consider two functions:
-1. slow() - running at 100 Mhz
+1. slow() - running at 100 MHz
 2. fast() running R times the rate of slow(), ex. R=3 fast running at 300 MHz
 
 ![sim](https://i.imgur.com/KeIamVB.png)
