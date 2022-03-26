@@ -44,6 +44,8 @@ But - essentially being a custom C compiler - there are some pragmas involved:
   * `#pragma ID_INST leds my_inst[3]`
 * `ASYNC_WIRE` : Marks a wire as being async, untimed. Mostly used to turn off [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) functionality.
   * `#pragma ASYNC_WIRE my_wire`
+* `CLK_MHZ` : Marks a wire as being a clock with a specific frequency. Used for 'promoting' user wires to clock signals the tool can work with. Good idea to mark as `ASYNC_WIRE` as well unless otherwise needed.
+  * `#pragma CLK_MHZ my_clock_wire 100.0`
 
 # Wires in Functions
 
