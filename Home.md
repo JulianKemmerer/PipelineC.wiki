@@ -117,7 +117,7 @@ uint1_t blink()
 
 ```c
 // Example bar() which is a pure function
-// that can be autopipelined to specified a fmax
+// that can be autopipelined to a specified fmax
 float bar(float a, float b)
 {
   float c = a/b;
