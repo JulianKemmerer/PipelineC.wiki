@@ -168,7 +168,7 @@ Complex 'clock-by-clock' derived state machines can be written using functions l
 
 [Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately" in order to pass information between main functions.
 
-There isn't some global memory model/space like regular C. [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation.
+There isn't some global memory model/space like regular C. [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. And [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) cannot be used for moving data unless combined with special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) wires.
 
 C isn't a great hardware description language in itself. Some functionality is [auto generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) for you to bridge the gap and provide very basic 'template' type like functionality for common needs.
 
