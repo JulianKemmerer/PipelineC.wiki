@@ -72,6 +72,8 @@ void my_main()
 
 # Variables
 
+* `MARK_DEBUG` : Mark a static local variable (register) with the VHDL `mark_debug` attribute. Ex.
+  * `#pragma MARK_DEBUG my_static_local_var`
 * `VAR_VHDL_INIT` : Initialize VHDL variable/register with string from a text file. 
   * Useful for BRAM init files.
 ```c
