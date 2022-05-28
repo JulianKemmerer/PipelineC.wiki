@@ -21,7 +21,7 @@ port(
 end top;
 ```
 
-It is also typical to use [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports (so top level ports are not confined to `my_main` instance). For example:
+It is also proved useful to use [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports (so top level ports are not confined to `my_main` instance). For example:
 
 ```c
 #include "wire.h"
