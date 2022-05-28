@@ -28,6 +28,9 @@ uint32_t test2(uint32_t x)
   return rv;
 }
 ```
+
+![schemfsm](https://imgur.com/GYtHkkW.png)
+
 and how they behave over time:
 ![sim0](https://imgur.com/ZRvcXwY.png)
 
