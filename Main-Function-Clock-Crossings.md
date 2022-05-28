@@ -70,7 +70,7 @@ In the `fast()` domain, only single units of data, `uint32_t` are used. In the s
 Above, the global variable representing the clock crossing is defined as `volatile` because the clock crossing is between two different clocks and some buffering inserting `volatile` zeros are inserted. R can be rounded to the next nearest integer (rounded down or up depending on clock cross direction, non integer ratios, etc). For example, slow@100Mhz, fast@120Mhz, R=1.2. R could be rounded to 1 or 2 for moving data in/out of the domains without a bandwidth reduction.
 
 ## Non-Volatile Clock Crossings
-These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connections between main functions. These can be used for exposing modules with globally visible ports/wires.
+These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connection wires between main functions. These can be used for exposing modules with globally visible ports/wires.
 
 # Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
 
