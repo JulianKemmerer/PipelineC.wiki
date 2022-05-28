@@ -15,6 +15,8 @@ If moving data between main functions of the same frequency then the connection 
 
 Another way to ensure 'just a wire' clock crossings is to turn off clock crossing checking/buffering with the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas).
 
+![ccimg](https://imgur.com/SLGwZ9a.png)
+
 Otherwise clock crossings taken into account the ratio between the two domains:
 
 Ex. Consider two functions:
