@@ -37,9 +37,9 @@ output <= the_wire;
 The equivalent PipelineC is
 
 ```c
-some_type_t the_reg;
 some_type_t some_func_name(some_type_t input) 
 {
+    static some_type_t the_reg;
     //... Do work with 'input', 'the_reg'
     //... and other variables, functions, etc...
 
