@@ -1,6 +1,6 @@
 # Setup
 
-**PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). Currently **only Linux based environments are supported** (native Windows support requires work), the best option for Windows users at the moment is to use PipelineC, synthesis, and simulation tools through [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
+**PipelineC is implemented in pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). Currently **only Linux based environments are supported** (native Windows support requires work), the best option for Windows users at the moment is to use PipelineC, synthesis, and simulation tools through [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
 
 1. Install one or more synthesis tools to enable automatic pipelining and timing closure feedback. Configure:
 
