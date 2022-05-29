@@ -6,7 +6,7 @@ For real designs see something the [Arty blinking example](https://github.com/Ju
 
 See more information on specifying top level [modules+connections](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
-# Processes / Modules
+# Processes / Procedures / Function / Modules
 
 PipelineC [global functions](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (functions that maintain state w/ static locals or globals) are just comb. logic and registers (can't be pipelined), so they translate directly to HDL processes.
 
