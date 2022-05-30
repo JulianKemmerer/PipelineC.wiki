@@ -166,11 +166,11 @@ multi_cycle_pipeline(i)
 
 # Basic concepts
 
-Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()`, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
+Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()` above, or `my_func` below, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
 ![autopipe](https://imgur.com/xLsAZJ5l.png)
 
-[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()`, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies. [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
+[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()` above, or `my_counter` below, and N=0. The function now describes combinatorial logic, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies. [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
 
 ![staticvars](https://imgur.com/RXhvmLml.png)
 
