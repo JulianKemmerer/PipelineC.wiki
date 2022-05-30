@@ -14,7 +14,7 @@ I have a day job - message me for details please. Happy to talk your ears off. I
   * Given delays of operations which areas of DAG need registers where
   * Seems tightly coupled with ~netlist comb. logic representation
   * Needs to know latency of modules when assembling larger modules, keeping data aligned
-*  Rendering HDL (VHDL currently, and preferred, but SystemVerilog is fine)
+* Rendering HDL (VHDL currently, and preferred, but SystemVerilog is fine)
   * Pipelined primitives, ex. ~2 cycle latency 64b adder, as two 32b cycles w/ carry
   * ~Netlist VHDL + lots of custom arbitrary stuff
 * Internal C code gen for built in complex functions: 
