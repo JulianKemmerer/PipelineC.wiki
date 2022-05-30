@@ -4,7 +4,7 @@ I have a day job - message me for details please. Happy to talk your ears off. I
 
 # A short list of things to get me talking...
 
-* Path from C syntax tree function definitions, 
+* Path from C syntax tree function definitions 
   * Tracking local variable define-use/assign chains
   * Forming directed acyclic graph from inputs to return
   * Dataflow ~netlist of assignments+operations
