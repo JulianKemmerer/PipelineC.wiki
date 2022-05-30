@@ -86,7 +86,7 @@ Results will be more useful for what I am currently working on: the opposite end
 
 This opposite end of the spectrum example uses much fewer resources at the cost of a much higher latency.
 
-The below code hides the logic for block RAMs in the function 'dct_lookup_increment'. The entire code is [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/dct/dct_serial.c). You may want to read about [volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) too.
+The below code hides the logic for block RAMs in the function 'dct_lookup_increment'. The entire code is [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/dct/dct_serial.c). You may want to read about [volatile state variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-State) too.
 
 ```C
 // This is the unrolled version of the original dct copy-and-pasted algorithm
@@ -98,7 +98,7 @@ The below code hides the logic for block RAMs in the function 'dct_lookup_increm
 // Input 'matrix' must stay constant until return .done
 
 // 'sum' accumulates over iterations/clocks and should be pipelined
-// So 'sum' must be a volatile global variable
+// So 'sum' must be a volatile stateful variable
 // Keep track of when sum is valid and be read+written
 volatile uint1_t dct_volatiles_valid;
 // sum will temporarily store the sum of cosine signals
@@ -122,7 +122,7 @@ dct_done_t dctTransformUnrolled(dct_pixel_t matrix[DCT_M][DCT_N], uint1_t start)
 		dct_volatiles_valid = 1;
 	}
 	
-	// Global func to handle getting to BRAM
+	// Stateful func to handle getting to BRAM
 	//     1) Lookup constants from BRAM (using iterators)
 	//     2) Increment iterators
 	// Returns next iterators and constants and will increment when requested

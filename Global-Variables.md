@@ -1,16 +1,14 @@
-Global variables maintain state between function calls/execution.... like you would expect in C. 
+`static` local variables maintain state between function calls/execution ... like you would expect in C.
 
-_`static` local variables are identical to 'global variables' discussed here, prefer static locals to avoid polluting global namespace._
+Global variables used by a single function are identical to 'static local variables' discussed here. _Prefer static locals to avoid polluting global namespace._ **Global variables belong to a single function and cannot be used to move data between functions. [(yet?)](https://github.com/JulianKemmerer/PipelineC/issues/73)** See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for wires + message passing like interfaces for moving data around in global scope.
 
-Functions that use global variables are referred to as "global functions". Global variables are hardware registers. 
+Functions that use such variables are referred to as "stateful functions" and those "stateful variables" are hardware registers. 
 
-**Global variables belong to a single function and cannot be used to move data between functions. [(yet?)](https://github.com/JulianKemmerer/PipelineC/issues/73)** See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for wires + message passing like interfaces for moving data around in global scope.
+The most straight forward example of a stateful function is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). 
 
-The most straight forward example of global variables is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). 
+Below describes a slightly more advanced example. Feed-forward state and pipelined logic:
 
-Below describes a slightly more advanced combining of feed-forward global state and pipelined logic:
-
-Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a global select variable. First set of numbers is multiplied, the next divided, the next multiplied, etc. This global toggling variable is a single hardware register in addition to the pipeline registers for the main function.
+Here is PipelineC code that toggles between multiplying or dividing two floating point numbers depending on a stateful static select variable. First set of numbers is multiplied, the next divided, the next multiplied, etc. This stateful toggling variable is a single hardware register in addition to the pipeline registers for the main function.
 
 ```C
 // uint1_t select; // Prefer static locals instead
@@ -44,10 +42,10 @@ float main(float x, float y)
 ```
 
 But whats the deal with putting the toggle in a separate function?
-Take a look at these rules for globals:
-1. Global functions cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your design and should be made as simple as possible. 
-2. Each call to a global function or function containing global function calls creates separate copies of the global variables. Ex. Calling 'toggle_select()' again would not be toggling the same 'select' as the previous function call. Two instances of 'select' would exist.
-3. Global functions or functions containing global function when called conditionally (ex. inside an IF) infer clock enable logic for all registers in the funciton. *Not all global functions support clock enabling / conditionally calling...todo on detecting/enforcing this...*
+Take a look at these rules for stateful functions:
+1. Stateful functions cannot be pipelined. That is, these functions fundamentally limit the operating frequency of your design and should be made as simple as possible. 
+2. Each call to a stateful function or function containing stateful function calls creates separate copies of the stateful variables. Ex. Calling 'toggle_select()' again would not be toggling the same 'select' as the previous function call. Two instances of 'select' would exist.
+3. Stateful functions or functions containing stateful functions when called conditionally (ex. inside an IF) infer clock enable logic for all registers in the funciton. *Autopipelined stateless functions do not currently support clock enable / conditinal use*.
 
 **Wait, wait, wait, what hardware does this actually implement?**
 
@@ -60,4 +58,4 @@ The two operations are performed in parallel and their results muxed to get the 
 Aw, wow, no resource sharing? Well ok, advanced user, the floating point operators are implemented as PipelineC functions that you can modify. Combine the code for the divide and multiply into one function, add in the muxing logic, and begin finding places where you can share variables/operators/etc to construct this shared multiplier/divider unit of yours - and probably shoot me an email.
 
 
-**What if I need global state but don't want to limit the operating frequency of my design?** Well, you can use [volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) but they are pretty weird...
+**What if I need functions with state but don't want to limit the operating frequency of my design?** Well, you probably need to restructure your design, maybe lower your clock rate... or perhaps can try to use [volatile stateful variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-State) but they are pretty weird...

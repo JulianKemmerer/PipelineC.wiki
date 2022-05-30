@@ -122,9 +122,9 @@ typedef struct result_matrix_t
 	uint1_t done;
 } result_matrix_t;
 
-// Indicates if volatile globals are valid
+// Indicates if volatile stateful variables are valid
 volatile uint1_t volatiles_valid;
-// Volatile globals
+// Volatile stateful variables
 // i,j,k iterators
 volatile iter_t i;
 volatile iter_t j;
@@ -173,8 +173,8 @@ result_matrix_t main(
 	rv.mat = mat;
 	rv.done = 0;
 
-	// Accumulate into volatile global mat
-	// (only if the volatile globals have valid data)
+	// Accumulate into volatile state matrix
+	// (only if the volatile stateful variables have valid data)
 	if(volatiles_valid)
 	{		
 		// This is like unrolling to a 

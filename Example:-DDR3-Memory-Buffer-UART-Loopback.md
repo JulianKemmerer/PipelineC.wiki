@@ -796,7 +796,7 @@ Pipeline Map:
 ```
 
 # Throughput Sweep (Uneventful for simple state machines...)
-In more advanced examples you will want to use the auto-pipelining features of PipelineC. This entirely [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to meet the UART and DDR clock timings as needed, no further design changes are needed.
+In more advanced examples you will want to use the auto-pipelining features of PipelineC. This [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to meet the UART and DDR clock timings as needed, no further design changes are needed.
 
 ```
 ================== Beginning Throughput Sweep ================================

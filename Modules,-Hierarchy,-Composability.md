@@ -42,8 +42,8 @@ uint8_t my_main(uint8_t input_port_name)
   return output_wire;
 }
 // Later, anywhere in code can connect to the other side of those wires
-WIRE_READ(uint8_t, some_input_val, my_global_input)
-WIRE_WRITE(uint8_t, my_global_output, some_output_val)
+WIRE_READ(uint8_t, some_input_val, my_global_input) // some_input_val = my_global_input;
+WIRE_WRITE(uint8_t, my_global_output, some_output_val) // my_global_output = some_output_val;
 ```
 
 

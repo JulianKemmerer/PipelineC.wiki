@@ -324,7 +324,7 @@ inline state_t do_state_update(uint1_t reset, uint1_t end_of_frame)
 }
 ```
 
-The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) local variable called `state`. If the above code omitted the `volatile` keyword while keeping the `static` state then this function (which includes calling next_state_func(), floating point mults+adds, etc) would not be pipelined. The entire function logic would be squeezed into one long clock cycle - far too long to meet the pixel clock requirement. Instead `volatile` allows pipelining to occur and the user is responsible for maintaining non-volatile state via the `curr_state_buffer()` function. 
+The above code uses a [volatile](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-State) [static](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) local variable called `state`. If the above code omitted the `volatile` keyword while keeping the `static` state then this function (which includes calling next_state_func(), floating point mults+adds, etc) would not be pipelined. The entire function logic would be squeezed into one long clock cycle - far too long to meet the pixel clock requirement. Instead `volatile` allows pipelining to occur and the user is responsible for maintaining non-volatile state via the `curr_state_buffer()` function. 
 
 
 ## Results

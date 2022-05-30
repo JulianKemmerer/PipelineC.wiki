@@ -46,7 +46,7 @@ typedef struct uart_mac_s
 }uart_mac_s;
 
 // RX side
-// Global regs
+// Stateful regs
 typedef enum uart_rx_mac_state_t
 {
   IDLE,
@@ -132,7 +132,7 @@ uart_mac_s uart_rx_mac(uint1_t data_in)
 // Do a hacky off by one fewer clock cycles to ensure TX bandwidth
 // is always slighty greater than RX bandwidth to avoid overflow
 #define TX_CHEAT_CYCLES 1
-// Global regs
+// Stateful regs
 typedef enum uart_tx_mac_state_t
 {
   IDLE,
@@ -683,7 +683,7 @@ Pipeline Map:
 ```
 
 # Throughput Sweep (Uneventful for simple UART...)
-In more advanced examples you will want to use the auto-pipelining features of PipelineC. This [global-variable-using](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~140MHz, plenty of margin to meet timing on the 100MHz system clock, no further design changes are needed.
+In more advanced examples you will want to use the auto-pipelining features of PipelineC. This [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~140MHz, plenty of margin to meet timing on the 100MHz system clock, no further design changes are needed.
 
 ```
 ================== Beginning Throughput Sweep ================================

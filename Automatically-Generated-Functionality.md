@@ -147,10 +147,10 @@ The READ and WRITE function signatures generated in that file depend on how and 
 
 # RAMs
 
-* Described as a global variable (or static local) array with an element type and dimensions
+* Described as a state variable (prefer static locals) array with an element type and dimensions
 * Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
   * Four 3b indices/addresses is concatenated to form 12b address
-* Access to the RAM takes the form of global functions acting on that storage data
+* Access to the RAM takes the form of stateful functions acting on that storage data
   * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
   * Input is read/write information and output is read data
   * RAM types:
@@ -204,7 +204,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
 
 # DSPs
 
-By default the PipelineC tool will infer pipelined multipliers from the `*` operator. In VHDL the multiply operator is surrounded by input and output registers as needed, allowing the synthesis tool to infer as much DSP primitive pipelining as possible. This can be changed globally with the `--mult` command line option. See `-h` for more information.
+By default the PipelineC tool will infer pipelined multipliers from the `*` operator. In VHDL the multiply operator is surrounded by input and output registers as needed, allowing the synthesis tool to infer as much DSP primitive pipelining as possible. This can be changed for the entire design using the `--mult` command line option. See `-h` for more information.
 
 To disable use of inferred multipliers and use FPGA fabric implementations only use the `FUNC_MULT_STYLE` pragma to set `fabric` multiplier style. Ex.
 

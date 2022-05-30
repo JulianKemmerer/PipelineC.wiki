@@ -170,7 +170,7 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 ![autopipe](https://imgur.com/xLsAZJ5l.png)
 
-[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) (or static locals) = registers. Use a register, ex. `foo()` above, or `my_counter` below, and N=0. The function now describes combinatorial logic and registers, think processes in HDL. Generally speaking, isolate and minimize your use of global variables for higher operating frequencies. [Volatile global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-Global-Variables) = registers attached to regular N>0 clock pipeline logic.
+[Static local variables](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) = registers. Use a register, ex. `foo()` above, or `my_counter` below, and N=0. The function now describes a "stateful function" of combinatorial logic and registers, think processes in HDL. Generally speaking, isolate and minimize your use of static local variables for higher operating frequencies. [Volatile static local variables](https://github.com/JulianKemmerer/PipelineC/wiki/Volatile-State) = registers attached to regular N>0 clock pipeline logic.
 
 ![staticvars](https://imgur.com/RXhvmLml.png)
 
@@ -178,7 +178,7 @@ Complex 'clock-by-clock' derived state machines can be written using functions l
 
 [Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately" in order to pass information between main functions.
 
-There isn't some global memory model/space like regular C. [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. And [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) cannot be used for moving data unless combined with special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) wires.
+There isn't some global memory model/space like regular C. [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. And [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) cannot be used for moving data unless combined with special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) wires.
 
 C isn't a great hardware description language in itself. Some functionality is [auto generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) for you to bridge the gap and provide very basic 'template' type like functionality for common needs.
 
