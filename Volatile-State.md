@@ -1,6 +1,6 @@
 ![volatile](https://i.imgur.com/YU9Xk9e.png)
 
-_Below is one 'lie' I could make up about volatile behavior, you could do all sorts of things..._
+_Below is one 'lie' I could make up about volatile static local/global behavior, you could do all sorts of things..._
 
 
 ***
