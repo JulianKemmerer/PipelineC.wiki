@@ -45,6 +45,9 @@ Writing finalized comb. logic synthesis tool files...
 Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
+[![pcoverview](https://img.youtube.com/vi/41nqzbSqBbA/0.jpg)](https://www.youtube.com/watch?v=41nqzbSqBbA)
+
+
 ![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 * [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool for synthesis and simulation.
