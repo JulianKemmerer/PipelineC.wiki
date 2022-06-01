@@ -45,6 +45,7 @@ Writing finalized comb. logic synthesis tool files...
 Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
+**An overview presentation:**
 [![pcoverview](https://img.youtube.com/vi/41nqzbSqBbA/0.jpg)](https://www.youtube.com/watch?v=41nqzbSqBbA)
 
 
