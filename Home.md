@@ -45,12 +45,10 @@ Writing finalized comb. logic synthesis tool files...
 Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
-**[Intro overview presentation](https://www.youtube.com/watch?v=41nqzbSqBbA) [w/ slides](https://docs.google.com/presentation/d/1RN4dUdD3NDb8C4GciALtK7Tg6PbfMX2BjjW5HZKfgOU/edit?usp=sharing):**
+**[What is PipelineC and what can it do? Overview Presentation:](https://www.youtube.com/watch?v=41nqzbSqBbA) [w/ slides](https://docs.google.com/presentation/d/1RN4dUdD3NDb8C4GciALtK7Tg6PbfMX2BjjW5HZKfgOU/edit?usp=sharing):**
 
 [![pcoverview](https://img.youtube.com/vi/41nqzbSqBbA/0.jpg)](https://www.youtube.com/watch?v=41nqzbSqBbA)
 
-
-![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 * [Get started](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) setting up the tool for synthesis and simulation.
 * Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
@@ -75,7 +73,41 @@ Simulation:
   EDAPlayground
 ```
 
-**Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi)** right now!
+# Quick Start
+
+## Pure Functions Are Pipelines!
+```
+git clone https://github.com/JulianKemmerer/PipelineC.git
+cd PipelineC/
+```
+**Quickly render basic un-pipelined combinatorial logic VHDL:**
+```
+./src/pipelinec ./examples/pipeline.c --comb
+```
+**To produced a pipelined of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
+
+In code specify your target FPGA part and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for timing models and provide no `PART`.)
+
+Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
+
+Then run this command:
+```
+./src/pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
+```
+
+**To produce a pipeline that meetings operating frequency `F`**:
+
+Edit `pipeline.c` to also specify the target frequency:
+
+Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
+ 
+Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the function to meet the target operating frequency.
+```
+./src/pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possible.
+```
+
+
+## Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi) right now!
 
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
@@ -84,7 +116,7 @@ cd PipelineC/
 # Drag output files into EDAPlayground window
 ```
 
-**Try simulating using Verilator+CXXRTL!**
+## Try simulating using Verilator+CXXRTL!
 
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
@@ -94,9 +126,12 @@ cd PipelineC/
 ```
 
 
-**Everyone wants to blink LEDs right? Check out this intro video!**
-[![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
+# Everyone wants to blink LEDs right? (or 'more quick examples')
 
+![DIAGRAM](https://imgur.com/QD3nKyt.png)
+
+**Check out this very old intro video about blinking leds:**
+[![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
 ```c
 // Example foo() blinking LEDs with counter state registers
@@ -127,18 +162,6 @@ uint1_t blink()
 ```
 
 ```c
-// Example bar() which is a pure function
-// that can be autopipelined to a specified fmax
-float bar(float a, float b)
-{
-  float c = a/b;
-  float d = b*a;
-  ...
-  return z;
-}
-```
-
-```c
 // Example generated state machine for blinking four leds
 uint4_t main()
 {
@@ -151,6 +174,18 @@ uint4_t main()
     counter = counter + 1;
     __out(led); // Makes loop body take 1 clock
   }
+}
+```
+
+```c
+// Example bar() which is a pure function
+// that can be autopipelined to a specified fmax
+float bar(float a, float b)
+{
+  float c = a/b;
+  float d = b*a;
+  ...
+  return z;
 }
 ```
 
