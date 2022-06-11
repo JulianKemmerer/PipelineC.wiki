@@ -199,7 +199,7 @@ multi_cycle_pipeline(i)
 }
 ```
 
-# Basic concepts
+# Overview
 
 Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()` above, or `my_func` below, can be pipelined to 'arbitrary' N>0 clock cycle pipelines.
 
