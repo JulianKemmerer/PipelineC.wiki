@@ -8,7 +8,7 @@ See more information on specifying top level [modules+connections](https://githu
 
 # Processes / Procedures / Functions / Modules
 
-PipelineC [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) (functions that maintain state w/ static local) are just combinatorial logic and registers (can't be autopipelined), so they translate directly to HDL processes.
+PipelineC [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) (functions that maintain state w/ static local variables) are just combinatorial logic and registers (can't be autopipelined), so they translate directly to HDL processes.
 
 Consider the following generic VHDL:
 
