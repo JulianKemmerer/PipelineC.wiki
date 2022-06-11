@@ -85,7 +85,7 @@ cd PipelineC/
 ```
 ./src/pipelinec ./examples/pipeline.c --comb
 ```
-**To produced a pipelined of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
+**To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
 
 In code specify your target FPGA part and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
 
