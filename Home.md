@@ -74,8 +74,9 @@ Simulation:
 ```
 
 # Quick Start
+![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
-## Pure functions are pipelines!
+## Pure functions can be pipelined!
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
@@ -123,8 +124,6 @@ Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the 
 
 
 # Everyone wants to blink LEDs right? (or "more quick examples")
-
-![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 **Check out this very old intro video about blinking leds:**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
@@ -175,7 +174,7 @@ uint4_t main()
 
 ```c
 // Example bar() which is a pure function
-// that can be autopipelined to a specified fmax
+// that can be pipelined to a specified fmax
 float bar(float a, float b)
 {
   float c = a/b;
@@ -224,7 +223,7 @@ Here is the short list of rules for writing PipelineC. It's regular C except...
 1. Each time a functions appears in code is a new instance of the function/module (and any global/static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
-4. Only loops that can be unrolled are able to be autopipelined by the tool. (otherwise is likely a finite state machine)
+4. Only loops that can be unrolled are able to be pipelined by the tool. (otherwise is likely a finite state machine)
 5. One return statement for a function to be pipelined (or none). Not pipelined state machines can have multiple return statements.
 6. No real standard libraries. (some headers are faked, ideally gcc compatible for 'simulation')
 7. Reserved keywords are a union of both [C](https://en.wikipedia.org/wiki/C_syntax#Reserved_keywords) and [VHDL](https://www.seas.upenn.edu/~ese171/vhdl/keywordlist.html) keywords for now...
