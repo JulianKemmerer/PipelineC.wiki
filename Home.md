@@ -110,8 +110,6 @@ Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the 
 ## Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi) right now!
 
 ```
-git clone https://github.com/JulianKemmerer/PipelineC.git
-cd PipelineC/
 ./src/pipelinec ./examples/edaplay.c --comb --sim --edaplay
 # Drag output files into EDAPlayground window
 ```
@@ -119,8 +117,6 @@ cd PipelineC/
 ## Try simulating using Verilator+CXXRTL!
 
 ```
-git clone https://github.com/JulianKemmerer/PipelineC.git
-cd PipelineC/
 ./src/pipelinec ./examples/verilator/blink.c --comb --sim --verilator
 # Template 10 cycle simulation will compile+run
 ```
