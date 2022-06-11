@@ -75,7 +75,7 @@ Simulation:
 
 # Quick Start
 
-## Pure Functions Are Pipelines!
+## Pure functions are pipelines!
 ```
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
@@ -126,7 +126,7 @@ cd PipelineC/
 ```
 
 
-# Everyone wants to blink LEDs right? (or 'more quick examples')
+# Everyone wants to blink LEDs right? (or "more quick examples")
 
 ![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
