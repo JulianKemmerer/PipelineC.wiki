@@ -87,7 +87,7 @@ cd PipelineC/
 ```
 **To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
 
-In code specify your target FPGA part and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
+[In code](https://github.com/JulianKemmerer/PipelineC/issues/79) specify your target FPGA part and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
 
 Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
 
@@ -98,7 +98,7 @@ Then run this command:
 
 **To produce a pipeline that meetings operating frequency `F`**:
 
-Edit `pipeline.c` to also specify the target frequency:
+[Edit `pipeline.c`](https://github.com/JulianKemmerer/PipelineC/issues/79) to also specify the target frequency:
 
 Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
  
