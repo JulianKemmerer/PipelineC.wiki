@@ -132,14 +132,15 @@ Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the 
 // Example foo() blinking LEDs with counter state registers
 #include "uintN_t.h"  // uintN_t types for any N
 #pragma PART "xc7a35ticsg324-1l"
-// Count to 200000000 iterations * 5ns each = 1sec
-uint28_t counter;
-// LED on off state
-uint1_t led;
 // 'Executes' every 5ns (200MHz)
 #pragma MAIN_MHZ blink 200.0
 uint1_t blink()
 {
+  // Count to 200000000 iterations * 5ns each = 1sec
+  static uint28_t counter;
+  // LED on off state
+  static uint1_t led;
+
   // If reached 1 second
   if(counter==(200000000-1))
   {
