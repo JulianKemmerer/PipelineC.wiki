@@ -2,6 +2,8 @@
 
 I have a day job - message me for details please. Happy to talk your ears off. I will update this when not implementing new features, making improvements, and the like...
 
+![hacking](https://imgur.com/YYSpDQr.png)
+
 # A short list of things to get me talking...
 
 * Path from C syntax tree function definitions 
