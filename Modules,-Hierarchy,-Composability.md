@@ -44,6 +44,24 @@ my_global_output = some_output_val;
 
 ![stylediagram](https://i.imgur.com/cJaG0CF.png)
 
+# Feed forward nested functions
+```c
+// sub.c
+output_t sub(input_t input)
+{
+  // Do work on input to get output 
+  return work(input);
+}
+``` 
+```c
+// top.c
+#include "sub.c"
+output_t top(input_t input)
+{
+  return sub(input);
+}
+``` 
+
 # Point to point wires between modules
 
 ```c
@@ -68,28 +86,6 @@ void sub()
   sub_to_top = output;
 }
 ```
-
-# Feed forward nested functions
-```c
-// sub.c
-output_t sub(input_t input)
-{
-  // Do work on input to get output 
-  return work(input);
-}
-``` 
-```c
-// top.c
-#include "sub.c"
-output_t top(input_t input)
-{
-  return sub(input);
-}
-
-``` 
-
-
-
 
 # Using both - debug/status LEDs example
 
