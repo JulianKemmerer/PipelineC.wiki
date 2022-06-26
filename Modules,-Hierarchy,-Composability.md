@@ -128,4 +128,4 @@ output_t top(input_t input)
 
 The above code snippets are pseudo code. The [real C syntax for clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) is a bit uglier. 
 
-For [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables in the same clock domain, clock crossings do not need to be used.
+For [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) in the same clock domain, clock crossings do not need to be used.
