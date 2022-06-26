@@ -88,7 +88,7 @@ _At the moment only equal read and write sizes are supported!_
 
 These crossings are not `volatile` since they are valid during each cycle / do not insert zeros into data stream (read and write clock domains are independent).
 
-# Turning off Clock Crossing Functionality/Checks
+# Turning Off Clock Crossing Functionality/Checks
 
 The `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) can be used to turn off clock domain crossing checks/inferred buffers, forcing a direct wire between the two domains.
 
