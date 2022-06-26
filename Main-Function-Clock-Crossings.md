@@ -11,7 +11,7 @@ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Exa
 
 # Intro
 
-Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of functions. 
+Each PipelineC function is a single clock domain.
 
 If moving data between functions of the clock domain (not a clock crossing) then [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) should be used. Such globally wired connections can be used for [composing structure outside of normal hierarchical function calls/nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
@@ -19,7 +19,7 @@ If moving data between functions of the clock domain (not a clock crossing) then
 
 ***
 
-Otherwise clock crossings take into account the ratio between the two domains:
+When moving data between two different clock domains, the ratio between the two domains must be taken into account.
 
 Ex. Consider two functions:
 1. slow() - running at 100 MHz
