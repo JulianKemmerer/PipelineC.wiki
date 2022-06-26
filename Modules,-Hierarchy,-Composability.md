@@ -40,9 +40,9 @@ some_input_val = my_global_input;
 my_global_output = some_output_val;
 ```
 
-***
-
 ![stylediagram](https://i.imgur.com/cJaG0CF.png)
+
+***
 
 # Feed forward nested functions
 ```c
