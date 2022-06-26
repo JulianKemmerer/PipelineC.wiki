@@ -15,7 +15,7 @@ Each PipelineC function is a single clock domain. So crossing between clock doma
 
 If moving data between functions of the clock domain (not a clock crossing) then [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) should be used. Such globally wired connections can be used for [composing structure outside of normal hierarchical function calls/nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
-![ccimg](https://imgur.com/SLGwZ9a.png)
+![clockcrossdiagram](https://imgur.com/EEhE88Nl.png)
 
 If not using shared global variables, another way to ensure a clock crossing is 'just a wire' is to turn off clock crossing checking/buffering with the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas).
 
