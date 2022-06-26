@@ -117,9 +117,7 @@ uint32_t counter(uint1_t increment)
 
 # 'Global Memory' / Moving data between functions / Clock domain crossings
 
-There is no unified global memory space as on a CPU.
-
-Clock domain crossings are the general mechanism for moving data between main functions. See the documentation [here](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings).
+See pages on how to use [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to move data between functions.
 
 # Feedback / Backwards propagating signals / Flow control 
 

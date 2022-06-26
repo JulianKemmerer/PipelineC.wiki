@@ -209,18 +209,18 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 ![staticvars](https://imgur.com/RXhvmLml.png)
 
+[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) work similar to static local variables but also can be used as a mechanism for moving data between functions. Multiple locations can read the global variable but there can only be one instance of a function that writes to the global variable. If a global variable is to be used in multiple clock domains then special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) functionality is required. Functions that maintain state are called [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and cannot be autopipelined.
+
+[Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. 
+
 Complex 'clock-by-clock' derived state machines can be written using functions like the `__clk()` clock step operator in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) code.
-
-[Clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) are function calls that "continue execution elsewhere and return immediately" in order to pass information between main functions.
-
-There isn't some global memory model/space like regular C. [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. And [global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) cannot be used for moving data unless combined with special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) wires.
 
 C isn't a great hardware description language in itself. Some functionality is [auto generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) for you to bridge the gap and provide very basic 'template' type like functionality for common needs.
 
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. Each time a functions appears in code is a new instance of the function/module (and any global/static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
+1. Each time a functions appears in code is a new instance of the function/module (and any static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 4. Only loops that can be unrolled are able to be pipelined by the tool. (otherwise is likely a finite state machine)

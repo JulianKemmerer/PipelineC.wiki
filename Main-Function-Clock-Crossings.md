@@ -13,11 +13,11 @@ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Exa
 
 Each PipelineC function is a single clock domain. So crossing between clock domains equates to moving data into and out of functions. 
 
-If moving data between functions of the same frequency then the connection is **just a WIRE** and can be used for [composing structure outside of normal hierarchical nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
+If moving data between functions of the clock domain (not a clock crossing) then [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) should be used. Such globally wired connections can be used for [composing structure outside of normal hierarchical function calls/nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 ![ccimg](https://imgur.com/SLGwZ9a.png)
 
-Another way to ensure 'just a wire' clock crossings is to turn off clock crossing checking/buffering with the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas).
+If not using shared global variables, another way to ensure a clock crossing is 'just a wire' is to turn off clock crossing checking/buffering with the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas).
 
 Otherwise clock crossings take into account the ratio between the two domains:
 
@@ -71,7 +71,7 @@ In the `fast()` domain, only single units of data, `uint32_t` are used. In the s
 Above, the global variable representing the clock crossing is defined as `volatile` because the clock crossing is between two different clocks and some buffering inserting `volatile` zeros are inserted. R can be rounded to the next nearest integer (rounded down or up depending on clock cross direction, non integer ratios, etc). For example, slow@100Mhz, fast@120Mhz, R=1.2. R could be rounded to 1 or 2 for moving data in/out of the domains without a bandwidth reduction.
 
 ## Wires / Non-Volatile Clock Crossings
-These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connection wires between functions. These can be used for exposing connections to/from modules with globally visible ports/wires.
+These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connection wires between functions. These can be used for exposing connections to/from modules with globally visible ports/wires. **For most use cases using shared [Global Variable Wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) is easier than 'defining a clock crossing that doesnt cross clocks'.**
 
 # Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
 

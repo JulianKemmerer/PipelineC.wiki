@@ -1,8 +1,12 @@
-`static` local variables maintain state between function calls/execution ... like you would expect in C.
+`static` local variables maintain state between function calls/execution ... like you would expect in C. Each place the function is used in code creates a new instance of the stateful variables associated with that function.
 
-Global variables used by a single function are identical to 'static local variables' discussed here. _Prefer static locals to avoid polluting global namespace._ **Global variables belong to a single function and cannot be used to move data between functions. [(yet?)](https://github.com/JulianKemmerer/PipelineC/issues/73)** See [clock crossings](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for wires + message passing like interfaces for moving data around in global scope.
+Global variables used by a single function instance are identical to 'static local variables' discussed here. _Prefer static locals to avoid polluting global namespace and allow for multiple instances._
 
-Functions that use such variables are referred to as "stateful functions" and those "stateful variables" are hardware registers. 
+[Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) also maintain state and can be shared among multiple functions of the same clock domain.
+
+Global variables shared across mutliple clock domain boundaries must use [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) functionality.
+
+Functions that use such variables are referred to as "stateful functions" and those "stateful variables" are hardware registers.
 
 The most straight forward example of a stateful function is something like [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs). 
 
