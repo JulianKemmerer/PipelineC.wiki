@@ -21,7 +21,7 @@ port(
 end top;
 ```
 
-It is also proved useful to use [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) and (old-style) [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports (so top level ports are not confined to `my_main` instance). For example:
+It has also proved useful to use [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports so multiple function instances can use the wires. For example:
 
 ```c
 #pragma MAIN_MHZ my_main 100.0
