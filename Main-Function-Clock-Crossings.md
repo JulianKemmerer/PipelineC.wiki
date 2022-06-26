@@ -17,6 +17,8 @@ If moving data between functions of the clock domain (not a clock crossing) then
 
 ![clockcrossdiagram](https://imgur.com/EEhE88N.png)
 
+***
+
 If not using shared global variables, another way to ensure a clock crossing is 'just a wire' is to turn off clock crossing checking/buffering with the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas).
 
 Otherwise clock crossings take into account the ratio between the two domains:
