@@ -1,9 +1,12 @@
 # PipelineC
 
 ```
+# Install 'pipelinec' executable
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
-./src/pipelinec ./examples/blink.c
+export PATH=$PATH:$(pwd)/src
+# Run blink example
+pipelinec ./examples/blink.c
 ```
 Example Output:
 ```
@@ -83,7 +86,7 @@ cd PipelineC/
 ```
 **Quickly render basic un-pipelined combinatorial logic VHDL:**
 ```
-./src/pipelinec ./examples/pipeline.c --comb
+pipelinec ./examples/pipeline.c --comb
 ```
 **To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
 
@@ -93,7 +96,7 @@ Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
 
 Then run this command:
 ```
-./src/pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
+pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
 ```
 
 **To produce a pipeline that meetings operating frequency `F`**:
@@ -104,21 +107,21 @@ Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single
  
 Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the function to meet the target operating frequency.
 ```
-./src/pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possible.
+pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possible.
 ```
 
 
 ## Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi) right now!
 
 ```
-./src/pipelinec ./examples/edaplay.c --comb --sim --edaplay
+pipelinec ./examples/edaplay.c --comb --sim --edaplay
 # Drag output files into EDAPlayground window
 ```
 
 ## Try simulating using Verilator+CXXRTL!
 
 ```
-./src/pipelinec ./examples/verilator/blink.c --comb --sim --verilator
+pipelinec ./examples/verilator/blink.c --comb --sim --verilator
 # Template 10 cycle simulation will compile+run
 ```
 
