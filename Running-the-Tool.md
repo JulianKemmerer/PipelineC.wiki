@@ -21,11 +21,11 @@
     **WARNING: The default tool for Lattice ECP5U+iCE40 parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
 
 
-_See `./src/pipelinec -h` for all command line options._ 
+_See `pipelinec -h` for all command line options._ 
 
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
-2. Run the tool. `./src/pipelinec your_file.c`. _Defaults to main.c if file not specified._
+2. Run the tool. `pipelinec your_file.c`. _Defaults to main.c if file not specified._
 3. If the tool is stopped before completion you can rerun the tool specifying the same `--out_dir` to try and pick up where you left off. This is good for large designs / long synthesis sweeps. But bad for other yet-to-be-resolved reasons:
     * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from your output directory if code is modified after parsing.
     * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
