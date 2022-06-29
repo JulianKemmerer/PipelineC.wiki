@@ -31,7 +31,7 @@ _See `pipelinec -h` for all command line options._
     * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
 4. The output of the tool is generated VHDL in the output directory.
     * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
-    * **Intel Quartus**: Refer to generated 'top' module project file, shell and tcl scripts in the output directory. (More info: TODO)
+    * **Intel Quartus**: A `pipelinec_top.qip` Quartus IP file is also generated.
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
     * **Efinix Efinity**: Refer to generated 'top' module build script `.sh` and project `.xml` in the output directory.
@@ -47,7 +47,7 @@ _See `pipelinec -h` for all command line options._
     source /home/user/pipelinec_output/read_vhdl.tcl;
     ```
 
-    * **Intel Quartus**: Refer to generated vhdl_files.txt and 'top' module project files in the output directory.
+    * **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
     * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
     * **Efinix Efinity**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` and project `.xml` in the output directory.
