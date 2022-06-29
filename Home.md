@@ -80,10 +80,6 @@ Simulation:
 ![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 ## Pure functions can be pipelined!
-```
-git clone https://github.com/JulianKemmerer/PipelineC.git
-cd PipelineC/
-```
 **Quickly render basic un-pipelined combinatorial logic VHDL:**
 ```
 pipelinec ./examples/pipeline.c --comb
