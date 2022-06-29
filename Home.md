@@ -95,7 +95,7 @@ Then run this command:
 pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
 ```
 
-**To produce a pipeline that meetings operating frequency `F`**:
+**To produce a pipeline that meets timing at operating frequency `F`**:
 
 [Open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to also specify the target frequency:
 
