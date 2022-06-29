@@ -77,7 +77,6 @@ Simulation:
 ```
 
 # Quick Start
-![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 ## Pure functions can be pipelined!
 **Quickly render basic un-pipelined combinatorial logic VHDL:**
@@ -199,6 +198,7 @@ multi_cycle_pipeline(i)
 ```
 
 # Overview
+![DIAGRAM](https://imgur.com/QD3nKyt.png)
 
 Functions = combinatorial logic to be pipelined (a single C function describes an N>=0 clock pipeline). Pure functions, ex. `bar()` above, or `my_func` below, can be pipelined to 'arbitrary' N>0 clock cycle pipelines. If a function is marked with a `MAIN` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) then its inputs and return value are used for [top level input and output ports](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
