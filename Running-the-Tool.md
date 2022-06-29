@@ -42,10 +42,10 @@ _See `pipelinec -h` for all command line options._
 
     * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
-    ```tcl
-    remove_files /home/user/pipelinec_output/*;
-    source /home/user/pipelinec_output/read_vhdl.tcl;
-    ```
+      ```tcl
+      remove_files /home/user/pipelinec_output/*;
+      source /home/user/pipelinec_output/read_vhdl.tcl;
+      ```
 
     * **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
     * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory.
