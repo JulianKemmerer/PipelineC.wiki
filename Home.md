@@ -84,7 +84,7 @@ Simulation:
 ```
 pipelinec ./examples/pipeline.c --comb
 ```
-**To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example `pipeline.c`.
+**To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c).
 
 [In code](https://github.com/JulianKemmerer/PipelineC/issues/79) specify your target FPGA `PART` and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
 
@@ -97,7 +97,7 @@ pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
 
 **To produce a pipeline that meetings operating frequency `F`**:
 
-[Edit `pipeline.c`](https://github.com/JulianKemmerer/PipelineC/issues/79) to also specify the target frequency:
+[Open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to also specify the target frequency:
 
 Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
  
