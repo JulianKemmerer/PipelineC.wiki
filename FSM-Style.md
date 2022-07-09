@@ -255,7 +255,7 @@ uint4_t main_wrapper()
 
 # More Examples
 
-UART makes for an easy start machine, check out this half duplex [UART loopback](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_fsm_style.c) example.
+UART makes for an easy state machine, check out this half duplex [UART loopback](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_fsm_style.c) example.
 
 See the recent [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network) FSM demo that creates a state machine with just a few states - but those are used iteratively many times via nested loops.
 
