@@ -163,7 +163,7 @@ uint4_t main()
   while (1) {
     // LEDs updated every clock
     // with the 4 most significant bits
-    uint4_t led = uint28_27_24(counter);
+    uint4_t led = counter(27, 24);
     counter = counter + 1;
     __out(led); // Makes loop body take 1 clock
   }
@@ -214,7 +214,7 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 Complex 'clock-by-clock' derived state machines can be written using functions like the `__clk()` clock step operator in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) code.
 
-C isn't a great [hardware description](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) language in itself. Some functionality is auto generated for you to bridge the gap and provide very basic 'template' type like functionality for common needs.
+C isn't a great [hardware description](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) language in itself. Some functionality is auto generated for you to bridge the gap between C and traditional HDLs, providing very basic 'template' type like functionality for common needs (ex. bit manipulation).
 
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
