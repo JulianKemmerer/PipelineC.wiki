@@ -34,7 +34,7 @@ See [this documentation](https://github.com/JulianKemmerer/PipelineC/wiki/Module
 # Bit Manipulation
 Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types. These functions are implemented as raw VHDL.
 * Bit slice/select
-  * Integer-like variables can be used like function call, where arguments define the bit slice range. Ex.:
+  * Integer-like variables can be used like a function call, where arguments define the bit slice range. Ex.:
     ```c
     uint32_t x; // x(31 downto 0)
     uint1_t y = x(15); // y = x[15]
