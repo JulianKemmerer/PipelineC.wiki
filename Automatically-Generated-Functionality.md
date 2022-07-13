@@ -33,9 +33,16 @@ See [this documentation](https://github.com/JulianKemmerer/PipelineC/wiki/Module
 
 # Bit Manipulation
 Unions can be complicated since they can rely on the layout of bytes in memory. There is no memory model. So for now there are auto generated bit manipulation functions for built in types. These functions are implemented as raw VHDL.
-* Bit select
-  * `uint<Y-X+1>_t <type_prefix>_Y_X(<type>)`
-  * Ex. `uint16_t uintX_15_0(uintX_t data); // data[15:0], select bits 15 down to 0` 
+* Bit slice/select
+  * Integer-like variables can be used like function call, where arguments define the bit slice range. Ex.:
+    ```c
+    uint32_t x; // x(31 downto 0)
+    uint1_t y = x(15); // y = x[15]
+    uint16_t z = x(15, 0); // z = x[15:0]
+    ```
+  * The above syntax is sugar for directly calling fully named bit slicing functions:
+    * `uint<Y-X+1>_t <type_prefix>_Y_X(<type>)`
+      * Ex. `uint16_t uintX_15_0(uintX_t data); // data[15:0], select bits 15 down to 0` 
 * Bit concatenation
   * `uintX_t <type_prefix_0>_<type_prefix_1>(<type0>, <type1>)`
   * Result size X is sum of input sizes
