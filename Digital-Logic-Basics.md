@@ -104,9 +104,9 @@ uint1_t a_gate_example(uint1_t in0, uint1_t in1)
 
 # Counter
 ```c
-uint32_t counter_reg;
 uint32_t counter(uint1_t increment)
 {
+    static uint32_t counter_reg;
     if(increment)
     {
        counter_reg += 1
