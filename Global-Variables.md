@@ -7,7 +7,7 @@ If the functions sharing the global variable exist in multiple clock domains, th
 
 # Shared Global Variables (Same Clock Domain)
 
-Only the function instance that writes to the shared global variable is considered a [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and that function behaves as expected regarding reads+writes ordering/statefullness of the global variable, and lack of autopipelining.
+Only the function instance that both writes+reads the shared global variable is considered a [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and that function behaves as expected regarding reads+writes ordering/statefullness of the global variable, and lack of autopipelining.
 
 This means that the other function instances that use the global variable can only read from it. The value that these functions read from the global is from 'at the end' of the function execution where the variable is written.
 
