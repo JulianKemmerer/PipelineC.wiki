@@ -9,7 +9,7 @@ If the functions sharing the global variable exist in multiple clock domains, th
 
 Only the function instance that both writes+reads the shared global variable is considered a [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and that function behaves as expected regarding reads+writes ordering/statefullness of the global variable, and lack of autopipelining.
 
-This means that the other function instances that use the global variable can only read from it. The value that these functions read from the global is from 'at the end' of the function execution where the variable is written.
+This means that the other function instances that use the global variable can only read from it. The value that these functions read from the global is from 'at the end' of the function execution/pipeline where the variable is written.
 
 Consider the below example with a instance of a `write_func` writing to a shared global variable `the_global`. Two read function instances `read_main/read_func` and `another_read_main/read_func` read from the shared global. Both read functions see the value of `the_global` as it is at the end of the write function's execution.
 
