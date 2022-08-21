@@ -155,8 +155,9 @@ The READ and WRITE function signatures generated in that file depend on how and 
 # RAMs
 
 * Described as a state variable (prefer static locals) array with an element type and dimensions
-* Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
-  * Four 3b indices/addresses is concatenated to form 12b address
+  * Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
+    * Four 3b indices/addresses is concatenated to form 12b address
+* State variables are not used directly, [that would infer registers and muxes instead](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays).
 * Access to the RAM takes the form of stateful functions acting on that storage data
   * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
   * Input arguments are read/write data+flags and output is read data
