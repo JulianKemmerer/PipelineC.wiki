@@ -31,4 +31,36 @@ I have a day job - message me for details please. Happy to talk your ears off. I
 
 At a very high level the flow from C code to VHDL looks like:
 
-TODO
+```
+C source code 
+     |
+ pycparser
+     |
+C Abstract Syntax Tree Nodes
+     |
+C_TO_LOGIC.PARSE_FILE
+    * Does several passes over code:
+      * generating headers requested from user C code
+        * built in primitives, floating point ops, type to bytes packing, etc
+      * updating info on global types/declarations + re parsing the AST from newly generated code
+      * resolving clock domains for global MAIN function defs and global wires between them
+    * Single pass over each function body/definition syntax tree
+      * builds 'Logic' dataflow graphs - wires connecting other Logic objects together/submodules etc
+      * constant folding,etc done as AST is walked since need to unroll loops
+    * Elaborates function definitions to all instances/call locations of those functions / walking call stack in full
+    |
+VHDL.WRITE_LOGIC_ENTITY (and others)
+    * Code for taking a single 'Logic'/function definition and writing VHDL
+    * Also writes entire top level, multi clock domain etc, from other global parsed info
+    |
+SYN.ADD_PATH_DELAY_TO_LOOKUP
+    * Render VHDL for each function definition (without pipelining)
+    * Runs timing analysis on VHDL to get base combinatorial delay of each function's synthesized logic
+    |
+SYN.DO_THROUGHPUT_SWEEP
+    * Uses information of parsed dataflow and circuit delays to decide where to add pipelining regs where possible
+    * Renders pipelined VHDL
+    * Iteratively makes changes if didnt meet timing
+```
+
+
