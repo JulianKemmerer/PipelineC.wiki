@@ -26,3 +26,9 @@ I have a day job - message me for details please. Happy to talk your ears off. I
 * Running simulation tools
 * Experimental derived finite state machines
 * Generating helper C code for users
+
+# Tool Overview
+
+At a very high level the flow from C code to VHDL looks like:
+
+TODO
