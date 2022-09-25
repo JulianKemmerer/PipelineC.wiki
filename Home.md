@@ -8,7 +8,7 @@ export PATH=$PATH:$(pwd)/src
 # Run blink example
 pipelinec ./examples/blink.c
 ```
-Example Output:
+Example Output: (final product is VHDL/Verilog files)
 ```
 ██████╗ ██╗██████╗ ███████╗██╗     ██╗███╗   ██╗███████╗ ██████╗
 ██╔══██╗██║██╔══██╗██╔════╝██║     ██║████╗  ██║██╔════╝██╔════╝
