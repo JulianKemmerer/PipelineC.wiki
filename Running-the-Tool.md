@@ -22,7 +22,7 @@
 3. If you plan to do simulation install one or more simulation tools:
     * **Modelsim**: Install Modelsim. Make sure the `vsim` executable is in your path or edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Use the `--modelsim` command line option.
     * **Verilator or CXXRTL**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16). Otherwise defaults to executables in user path. Use `--verilator` or `--cxxrtl` command line options.
-   * **[cocotb](https://github.com/JulianKemmerer/PipelineC/issues/101)***: See [cocotb install instructions](https://docs.cocotb.org/). Currently only `ghdl` is supported as the simulator. `ghdl` must be in the user path. Use: `--cocotb --ghdl`.
+   * **[cocotb](https://github.com/JulianKemmerer/PipelineC/issues/101)**: See [cocotb install instructions](https://docs.cocotb.org/). Currently only `ghdl` is supported as the simulator. `ghdl` must be in the user path. Use: `--cocotb --ghdl`.
     
     _Use `--sim` or `--sim --comb` for starting simulations._
     **WARNING: The default tool for Lattice ECP5U parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
