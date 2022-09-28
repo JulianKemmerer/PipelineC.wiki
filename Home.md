@@ -71,7 +71,8 @@ Synthesis:
   PyRTL Models
 Simulation: 
   Modelsim, 
-  Verilator, 
+  Verilator,
+  cocotb,
   CXXRTL, 
   EDAPlayground
 ```
@@ -113,13 +114,18 @@ pipelinec ./examples/edaplay.c --comb --sim --edaplay
 # Drag output files into EDAPlayground window
 ```
 
-## Try simulating using Verilator+CXXRTL!
+## Try simulating using Verilator (or CXXRTL)!
 
 ```
 pipelinec ./examples/verilator/blink.c --comb --sim --verilator
 # Template 10 cycle simulation will compile+run
 ```
 
+## Try simulating using [cocotb](https://github.com/JulianKemmerer/PipelineC/issues/101)+GHDL!
+```
+pipelinec ./examples/cocotb/blink.c --comb --sim --cocotb --ghdl
+# Template 10 cycle simulation will compile+run
+```
 
 # Everyone wants to blink LEDs right? (or "more quick examples")
 
