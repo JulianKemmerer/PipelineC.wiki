@@ -4,7 +4,7 @@ Its possible to imagine some dividing line, ~any array >X bytes in size is imple
 
 Additionally, array reads and writes are seen as pure functions, and can be autopipelined by the tool. If arrays were being inferred as an efficient block/RAM structure by default, then upon conversion to LUTs for autopipelining, resource usage and timing characteristic of the design would change drastically (where once there was a RAM, now there are a bunch of LUTs? or vice versa).
 
-For those reasons `PipelineC does not decide if/when arrays should be implemented as RAMs`. Instead `all arrays/array access is implemented in LUTs by default`. The user is required to [explicitly call out when RAM structures](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) are to be inferred by synthesis tools.
+For those reasons `PipelineC does not decide if/when arrays should be implemented as RAMs`. Instead `all arrays/array access is implemented in LUTs by default`. The user is required to [explicitly call out when RAM structures](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) are to be inferred by synthesis tools [(for now)](https://github.com/JulianKemmerer/PipelineC/issues/121).
 
 
 # Arrays 
