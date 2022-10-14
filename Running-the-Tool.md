@@ -2,7 +2,7 @@
 
 **PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). Currently **only Linux based environments are supported** (native Windows+Mac support requires work), the best option for Windows users at the moment is to use PipelineC, synthesis, and simulation tools through [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
 
-1. Install one or more synthesis tools to enable automatic pipelining and timing closure feedback. Configure:
+1. Install one or more synthesis tools to enable automatic pipelining and timing closure feedback. GHDL+Yosys+nextpnr are required for `--verilog` and `--verilator` support. Configure:
 
     * **Xilinx Vivado**: Defaults to `vivado` executable in user path. Otherwise either set a `XILINX_VIVADO` environment variable (path like `/Xilinx/Vivado/2019.2`) or edit the `VIVADO_DIR` constant at the top of [VIVADO.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/VIVADO.py)
       * Test: `pipelinec ./examples/tool_tests/vivado.c`
