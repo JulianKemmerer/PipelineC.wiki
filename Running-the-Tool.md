@@ -12,7 +12,7 @@
       * Test: `pipelinec ./examples/tool_tests/diamond.c`
     * **ghdl + yosys + ghdl-yosys-plugin + nextpnr**: The easiest install option is via the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). Extract the most recent nightly build archive and update the single constant `OSS_CAD_SUITE_PATH` at the top of [OPEN_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/9c4ed94cff24446836ef9f9b30b39f0bd2960c26/src/OPEN_TOOLS.py#L16). Otherwise defaults to executables in user path. 
       * **WARNING:** Versions of tools installed using `apt-get` are likely too old to work.
-        * Install and build latest versions of [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) for `--verilog` and `--verilator` support. `nextpnr` is needed for place+route|autopipelining.
+        * Install and build latest versions of [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) for `--verilog` and `--verilator` support. [nextpnr](https://github.com/YosysHQ/nextpnr) is needed for autopipelining.
         * Older `ghdl` versions do not support the `IEEE` `float` library.
         * `Yosys` will fail to load the `ghdl` shared library if the `ghdl-yosys-plugin` is not installed.
       * Test: `pipelinec ./examples/tool_tests/open_tools.c`
