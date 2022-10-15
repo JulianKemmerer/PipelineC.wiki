@@ -13,7 +13,7 @@ See [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Exa
 
 Each PipelineC function is a single clock domain.
 
-If moving data between functions of the clock domain (not a clock crossing) then [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) should be used. Such globally wired connections can be used for [composing structure outside of normal hierarchical function calls/nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
+If moving data between functions of the same clock domain (not a clock crossing) then [shared global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) should be used. Such globally wired connections can be used for [composing structure outside of normal hierarchical function calls/nesting of modules](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
 
 ![clockcrossdiagram](https://imgur.com/EEhE88N.png)
 
