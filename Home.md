@@ -220,6 +220,8 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 Complex 'clock-by-clock' derived state machines can be written using functions like the `__clk()` clock step operator in [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) code.
 
+In ~regular not FSM style code, the user does not see a clock signal as it is implied by specified or inferred clock domains. `Clock enable and reset signals` are made like any other input signal and [have unexpected behavior when combined with autopipelining](https://github.com/JulianKemmerer/PipelineC/issues/122) - but work fine with HDL-like [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) that are not autopipelined.
+
 C isn't a great [hardware description](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) language in itself. Some functionality is auto generated for you to bridge the gap between C and traditional HDLs, providing very basic 'template' type like functionality for common needs (ex. bit manipulation).
 
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
