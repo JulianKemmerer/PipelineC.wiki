@@ -121,7 +121,7 @@ pipelinec ./examples/verilator/blink.c --comb --sim --verilator
 # Template 10 cycle simulation will compile+run
 ```
 
-## Try simulating using [cocotb](https://docs.cocotb.org/en/stable/)+GHDL!
+## Try simulating using cocotb+GHDL!
 ```
 pipelinec ./examples/cocotb/blink.c --comb --sim --cocotb --ghdl
 # Template 10 cycle simulation will compile+run
