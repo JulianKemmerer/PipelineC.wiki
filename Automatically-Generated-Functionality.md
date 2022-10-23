@@ -171,7 +171,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
   * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
     * Reads and write return values are valid/completed/returned on the `_2` second iteration/call of the function.
   
-  * Single Port (1)
+  * Single Port, example 1 (notice 1 clock write and read latency)
     ```c
     #include "uintN_t.h"
     #pragma MAIN my_func
@@ -215,7 +215,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
     Write: addr=5,data=5. Read addr=4. Read data=3
     ...
     ```
-  * Single Port (2)
+  * Single Port, example 2, using a multidimensional array with power of 2 sizes
     ```
     One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
