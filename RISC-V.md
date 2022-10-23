@@ -5,7 +5,7 @@ This page describes creating a RISC-V CPU in PipelineC. It previously was a part
 
 Slowly moving information from [this google docs page](https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit).
 
-# Design Intent
+# CPU Design Intent
 
 * Single cycle: pipelining is not an initial focus
   * PipelineC's autopipelining does not apply to CPU computations with writeback/feedback signals that require specialized manual stall logic for each pipeline stage added.
