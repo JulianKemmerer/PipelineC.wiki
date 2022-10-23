@@ -21,11 +21,11 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 TODO
 
-# How to build C->RISC-V binary
+# How to build C -> RISC-V binary
 
 TODO
 
-# How to build PipelineC-> RISC-V CPU
+# How to build PipelineC -> RISC-V CPU hardware
 
 TODO
 memory init
