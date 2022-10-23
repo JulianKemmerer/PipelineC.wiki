@@ -1,9 +1,9 @@
 
 **WORK IN PROGRESS**
 
-This page describes creating a RISC-V CPU in PipelineC. It previously was a partially complete example copied from C++ code and has since been revived in a from scratch C implementation.
+This page describes creating a RISC-V CPU in PipelineC. It previously was a partially complete example of 'a CPU copied from C++ code' that has since been revived in the form of a custom PipelineC implementation instead.
 
-Slowly moving information from https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit to this wiki.
+Slowly moving information from [this google docs page](https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit).
 
 # Design Intent
 
