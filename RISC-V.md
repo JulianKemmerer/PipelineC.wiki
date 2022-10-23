@@ -5,7 +5,7 @@ This page describes creating a RISC-V CPU in PipelineC. It previously was a part
 
 Slowly moving information from https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit to this wiki.
 
-# Design Basics
+# Design Intent
 
 * Single cycle: pipelining is not an initial focus
   * PipelineC's autopipelining does not apply to CPU computations with writeback/feedback signals that require specialized manual stall logic for each pipeline stage added.
@@ -16,6 +16,30 @@ Slowly moving information from https://docs.google.com/document/d/1L7kh0pGcJGEOY
 * Only partial RV32I instructions implemented
   * As much as was needed for demos
 * Primary focus is on integration of PipelineC hardware modules with software C functions
+
+# Top Level
+
+TODO
+
+# How to build C->RISC-V binary
+
+TODO
+
+# How to build PipelineC-> RISC-V CPU
+
+TODO
+memory init
+simulaiton and synthesis results
+
+
+# Blinking LEDs demo
+
+TODO
+
+# Game of Life Demo
+
+TODO described basic state of demo starting with only frame buffer 'accelerated'
+
 
 
 ***
