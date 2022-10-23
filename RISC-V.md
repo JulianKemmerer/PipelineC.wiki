@@ -21,6 +21,10 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 TODO code and maybe diagram
 
+# Memory and Register File RAMs
+
+TODO separate modules and global wired functions, etc
+
 # How to build C -> RISC-V binary
 
 TODO
