@@ -170,7 +170,52 @@ The READ and WRITE function signatures generated in that file depend on how and 
     * `1,2 clock latency` RAMs are implemented as either block RAMs or LUTRAMs (synthesis tool decides).
   * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
     * Reads and write return values are valid/completed/returned on the `_2` second iteration/call of the function.
-  * Single Port:
+  
+  * Single Port (1)
+    ```c
+    #include "uintN_t.h"
+    #pragma MAIN my_func
+    uint32_t my_func()
+    {
+      static uint32_t my_bram[128];
+      static uint32_t waddr = 0;
+      static uint32_t wdata = 0;
+      static uint32_t raddr = 0;
+      uint32_t rdata = my_bram_RAM_DP_RF_1(raddr, waddr, wdata, 1);
+      printf("Write: addr=%d,data=%d. Read addr=%d. Read data=%d\n",
+             waddr, wdata, raddr, rdata);
+      // Test pattern
+      if(wdata > 0){
+        raddr += 1;
+      }
+      waddr += 1;
+      wdata += 1;
+      return rdata; // Dummy
+    }
+    ```
+    
+      * Simulating with cocotb and ghdl --sim --comb --cocotb --ghdl
+    ```
+    Clock:  0
+    Write: addr=0,data=0. Read addr=0. Read data=0
+
+    Clock:  1
+    Write: addr=1,data=1. Read addr=0. Read data=0
+
+    Clock:  2
+    Write: addr=2,data=2. Read addr=1. Read data=0
+
+    Clock:  3
+    Write: addr=3,data=3. Read addr=2. Read data=1
+
+    Clock:  4
+    Write: addr=4,data=4. Read addr=3. Read data=2
+
+    Clock:  5
+    Write: addr=5,data=5. Read addr=4. Read data=3
+    ...
+    ```
+  * Single Port (2)
     ```
     One 36 Kb primitive to fit the elem_t=uint8_t 4Kbs per the above example
     Report Cell Usage: 
