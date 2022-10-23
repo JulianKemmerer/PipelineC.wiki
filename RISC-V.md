@@ -17,9 +17,9 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
   * As much as was needed for demos
 * Primary focus is on integration of PipelineC hardware modules with software C functions
 
-# Top Level
+## Top Level
 
-TODO
+TODO code and maybe diagram
 
 # How to build C -> RISC-V binary
 
