@@ -7,9 +7,15 @@ Slowly moving information from https://docs.google.com/document/d/1L7kh0pGcJGEOY
 
 # Design Basics
 
-* Single cycle
+* Single cycle: pipelining is not an initial focus
+  * PipelineC's autopipelining does not apply to CPU computations with writeback/feedback signals that require specialized manual stall logic for each pipeline stage added.
 * 0 latency LUTRAM memories used
+  * BRAMs arent used yet since >=1 clock latency typical
 * Shared instruction and data memory
+  * Keeps linker script simple
+* Only partial RV32I instructions implemented
+  * As much as was needed for demos
+* Primary focus is on integration of PipelineC hardware modules with software C functions
 
 
 ***
