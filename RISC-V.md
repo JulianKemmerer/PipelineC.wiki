@@ -1,6 +1,24 @@
 
 **WORK IN PROGRESS**
 
+This page describes creating a RISC-V CPU in PipelineC. It previously was a partially complete example copied from C++ code and has since been revived in a custom implementation.
+
+# Design Basics
+
+* Single cycle
+* 0 latency LUTRAM memories used
+* Shared instruction and data memory
+
+
+***
+
+
+
+
+
+# OLD
+
+
 This page describes the process of taking Alex Lao's 
 LittleRiscy RISC-V emulator (#TODO git link?) written in C++ and converting that into a fully synthesizeable PipelineC RISC-V design. This example was synthesized as `#pragma PART "xc7a35ticsg324-1l"`, a Xilinx Artix 7 35T.
 
