@@ -8,7 +8,7 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 # CPU Design Intent
 
 * Single cycle: pipelining is not an initial focus
-  * PipelineC's autopipelining does not apply to CPU computations with writeback/feedback signals that require specialized manual stall logic for each pipeline stage added.
+  * PipelineC's feed-forward dataflow pure function autopipelining does not apply to CPU computations with writeback/feedback signals that require specialized manual stall logic for each pipeline stage added.
 * 0 latency LUTRAM memories used
   * BRAMs arent used yet since >=1 clock latency typical
 * Shared instruction and data memory
