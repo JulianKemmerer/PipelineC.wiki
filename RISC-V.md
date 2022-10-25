@@ -198,13 +198,16 @@ DECL_RAM_DP_RW_R_0(
 
 ## Simulation
 
-```
+```sh
 # From inside gcc_test examples dir
 # Have main.c setup to use fibonacci demo.
 make hex # Compile the main.c code into CPU memory initialization mem_init.h
 cd ../../../ # Into PipelineC repo
 # Build the CPU hardware and used cocotb to launch a ghdl simulation
 ./src/pipelinec ./examples/risc-v/risc-v.c --comb --sim --cocotb --out_dir ~/pipelinec_output --makefile ./examples/risc-v/cocotb/Makefile
+```
+
+```
 ...
 Clock: 348
 PC = 0x000001B8
