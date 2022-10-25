@@ -230,7 +230,7 @@ CPU Halted: returned 5
 
 ## Synthesis Results
 
-The design can be synthesized for specific FPGA targets by specifying a `#pragma PART`. For example, when synthesized for a Xilinx 7 Series Artix 7 ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data memory size = 2048 bytes):
+The design can be synthesized for specific FPGA targets by specifying a `#pragma PART`. For example, when synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data memory size = 2048 bytes):
 ```
 ./src/pipelinec ./examples/risc-v/risc-v.c --comb
 ```
