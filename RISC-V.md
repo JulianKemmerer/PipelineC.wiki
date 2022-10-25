@@ -35,18 +35,9 @@ uint32_t risc_v()
 
 ## Memory and Register File RAMs
 
-In verisons preceding what is documented here a few inefficient things were done. The data memory and register file were implemented as arrays of registers/arrays of signals + muxes + clock enables. 
+In verisons preceding what is documented here a few inefficient things were done. Using [basic C arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) the data memory and register file were implemented as simple arrays of registers/signals + many muxes. This is highly resource inefficient because it lacks the the proper structure for inferring register files or LUT/block RAMs by the synthesis tool. The root of the problem comes from the register file where the write back data is not known until after inputting the addresses for register reads. See more details on this [issue here](https://github.com/JulianKemmerer/PipelineC/issues/121). 
 
-lacking the proper structure for inferring register files or block RAM by the synthesis tool.  
-
-problematic for the register file because we dont know the write back data until after doing stuff with the read data
-
- essentially make one RAM module with multiple ports  look like two separate modules/functions that can be used in different places
-
-TODO separate modules and global wired functions, etc
-
-
-
+So the below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
 
 # Logical Stages (single cycle, not pipelined)
 
