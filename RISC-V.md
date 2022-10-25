@@ -173,7 +173,10 @@ Much of what inside the [gcc_test](https://github.com/JulianKemmerer/PipelineC/t
 In particular the [make flow](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) that drives [elf2bin.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/elf2bin.py) which converts standard executable and linkable format (ELF) files to the initialization data needed inside the shared instruction and data memory.
 
 Produce a `mem_init.h` file using the make flow that compiles [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/main.c):
-`make hex`
+```
+export PATH=$PATH:/opt/riscv/bin // your local RISC-V toolchain install
+make hex
+```
 
 
 # How to build PipelineC -> RISC-V CPU hardware
