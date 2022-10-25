@@ -32,12 +32,26 @@ uint32_t risc_v()
 }
 ```
 
-
 ## Memory and Register File RAMs
 
 In verisons preceding what is documented here a few inefficient things were done. Using [basic C arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) the data memory and register file were implemented as simple arrays of registers/signals + many muxes. This is highly resource inefficient because it lacks the the proper structure for inferring register files or LUT/block RAMs by the synthesis tool. The root of the problem comes from the register file where the write back data is not known until after inputting the addresses for register reads. See more details on this [issue here](https://github.com/JulianKemmerer/PipelineC/issues/121). 
 
 So the below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
+
+The register file is exposed as three helper functions, two read ports `reg_read0` and `reg_read1`, one write port `reg_write`:
+```c
+// Register file reads, from port0 and port1
+uint32_t rd_data1 = reg_read0(decoded.src1);
+uint32_t rd_data2 = reg_read1(decoded.src2);
+// Second half of reg file
+// Reg file write, assemble inputs
+reg_file_wr_in_t reg_wr_inputs;
+reg_wr_inputs.wr_en = decoded.reg_wr;
+reg_wr_inputs.wr_addr = decoded.dest;
+// Determine data to write back
+...
+reg_write(reg_wr_inputs);
+```
 
 # Logical Stages (single cycle, not pipelined)
 
