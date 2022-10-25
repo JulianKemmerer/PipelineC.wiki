@@ -38,7 +38,7 @@ In verisons preceding what is documented here a few inefficient things were done
 
 So the below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
 
-The register file is exposed as three helper functions, two read ports `reg_read0` and `reg_read1`, one write port `reg_write`:
+The register file is exposed as three helper functions, two read ports `reg_read0` and `reg_read1`, and one write port `reg_write`:
 ```c
 // Register file reads, from port0 and port1
 uint32_t rd_data1 = reg_read0(decoded.src1);
@@ -49,8 +49,21 @@ reg_file_wr_in_t reg_wr_inputs;
 reg_wr_inputs.wr_en = decoded.reg_wr;
 reg_wr_inputs.wr_addr = decoded.dest;
 // Determine data to write back
-...
+reg_wr_inputs.wr_data = ...;
 reg_write(reg_wr_inputs);
+```
+
+The shared data+instruction memory is exposed as a read only port for instructions `inst_read` and a read|write port for general loads and stores `mem_read_write`:
+```c
+// Read instruction at PC
+uint32_t inst = inst_read(pc>>2);
+// Memory stage, assemble inputs
+mem_rw_in_t mem_rw_in;
+mem_rw_in.addr = exe.result;
+mem_rw_in.wr_data = rd_data2;
+mem_rw_in.wr_en = decoded.mem_wr;
+// Actual connection to memory read+write port
+uint32_t data_mem_rd_val = mem_read_write(mem_rw_in);
 ```
 
 # Logical Stages (single cycle, not pipelined)
