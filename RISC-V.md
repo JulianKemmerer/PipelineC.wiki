@@ -71,8 +71,6 @@ uint32_t data_mem_rd_val = mem_read_write(mem_rw_in);
 The body of that `MAIN` `risc_v()` C function maps directly the classic CPU pipeline stages found in computer architecture books (though this design is not pipelined).
 
 ## Program Counter
-
-As was seen, nothing suprising here:
 ```c
 // Program counter
 static uint32_t pc = 0;
@@ -168,7 +166,6 @@ if(decoded.exe_to_pc){
 }
 ```
 
-
 # How to build C -> RISC-V binary
 
 Much of what inside the [gcc_test](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/risc-v/gcc_test) directory was so happily shown to me by the fantastic [microrv32 project](https://github.com/agra-uni-bremen/microrv32/).
@@ -197,7 +194,9 @@ DECL_RAM_DP_RW_R_0(
 ```
 
 ## Simulation
-TODO
+
+TODO fib simulation, edit main.c , make hex, run pipelinec --sim --comb --cocotb --ghdl
+
 
 ## Synthesis Results
 TODO
