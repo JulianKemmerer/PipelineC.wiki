@@ -68,7 +68,7 @@ uint32_t data_mem_rd_val = mem_read_write(mem_rw_in);
 
 # Logical Stages (single cycle, not pipelined)
 
-The body of that C function maps directly the classic CPU pipeline stages found in computer architecture books (though this design is not pipelined).
+The body of that `MAIN` `risc_v()` C function maps directly the classic CPU pipeline stages found in computer architecture books (though this design is not pipelined).
 
 ## Program Counter
 
