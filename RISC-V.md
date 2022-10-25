@@ -19,6 +19,9 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 ## Top Level
 
+
+TODO code and maybe diagram
+
 The single cycle of execution is contained within the `MAIN` function `risc_v`:
 ```c
 // Empty start
@@ -32,9 +35,16 @@ uint32_t risc_v()
 }
 ```
 
-The body of that C function maps directly the classic CPU pipeline stages found in computer architecture books:
 
-### Program Counter
+## Memory and Register File RAMs
+
+TODO separate modules and global wired functions, etc
+
+# Logical Stages (single cycle, not pipelined)
+
+The body of that C function maps directly the classic CPU pipeline stages found in computer architecture books (though this design is not pipelined).
+
+## Program Counter
 
 As was seen, nothing suprising here:
 ```c
@@ -44,20 +54,20 @@ uint32_t pc_plus4 = pc + 4;
 printf("PC = 0x%X\n", pc);
 ```
 
-### Fetch Instruction
+## Fetch Instruction
 ```c
 // Read instruction at PC
 uint32_t inst = inst_read(pc>>2);
 printf("Instruction: 0x%X\n", inst);
 ```
 
-### Decode Instruction
+## Decode Instruction
 ```c
 // Decode the instruction to control signals
 decoded_t decoded = decode(inst);
 ```
 
-### Register File Read
+## Register File Read
 ```c
 // Register file reads, from port0 and port1
 uint32_t rd_data1 = reg_read0(decoded.src1);
@@ -70,13 +80,13 @@ if(decoded.print_rs2_read){
 }
 ```
 
-### Execute / ALU
+## Execute / ALU
 ```c
 // Execute stage
 execute_t exe = execute(pc, pc_plus4, decoded, rd_data1, rd_data2);
 ```
 
-### Memory (Read or Write)
+## Memory (Read or Write)
 ```c
 // Memory stage, assemble inputs
 mem_rw_in_t mem_rw_in;
@@ -93,7 +103,7 @@ if(decoded.mem_rd){
 }  
 ```
 
-### Write Back to Registers
+## Write Back to Registers
 ```c
 // Second half of reg file
 // Reg file write, assemble inputs
@@ -119,7 +129,7 @@ if(decoded.reg_wr){
 reg_write(reg_wr_inputs);
 ```
 
-### Branch / Jump PC Logic
+## Branch / Jump PC Logic
 ```c
 // Branch/Increment PC
 if(decoded.exe_to_pc){
@@ -132,11 +142,6 @@ if(decoded.exe_to_pc){
 }
 ```
 
-TODO code and maybe diagram
-
-## Memory and Register File RAMs
-
-TODO separate modules and global wired functions, etc
 
 # How to build C -> RISC-V binary
 
