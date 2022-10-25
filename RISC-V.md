@@ -19,6 +19,119 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 ## Top Level
 
+The single cycle of execution is contained within the `MAIN` function `risc_v`:
+```c
+// Empty start
+uint32_t risc_v()
+{
+  static uint32_t pc = 0;
+  ...
+  // Dummy output the current
+  // program counter value
+  return pc;
+}
+```
+
+The body of that C function maps directly the classic CPU pipeline stages found in computer architecture books:
+
+### Program Counter
+
+As was seen, nothing suprising here:
+```c
+// Program counter
+static uint32_t pc = 0;
+uint32_t pc_plus4 = pc + 4;
+printf("PC = 0x%X\n", pc);
+```
+
+### Fetch Instruction
+```c
+// Read instruction at PC
+uint32_t inst = inst_read(pc>>2);
+printf("Instruction: 0x%X\n", inst);
+```
+
+### Decode Instruction
+```c
+// Decode the instruction to control signals
+decoded_t decoded = decode(inst);
+```
+
+### Register File Read
+```c
+// Register file reads, from port0 and port1
+uint32_t rd_data1 = reg_read0(decoded.src1);
+uint32_t rd_data2 = reg_read1(decoded.src2);
+if(decoded.print_rs1_read){
+  printf("Read RegFile[%d] = %d\n", decoded.src1, rd_data1);
+}
+if(decoded.print_rs2_read){
+  printf("Read RegFile[%d] = %d\n", decoded.src2, rd_data2);
+}
+```
+
+### Execute / ALU
+```c
+// Execute stage
+execute_t exe = execute(pc, pc_plus4, decoded, rd_data1, rd_data2);
+```
+
+### Memory (Read or Write)
+```c
+// Memory stage, assemble inputs
+mem_rw_in_t mem_rw_in;
+mem_rw_in.addr = exe.result; // TEMP addr always from execute module
+mem_rw_in.wr_data = rd_data2;
+mem_rw_in.wr_en = decoded.mem_wr;
+// Actual connection to memory read+write port
+uint32_t data_mem_rd_val = mem_read_write(mem_rw_in);
+if(decoded.mem_wr){
+  printf("Write Mem[0x%X] = %d\n", mem_rw_in.addr, mem_rw_in.wr_data);
+}
+if(decoded.mem_rd){
+  printf("Read Mem[0x%X] = %d\n", mem_rw_in.addr, data_mem_rd_val);
+}  
+```
+
+### Write Back to Registers
+```c
+// Second half of reg file
+// Reg file write, assemble inputs
+reg_file_wr_in_t reg_wr_inputs;
+reg_wr_inputs.wr_en = decoded.reg_wr;
+reg_wr_inputs.wr_addr = decoded.dest;
+// Determine data to write back
+if(decoded.mem_to_reg){
+  printf("Write RegFile: MemRd->Reg...\n");
+  reg_wr_inputs.wr_data = data_mem_rd_val;
+}else if(decoded.pc_plus4_to_reg){
+  printf("Write RegFile: PC+4->Reg...\n");
+  reg_wr_inputs.wr_data = pc_plus4;
+}else{
+  if(decoded.reg_wr)
+    printf("Write RegFile: Execute Result->Reg...\n");
+  reg_wr_inputs.wr_data = exe.result;
+}
+if(decoded.reg_wr){
+  printf("Write RegFile[%d] = %d\n", decoded.dest, reg_wr_inputs.wr_data);
+}
+// Actual connection to reg file write port
+reg_write(reg_wr_inputs);
+```
+
+### Branch / Jump PC Logic
+```c
+// Branch/Increment PC
+if(decoded.exe_to_pc){
+  printf("Next PC: Execute Result = 0x%X...\n", exe.result);
+  pc = exe.result;
+}else{
+  // Default next pc
+  printf("Next PC: Default = 0x%X...\n", pc_plus4);
+  pc = pc_plus4;
+}
+```
+
 TODO code and maybe diagram
 
 ## Memory and Register File RAMs
