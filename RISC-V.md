@@ -249,9 +249,10 @@ The design can be synthesized for specific FPGA targets by specifying a `#pragma
 |9     |RAM32M    |    12|
 |10    |FDRE      |   142|
 +------+----------+------+
+Data Path Delay: 14.028ns  (logic 3.909ns (27.866%)  route 10.119ns (72.134%))
+Logic Levels: 19  (CARRY4=3 LUT2=1 LUT4=4 LUT5=2 LUT6=7 MUXF7=1 RAMD64E=1)
 Source:      risc_v_...pc_reg...              
 Destination: mem_...the_ram_reg...
-Data Path Delay: 14.028ns  (logic 3.909ns (27.866%)  route 10.119ns (72.134%))
 ~FMAX: 68.306 MHz
 ```
 
