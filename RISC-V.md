@@ -1,7 +1,7 @@
 
 **WORK IN PROGRESS**
 
-This page describes creating a RISC-V CPU in PipelineC. It previously was a partially complete example of 'a CPU copied from C++ code' that has since been revived in the form of a custom PipelineC implementation instead.
+This page describes creating a RISC-V CPU in PipelineC.
 
 Slowly moving information from [this google docs page](https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit).
 
@@ -206,9 +206,7 @@ cd ../../../ # Into PipelineC repo
 # Build the CPU hardware and used cocotb to launch a ghdl simulation
 ./src/pipelinec ./examples/risc-v/risc-v.c --comb --sim --cocotb --out_dir ~/pipelinec_output --makefile ./examples/risc-v/cocotb/Makefile
 ```
-
 ```
-...
 Clock: 348
 PC = 0x000001B8
 Next PC: Default = 0x000001BC...
@@ -231,7 +229,32 @@ CPU Halted: returned 5
 
 
 ## Synthesis Results
-TODO
+
+The design can be synthesized for specific FPGA targets by specifying a `#pragma PART`. For example, when synthesized for a Xilinx 7 Series Artix 7 ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data memory size = 2048 bytes):
+```
+./src/pipelinec ./examples/risc-v/risc-v.c --comb
+```
+```
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |CARRY4    |    74|
+|2     |LUT1      |     2|
+|3     |LUT2      |   133|
+|4     |LUT3      |    93|
+|5     |LUT4      |   282|
+|6     |LUT5      |   127|
+|7     |LUT6      |   347|
+|8     |RAM128X1D |   128|
+|9     |RAM32M    |    12|
+|10    |FDRE      |   142|
++------+----------+------+
+Source:      risc_v_...pc_reg...              
+Destination: mem_...the_ram_reg...
+Data Path Delay: 14.028ns  (logic 3.909ns (27.866%)  route 10.119ns (72.134%))
+~FMAX: 68.306 MHz
+```
+
 
 # Basic Memory Mapped Registers
 
@@ -250,10 +273,12 @@ TODO described basic state of demo starting with only frame buffer 'accelerated'
 ***
 
 
-
-
-
 # OLD
+
+This page previously was a partially complete example of 'a CPU copied from C++ code' that has since been revived in the form of a custom PipelineC implementation instead. Below is the old article:
+
+
+***
 
 
 This page describes the process of taking Alex Lao's 
