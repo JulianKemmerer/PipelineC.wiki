@@ -171,14 +171,36 @@ if(decoded.exe_to_pc){
 
 # How to build C -> RISC-V binary
 
-TODO
+Much of what inside the [gcc_test](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/risc-v/gcc_test) directory was so happily shown to me by the fantastic [microrv32 project](https://github.com/agra-uni-bremen/microrv32/).
+
+In particular the [make flow](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) that drives [elf2bin.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/elf2bin.py) which converts standard executable and linkable format (ELF) files to the initialization data needed inside the shared instruction and data memory.
+
+Produce a `mem_init.h` file using the make flow that compiles [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/main.c):
+`make hex`
+
 
 # How to build PipelineC -> RISC-V CPU hardware
 
-TODO
-memory init
-simulaiton and synthesis results
+The `gcc_test/mem_init.h` memory initialization header from the software C compile is used when declaring the shared data and instruction memory in [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c):
+```c
+// Combined instruction and data memory initialized from gcc compile
+#define MEM_SIZE_IN_BYTES 2048
+#define MEM_NUM_WORDS (MEM_SIZE_IN_BYTES/4)
+#include "gcc_test/mem_init.h"
+// Need a RAM with one read port for instructions, one r/w port for data mem
+DECL_RAM_DP_RW_R_0(
+  uint32_t,
+  the_mem,
+  MEM_NUM_WORDS,
+  MEM_INIT
+)
+```
 
+## Simulation
+TODO
+
+## Synthesis Results
+TODO
 
 # Blinking LEDs demo
 
