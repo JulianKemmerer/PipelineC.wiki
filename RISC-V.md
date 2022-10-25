@@ -202,6 +202,10 @@ TODO
 ## Synthesis Results
 TODO
 
+# Basic Memory Mapped Registers
+
+TODO `mem_map_module` inside [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c).
+
 # Blinking LEDs demo
 
 TODO
