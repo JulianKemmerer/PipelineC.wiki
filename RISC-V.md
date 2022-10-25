@@ -19,7 +19,7 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 ## Top Level
 
-The single cycle of execution is contained within the `MAIN` function `risc_v` in [risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/risc-v.c):
+The single cycle of execution is contained within the `MAIN` function `risc_v()` in [risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/risc-v.c):
 ```c
 // Empty start
 uint32_t risc_v()
