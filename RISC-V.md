@@ -174,10 +174,10 @@ In particular the [make flow](https://github.com/JulianKemmerer/PipelineC/blob/m
 
 Produce a `mem_init.h` file using the make flow that compiles [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/main.c):
 ```
-export PATH=$PATH:/opt/riscv/bin // your local RISC-V toolchain install
+# From inside gcc_test examples dir
+export PATH=$PATH:/opt/riscv/bin # your local RISC-V toolchain install
 make hex
 ```
-
 
 # How to build PipelineC -> RISC-V CPU hardware
 
@@ -198,7 +198,33 @@ DECL_RAM_DP_RW_R_0(
 
 ## Simulation
 
-TODO fib simulation, edit main.c , make hex, run pipelinec --sim --comb --cocotb --ghdl
+```
+# From inside gcc_test examples dir
+# Have main.c setup to use fibonacci demo.
+make hex # Compile the main.c code into CPU memory initialization mem_init.h
+cd ../../../ # Into PipelineC repo
+# Build the CPU hardware and used cocotb to launch a ghdl simulation
+./src/pipelinec ./examples/risc-v/risc-v.c --comb --sim --cocotb --out_dir ~/pipelinec_output --makefile ./examples/risc-v/cocotb/Makefile
+...
+Clock: 348
+PC = 0x000001B8
+Next PC: Default = 0x000001BC...
+Instruction: 0x00E7A023
+SW: addr = r15 + 0, mem[addr] <- r14 
+Read RegFile[15] = 268435456
+Read RegFile[14] = 5
+SW: addr = 268435456 + 0 = 268435456, mem[0x10000000] <- 5 
+Write Mem[0x10000000] = 5
+CPU Halted: returned 5
+   348.50ns INFO     cocotb.regression                  run_cpu passed
+   348.50ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_top.run_cpu               PASS         348.50           2.90        120.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                348.50           3.36        103.71  **
+                                                        **************************************************************************************
+```
 
 
 ## Synthesis Results
