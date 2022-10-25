@@ -19,9 +19,6 @@ Slowly moving information from [this google docs page](https://docs.google.com/d
 
 ## Top Level
 
-
-TODO code and maybe diagram
-
 The single cycle of execution is contained within the `MAIN` function `risc_v`:
 ```c
 // Empty start
@@ -38,7 +35,18 @@ uint32_t risc_v()
 
 ## Memory and Register File RAMs
 
+In verisons preceding what is documented here a few inefficient things were done. The data memory and register file were implemented as arrays of registers/arrays of signals + muxes + clock enables. 
+
+lacking the proper structure for inferring register files or block RAM by the synthesis tool.  
+
+problematic for the register file because we dont know the write back data until after doing stuff with the read data
+
+ essentially make one RAM module with multiple ports  look like two separate modules/functions that can be used in different places
+
 TODO separate modules and global wired functions, etc
+
+
+
 
 # Logical Stages (single cycle, not pipelined)
 
