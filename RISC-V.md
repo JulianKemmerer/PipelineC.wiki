@@ -313,7 +313,7 @@ mem_out_t mem(
   ...etc
 ```
 
-The normal write enable to data memory is gated by this ~bypass to any memory mapped IO peripherals. Similarly, not shown, the output read data can come from the data memory or from the peripheral.
+The normal write enable to data memory is gated by this ~bypass to any memory mapped IO peripherals (since these addresses don't have to reside in real existing data memory ranges). Similarly, not shown, the output read data can come from the data memory or from the peripheral if mapped.
 
 
 # Blinking LEDs demo
