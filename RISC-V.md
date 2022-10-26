@@ -285,7 +285,7 @@ mem_map_out_t mem_map_module(
 ```
 It takes an address and write signals, it outputs if the address was mapped to a peripheral and any read data from that address.
 
-Inside the `mem` module this module is used before the regular data mem RAM instantiation:
+Inside the `mem` module `mem_map_module` is used before the regular data mem RAM instantiation:
 ```c
 typedef struct mem_out_t
 {
@@ -313,7 +313,7 @@ mem_out_t mem(
   ...etc
 ```
 
-The normal write enable to data memory is gated by this ~bypass to any memory mapped IO peripherals. Similarly, not shown, the output read data can come from the data memory of from the peripheral.
+The normal write enable to data memory is gated by this ~bypass to any memory mapped IO peripherals. Similarly, not shown, the output read data can come from the data memory or from the peripheral.
 
 
 # Blinking LEDs demo
