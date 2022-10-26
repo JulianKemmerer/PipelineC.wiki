@@ -168,7 +168,7 @@ if(decoded.exe_to_pc){
 
 # How to build C -> RISC-V binary
 
-Much of what inside the [gcc_test](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/risc-v/gcc_test) directory was so happily shown to me by the fantastic [microrv32 project](https://github.com/agra-uni-bremen/microrv32/).
+Much of what is inside the [gcc_test](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/risc-v/gcc_test) directory was so happily shown to me by the [fantastic microrv32 project](https://github.com/agra-uni-bremen/microrv32/).
 
 In particular the [make flow](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) that drives [elf2bin.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/elf2bin.py) which converts standard executable and linkable format (ELF) files to the initialization data needed inside the shared instruction and data memory.
 
