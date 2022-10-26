@@ -257,9 +257,64 @@ Destination: mem_...the_ram_reg...
 ```
 
 
-# Basic Memory Mapped Registers
+# Basic Memory Mapped Peripherals 
 
-TODO `mem_map_module` inside [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c).
+In C code it is possible to mark a variable as residing at a specific address in data memory:
+
+```c
+// The output/stop/halt peripheral
+#define RETURN_OUTPUT_ADDR 0x10000000
+static volatile uint32_t* RETURN_OUTPUT = (uint32_t*)RETURN_OUTPUT_ADDR;
+```
+
+The above example defined an address that, similar to `return x;`, doing `*RETURN_OUTPUT = x;` would stop the simulator and pass the return value on for special handling.
+
+These specially mapped addresses are handled inside the load-store memory unit code [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). Specifically the `mem_map_module` used inside the main `mem` modules.
+
+`mem_map_module` has a module IO that looks like so:
+```c
+typedef struct mem_map_out_t
+{
+  uint1_t addr_is_mapped;
+  uint32_t rd_data;
+}mem_map_out_t;
+mem_map_out_t mem_map_module(
+  uint32_t addr,
+  uint32_t wr_data,
+  uint1_t wr_en)
+```
+It takes an address and write signals, it outputs if the address was mapped to a peripheral and any read data from that address.
+
+Inside the `mem` module this module is used before the regular data mem RAM instantiation:
+```c
+typedef struct mem_out_t
+{
+  uint32_t inst_read;
+  uint32_t mem_read_write;
+}mem_out_t;
+typedef struct mem_rw_in_t{
+  uint32_t addr;
+  uint32_t wr_data;
+  uint1_t wr_en;
+}mem_rw_in_t;
+mem_out_t mem(
+  uint32_t rd_addr,
+  mem_rw_in_t mem_rw
+){
+  // Check for write to memory mapped IO addresses
+  mem_map_out_t mem_map_out = mem_map_module(
+    mem_rw.addr,
+    mem_rw.wr_data,
+    mem_rw.wr_en);
+
+  // Mem map write does not write actual RAM memory
+  mem_rw.wr_en &= !mem_map_out.addr_is_mapped;
+
+  ...etc
+```
+
+The normal write enable to data memory is gated by this ~bypass to any memory mapped IO peripherals. Similarly, not shown, the output read data can come from the data memory of from the peripheral.
+
 
 # Blinking LEDs demo
 
