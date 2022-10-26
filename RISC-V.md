@@ -328,6 +328,8 @@ static volatile uint32_t* LEDS = (uint32_t*)LEDS_ADDR;
 
 With this branch/entry added to the CPU's `mem_map_module`:
 ```c
+#include "leds/leds_port.c" // for 'leds'
+...
   if(addr==LEDS_ADDR){
     // LEDs
     o.addr_is_mapped = 1;
