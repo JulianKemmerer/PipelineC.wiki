@@ -340,7 +340,7 @@ With this branch/entry added to the CPU's `mem_map_module`:
   }
 ```
 
-Finally in C code you can blink LEDs like so:
+Finally in C code you can [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/blink.c) LEDs like so:
 ```c
 #include "../mem_map.h"
 void main() {
