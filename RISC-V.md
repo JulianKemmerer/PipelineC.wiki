@@ -318,9 +318,44 @@ The normal write enable to data memory is gated by this ~bypass to any memory ma
 
 # Blinking LEDs demo
 
-TODO
+Four LEDs were memory mapped.
+
+```c
+// LEDs
+#define LEDS_ADDR 0x10000004
+static volatile uint32_t* LEDS = (uint32_t*)LEDS_ADDR;
+```
+
+With this branch/entry added to the CPU's `mem_map_module`:
+```c
+  if(addr==LEDS_ADDR){
+    // LEDs
+    o.addr_is_mapped = 1;
+    o.rd_data = leds;
+    if(wr_en){
+      leds = wr_data;
+    }
+  }
+```
+
+Finally in C code you can blink LEDs like so:
+```c
+#include "../mem_map.h"
+void main() {
+	int count = 0;
+	while(1){
+		// 4b leds get slow changing upper bits
+		*LEDS = count >> 22;
+		count += 1;
+	}
+}
+```
 
 # Game of Life Demo
+
+## Frame Buffer
+
+How memory mapped, basic c structure, funcs
 
 TODO described basic state of demo starting with only frame buffer 'accelerated'
 
