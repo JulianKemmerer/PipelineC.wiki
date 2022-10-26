@@ -344,12 +344,12 @@ Finally in C code you can [blink.c](https://github.com/JulianKemmerer/PipelineC/
 ```c
 #include "../mem_map.h"
 void main() {
-	int count = 0;
-	while(1){
-		// 4b leds get slow changing upper bits
-		*LEDS = count >> 22;
-		count += 1;
-	}
+  int count = 0;
+  while(1){
+     // 4b leds get slow changing upper bits
+     *LEDS = count >> 22;
+     count += 1;
+  }
 }
 ```
 
