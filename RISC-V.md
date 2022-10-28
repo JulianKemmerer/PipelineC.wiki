@@ -410,6 +410,8 @@ uint1_t frame_buffer_rd_data_out;
 
 These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
 ```c
+  frame_buffer_wr_enable_in = 0;
+...
   else if(addr==FRAME_BUF_X_ADDR){
     // Frame buffer x
     o.addr_is_mapped = 1;
