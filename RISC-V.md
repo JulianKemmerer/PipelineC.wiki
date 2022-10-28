@@ -435,7 +435,7 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
   }
 ```
 
-The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code looks like so:
+The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code from [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h) looks like so:
 ```c
 void frame_buf_write(int32_t x, int32_t y, int32_t wr_data){
   *FRAME_BUF_X = x;
