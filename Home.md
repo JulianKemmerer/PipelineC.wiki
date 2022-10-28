@@ -267,7 +267,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 (as you go down the list this becomes a 'known issues' section rather than permanent rules, also [see issues](https://github.com/JulianKemmerer/PipelineC/issues?q=is%3Aopen+is%3Aissue+label%3Abug))
 1. **Only u/intN_t types, float, char, enums, structs, and arrays are supported.** (I mean any N - ex. uint13_t is OK).
 2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model. Unless you want to implement [POSIX](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) malloc together :)
-3. Autopipelining only loops that can be unrolled (need to manually code up unbounded/variable runtime finite state machine behavior for now).
+3. Autopipelining only loops that can be unrolled (need to manually code up unbounded/variable runtime finite state machine behavior for now). Loop iterators must be declared before the loop.
 4. [No case statements](https://github.com/JulianKemmerer/PipelineC/issues/76), only IFs. . *Will implement in time
 5. Autopipelining requires only a single return statement (or none) per function.
 6. No bool operators since [no bool types](https://github.com/JulianKemmerer/PipelineC/issues/24). Use bitwise operators on uint1_t. *Can implement in time
