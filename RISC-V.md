@@ -3,7 +3,7 @@
 
 This page describes creating a RISC-V CPU in PipelineC.
 
-Slowly moving information from [this google docs page](https://docs.google.com/document/d/1L7kh0pGcJGEOY4Qenx-lmJRqFpwMdZ25pt2r0ssCCt0/edit).
+* [Game of Life Demo](#game-of-life-demo)
 
 # CPU Design Intent
 
