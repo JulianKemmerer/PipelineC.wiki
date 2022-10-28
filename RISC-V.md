@@ -375,7 +375,7 @@ uint32_t pos_to_addr(uint16_t x, uint16_t y)
 }
 ```
 
-Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) the `MAIN` `frame_buf_function()` instance is used to create VGA timing signals and connect to the pixel RAM for reading pixels to display.
+Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) the `MAIN` `frame_buf_function()` instance is used to create VGA timing signals and connect to the pixel RAM for reading pixels to display. This design is very similar to past examples done with [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics).
 
 ```c
   // VGA timing for fixed resolution
@@ -396,7 +396,7 @@ Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/mast
                          vga_addr);
 ```
 
-Most importantly is the interface exposed on the CPU for using this hardware. The user supplies a `x,y` position, a single write pixel + enable bit - and as an output receives a pixel read from that position.
+Most importantly is the interface exposed for the CPU's memory map to use this hardware. The user supplies a `x,y` position, a single write pixel + enable bit - and as an output receives a pixel read from that position.
 ```c
 // Frame buffer application/user global wires for use once anywhere in code
 //  Inputs
@@ -408,7 +408,7 @@ uint1_t frame_buffer_wr_enable_in; // 0=read
 uint1_t frame_buffer_rd_data_out;
 ```
 
-These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` entry looks like:
+These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
 ```c
   else if(addr==FRAME_BUF_X_ADDR){
     // Frame buffer x
@@ -449,9 +449,9 @@ int32_t frame_buf_read(int32_t x, int32_t y){
 }
 ```
 
-Its possible to pack the `640*480=307200 one bit pixels=38400 bytes=9600 32b words` into data memory, and write/read 32 pixels|bits at a time through more software coordination. But this work is intentionally kept simple and not going in the direction of being optimized for CPUs specifically. Instead further custom hardware accelerators is the main goal of these experiments.
+This code uses `entire 32b words for single bit pixel values`. Its possible to pack the `640*480=307200 one bit pixels=38400 bytes=9600 32b words` into data memory, and write/read words of 32 pixels|bits at a time through more software coordination. But this work is intentionally kept simple and `not going in the direction of being optimized for CPUs` specifically. Instead further custom hardware accelerators is the main goal of these experiments.
 
-Finally - the Game of Life demo also include two small RAMs, one RAM for each of two lines buffered in computing the next frame. These line buffers are opposed to having two full frame buffers. The code/interfaces/etc looks just like the frame buffer RAM for the most part.
+Finally - the Game of Life demo also include `two small RAMs, one RAM for each of two lines buffered` in computing the next frame. These line buffers are opposed to having two full frame buffers. The code/interfaces/etc for using these line buffers looks just like the frame buffer RAM for the most part.
 
 
 ***
