@@ -368,9 +368,9 @@ The [Game of Life demo](https://github.com/JulianKemmerer/PipelineC/blob/master/
 // Demo application that plays Conway's Game of Life
 // https://www.geeksforgeeks.org/program-for-conways-game-of-life/
 // Returns the count of alive neighbours around r,c
-int32_t count_live_neighbour_cells(int32_t r, int32_t c)
+int32_t count_live_neighbour_cells(int32_t r, int32_t c);
 // Game of Life logic to determine if cell at x,y lives or dies
-int32_t cell_next_state(int32_t x, int32_t y)
+int32_t cell_next_state(int32_t x, int32_t y);
 ```
 
 The this implementation uses a single frame buffer and two line buffers in order to do the Game of Life computation, a snippet from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c):
