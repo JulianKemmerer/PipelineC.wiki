@@ -275,7 +275,7 @@ In C code it is possible to mark a variable as residing at a specific address in
 static volatile uint32_t* RETURN_OUTPUT = (uint32_t*)RETURN_OUTPUT_ADDR;
 ```
 
-The above example defined an address that, similar to `return x;`, doing `*RETURN_OUTPUT = x;` would stop the simulator and pass the return value on for special handling.
+The above example defined an address that, is used similar to `return x;`, doing `*RETURN_OUTPUT = x;` is setup to stop the simulator and pass the return value on for special handling.
 
 These specially mapped addresses are handled inside the load-store memory unit code [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). Specifically the `mem_map_module` used inside the main `mem` module.
 
