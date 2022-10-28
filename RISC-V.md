@@ -365,6 +365,53 @@ void main() {
 
 ## Frame Buffer
 
+The Game of Life demo uses a grid of 640x480 black and white pixels. [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) contains the RAM that holds those pixels flattened into a 640*480=307200 element array. 
+
+```c
+// Helper function to flatten 2D x,y positions into 1D RAM addresses
+uint32_t pos_to_addr(uint16_t x, uint16_t y)
+{
+  return (x*FRAME_HEIGHT) + y;
+}
+```
+
+Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) the `MAIN` `frame_buf_function()` instance is used to create VGA timing signals and connect to the pixel RAM for reading pixels to display.
+
+```c
+  // VGA timing for fixed resolution
+  vga_signals_t vga_signals = vga_timing();
+
+  // Convert VGA timing position
+  // and application x,y pos to RAM addresses
+  uint32_t frame_buffer_addr = pos_to_addr(frame_buffer_x_in, frame_buffer_y_in);
+  uint32_t vga_addr = pos_to_addr(vga_signals.pos.x, vga_signals.pos.y);
+
+  // Do RAM lookup
+  // Do RAM lookups
+  // First port is for user application, is read+write
+  // Second port is read only for the frame buffer vga display
+  frame_buf_ram_outputs_t frame_buf_outputs
+    = frame_buf_ram(frame_buffer_addr, 
+                         frame_buffer_wr_data_in, 
+                         frame_buffer_wr_enable_in,
+                         vga_addr);
+```
+
+Most importantly is the interface exposed for using this hardware:
+```c
+// Frame buffer application/user global wires for use once anywhere in code
+//  Inputs
+uint1_t frame_buffer_wr_data_in;
+uint16_t frame_buffer_x_in;
+uint16_t frame_buffer_y_in;
+uint1_t frame_buffer_wr_enable_in; // 0=read
+//  Outputs
+uint1_t frame_buffer_rd_data_out;
+```
+
+
+
+
 How memory mapped, basic c structure, funcs
 
 TODO described basic state of demo starting with only frame buffer 'accelerated'
@@ -374,7 +421,7 @@ TODO described basic state of demo starting with only frame buffer 'accelerated'
 ***
 
 
-# OLD
+# OLD ARTICLE
 
 This page previously was a partially complete example of 'a CPU copied from C++ code' that has since been revived in the form of a custom PipelineC implementation instead. Below is the old article:
 
