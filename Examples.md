@@ -14,6 +14,7 @@ This page is a table of contents for all examples.
   * [I2S Audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio)
   * [VGA Graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics)
   * [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
+  * [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V)
 * [Advanced Graphics Demos Repo: PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics/)
 * [Zybo Board blinky example](https://nuclearrambo.com/wordpress/pipelinec-brings-hls-to-non-xilinx-fpgas/) very nicely put together by friend over at [Nuclearambo](https://nuclearrambo.com/wordpress/)
 * [AWS F1 FPGA Instance AXI DMA Example](https://github.com/JulianKemmerer/PipelineC/wiki/AWS-F1-DMA-Example)
