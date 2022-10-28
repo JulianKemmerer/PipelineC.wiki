@@ -3,6 +3,16 @@
 
 This page describes creating a RISC-V CPU in PipelineC.
 
+* [CPU Design](#cpu-design-intent)
+  * [Top Level](#top-level)
+  * [Memory and Register File](#memory-and-register-file-rams)
+  * [Stages](#logical-stages-single-cycle-not-pipelined)
+* [Compiling C Programs](#how-to-build-c---risc-v-binary)
+* [Building CPU Hardware](#how-to-build-pipelinec---risc-v-cpu-hardware)
+  * [Simulation](#simulation)
+  * [Synthesis](#synthesis-results)
+* [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
+* [Blinking LEDs](#blinking-leds-demo)
 * [Game of Life Demo](#game-of-life-demo)
 
 # CPU Design Intent
