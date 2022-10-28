@@ -387,7 +387,6 @@ Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/mast
   uint32_t vga_addr = pos_to_addr(vga_signals.pos.x, vga_signals.pos.y);
 
   // Do RAM lookup
-  // Do RAM lookups
   // First port is for user application, is read+write
   // Second port is read only for the frame buffer vga display
   frame_buf_ram_outputs_t frame_buf_outputs
@@ -397,7 +396,7 @@ Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/mast
                          vga_addr);
 ```
 
-Most importantly is the interface exposed for using this hardware:
+Most importantly is the interface exposed for using this hardware. The user supplies a `x,y` position, a single write pixel + enable bit - and as an output receives a pixel read from that position.
 ```c
 // Frame buffer application/user global wires for use once anywhere in code
 //  Inputs
@@ -407,6 +406,47 @@ uint16_t frame_buffer_y_in;
 uint1_t frame_buffer_wr_enable_in; // 0=read
 //  Outputs
 uint1_t frame_buffer_rd_data_out;
+```
+
+These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) the  `mem_map_module()` entry looks like:
+```c
+  else if(addr==FRAME_BUF_X_ADDR){
+    // Frame buffer x
+    o.addr_is_mapped = 1;
+    o.rd_data = frame_buffer_x_in;
+    if(wr_en){
+      frame_buffer_x_in = wr_data;
+    }
+  }else if(addr==FRAME_BUF_Y_ADDR){
+    // Frame buffer y
+    o.addr_is_mapped = 1;
+    o.rd_data = frame_buffer_y_in;
+    if(wr_en){
+      frame_buffer_y_in = wr_data;
+    }
+  }else if(addr==FRAME_BUF_DATA_ADDR){
+    // Frame buffer data
+    o.addr_is_mapped = 1;
+    o.rd_data = frame_buffer_rd_data_out;
+    frame_buffer_wr_enable_in = wr_en;
+    if(wr_en){
+      frame_buffer_wr_data_in = wr_data;
+    }
+  }
+```
+
+The user is expected to load the `x,y` values and then write or read a single pixel of data. The user C code looks like so:
+```c
+void frame_buf_write(int32_t x, int32_t y, int32_t wr_data){
+  *FRAME_BUF_X = x;
+  *FRAME_BUF_Y = y;
+  *FRAME_BUF_DATA = wr_data;
+}
+int32_t frame_buf_read(int32_t x, int32_t y){
+  *FRAME_BUF_X = x;
+  *FRAME_BUF_Y = y;
+  return *FRAME_BUF_DATA;
+}
 ```
 
 
