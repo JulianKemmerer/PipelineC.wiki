@@ -495,4 +495,6 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ## What to accelerate in hardware next?
 
-`int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
+1) Run CPU at FMAX not at VGA pixel clock (480p=25MHz slow). Separate 'core' and 'vga' clock domains, async fifos for data crossings probabaly.
+
+2) `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
