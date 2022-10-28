@@ -363,7 +363,45 @@ void main() {
 
 # Game of Life Demo
 
+The [Game of Life demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) is essentially copy-pasted example C code for the familiar core functionality:
+```c
+// Demo application that plays Conway's Game of Life
+// https://www.geeksforgeeks.org/program-for-conways-game-of-life/
+// Returns the count of alive neighbours around r,c
+int32_t count_live_neighbour_cells(int32_t r, int32_t c)
+// Game of Life logic to determine if cell at x,y lives or dies
+int32_t cell_next_state(int32_t x, int32_t y)
+```
+
+The this implementation uses a single frame buffer and two line buffers in order to do the Game of Life computation, a snippet from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c):
+```c
+    for(y=2; y<FRAME_HEIGHT; y+=1)
+    { 
+      // Write line is 2 lines delayed
+      y_write = y - 2;
+      for(x=0; x<FRAME_WIDTH; x+=1)
+      {
+        cell_alive_next = line_buf_read(y_minus_2_line_sel, x);
+        frame_buf_write(x, y_write, cell_alive_next);
+      }
+
+      // Use now available y_minus_2_line_sel line buffer
+      // to store next state from current reads
+      for(x=0; x<FRAME_WIDTH; x+=1)
+      {
+        cell_alive_next = cell_next_state(x, y);
+        line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
+      }
+
+      // Swap buffers (flip sel bits)
+      y_minus_2_line_sel = y_minus_2_line_sel==0 ? 1 : 0;
+      y_minus_1_line_sel = y_minus_1_line_sel==0 ? 1 : 0;
+    }
+```
+
+
 ## Frame Buffer
+
 
 The [Game of Life demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) uses a grid of 640x480 black and white pixels. [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) contains the RAM that holds those pixels flattened into a 640*480=307200 element array. 
 
