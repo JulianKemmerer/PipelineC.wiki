@@ -396,7 +396,7 @@ Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/mast
                          vga_addr);
 ```
 
-Most importantly is the interface exposed for using this hardware. The user supplies a `x,y` position, a single write pixel + enable bit - and as an output receives a pixel read from that position.
+Most importantly is the interface exposed on the CPU for using this hardware. The user supplies a `x,y` position, a single write pixel + enable bit - and as an output receives a pixel read from that position.
 ```c
 // Frame buffer application/user global wires for use once anywhere in code
 //  Inputs
@@ -408,7 +408,7 @@ uint1_t frame_buffer_wr_enable_in; // 0=read
 uint1_t frame_buffer_rd_data_out;
 ```
 
-These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) the  `mem_map_module()` entry looks like:
+These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` entry looks like:
 ```c
   else if(addr==FRAME_BUF_X_ADDR){
     // Frame buffer x
@@ -435,7 +435,7 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
   }
 ```
 
-The user is expected to load the `x,y` values and then write or read a single pixel of data. The user C code looks like so:
+The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code looks like so:
 ```c
 void frame_buf_write(int32_t x, int32_t y, int32_t wr_data){
   *FRAME_BUF_X = x;
