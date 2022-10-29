@@ -496,7 +496,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ## Separate CPU Clock vs Frame Buffer Clock
 
-The frame buffer runs at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
+The frame buffer was run at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
 
 Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
 
