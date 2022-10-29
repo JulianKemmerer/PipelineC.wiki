@@ -498,8 +498,12 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 The frame buffer runs at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
 
+Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
 
-TODO ASYNC FIFO setup
+VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of this  is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock constantly reads a steam of pixel from the FIFO to drive the display.
+
+TODO CODE
+
 
 ## What to accelerate in hardware next?
 
