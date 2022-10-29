@@ -500,7 +500,7 @@ The frame buffer runs at `480p pixel clock = 25MHz`. To keep the initial design 
 
 Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
 
-VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of this  is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock constantly reads a steam of pixel from the FIFO to drive the display.
+VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
 
 TODO CODE
 
