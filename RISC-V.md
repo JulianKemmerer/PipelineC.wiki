@@ -493,8 +493,13 @@ This code uses `entire 32b words for single bit pixel values`. Its possible to p
 
 Finally - the Game of Life demo also include `two more small RAMs, one for each of two lines buffered` in computing the next frame. These line buffers are opposed to having two full frame buffers. The code/interfaces/etc for using these line buffers looks just like the frame buffer RAM for the most part.
 
-## What to accelerate in hardware next?
+## Separate CPU Clock vs Frame Buffer Clock
 
-1) Run CPU at FMAX not at VGA pixel clock (480p=25MHz slow). Separate 'core' and 'vga' clock domains, async fifos for data crossings probabaly.
+The frame buffer runs at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
+
+
+TODO ASYNC FIFO setup
+
+## What to accelerate in hardware next?
 
 2) `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
