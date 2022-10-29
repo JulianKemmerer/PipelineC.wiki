@@ -12,7 +12,7 @@ This page describes creating a RISC-V CPU in PipelineC.
 * [Blinking LEDs](#blinking-leds-demo)
 * [Game of Life Demo](#game-of-life-demo)
   * [Frame Buffer](#frame-buffer)
-  * [Faster CPU Clock](#separate-cpu-clock-vs-frame-buffer-clock)
+  * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock)
 
 # CPU Design Intent
 
