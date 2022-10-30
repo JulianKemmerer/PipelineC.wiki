@@ -400,9 +400,17 @@ The this implementation uses a single frame buffer and two line buffers in order
     }
 ```
 
+## CPU Clock vs Frame Buffer Clock
+
+The frame buffer was run at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
+
+Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
+
+VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
+
+TODO code
 
 ## Frame Buffer
-
 
 The [Game of Life demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) uses a grid of 640x480 black and white pixels. [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) contains the RAM that holds those pixels flattened into a 640*480=307200 element array. 
 
@@ -496,31 +504,20 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this designed used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~35MHz` because of the long path to and from RAM all in a single clock cycle. However, given the above software interface above, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
+Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~26MHz` (not much faster than the required 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. However, given the above software interface above, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
 
-resources fmax, using async fifo to allow slightly high cpu fmax
-
+TODO resources fmax, using async fifo to allow slightly high cpu fmax, AND rendered frame rate
 
 ### One Cycle Latency Block RAM
 
 Making use of the existing one cycle latency on the CPU side...
 
-use small fifo to cover latency ? and measure fmax + resources (bram not lutram now)
-
+todo resource fmax frame rate
 
 ### Two Cycle Latency Block RAM
 
-todo
+todo resource fmax frame rate
 
-## CPU Clock vs Frame Buffer Clock
-
-The frame buffer was run at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
-
-Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
-
-VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
-
-TODO CODE
 
 
 ## What to accelerate in hardware next?
