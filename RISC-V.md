@@ -498,7 +498,9 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 Originally this designed used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~35MHz` because of the long path to and from RAM all in a single clock cycle. However, given the above software interface above, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
 
-todo: confirm zero cycle works, convert to 1 cycle ram and measure fmax + resources (bram not lutram now)
+todo: confirm zero cycle works, 
+
+convert to 1 cycle ram, use small fifo to cover latency ? and measure fmax + resources (bram not lutram now)
 
 ### Two Cycle Latency Block RAM
 
