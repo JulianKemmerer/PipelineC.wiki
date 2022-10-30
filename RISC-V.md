@@ -409,7 +409,7 @@ Because the CPU clock will now be faster than pixel clock, a simple [asynchronou
 
 VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
 
-TODO code
+The code for this setup can be found in [vga/vga_pmod_async_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_fifo.c). Which replaced the simple vga/vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod.c).
 
 ## Frame Buffer
 
@@ -505,9 +505,39 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~26MHz` (not much faster than the required 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. However, given the above software interface above, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
+Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~26MHz` (not much faster than the required 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. 
 
-TODO resources fmax, using async fifo to allow slightly high cpu fmax, AND rendered frame rate
+For example, when synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data memory size = 2048 bytes) and the frame buffer single pixel wide RAM of depth = `640*480=307200`:
+
+TODO fmax, AND rendered frame rate
+
+```
+Report Cell Usage: 
++------+---------------------+------+
+|      |Cell                 |Count |
++------+---------------------+------+
+|6     |CARRY4               |   151|
+|7     |DSP48E1              |     1|
+|8     |DSP48E1_1            |     1|
+|9     |LUT1                 |   106|
+|10    |LUT2                 |   343|
+|11    |LUT3                 |   153|
+|12    |LUT4                 |   545|
+|13    |LUT5                 |   454|
+|14    |LUT6                 |  4124|
+|15    |MUXF7                |   606|
+|16    |MUXF8                |   297|
+|17    |RAM128X1D            |  2528|
+|18    |RAM128X1S            |     2|
+|19    |RAM16X1D             |     6|
+|20    |RAM256X1S            |     4|
+|21    |RAM32M               |    35|
+|22    |FDRE                 |   723|
+|23    |FDSE                 |     5|
++------+---------------------+------+
+```
+
+However, given the above memory mapped interface, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
 
 ### One Cycle Latency Block RAM
 
