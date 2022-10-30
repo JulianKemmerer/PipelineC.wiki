@@ -11,8 +11,9 @@ This page describes creating a RISC-V CPU in PipelineC.
 * [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
 * [Blinking LEDs](#blinking-leds-demo)
 * [Game of Life Demo](#game-of-life-demo)
-  * [Frame Buffer](#frame-buffer)
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock)
+  * [Frame Buffer](#frame-buffer)
+
 
 # CPU Design Intent
 
