@@ -505,11 +505,11 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~26MHz` (not much faster than the required 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. 
+Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~26MHz` (not much faster than the required 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. Rendering was a slow `~5 seconds per Game of Life frame`
 
-For example, when synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data memory size = 2048 bytes) and the frame buffer single pixel wide RAM of depth = `640*480=307200`:
+For example, when synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes) and the frame buffer `single bit wide LUTRAM of depth = 640*480=307200`:
 
-TODO fmax, AND rendered frame rate
+TODO timing path
 
 ```
 Report Cell Usage: 
