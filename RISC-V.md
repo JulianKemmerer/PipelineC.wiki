@@ -494,13 +494,19 @@ This code uses `entire 32b words for single bit pixel values`. Its possible to p
 
 Finally - the Game of Life demo also include `two more small RAMs, one for each of two lines buffered` in computing the next frame. These line buffers are opposed to having two full frame buffers. The code/interfaces/etc for using these line buffers looks just like the frame buffer RAM for the most part.
 
-### One Cycle Latency Block RAM
+### Zero Cycle Latency LUTRAM
 
 Originally this designed used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~35MHz` because of the long path to and from RAM all in a single clock cycle. However, given the above software interface above, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
 
-todo: confirm zero cycle works, 
+resources fmax, using async fifo to allow slightly high cpu fmax
 
-convert to 1 cycle ram, use small fifo to cover latency ? and measure fmax + resources (bram not lutram now)
+
+### One Cycle Latency Block RAM
+
+Making use of the existing one cycle latency on the CPU side...
+
+use small fifo to cover latency ? and measure fmax + resources (bram not lutram now)
+
 
 ### Two Cycle Latency Block RAM
 
