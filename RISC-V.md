@@ -409,7 +409,7 @@ Because the CPU clock will now be faster than pixel clock, a simple [asynchronou
 
 VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
 
-The code for this setup can be found in [vga/vga_pmod_async_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_fifo.c). Which replaced the simple vga/vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod.c).
+The code for this setup can be found in [vga/vga_pmod_async_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_fifo.c). Which replaced the simple [vga/vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod.c).
 
 ## Frame Buffer
 
