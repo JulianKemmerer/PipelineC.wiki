@@ -505,7 +505,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~28MHz` (not much faster than the required 25MHz 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. Rendering was a slow `~5 seconds per Game of Life frame`
+Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~28MHz` (not much faster than the required 25MHz 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. Rendering was a slow `~6 seconds per Game of Life frame`
 
 As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes) and the frame buffer `single bit wide LUTRAM of depth = 640*480=307200`:
 
@@ -545,9 +545,48 @@ However, given the above memory mapped interface, address values are written, an
 
 ### One Cycle Latency Block RAM
 
-Making use of the existing one cycle latency on the CPU side...
+Making use of the existing one cycle latency on the CPU side, the frame buffer RAM inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
 
-todo resource fmax frame rate
+First this decreases LUT usage because now the frame buffer can be implemented in block RAM as opposed to LUTRAM:
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   153|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   105|
+|5     |LUT2       |   362|
+|6     |LUT3       |   202|
+|7     |LUT4       |   319|
+|8     |LUT5       |   213|
+|9     |LUT6       |   641|
+|10    |RAM128X1D  |   128|
+|11    |RAM16X1D   |     6|
+|12    |RAM32M     |    31|
+|13    |RAMB18E1   |     2|
+|14    |RAMB36E1   |     1|
+|15    |RAMB36E1_1 |     1|
+|16    |RAMB36E1_2 |     1|
+|17    |RAMB36E1_3 |     1|
+|18    |RAMB36E1_4 |     1|
+|19    |RAMB36E1_5 |     1|
+|20    |RAMB36E1_6 |     1|
+|21    |RAMB36E1_7 |     1|
+|22    |RAMB36E1_8 |     1|
+|23    |RAMB36E1_9 |     1|
+|24    |FDRE       |   864|
+|25    |FDSE       |     6|
++------+-----------+------+
+```
+
+The length of the critical path is now _to_ just the frame buffer (as opposed to the frame buffer _and back_). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~3.5 seconds per frame`.
+```
+Source:           risc_v.../pc
+Destination:      frame_buf_function_...frame_buf_ram...the_ram
+Data Path Delay:  21.467ns  (logic 6.742ns (31.406%)  route 14.725ns (68.594%))
+Logic Levels:     17  (DSP48E1=1 LUT2=1 LUT3=1 LUT4=1 LUT6=11 MUXF7=1 RAMD64E=1)
+```
 
 ### Two Cycle Latency Block RAM
 
