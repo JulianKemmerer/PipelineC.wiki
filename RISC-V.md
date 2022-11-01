@@ -458,32 +458,47 @@ uint1_t frame_buffer_rd_data_out;
 
 These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
 ```c
-  frame_buffer_wr_enable_in = 0;
-...
+  static uint1_t frame_buffer_wr_data_in_reg;
+  static uint16_t frame_buffer_x_in_reg;
+  static uint16_t frame_buffer_y_in_reg;
+  static uint1_t frame_buffer_wr_enable_in_reg;
+  static uint1_t frame_buffer_rd_data_out_reg;
+  ...
+  // Defaults for single cycle pulses
+  frame_buffer_wr_enable_in_reg = 0;
+  ...
+  // Connect frame buffer inputs from registers for better fmax
+  frame_buffer_wr_data_in = frame_buffer_wr_data_in_reg;
+  frame_buffer_x_in = frame_buffer_x_in_reg;
+  frame_buffer_y_in = frame_buffer_y_in_reg;
+  frame_buffer_wr_enable_in = frame_buffer_wr_enable_in_reg;
+  ...
   else if(addr==FRAME_BUF_X_ADDR){
     // Frame buffer x
     o.addr_is_mapped = 1;
-    o.rd_data = frame_buffer_x_in;
+    o.rd_data = frame_buffer_x_in_reg;
     if(wr_en){
-      frame_buffer_x_in = wr_data;
+      frame_buffer_x_in_reg = wr_data;
     }
   }else if(addr==FRAME_BUF_Y_ADDR){
     // Frame buffer y
     o.addr_is_mapped = 1;
-    o.rd_data = frame_buffer_y_in;
+    o.rd_data = frame_buffer_y_in_reg;
     if(wr_en){
-      frame_buffer_y_in = wr_data;
+      frame_buffer_y_in_reg = wr_data;
     }
   }else if(addr==FRAME_BUF_DATA_ADDR){
     // Frame buffer data
     o.addr_is_mapped = 1;
-    o.rd_data = frame_buffer_rd_data_out;
-    frame_buffer_wr_enable_in = wr_en;
+    o.rd_data = frame_buffer_rd_data_out_reg;
+    frame_buffer_wr_enable_in_reg = wr_en;
     if(wr_en){
-      frame_buffer_wr_data_in = wr_data;
+      frame_buffer_wr_data_in_reg = wr_data;
     }
   }
 ```
+
+Notice the declaration of the `static` `_reg` register variables. These break the path to+from the frame buffer ensuring that the CPU is only limited by its own critical single cycle path form PC->Writeback.
 
 The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code from [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h) looks like so:
 ```c
@@ -499,53 +514,49 @@ int32_t frame_buf_read(int32_t x, int32_t y){
 }
 ```
 
-This code uses `entire 32b words for single bit pixel values`. Its possible to pack the `640*480=307200 one bit pixels=38400 bytes=9600 32b words` into data memory, and write/read words of 32 pixels|bits at a time through more software coordination. But this work is intentionally kept simple and `not going in the direction of being optimized for CPUs` specifically. Instead further custom hardware accelerators is the main goal of these experiments.
+Given the above memory mapped interface, address values are written, and then a few cycles later the read/write data is used. The additional two cycles of latency that occurs by having input and output registers in the memory map is not an issue since there is a delay between RAM inputs (store word instruction) and outputs (load word instruction) of at least a few cycles already.
+
+This frame buffer code uses `entire 32b words for single bit pixel values`. Its possible to pack the `640*480=307200 one bit pixels=38400 bytes=9600 32b words` into data memory, and write/read words of 32 pixels|bits at a time through more software coordination. But this work is intentionally kept simple and `not going in the direction of being optimized for CPUs` specifically. Instead further custom hardware accelerators is the main goal of these experiments.
 
 Finally - the Game of Life demo also include `two more small RAMs, one for each of two lines buffered` in computing the next frame. These line buffers are opposed to having two full frame buffers. The code/interfaces/etc for using these line buffers looks just like the frame buffer RAM for the most part.
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~28MHz` (not much faster than the required 25MHz 480p pixel clock). This slow timing is because of the long path through the CPU to the frame buffer RAM and writing back to the register file all in a single clock cycle. Rendering was a slow `~6 seconds per Game of Life frame`
+Originally this design used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`. 
 
-As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes) and the frame buffer `single bit wide LUTRAM of depth = 640*480=307200`:
-
+As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes):
 ```
-Source:      top_inst/risc_v.../pc_reg
-Destination: top_inst/reg_file_...the_ram...
-Data Path Delay:        34.847ns  (logic 10.185ns (29.228%)  route 24.662ns (70.772%))
-Logic Levels:           33  (CARRY4=3 DSP48E1=1 LUT2=1 LUT3=2 LUT4=1 LUT5=4 LUT6=13 MUXF7=4 MUXF8=2 RAMD64E=2)
+Source:          top_inst/risc_v.../pc_reg
+Destination:     reg_file.../..the_ram_reg
+Data Path Delay: 16.452ns  (logic 2.927ns (17.791%)  route 13.525ns (82.209%))
+Logic Levels:    16  (LUT3=1 LUT4=2 LUT6=11 MUXF7=1 RAMD64E=1)
 ```
+Rendering was a slow `~N seconds per Game of Life frame`
 ```
 Report Cell Usage: 
-+------+---------------------+------+
-|      |Cell                 |Count |
-+------+---------------------+------+
-|6     |CARRY4               |   151|
-|7     |DSP48E1              |     1|
-|8     |DSP48E1_1            |     1|
-|9     |LUT1                 |   106|
-|10    |LUT2                 |   343|
-|11    |LUT3                 |   153|
-|12    |LUT4                 |   545|
-|13    |LUT5                 |   454|
-|14    |LUT6                 |  4124|
-|15    |MUXF7                |   606|
-|16    |MUXF8                |   297|
-|17    |RAM128X1D            |  2528|
-|18    |RAM128X1S            |     2|
-|19    |RAM16X1D             |     6|
-|20    |RAM256X1S            |     4|
-|21    |RAM32M               |    35|
-|22    |FDRE                 |   723|
-|23    |FDSE                 |     5|
-+------+---------------------+------+
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |CARRY4    |   153|
+|2     |DSP48E1   |     2|
+|3     |LUT1      |   105|
+|4     |LUT2      |   359|
+|5     |LUT3      |   191|
+|6     |LUT4      |   318|
+|7     |LUT5      |   210|
+|8     |LUT6      |  1906|
+|9     |MUXF7     |   638|
+|10    |MUXF8     |   314|
+|11    |RAM128X1D |  2528|
+|12    |RAM16X1D  |     6|
+|13    |RAM32M    |    31|
+|14    |FDRE      |   828|
+|15    |FDSE      |     6|
++------+----------+------+
 ```
-
-However, given the above memory mapped interface, address values are written, and then a few cycles later the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
-
 ### One Cycle Latency Block RAM
 
-Making use of the existing one cycle latency on the CPU side, the frame buffer RAM inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
+Making use of the existing latency on the CPU side, the frame buffer RAM inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
 
 First this decreases LUT usage because now the frame buffer can be implemented in block RAM as opposed to LUTRAM:
 ```
