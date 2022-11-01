@@ -541,7 +541,7 @@ Report Cell Usage:
 +------+---------------------+------+
 ```
 
-However, given the above memory mapped interface, address values are written, and then in the next instruction/cycle the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
+However, given the above memory mapped interface, address values are written, and then a few cycles later the read/write data is used. There is no reason to have the RAM be zero latency since there is a delay between inputs and outputs of at least one cycle already.
 
 ### One Cycle Latency Block RAM
 
@@ -590,10 +590,18 @@ Logic Levels:     17  (DSP48E1=1 LUT2=1 LUT3=1 LUT4=1 LUT6=11 MUXF7=1 RAMD64E=1)
 
 ### Two Cycle Latency Block RAM
 
-todo resource fmax frame rate
+Similar to above, FMAX can be increased by again splitting the path to-from the frame buffer RAM more. Now the 2 cycles of latency comes breaks the path with input and output registers around the RAM.
 
+```
+Source:           risc_v_.../pc
+Destination:      frame_buf_function_...# Was register merge into DSP output with weird path
+Data Path Delay:  15.608ns  (logic 3.903ns (25.007%)  route 11.705ns (74.993%))
+Logic Levels:     18  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=8 MUXF7=1 RAMD32=1 RAMD64E=1)
+```
+
+`FMAX ~= 50MHz` and `Game of Life renders at ~2 seconds per frame`.
 
 
 ## What to accelerate in hardware next?
 
-2) `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
+1) `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
