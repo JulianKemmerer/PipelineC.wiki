@@ -580,7 +580,7 @@ First this decreases LUT usage because now the frame buffer can be implemented i
 +------+-----------+------+
 ```
 
-The length of the critical path is now just through the CPU _to_ the frame buffer (as opposed to the frame buffer _and back_ to the CPU register write back). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~3.5 seconds per frame`.
+The length of the critical path is now just through the CPU _to_ the frame buffer (as opposed to the frame buffer _and back_ to the CPU register write back). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~4 seconds per frame`.
 ```
 Source:           risc_v.../pc
 Destination:      frame_buf_function_...frame_buf_ram...the_ram
@@ -599,7 +599,7 @@ Data Path Delay:  15.608ns  (logic 3.903ns (25.007%)  route 11.705ns (74.993%))
 Logic Levels:     18  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=8 MUXF7=1 RAMD32=1 RAMD64E=1)
 ```
 
-`FMAX ~= 50MHz` and `Game of Life renders at ~2 seconds per frame`.
+`FMAX ~= 50MHz` and `Game of Life renders at ~3 seconds per frame`.
 
 
 ## What to accelerate in hardware next?
