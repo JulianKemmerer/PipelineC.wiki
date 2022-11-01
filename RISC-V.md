@@ -505,7 +505,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~28MHz` (not much faster than the required 25MHz 480p pixel clock). This slow timing is because of the long path to and from the frame buffer RAM all in a single clock cycle. Rendering was a slow `~6 seconds per Game of Life frame`
+Originally this design used a `zero latency LUTRAM` for the frame buffer RAM. In doing so the `FMAX was decreased to ~28MHz` (not much faster than the required 25MHz 480p pixel clock). This slow timing is because of the long path through the CPU to the frame buffer RAM and writing back to the register file all in a single clock cycle. Rendering was a slow `~6 seconds per Game of Life frame`
 
 As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes) and the frame buffer `single bit wide LUTRAM of depth = 640*480=307200`:
 
@@ -580,7 +580,7 @@ First this decreases LUT usage because now the frame buffer can be implemented i
 +------+-----------+------+
 ```
 
-The length of the critical path is now _to_ just the frame buffer (as opposed to the frame buffer _and back_). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~3.5 seconds per frame`.
+The length of the critical path is now just through the CPU _to_ the frame buffer (as opposed to the frame buffer _and back_ to the CPU register write back). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~3.5 seconds per frame`.
 ```
 Source:           risc_v.../pc
 Destination:      frame_buf_function_...frame_buf_ram...the_ram
