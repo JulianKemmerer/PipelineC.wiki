@@ -594,6 +594,8 @@ Make sure to use IO regs around frame buffer when accessing from FSM style modul
       }
     ```
 * The entire GoL line by line rendering loop in FSM style
+* Pipeline multiple reads/writes to frame buffer 
+  * needs to use valid ready handshaking since RAM wont always be ready for each user
 * Adding more memory ports + more FSM threads?
 * Change memory architecture 
   * i.e. not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
