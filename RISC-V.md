@@ -498,7 +498,7 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
   }
 ```
 
-Notice the declaration of the `static` `_reg` register variables. These break the path to+from the frame buffer ensuring that the CPU is only limited by its own critical single cycle path form PC->Writeback.
+Notice the declaration of the `static` `_reg` register variables. These break the path to+from the frame buffer ensuring that the CPU is only limited by its own critical single cycle path from PC->Writeback.
 
 The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code from [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h) looks like so:
 ```c
@@ -514,7 +514,7 @@ int32_t frame_buf_read(int32_t x, int32_t y){
 }
 ```
 
-Given the above memory mapped interface, address values are written, and then a few cycles later the read/write data is used. The additional two cycles of latency that occurs by having input and output registers in the memory map is not an issue since there is a delay between RAM inputs (store word instruction) and outputs (load word instruction) of at least a few cycles already.
+Given the above memory mapped interface, address values are written, and then a few cycles later the read/write data is used. The additional two cycles of latency that occurs by having frame buffer input and output registers in the memory map is not an issue since there is a delay between inputs (store word instruction) and outputs (load word instruction) of at least a few cycles already.
 
 This frame buffer code uses `entire 32b words for single bit pixel values`. Its possible to pack the `640*480=307200 one bit pixels=38400 bytes=9600 32b words` into data memory, and write/read words of 32 pixels|bits at a time through more software coordination. But this work is intentionally kept simple and `not going in the direction of being optimized for CPUs` specifically. Instead further custom hardware accelerators is the main goal of these experiments.
 
@@ -531,7 +531,7 @@ Destination:     reg_file.../..the_ram_reg
 Data Path Delay: 16.452ns  (logic 2.927ns (17.791%)  route 13.525ns (82.209%))
 Logic Levels:    16  (LUT3=1 LUT4=2 LUT6=11 MUXF7=1 RAMD64E=1)
 ```
-Rendering was a slow `~N seconds per Game of Life frame`
+With an `FMAX ~55MHz`, rendering was a slow `~N seconds per Game of Life frame`
 ```
 Report Cell Usage: 
 +------+----------+------+
