@@ -593,26 +593,13 @@ First this decreases LUT usage because now the frame buffer can be implemented i
 +------+-----------+------+
 ```
 
-The length of the critical path is now just through the CPU _to_ the frame buffer (as opposed to the frame buffer _and back_ to the CPU register write back). This `increased the FMAX to ~42MHz` and `Game of Life renders at ~4 seconds per frame`.
+This `increased the FMAX to ~NMHz` and `Game of Life renders at ~N seconds per frame`.
 ```
-Source:           risc_v.../pc
-Destination:      frame_buf_function_...frame_buf_ram...the_ram
-Data Path Delay:  21.467ns  (logic 6.742ns (31.406%)  route 14.725ns (68.594%))
-Logic Levels:     17  (DSP48E1=1 LUT2=1 LUT3=1 LUT4=1 LUT6=11 MUXF7=1 RAMD64E=1)
+Source:           ?
+Destination:      ?
+Data Path Delay:  ?
+Logic Levels:     ?
 ```
-
-### Two Cycle Latency Block RAM
-
-Similar to above, FMAX can be increased by again splitting the path to-from the frame buffer RAM more. Now the 2 cycles of latency breaks the path with both input and output registers around the RAM.
-
-```
-Source:           risc_v_.../pc
-Destination:      frame_buf_function_...# Was register merged into DSP with weird path
-Data Path Delay:  15.608ns  (logic 3.903ns (25.007%)  route 11.705ns (74.993%))
-Logic Levels:     18  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=8 MUXF7=1 RAMD32=1 RAMD64E=1)
-```
-
-`FMAX ~= 50MHz` and `Game of Life renders at ~3 seconds per frame`.
 
 
 ## What to accelerate in hardware next?
