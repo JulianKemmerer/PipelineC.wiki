@@ -565,32 +565,7 @@ First this decreases LUT usage because now the frame buffer can be implemented i
 +------+-----------+------+
 |      |Cell       |Count |
 +------+-----------+------+
-|1     |CARRY4     |   153|
-|2     |DSP48E1    |     1|
-|3     |DSP48E1_1  |     1|
-|4     |LUT1       |   105|
-|5     |LUT2       |   362|
-|6     |LUT3       |   202|
-|7     |LUT4       |   319|
-|8     |LUT5       |   213|
-|9     |LUT6       |   641|
-|10    |RAM128X1D  |   128|
-|11    |RAM16X1D   |     6|
-|12    |RAM32M     |    31|
-|13    |RAMB18E1   |     2|
-|14    |RAMB36E1   |     1|
-|15    |RAMB36E1_1 |     1|
-|16    |RAMB36E1_2 |     1|
-|17    |RAMB36E1_3 |     1|
-|18    |RAMB36E1_4 |     1|
-|19    |RAMB36E1_5 |     1|
-|20    |RAMB36E1_6 |     1|
-|21    |RAMB36E1_7 |     1|
-|22    |RAMB36E1_8 |     1|
-|23    |RAMB36E1_9 |     1|
-|24    |FDRE       |   864|
-|25    |FDSE       |     6|
-+------+-----------+------+
+?
 ```
 
 This `increased the FMAX to ~NMHz` and `Game of Life renders at ~N seconds per frame`.
