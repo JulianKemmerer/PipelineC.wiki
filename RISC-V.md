@@ -526,37 +526,39 @@ Originally this design used a `zero latency LUTRAM` for the single bit pixel fra
 
 As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes):
 ```
-Source:          top_inst/risc_v.../pc_reg
-Destination:     reg_file.../..the_ram_reg
-Data Path Delay: 16.452ns  (logic 2.927ns (17.791%)  route 13.525ns (82.209%))
+Source:          top_inst/risc_v.../pc
+Destination:     reg_file.../..the_ram
+Data Path Delay: 16.419ns  (logic 2.895ns (17.632%)  route 13.524ns (82.368%))
 Logic Levels:    16  (LUT3=1 LUT4=2 LUT6=11 MUXF7=1 RAMD64E=1)
 ```
 With an `FMAX ~55MHz`, rendering was a slow `~N seconds per Game of Life frame`
 ```
-Report Cell Usage: 
 +------+----------+------+
 |      |Cell      |Count |
 +------+----------+------+
 |1     |CARRY4    |   153|
 |2     |DSP48E1   |     2|
 |3     |LUT1      |   105|
-|4     |LUT2      |   359|
-|5     |LUT3      |   191|
-|6     |LUT4      |   318|
-|7     |LUT5      |   210|
-|8     |LUT6      |  1906|
-|9     |MUXF7     |   638|
-|10    |MUXF8     |   314|
+|4     |LUT2      |   483|
+|5     |LUT3      |   252|
+|6     |LUT4      |   560|
+|7     |LUT5      |   366|
+|8     |LUT6      |  4312|
+|9     |MUXF7     |   607|
+|10    |MUXF8     |   297|
 |11    |RAM128X1D |  2528|
-|12    |RAM16X1D  |     6|
-|13    |RAM32M    |    31|
-|14    |FDRE      |   828|
-|15    |FDSE      |     6|
+|12    |RAM128X1S |     2|
+|13    |RAM16X1D  |     6|
+|14    |RAM256X1S |     4|
+|15    |RAM32M    |    31|
+|16    |FDRE      |   837|
+|17    |FDSE      |     6|
 +------+----------+------+
 ```
+
 ### One Cycle Latency Block RAM
 
-Making use of the existing latency on the CPU side, the frame buffer RAM inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
+Making use of the existing latency on the CPU side, the frame buffer RAM itself inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
 
 First this decreases LUT usage because now the frame buffer can be implemented in block RAM as opposed to LUTRAM:
 ```
