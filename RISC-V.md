@@ -531,7 +531,7 @@ Destination:     reg_file.../..the_ram
 Data Path Delay: 16.419ns  (logic 2.895ns (17.632%)  route 13.524ns (82.368%))
 Logic Levels:    16  (LUT3=1 LUT4=2 LUT6=11 MUXF7=1 RAMD64E=1)
 ```
-With an `FMAX ~55MHz`, rendering was a slow `~N seconds per Game of Life frame`
+With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life frame`.
 ```
 +------+----------+------+
 |      |Cell      |Count |
