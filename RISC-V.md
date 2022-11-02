@@ -559,6 +559,9 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 
 ## What to accelerate in hardware next?
 
+Move stuff into FSM style until it stops being beneficial, then try more of those FSM threads?
+Make sure to use IO regs around frame buffer when accessing from FSM style modules...
+
 * FSM style `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`
 * FSM style `int32_t cell_next_state(int32_t x, int32_t y)`
 * FSM style pairs of funcs from main loop
