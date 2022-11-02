@@ -559,4 +559,37 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 
 ## What to accelerate in hardware next?
 
-1) `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`?
+* FSM style `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`
+* FSM style `int32_t cell_next_state(int32_t x, int32_t y)`
+* FSM style pairs of funcs from main loop
+  * Line buf read, frame buf write
+    ```c
+    cell_alive_next = line_buf_read(y_minus_2_line_sel, x);
+    frame_buf_write(x, y_write, cell_alive_next);
+    ```
+  * Cell next state, line buf write
+    ```c
+    cell_alive_next = cell_next_state(x, y);
+    line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
+    ```
+  * CPU no longer needs its own frame+line buffer write or read funcs - removes memory ports/bandwidth needs
+* FSM style entire lines of pixels by repeatedly doing pairs of funcs from above
+    ```c
+      for(x=0; x<FRAME_WIDTH; x+=1)
+      {
+        cell_alive_next = line_buf_read(y_minus_2_line_sel, x);
+        frame_buf_write(x, y_write, cell_alive_next);
+      }
+    ```
+  * Cell next state, line buf write
+    ```c
+      for(x=0; x<FRAME_WIDTH; x+=1)
+      {
+        cell_alive_next = cell_next_state(x, y);
+        line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
+      }
+    ```
+* The entire GoL line by line rendering loop in FSM style
+* Adding more memory ports + more FSM threads?
+* Change memory architecture 
+  * i.e. not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
