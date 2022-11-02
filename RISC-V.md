@@ -556,26 +556,6 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 +------+----------+------+
 ```
 
-### One Cycle Latency Block RAM
-
-Making use of the existing latency on the CPU side, the frame buffer RAM itself inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was switched to have one cycle latency as well.
-
-First this decreases LUT usage because now the frame buffer can be implemented in block RAM as opposed to LUTRAM:
-```
-+------+-----------+------+
-|      |Cell       |Count |
-+------+-----------+------+
-?
-```
-
-This `increased the FMAX to ~NMHz` and `Game of Life renders at ~N seconds per frame`.
-```
-Source:           ?
-Destination:      ?
-Data Path Delay:  ?
-Logic Levels:     ?
-```
-
 
 ## What to accelerate in hardware next?
 
