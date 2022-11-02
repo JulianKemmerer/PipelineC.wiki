@@ -522,7 +522,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-Originally this design used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`. 
+This design uses a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`. 
 
 As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes):
 ```
@@ -574,6 +574,7 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
     ```
   * CPU no longer needs its own frame+line buffer write or read funcs - removes memory ports/bandwidth needs
 * FSM style entire lines of pixels by repeatedly doing pairs of funcs from above
+  * Line buf read, frame buf write loop
     ```c
       for(x=0; x<FRAME_WIDTH; x+=1)
       {
@@ -581,7 +582,7 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
         frame_buf_write(x, y_write, cell_alive_next);
       }
     ```
-  * Cell next state, line buf write
+  * Cell next state, line buf write loop
     ```c
       for(x=0; x<FRAME_WIDTH; x+=1)
       {
