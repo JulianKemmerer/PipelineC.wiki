@@ -464,14 +464,14 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
   static uint1_t frame_buffer_wr_enable_in_reg;
   static uint1_t frame_buffer_rd_data_out_reg;
   ...
-  // Defaults for single cycle pulses
-  frame_buffer_wr_enable_in_reg = 0;
-  ...
   // Connect frame buffer inputs from registers for better fmax
   frame_buffer_wr_data_in = frame_buffer_wr_data_in_reg;
   frame_buffer_x_in = frame_buffer_x_in_reg;
   frame_buffer_y_in = frame_buffer_y_in_reg;
   frame_buffer_wr_enable_in = frame_buffer_wr_enable_in_reg;
+  ...
+  // Defaults for single cycle pulses
+  frame_buffer_wr_enable_in_reg = 0;
   ...
   else if(addr==FRAME_BUF_X_ADDR){
     // Frame buffer x
