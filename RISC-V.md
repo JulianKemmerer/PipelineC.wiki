@@ -601,3 +601,6 @@ Make sure to use IO regs around frame buffer when accessing from FSM style modul
   * Pipeline multiple reads/writes to frame buffer 
     * needs to use valid ready handshaking since RAM wont always be ready for each user
     * Could reduce number of ports, using single port faster
+* Change entire architecture
+  * Dont do as FSM 
+  * try to setup something using autopipelining?
