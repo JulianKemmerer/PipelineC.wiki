@@ -559,8 +559,6 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 
 ## What to accelerate in hardware next?
 
-TODO how do memory mapped structs work?
-
 Move stuff into FSM style until it stops being beneficial, then try more of those FSM threads?
 Make sure to use IO regs around frame buffer when accessing from FSM style modules...
 
