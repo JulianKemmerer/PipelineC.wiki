@@ -530,7 +530,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-This design uses a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`. 
+At first, similar to the CPU, the frame buffer used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`. 
 
 As synthesized for a Xilinx 7 Series Artix part ex. `#pragma PART "xc7a100tcsg324-1"` (with instruction+data LUTRAM = 2048 bytes):
 ```
@@ -566,13 +566,39 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 
 ### Extra Frame Buffer Ports
 
-TODO derived FSM driving global wires
-RAM needs be triple port
+The frame buffer started with just two ports: 1) Read+write port for the CPU and 2) A read-only port for VGA continuous pixel streaming. One easy way to make room for another user of the RAM is to add a third port (a more complicated way involved multiplexing few ports at a faster clock rate to mimic more ports).
+
+Similar to other ports connected to the frame buffer RAM `frame_buf_ram`, a third port was added the `frame_buf_function` in [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c).
+```c
+  // Do RAM lookups
+  // First port is for user CPU application, is read+write
+  // Second port is read only for the frame buffer vga display
+  // Third+ ports are generic extra ports
+  frame_buf_ram_outputs_t ram_outputs
+    = frame_buf_ram(// Port0
+                    ...
+                    // Port1   
+                    ...
+                    // Port2, first extra port
+                    extra_addrs[0],
+                    extra_inputs[0].wr_en,
+                    extra_inputs[0].wr_data,
+                    extra_inputs[0].valid
+                    );
+
+```
+Internally it seems the synthesis tool, to create this triple port RAM, is likely creating a duplicate copy of the RAM for the extra port. Because of this, the frame buffer as zero latency LUTRAM no longer is practical to fit in the medium sized demo `Artix 7 100t` part. 
 
 ### One Cycle Latency Block RAM
 
 TODO
-For triple port LUTRAM didnt fit in device. 
+For triple port LUTRAM didnt fit in device.
+
+
+### Frame Buffer from FSMs
+
+TODO derived FSM func for frame buffer with driving global wires
+ 
 
 ## Counting Neighbor Cells
 
@@ -601,10 +627,13 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
 }
 ```
 
+TODO wrapper C code and global wires
+
 
 ### Memory Map
 
 TODO What does new accelrated func body for count_live_neighbour_cells look like using mem map regs?
+USEs global wires from above
 
 
 ***
