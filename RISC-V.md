@@ -773,7 +773,7 @@ else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+
    // Same for output signals too
 ```
 
-Then, using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires from [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c), memory mapped registers are connected to the hardware FSM module instance inputs and outputs. These connections include auto-clearing `valid` input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
+Memory mapped registers are connected to the hardware FSM module instance inputs and outputs using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires from [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c). These connections include auto-clearing `valid` input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
 
 ```c
   static count_neighbors_hw_in_t count_neighbors_in_reg;
