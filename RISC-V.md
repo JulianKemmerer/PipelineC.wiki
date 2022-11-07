@@ -722,8 +722,6 @@ Global wires `count_neighbors_fsm_in|out` are presented as the interface to+from
 
 ### Memory Map
 
-Using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires, another memory map entry can be added.
-
 For convenience input and output structs types were added to [count_neighbors_hw.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.h):
 ```c
 typedef struct count_neighbors_hw_in_t{
@@ -737,7 +735,10 @@ typedef struct count_neighbors_hw_out_t{
   // Outputs
   int32_t count;
 }count_neighbors_hw_out_t;
-...
+```
+
+A variable of each type is [memory mapped](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/mem_map.h)to allow the CPU access to the counting neighbors hardware module inputs and outputs:
+```c
 // Memory map variables
 static volatile count_neighbors_hw_in_t* COUNT_NEIGHBORS_HW_IN 
     = (count_neighbors_hw_in_t*)COUNT_NEIGHBORS_HW_IN_ADDR;
@@ -745,8 +746,7 @@ static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT
     = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
 ```
 
-A variable of each type is memory mapped to allow the CPU access to the counting neighbors hardware module. The CPU memory map module now supports reading and writing memory mapped struct via conversion of the type to-from read+write memory bytes:
-
+The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions to-from memory bytes:
 ```c
 else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
     o.addr_is_mapped = 1;
@@ -771,6 +771,31 @@ else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+
     count_neighbors_in_reg = bytes_to_count_neighbors_hw_in_t(count_neighbors_hw_in_bytes);
 ...
    // Same for output signals too
+```
+
+Then using [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires the memory mapped register are connected to the hardware FSM module instance. These connections include auto-clearing valid input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
+
+```c
+  static count_neighbors_hw_in_t count_neighbors_in_reg;
+  static count_neighbors_hw_out_t count_neighbors_out_reg;
+  count_neighbors_fsm_in.input_valid = count_neighbors_in_reg.valid;
+  count_neighbors_fsm_in.r = count_neighbors_in_reg.x;
+  count_neighbors_fsm_in.c = count_neighbors_in_reg.y;
+  // Clear input to fsm once accepted ready
+  if(count_neighbors_fsm_out.input_ready){
+    count_neighbors_in_reg.valid = 0;
+  }
+...
+  // Connect outputs from fsm to regs
+  count_neighbors_fsm_in.output_ready = 1;
+  if(count_neighbors_fsm_in.input_valid & count_neighbors_fsm_out.input_ready){
+    // Starting fsm clears output regs valid bit
+    count_neighbors_out_reg.valid = 0;
+  }else if(count_neighbors_fsm_out.output_valid){
+    // Output from FSM updated return values and sets valid flag
+    count_neighbors_out_reg.count = count_neighbors_fsm_out.return_output;
+    count_neighbors_out_reg.valid = 1;
+  }
 ```
 
 Inside [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) the CPU's hardware accelerated version of the `count_live_neighbour_cells` function using memory mapped registers now looks like:
