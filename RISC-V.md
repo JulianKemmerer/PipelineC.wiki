@@ -701,7 +701,7 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   return count;
 }
 ```
-The above code from the Game of Life [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) file can be compiled and run by the CPU, but also can be used to derived a hardware state machine. Currently in [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
+The above code from the Game of Life [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) file can be compiled and run by the CPU, but also can be used to [derive a hardware state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). Currently in [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) there is a bit of ugly wrapper code needed to make a stand alone instance of a derived state machine function:
 
 ```c
 // Hooks to derive hardware FSMs from C code
@@ -718,7 +718,7 @@ void count_live_neighbour_cells_wrapper()
 }
 ```
 
-Global wires `count_neighbors_fsm_in|out` are presented as the interface to+from the hardware instance of the `count_live_neighbour_cells` derived state machine.
+Global wires `count_neighbors_fsm_in|out` are presented as the interface to+from the hardware instance of the `count_live_neighbour_cells` state machine.
 
 ### Memory Map
 
@@ -746,7 +746,7 @@ static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT
     = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
 ```
 
-The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions to-from memory bytes:
+The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions to-from memory byte arrays:
 ```c
 else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
     o.addr_is_mapped = 1;
@@ -773,7 +773,7 @@ else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+
    // Same for output signals too
 ```
 
-Then using [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires the memory mapped registers are connected to the hardware FSM module instance inputs and outputs. These connections include auto-clearing valid input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
+Then using [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires the memory mapped registers are connected to the hardware FSM module instance inputs and outputs. These connections include auto-clearing `valid` input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
 
 ```c
   static count_neighbors_hw_in_t count_neighbors_in_reg;
