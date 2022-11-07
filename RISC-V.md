@@ -564,10 +564,9 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 +------+----------+------+
 ```
 
-### FSM Style Frame Buffer Access
+### Extra Frame Buffer Ports
 
 TODO derived FSM driving global wires
-
 RAM needs be triple port
 
 ### One Cycle Latency Block RAM
@@ -576,6 +575,9 @@ TODO
 For triple port LUTRAM didnt fit in device. 
 
 ## Counting Neighbor Cells
+
+TODO
+First step is `count_live_neighbour_cells` which needs `frame_buf_read` from above.
 
 ### Derived Hardware FSM
 ```c
@@ -599,13 +601,10 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
 }
 ```
 
-TODO
-First step is `count_live_neighbour_cells` which needs `frame_buf_read` from above.
 
 ### Memory Map
 
 TODO What does new accelrated func body for count_live_neighbour_cells look like using mem map regs?
-
 
 
 ***
