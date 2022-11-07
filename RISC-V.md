@@ -746,7 +746,7 @@ static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT
     = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
 ```
 
-The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions to-from memory byte arrays:
+The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions [to-from memory byte arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bytes):
 ```c
 else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
     o.addr_is_mapped = 1;
