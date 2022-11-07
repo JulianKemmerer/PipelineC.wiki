@@ -556,6 +556,52 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 +------+----------+------+
 ```
 
+### FSM Style Frame Buffer Access
+
+TODO derived FSM driving global wires
+
+RAM needs be triple port
+
+### One Cycle Latency Block RAM
+
+TODO
+For triple port LUTRAM didnt fit in device. 
+
+## Counting Neighbor Cells
+
+### Derived Hardware FSM
+```c
+int32_t count_live_neighbour_cells(int32_t r, int32_t c){
+  // Software implementation (which can also be used to derive HW FSM)
+  // https://www.geeksforgeeks.org/program-for-conways-game-of-life/
+  int32_t i, j;
+  int32_t count=0;
+  for(i=r-1; i<=r+1; i+=1){
+      for(j=c-1;j<=c+1;j+=1){
+          if(!( ((i==r) and (j==c)) or ((i<0) or (j<0)) 
+             or ((i>=FRAME_WIDTH) or (j>=FRAME_HEIGHT)))){
+            int32_t cell_alive = frame_buf_read(i, j);
+            if(cell_alive==1){
+              count+=1;
+            }
+          }
+      }
+  }
+  return count;
+}
+```
+
+TODO
+First step is `count_live_neighbour_cells` which needs `frame_buf_read` from above.
+
+### Memory Map
+
+TODO What does new accelrated func body for count_live_neighbour_cells look like using mem map regs?
+
+
+
+***
+
 
 ## What to accelerate in hardware next?
 
