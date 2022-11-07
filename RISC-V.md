@@ -722,10 +722,74 @@ Global wires `count_neighbors_fsm_in|out` are presented as the interface to+from
 
 ### Memory Map
 
-Using the globally visible `count_neighbors_fsm_in|out` wires, another memory map entry can be 
+Using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires, another memory map entry can be added.
 
-TODO What does new accelrated func body for count_live_neighbour_cells look like using mem map regs?
-USEs global wires from above
+For convenience input and output structs types were added to [count_neighbors_hw.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.h):
+```c
+typedef struct count_neighbors_hw_in_t{
+  int32_t valid;
+  // Inputs
+  int32_t x;
+  int32_t y;
+}count_neighbors_hw_in_t;
+typedef struct count_neighbors_hw_out_t{
+  int32_t valid;
+  // Outputs
+  int32_t count;
+}count_neighbors_hw_out_t;
+...
+// Memory map variables
+static volatile count_neighbors_hw_in_t* COUNT_NEIGHBORS_HW_IN 
+    = (count_neighbors_hw_in_t*)COUNT_NEIGHBORS_HW_IN_ADDR;
+static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT 
+    = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
+```
+
+A variable of each type is memory mapped to allow the CPU access to the counting neighbors hardware module. The CPU memory map module now supports reading and writing memory mapped struct via conversion of the type to-from read+write memory bytes:
+
+```c
+else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
+    o.addr_is_mapped = 1;
+    // Convert to bytes
+    count_neighbors_hw_in_t_bytes_t count_neighbors_hw_in_bytes
+      = count_neighbors_hw_in_t_to_bytes(count_neighbors_in_reg);
+    uint32_t bytes_offset = addr - COUNT_NEIGHBORS_HW_IN_ADDR;
+    // Assemble rd data bytes
+    uint32_t i;
+    uint8_t rd_bytes[4];
+    for(i=0;i<4;i+=1){
+      rd_bytes[i] = count_neighbors_hw_in_bytes.data[bytes_offset+i];
+    }
+    o.rd_data = uint8_array4_le(rd_bytes);
+    // Drive write bytes
+    for(i=0;i<4;i+=1){
+      if(wr_byte_ens[i]){
+        count_neighbors_hw_in_bytes.data[bytes_offset+i] = wr_data >> (i*8);
+      }
+    }
+    // Convert back to type
+    count_neighbors_in_reg = bytes_to_count_neighbors_hw_in_t(count_neighbors_hw_in_bytes);
+...
+   // Same for output signals too
+```
+
+Inside [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) the CPU's hardware accelerated version of the `count_live_neighbour_cells` function using memory mapped registers now looks like:
+
+```c
+// Software access to hardware count neighbors fsm
+int32_t count_live_neighbour_cells(int32_t r, int32_t c){
+  // Set all input values
+  COUNT_NEIGHBORS_HW_IN->x = r;
+  COUNT_NEIGHBORS_HW_IN->y = c;
+  // Set valid bit
+  COUNT_NEIGHBORS_HW_IN->valid = 1;
+  // (optionally wait for valid to be cleared indicating started work)
+  // Then wait for valid output
+  while(COUNT_NEIGHBORS_HW_OUT->valid==0){}
+  // Read output
+  return COUNT_NEIGHBORS_HW_OUT->count;
+}
+```
 
 ### Results
 
