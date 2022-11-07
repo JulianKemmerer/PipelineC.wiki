@@ -798,7 +798,7 @@ Memory mapped registers are connected to the hardware FSM module instance inputs
   }
 ```
 
-Inside [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) the CPU's hardware accelerated version of the `count_live_neighbour_cells` function using memory mapped registers now looks like:
+Finally inside [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) the CPU's hardware accelerated version of the `count_live_neighbour_cells` function using memory mapped registers now looks like:
 
 ```c
 // Software access to hardware count neighbors fsm
