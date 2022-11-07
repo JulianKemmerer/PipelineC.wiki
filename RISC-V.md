@@ -681,6 +681,8 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 Using extra frame buffer ports, accelerators specific to the Game of Life algorithm can be added. Counting live neighbor cells is the first unit of functionality to move into hardware. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
 
 ### Derived Hardware FSM
+
+Link to Game of Life code in repo
 ```c
 int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   // Software implementation (which can also be used to derive HW FSM)
@@ -701,7 +703,7 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   return count;
 }
 ```
-The above code can be compiled and run by the CPU, but also can be used to derived a hardware state machine. Currently there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
+The above code from the Game of Life [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) file can be compiled and run by the CPU, but also can be used to derived a hardware state machine. Currently in [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c) there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
 
 ```c
 // Hooks to derive hardware FSMs from C code
