@@ -423,6 +423,8 @@ uint32_t pos_to_addr(uint16_t x, uint16_t y)
 }
 ```
 
+### Hardware
+
 Inside of [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) the `MAIN` `frame_buf_function()` instance is used to create VGA timing signals and connect to the pixel RAM for reading pixels to display. This design is very similar to past examples done with [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics).
 
 ```c
@@ -499,6 +501,8 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
 ```
 
 Notice the declaration of the `static` `_reg` register variables. These break the path to+from the frame buffer ensuring that the CPU is only limited by its own critical single cycle path from PC->Writeback.
+
+### Software
 
 The user is expected to load the `x,y` values and then write or read a single pixel of data. The application C code from [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h) looks like so:
 ```c
