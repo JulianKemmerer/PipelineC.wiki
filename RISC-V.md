@@ -737,7 +737,7 @@ typedef struct count_neighbors_hw_out_t{
 }count_neighbors_hw_out_t;
 ```
 
-A variable of each type is [memory mapped](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/mem_map.h)to allow the CPU access to the counting neighbors hardware module inputs and outputs:
+A variable of each type is [memory mapped](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/mem_map.h) to allow the CPU access to the counting neighbors hardware module inputs and outputs:
 ```c
 // Memory map variables
 static volatile count_neighbors_hw_in_t* COUNT_NEIGHBORS_HW_IN 
