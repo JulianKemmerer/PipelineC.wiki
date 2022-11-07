@@ -681,8 +681,6 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 Using extra frame buffer ports, accelerators specific to the Game of Life algorithm can be added. Counting live neighbor cells is the first unit of functionality to move into hardware. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
 
 ### Derived Hardware FSM
-
-Link to Game of Life code in repo
 ```c
 int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   // Software implementation (which can also be used to derive HW FSM)
