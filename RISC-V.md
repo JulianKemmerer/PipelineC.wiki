@@ -585,7 +585,12 @@ With an `FMAX ~= 55MHz`, rendering was a slow `~3.5 seconds per Game of Life fra
 The frame buffer started with just two ports: 1) Read+write port for the CPU and 2) A read-only port for VGA continuous pixel streaming. One easy way to make room for another user of the RAM is to add a third port (a more complicated way involved multiplexing few ports at a faster clock rate to mimic more ports).
 
 Similar to other ports connected to the frame buffer RAM `frame_buf_ram`, a third port was added the `frame_buf_function` in [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c).
+
 ```c
+// Global wires connected to frame buffer extra ports
+frame_buffer_inputs_t frame_buffer_extra_in_ports[FRAME_BUFFER_NUM_EXTRA_PORTS];
+frame_buffer_outputs_t frame_buffer_extra_out_ports[FRAME_BUFFER_NUM_EXTRA_PORTS];
+...
   // Do RAM lookups
   // First port is for user CPU application, is read+write
   // Second port is read only for the frame buffer vga display
@@ -596,10 +601,10 @@ Similar to other ports connected to the frame buffer RAM `frame_buf_ram`, a thir
                     // Port1   
                     ...
                     // Port2, first extra port
-                    extra_addrs[0],
-                    extra_inputs[0].wr_en,
-                    extra_inputs[0].wr_data,
-                    extra_inputs[0].valid
+                    frame_buffer_extra_in_ports[0].addr,
+                    frame_buffer_extra_in_ports[0].wr_en,
+                    frame_buffer_extra_in_ports[0].wr_data,
+                    frame_buffer_extra_in_ports[0].valid
                     );
 
 ```
@@ -627,7 +632,46 @@ Finally when `FRAME_BUFFER_LATENCY=1` the total latency for the CPU to access th
 
 ### Frame Buffer from FSMs
 
-TODO derived FSM func for frame buffer with driving global wires
+A [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) called `frame_buf_read_write` inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was written that uses global wires connected to the frame buffer RAM extra ports.
+
+```c
+#define FRAME_BUFFER_RW_FSM_STYLE_PORT 0
+#define frame_buf_read_write_in_port frame_buffer_extra_in_ports[FRAME_BUFFER_RW_FSM_STYLE_PORT]
+#define frame_buf_read_write_out_port frame_buffer_extra_out_ports[FRAME_BUFFER_RW_FSM_STYLE_PORT]
+// Helper FSM func for read/writing the frame buffer using global wires
+uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr_en)
+{
+  // Start transaction by signalling valid inputs into RAM for a cycle
+  frame_buf_read_write_in_port.valid = 1;
+  frame_buf_read_write_in_port.wr_data = wr_data;
+  frame_buf_read_write_in_port.x = x;
+  frame_buf_read_write_in_port.y = y;
+  frame_buf_read_write_in_port.wr_en = wr_en;
+  // (0 latency data is available now)
+  __clk();
+  // Cleared in the next cycle
+  frame_buf_read_write_in_port.valid = 0;
+
+  // Now is 1 cycle latency, maybe need extra cycle 
+  #if FRAME_BUFFER_LATENCY == 2
+  __clk();
+  #endif
+
+  // Finally account for additional IO regs
+  #ifdef FRAME_BUFFER_EXTRA_PORTS_HAVE_IO_REGS
+  __clk(); // In delay
+  __clk(); // Out delay
+  #endif
+
+  // Data is ready now
+  return frame_buf_read_write_out_port.rd_data;
+}
+// Derived fsm from func, there can only be a single instance of it
+#include "frame_buf_read_write_SINGLE_INST.h"
+// Use macros to help avoid nested multiple instances of function by inlining
+#define frame_buf_read(x, y) frame_buf_read_write(x, y, 0, 0)
+#define frame_buf_write(x, y, wr_data) frame_buf_read_write(x, y, wr_data, 1)
+```
  
 
 ## Counting Neighbor Cells
