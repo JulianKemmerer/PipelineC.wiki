@@ -701,7 +701,7 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   return count;
 }
 ```
-The above code can be compiled and run on by the CPU, but also can be used to derived a hardware state machine. Currently there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
+The above code can be compiled and run by the CPU, but also can be used to derived a hardware state machine. Currently there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
 
 ```c
 // Hooks to derive hardware FSMs from C code
