@@ -593,6 +593,8 @@ Internally it seems the synthesis tool, to create this triple port RAM, is likel
 
 TODO
 For triple port LUTRAM didnt fit in device.
+need to delay signals 1 cycle to align with bram
+also has IO registers - CPU frame buffer latency is ~3 cycles still longer than gap between few cycles between read add write store load
 
 
 ### Frame Buffer from FSMs
