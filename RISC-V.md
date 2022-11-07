@@ -678,7 +678,7 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 
 ## Counting Neighbor Cells
 
-Using the newly added extra frame buffer por, accelerators specific to the Game of Life algorithm can be added. A first unit of functionality to move into hardware is the counting of live neighbor cells. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
+Using the extra frame buffer ports, accelerators specific to the Game of Life algorithm can be added. A first unit of functionality to move into hardware is the counting of live neighbor cells. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
 
 ### Derived Hardware FSM
 ```c
