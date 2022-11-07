@@ -13,6 +13,7 @@ This page describes creating a RISC-V CPU in PipelineC.
 * [Game of Life Demo](#game-of-life-demo)
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock)
   * [Frame Buffer](#frame-buffer)
+  * [Counting Alive Neighbor Cells](#counting-neighbor-cells)
 
 
 # CPU Design Intent
