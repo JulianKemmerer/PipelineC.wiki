@@ -632,7 +632,7 @@ Finally when `FRAME_BUFFER_LATENCY=1` the total latency for the CPU to access th
 
 ### Frame Buffer from FSMs
 
-A [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) called `frame_buf_read_write` inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was written that uses global wires connected to the frame buffer RAM extra ports.
+A [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) called `frame_buf_read_write` inside [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was written that uses `frame_buffer_extra_in|out_ports` global wires connected to frame buffer extra RAM ports in order to do reads+writes from derived FSM style code.
 
 ```c
 #define FRAME_BUFFER_RW_FSM_STYLE_PORT 0
