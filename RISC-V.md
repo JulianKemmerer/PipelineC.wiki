@@ -458,7 +458,11 @@ uint1_t frame_buffer_wr_enable_in; // 0=read
 uint1_t frame_buffer_rd_data_out;
 ```
 
-These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
+These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) can be used  from anywhere else in the design. 
+
+#### Memory Map
+
+Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
 ```c
   static uint1_t frame_buffer_wr_data_in_reg;
   static uint16_t frame_buffer_x_in_reg;
