@@ -678,7 +678,7 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 
 ## Counting Neighbor Cells
 
-Using the extra frame buffer ports, accelerators specific to the Game of Life algorithm can be added. A first unit of functionality to move into hardware is the counting of live neighbor cells. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
+Using extra frame buffer ports, accelerators specific to the Game of Life algorithm can be added. Counting live neighbor cells is the first unit of functionality to move into hardware. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
 
 ### Derived Hardware FSM
 ```c
@@ -701,7 +701,7 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   return count;
 }
 ```
-The above code can be compiled and run on the CPU, but also can be used to derived a hardware state machine. The is a bit of ugly wrapper code currently needed to make an instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
+The above code can be compiled and run on by the CPU, but also can be used to derived a hardware state machine. Currently there is a bit of ugly wrapper code needed to make a stand alone instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
 
 ```c
 // Hooks to derive hardware FSMs from C code
@@ -718,12 +718,18 @@ void count_live_neighbour_cells_wrapper()
 }
 ```
 
-Global wires `count_neighbors_fsm_in|out` are connected as the interface for invoking and receiving outputs from hardware FSM instance of the `count_live_neighbour_cells` derived state machine.
+Global wires `count_neighbors_fsm_in|out` are presented as the interface to+from the hardware instance of the `count_live_neighbour_cells` derived state machine.
 
 ### Memory Map
 
+Using the globally visible `count_neighbors_fsm_in|out` wires, another memory map entry can be 
+
 TODO What does new accelrated func body for count_live_neighbour_cells look like using mem map regs?
 USEs global wires from above
+
+### Results
+
+TODO resources, fmax, render rate
 
 
 ***
