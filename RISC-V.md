@@ -609,9 +609,19 @@ Internally it seems the synthesis tool, to create this triple port RAM, is likel
 
 The dataflow through the `frame_buf_function` in [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was originally written for a zero latency frame buffer RAM lookup.
 
-To accommodate the extra single cycle of delay from `FRAME_BUFFER_LATENCY=1` the following changes were needed:
-
-`TODOneed to delay signals 1 cycle to align with bram`
+To accommodate the extra cycles of delay through the frame buffer when `FRAME_BUFFER_LATENCY>=1` additional registers are added to align input signals with the output from the RAM. Ex. The address+valid bit is delayed to aligned with the output read data from the RAM.
+```c
+  #if FRAME_BUFFER_LATENCY > 0
+  // Delay input signals to match ram output latency
+  static frame_buffer_inputs_t cpu_signals_delay_regs[FRAME_BUFFER_LATENCY] ;
+  frame_buffer_inputs_t cpu_signals_into_delay = cpu_signals;
+  // Drive signals from end/output delay regs
+  cpu_signals = cpu_signals_delay_regs[FRAME_BUFFER_LATENCY-1];
+  // Shift array up to make room, and then put new at buf[0]
+  ARRAY_SHIFT_UP(cpu_signals_delay_regs, FRAME_BUFFER_LATENCY, 1)
+  cpu_signals_delay_regs[0] = cpu_signals_into_delay;
+  #endif
+```
 
 Finally when `FRAME_BUFFER_LATENCY=1` the total latency for the CPU to access the frame buffer is `FRAME_BUFFER_LATENCY + 2 cycles of input+output registers = 3 CPU cycles to access frame buffer`. Luckily this is still longer than the few cycles between loads and stores that already exist using the memory mapped `frame_buf_write|read` implementations in [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h) - so no changes to C code for extra stalling is needed.
 
