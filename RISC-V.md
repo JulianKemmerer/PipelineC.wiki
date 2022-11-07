@@ -591,8 +591,29 @@ Internally it seems the synthesis tool, to create this triple port RAM, is likel
 
 ### One Cycle Latency Block RAM
 
+The dataflow through the `frame_buf_function` in [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) was originally written for a zero latency frame buffer RAM lookup.
+
+Additional input and output registers were added to the signals to and from the frame buffer LUTRAM. These registers were defined where the RAM signals are used, in [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) (also less to deal with inside `frame_buf_function`) and looks like so:
+```c
+  // In+out registers for frame buffer wires, for better fmax
+  static frame_buffer_inputs_t cpu_frame_buffer_in_reg;
+  static frame_buffer_outputs_t cpu_frame_buffer_out_reg;
+...
+  // Connect frame buffer inputs from registers for better fmax
+  cpu_frame_buffer_in = cpu_frame_buffer_in_reg;
+  // Some defaults for single cycle pulses
+  cpu_frame_buffer_in_reg.valid = 0;
+```
+  // Connect frame buffer outputs to registers for better fmax
+  cpu_frame_buffer_out_reg = cpu_frame_buffer_out;
+  line_bufs_out_reg = line_bufs_out;
+```
+
+Once switched over to `FRAME_BUFFER_LATENCY=1` the total latency for the CPU to access the frame buffer is `FRAME_BUFFER_LATENCY + 2 cycles of input+output registers = 3 CPU cycles to access frame buffer`. Luckily this is still longer than the few cycles between loads and stores that already exist using the memory mapped `frame_buf_write|read` implementations in [frame_buffer.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.h)  - so no changes to C code for extra stalling is needed.
+
+
 TODO
-For triple port LUTRAM didnt fit in device.
+
 need to delay signals 1 cycle to align with bram
 also has IO registers - CPU frame buffer latency is ~3 cycles still longer than gap between few cycles between read add write store load
 
