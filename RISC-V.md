@@ -14,6 +14,7 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock)
   * [Frame Buffer](#frame-buffer)
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells)
+  * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
 # CPU Design Intent
