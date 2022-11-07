@@ -746,7 +746,7 @@ static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT
     = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
 ```
 
-The CPU memory map module reads+writes those `count_neighbors_hw_in|out_t` structs via conversions [to-from memory byte arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bytes):
+The CPU's [memory map module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) reads+writes those `count_neighbors_hw_in|out_t` structs via conversions [to-from memory byte arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bytes):
 ```c
 else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
     o.addr_is_mapped = 1;
@@ -773,7 +773,7 @@ else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+
    // Same for output signals too
 ```
 
-Then, using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires, memory mapped registers are connected to the hardware FSM module instance inputs and outputs. These connections include auto-clearing `valid` input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
+Then, using the [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `count_neighbors_fsm_in|out` wires from [count_neighbors_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/count_neighbors_hw/count_neighbors_hw.c), memory mapped registers are connected to the hardware FSM module instance inputs and outputs. These connections include auto-clearing `valid` input bits so software can be sure inputs were received, and know when outputs are ready without confusion of collision/duplication with previous invocations of the FSM/function.
 
 ```c
   static count_neighbors_hw_in_t count_neighbors_in_reg;
