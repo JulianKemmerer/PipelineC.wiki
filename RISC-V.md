@@ -678,8 +678,7 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 
 ## Counting Neighbor Cells
 
-TODO
-First step is `count_live_neighbour_cells` which needs `frame_buf_read` from above.
+Using the newly added extra frame buffer por, accelerators specific to the Game of Life algorithm can be added. A first unit of functionality to move into hardware is the counting of live neighbor cells. Reading from frame buffer is made possible via the FSM function `frame_buf_read_write` discussed above.
 
 ### Derived Hardware FSM
 ```c
@@ -702,9 +701,24 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
   return count;
 }
 ```
+The above code can be compiled and run on the CPU, but also can be used to derived a hardware state machine. The is a bit of ugly wrapper code currently needed to make an instance of a [derived state machine PipelineC function](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style):
 
-TODO wrapper C code and global wires
+```c
+// Hooks to derive hardware FSMs from C code
+// Derived fsm from func
+#include "count_live_neighbour_cells_FSM.h"
+// Wrap up main FSM as top level
+#pragma MAIN count_live_neighbour_cells_wrapper
+// With global wires for IO
+count_live_neighbour_cells_INPUT_t count_neighbors_fsm_in;
+count_live_neighbour_cells_OUTPUT_t count_neighbors_fsm_out;
+void count_live_neighbour_cells_wrapper()
+{
+  count_neighbors_fsm_out = count_live_neighbour_cells_FSM(count_neighbors_fsm_in);
+}
+```
 
+Global wires `count_neighbors_fsm_in|out` are connected as the interface for invoking and receiving outputs from hardware FSM instance of the `count_live_neighbour_cells` derived state machine.
 
 ### Memory Map
 
