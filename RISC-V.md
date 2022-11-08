@@ -817,8 +817,7 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
 ```
 
 ### Results
-
-TODO resources, fmax, render rate
+Resources:
 ```
 +------+-----------+------+
 |      |Cell       |Count |
@@ -851,14 +850,13 @@ TODO resources, fmax, render rate
 |26    |FDSE       |     5|
 +------+-----------+------+
 ```
-
+FMAX:
 ```
 Source:           top_inst/risc_v...pc
 Destination:      top_inst/reg_file...the_ram
 Data Path Delay:  20.103ns  (logic 5.290ns (26.314%)  route 14.813ns (73.686%))
 Logic Levels:     25  (CARRY4=7 LUT2=5 LUT3=2 LUT4=1 LUT6=8 MUXF7=1 RAMD64E=1)
 ```
-
 The additional memory mapping logic causes a slight slow down in operating freq, `FMAX ~= 48MHz`. Even with the slightly slower FMAX, the `count_live_neighbour_cells` derived hardware FSM is more efficient (than doing the same tasks, ex. frame buffer reads, from the CPU) and frame rendering reaches `~1 Game of life frame per second`.
 
 ***
