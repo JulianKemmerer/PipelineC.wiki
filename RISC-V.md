@@ -866,9 +866,8 @@ The additional memory mapping logic causes a slight slow down in the CPU write-b
 Move stuff into FSM style until it stops being beneficial, then try more of those FSM threads?
 Make sure to use IO regs around frame buffer when accessing from FSM style modules...
 
-* FSM style `int32_t count_live_neighbour_cells(int32_t r, int32_t c)`
-  * Not enough LUTRAM, needed to switch to BRAM with extra latency
 * FSM style `int32_t cell_next_state(int32_t x, int32_t y)`
+  * Might not be worth it since so little code?
 * FSM style pairs of funcs from main loop
   * Line buf read, frame buf write
     ```c
