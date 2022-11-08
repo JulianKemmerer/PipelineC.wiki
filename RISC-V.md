@@ -819,10 +819,49 @@ int32_t count_live_neighbour_cells(int32_t r, int32_t c){
 ### Results
 
 TODO resources, fmax, render rate
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   295|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     2|
+|4     |LUT1       |   117|
+|5     |LUT2       |   635|
+|6     |LUT3       |   620|
+|7     |LUT4       |   777|
+|8     |LUT5       |   455|
+|9     |LUT6       |  1928|
+|10    |MUXF7      |    64|
+|11    |RAM128X1D  |   128|
+|12    |RAM16X1D   |     6|
+|13    |RAM32M     |    31|
+|14    |RAMB18E1   |     2|
+|15    |RAMB36E1   |     2|
+|16    |RAMB36E1_1 |     2|
+|17    |RAMB36E1_2 |     2|
+|18    |RAMB36E1_3 |     2|
+|19    |RAMB36E1_4 |     2|
+|20    |RAMB36E1_5 |     2|
+|21    |RAMB36E1_6 |     2|
+|22    |RAMB36E1_7 |     2|
+|23    |RAMB36E1_8 |     2|
+|24    |RAMB36E1_9 |     2|
+|25    |FDRE       |  1334|
+|26    |FDSE       |     5|
++------+-----------+------+
+```
 
+```
+Source:           top_inst/risc_v...pc
+Destination:      top_inst/reg_file...the_ram
+Data Path Delay:  20.103ns  (logic 5.290ns (26.314%)  route 14.813ns (73.686%))
+Logic Levels:     25  (CARRY4=7 LUT2=5 LUT3=2 LUT4=1 LUT6=8 MUXF7=1 RAMD64E=1)
+```
+
+The additional memory mapping logic causes a slight slow down in operating freq, `FMAX ~= 48MHz`. Even with the slightly slower FMAX, the `count_live_neighbour_cells` derived hardware FSM is more efficient (than doing the same tasks, ex. frame buffer reads, from the CPU) and frame rendering reaches `~1 Game of life frame per second`.
 
 ***
-
 
 ## What to accelerate in hardware next?
 
