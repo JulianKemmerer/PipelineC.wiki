@@ -47,6 +47,29 @@ In `test2` the `x` input value is used before the `__clk()`. This means the data
 
 `__clk()` is essentially used as dividing marker for how combinatorial logic should be divided / where registers will be used.
 
+## Function Calls
+
+For example, using the two tests as subroutines:
+```c
+// Two subroutine FSMs
+uint32_t main(uint32_t a)
+{
+ uint32_t b = test1(a);
+ uint32_t c = test2(b);
+ return c;
+}
+```
+![fsmdiagram](https://imgur.com/LrWroQll.png)
+
+* Functions are still modules
+  * Just with built in handshaking for function entry+return
+  * Function body code derives states
+* Logical state diagram above
+  * Actual states from __clk()
+* Each every subroutine module has a single instance inside calling-from 'main' function.
+  * Modules can be marked as single instance with inferred arbitration to share handshaking ports
+
+
 # Syntax
 
 It is possible to write a state machine in 'regular' PipelineC without `__clk()` operators. Instead each FSM state and transition logic is explicitly written as PipelineC code (similar to regular HDL) - this is verbose but works. Instead, the FSM style discussed here is essentially `a layer of code generation creating that verbose code for the user`, states are derived from `__clk()` use.
