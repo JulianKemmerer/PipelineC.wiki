@@ -65,7 +65,7 @@ uint32_t main(uint32_t a)
   * Just with built in handshaking for function entry+return
   * Function body code derives states
 * Logical state diagram above
-  * Actual states from __clk()
+  * Actual clock-by-clock states determined by `__clk()` use
 * Each every subroutine module has a single instance inside calling-from 'main' function.
   * Modules can be marked as single instance with inferred arbitration to share handshaking ports
 
