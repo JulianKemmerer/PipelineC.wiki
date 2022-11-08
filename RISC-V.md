@@ -857,7 +857,7 @@ Destination:      top_inst/reg_file...the_ram
 Data Path Delay:  20.103ns  (logic 5.290ns (26.314%)  route 14.813ns (73.686%))
 Logic Levels:     25  (CARRY4=7 LUT2=5 LUT3=2 LUT4=1 LUT6=8 MUXF7=1 RAMD64E=1)
 ```
-The additional memory mapping logic causes a slight slow down in the CPU write-back path, `FMAX ~= 48MHz`. Even with the slightly slower FMAX, the `count_live_neighbour_cells` derived hardware FSM is more efficient (than doing the same tasks, ex. frame buffer reads+counting, using CPU instructions) and so rendering is accelerated a bit more reaching `~1 Game of life frame per second`.
+The additional memory mapping logic causes a slight slow down in the CPU write-back path, `FMAX ~= 48MHz`. Even with the slightly slower FMAX, the `count_live_neighbour_cells` derived hardware FSM is more efficient (than doing the same tasks, ex. frame buffer reads+counting, using CPU instructions) and so rendering is accelerated a bit more reaching `~1 Game of Life frame per second`.
 
 ***
 
