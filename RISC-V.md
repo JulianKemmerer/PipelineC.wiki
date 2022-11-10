@@ -970,13 +970,11 @@ In the CPU's mem.h and mem.c the input and output connections to-from the hardwa
   }
 ```
 
+Finally after making setting the configuration as needed in hw_config.h the design can be synthesized.
 
+### Results
 
-
-
-
-
-
+TODO
 
 ***
 
