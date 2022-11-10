@@ -914,6 +914,7 @@ typedef struct count_neighbors_hw_out_t{
   // Outputs
   int32_t count;
 }count_neighbors_hw_out_t;
+```
 
 Then the pair of input and output variables has their memory mapped defined in mem_map.h:
 ```c
@@ -923,7 +924,50 @@ static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_st
 
 In the CPU's mem.h and mem.c the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
 ```c
-todo
+  static cell_next_state_hw_in_t cell_next_state_in_reg;
+  static cell_next_state_hw_out_t cell_next_state_out_reg;
+  cell_next_state_fsm_in.input_valid = cell_next_state_in_reg.valid;
+  cell_next_state_fsm_in.x = cell_next_state_in_reg.x;
+  cell_next_state_fsm_in.y = cell_next_state_in_reg.y;
+  // Clear input to fsm once accepted ready
+  if(cell_next_state_fsm_out.input_ready){
+    cell_next_state_in_reg.valid = 0;
+  }
+...
+  else if( (addr>=CELL_NEXT_STATE_HW_IN_ADDR) & (addr<(CELL_NEXT_STATE_HW_IN_ADDR+sizeof(cell_next_state_hw_in_t))) ){
+    o.addr_is_mapped = 1;
+    // Convert to bytes
+    cell_next_state_hw_in_t_bytes_t cell_next_state_hw_in_bytes
+      = cell_next_state_hw_in_t_to_bytes(cell_next_state_in_reg);
+    uint32_t bytes_offset = addr - CELL_NEXT_STATE_HW_IN_ADDR;
+    // Assemble rd data bytes
+    uint32_t i;
+    uint8_t rd_bytes[4];
+    for(i=0;i<4;i+=1){
+      rd_bytes[i] = cell_next_state_hw_in_bytes.data[bytes_offset+i];
+    }
+    o.rd_data = uint8_array4_le(rd_bytes);
+    // Drive write bytes
+    for(i=0;i<4;i+=1){
+      if(wr_byte_ens[i]){
+        cell_next_state_hw_in_bytes.data[bytes_offset+i] = wr_data >> (i*8);
+      }
+    }
+    // Convert back to type
+    cell_next_state_in_reg = bytes_to_cell_next_state_hw_in_t(cell_next_state_hw_in_bytes);
+  }
+  //... and output signals too
+...
+  // Connect outputs from fsm to regs
+  cell_next_state_fsm_in.output_ready = 1;
+  if(cell_next_state_fsm_in.input_valid & cell_next_state_fsm_out.input_ready){
+    // Starting fsm clears output regs valid bit
+    cell_next_state_out_reg.valid = 0;
+  }else if(cell_next_state_fsm_out.output_valid){
+    // Output from FSM updated return values and sets valid flag
+    cell_next_state_out_reg.count = cell_next_state_fsm_out.return_output;
+    cell_next_state_out_reg.valid = 1;
+  }
 ```
 
 
