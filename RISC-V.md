@@ -860,6 +860,80 @@ Logic Levels:     25  (CARRY4=7 LUT2=5 LUT3=2 LUT4=1 LUT6=8 MUXF7=1 RAMD64E=1)
 ```
 The additional memory mapping logic causes a slight slow down in the CPU write-back path, `FMAX ~= 48MHz`. Even with the slightly slower FMAX, the `count_live_neighbour_cells` derived hardware FSM is more efficient (than doing the same tasks, ex. frame buffer reads+counting, using CPU instructions) and so rendering is accelerated a bit more reaching `~1 Game of Life frame per second`.
 
+## Computing Cell Next State
+
+Similar to counting living neighbor cells, the C function for determining a cells next state can be used to derive a hardware state machine (it will invoke the same counting neighbors state machine as was used prior).
+
+```c
+// Game of Life logic to determine if cell at x,y lives or dies
+int32_t cell_next_state(int32_t x, int32_t y)
+{
+  int32_t neighbour_live_cells = count_live_neighbour_cells(x, y);
+  int32_t cell_alive = frame_buf_read(x, y);
+  int32_t cell_alive_next;
+  if((cell_alive==1) and ((neighbour_live_cells==2) or (neighbour_live_cells==3))){
+      cell_alive_next=1;
+  }else if((cell_alive==0) and (neighbour_live_cells==3)){
+      cell_alive_next=1;
+  }else{
+      cell_alive_next=0;
+  }
+  return cell_alive_next;
+}
+```
+
+The FSM style wrapper code indicating to the PipelineC tool to derive a top level state machine from a particular function:
+```c
+// Hooks to derive hardware FSMs from C code
+// Derived fsm from func
+#include "cell_next_state_FSM.h"
+// Wrap up main FSM as top level
+#pragma MAIN cell_next_state_wrapper
+// With global wires for IO
+cell_next_state_INPUT_t cell_next_state_fsm_in;
+cell_next_state_OUTPUT_t cell_next_state_fsm_out;
+void cell_next_state_wrapper()
+{
+  cell_next_state_fsm_out = cell_next_state_FSM(cell_next_state_fsm_in);
+}
+```
+
+
+### Memory Map
+
+First types are defined for the function inputs and outputs in cell_next_state_hw.h:
+```c
+typedef struct count_neighbors_hw_in_t{
+  int32_t valid;
+  // Inputs
+  int32_t x;
+  int32_t y;
+}count_neighbors_hw_in_t;
+typedef struct count_neighbors_hw_out_t{
+  int32_t valid;
+  // Outputs
+  int32_t count;
+}count_neighbors_hw_out_t;
+
+Then the pair of input and output variables has their memory mapped defined in mem_map.h:
+```c
+static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_state_hw_in_t*)CELL_NEXT_STATE_HW_IN_ADDR;
+static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
+```
+
+In the CPU's mem.h and mem.c the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
+```c
+todo
+```
+
+
+
+
+
+
+
+
+
 ***
 
 ## What to accelerate in hardware next?
