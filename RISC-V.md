@@ -1052,8 +1052,9 @@ The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cel
         line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
       }
     ```
-  * Do as sequential loop
+  * Do as sequential loop then jump to old all in fsm version
   * DO ALSO as N parallel instances of the loop body subroutines, splitting across FRAME_WIDTH
+    * After compare of old entire design in FSM at frame clk twitte rpsot
 
 * The entire GoL line by line rendering loop in FSM style
   * Just show twitter demo?
@@ -1063,6 +1064,8 @@ The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cel
   * Pipeline multiple reads/writes to frame buffer 
     * needs to use valid ready handshaking since RAM wont always be ready for each user
     * Could reduce number of ports, using single port faster
+  * Distributed frame buffer divided among N 'threads'?
 * Change entire architecture
-  * Dont do as FSM 
+  * Dont do as FSM
   * try to setup something using autopipelining?
+  * More distributed workers approach
