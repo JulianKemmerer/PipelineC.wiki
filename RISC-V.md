@@ -918,7 +918,7 @@ typedef struct count_neighbors_hw_out_t{
 }count_neighbors_hw_out_t;
 ```
 
-Then the pair of input and output variables has their memory mapped defined in [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
+Then the pair of input and output variables has their memory mapped addresses defined in [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
 ```c
 static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_state_hw_in_t*)CELL_NEXT_STATE_HW_IN_ADDR;
 static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
@@ -975,8 +975,6 @@ In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master
 Finally after making setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
 ### Results
-
-TODO
 
 Resources
 ```
