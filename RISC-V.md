@@ -863,7 +863,7 @@ The additional memory mapping logic causes a slight slow down in the CPU write-b
 
 ## Computing Cell Next State
 
-Similar to counting living neighbor cells, the C function for determining a cells next state can be used to derive a hardware state machine (it will invoke the same counting neighbors state machine as was used prior).
+Similar to counting living neighbor cells, the C function for determining a cells next state can be used to derive a hardware state machine (it will invoke the same counting neighbors state machine as was used prior). See [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) code.
 
 ```c
 // Game of Life logic to determine if cell at x,y lives or dies
@@ -883,7 +883,7 @@ int32_t cell_next_state(int32_t x, int32_t y)
 }
 ```
 
-The FSM style wrapper code indicating to the PipelineC tool to derive a top level state machine from a particular function:
+The FSM style wrapper code in [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.c](cell_next_state_hw.c) indicates to the PipelineC tool to derive a top level state machine from a particular C function:
 ```c
 // Hooks to derive hardware FSMs from C code
 // Derived fsm from func
@@ -899,10 +899,9 @@ void cell_next_state_wrapper()
 }
 ```
 
-
 ### Memory Map
 
-First types are defined for the function inputs and outputs in cell_next_state_hw.h:
+First types are defined for the function inputs and outputs in [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.h](cell_next_state_hw.h):
 ```c
 typedef struct count_neighbors_hw_in_t{
   int32_t valid;
@@ -917,13 +916,13 @@ typedef struct count_neighbors_hw_out_t{
 }count_neighbors_hw_out_t;
 ```
 
-Then the pair of input and output variables has their memory mapped defined in mem_map.h:
+Then the pair of input and output variables has their memory mapped defined in [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
 ```c
 static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_state_hw_in_t*)CELL_NEXT_STATE_HW_IN_ADDR;
 static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
 ```
 
-In the CPU's mem.h and mem.c the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
+In the CPU's [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h](mem_map.h) and [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c](mem.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
 ```c
   static cell_next_state_hw_in_t cell_next_state_in_reg;
   static cell_next_state_hw_out_t cell_next_state_out_reg;
@@ -957,7 +956,7 @@ In the CPU's mem.h and mem.c the input and output connections to-from the hardwa
     // Convert back to type
     cell_next_state_in_reg = bytes_to_cell_next_state_hw_in_t(cell_next_state_hw_in_bytes);
   }
-  //... and output signals too
+  //... and again for output signals too
 ...
   // Connect outputs from fsm to regs
   cell_next_state_fsm_in.output_ready = 1;
@@ -971,28 +970,60 @@ In the CPU's mem.h and mem.c the input and output connections to-from the hardwa
   }
 ```
 
-Finally after making setting the configuration as needed in hw_config.h and hw.c the design can be synthesized.
+Finally after making setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c](hw.c) the design can be synthesized.
 
 ### Results
 
 TODO
 
 Resources
-
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   295|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     2|
+|4     |LUT1       |   119|
+|5     |LUT2       |   629|
+|6     |LUT3       |   469|
+|7     |LUT4       |   850|
+|8     |LUT5       |   547|
+|9     |LUT6       |  1917|
+|10    |MUXF7      |    48|
+|11    |RAM128X1D  |   128|
+|12    |RAM16X1D   |     6|
+|13    |RAM32M     |    31|
+|14    |RAMB18E1   |     2|
+|15    |RAMB36E1   |     2|
+|16    |RAMB36E1_1 |     2|
+|17    |RAMB36E1_2 |     2|
+|18    |RAMB36E1_3 |     2|
+|19    |RAMB36E1_4 |     2|
+|20    |RAMB36E1_5 |     2|
+|21    |RAMB36E1_6 |     2|
+|22    |RAMB36E1_7 |     2|
+|23    |RAMB36E1_8 |     2|
+|24    |RAMB36E1_9 |     2|
+|25    |FDRE       |  1470|
+|26    |FDSE       |     5|
++------+-----------+------+
+```
 Timing
+```
+Source:          riscv...pc
+Destination:     reg_file...the_ram
+Data Path Delay: 18.810ns  (logic 4.825ns (25.651%)  route 13.985ns (74.349%))
+Logic Levels:    20  (CARRY4=2 LUT1=1 LUT3=1 LUT4=2 LUT5=1 LUT6=10 MUXF7=2 RAMD64E=1)
+```
 
-`Game of Life at ~1.5 FPS`
+The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cell next state computation being moved into a hardware FSM increases the frame rate a little from the 1FPS seen prior: `Game of Life renders at ~1.5 FPS`.
 
 
 ***
 
 ## What to accelerate in hardware next?
 
-Move stuff into FSM style until it stops being beneficial, then try more of those FSM threads?
-Make sure to use IO regs around frame buffer when accessing from FSM style modules...
-
-* FSM style `int32_t cell_next_state(int32_t x, int32_t y)`
-  * Might not be worth it since so little code?
 * FSM style pairs of funcs from main loop
   * Line buf read, frame buf write
     ```c
