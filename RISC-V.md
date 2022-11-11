@@ -883,7 +883,7 @@ int32_t cell_next_state(int32_t x, int32_t y)
 }
 ```
 
-The [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) wrapper code in [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.c](cell_next_state_hw.c) indicates to the PipelineC tool to derive a top level state machine from a particular C function:
+The [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) wrapper code in [cell_next_state_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.c) indicates to the PipelineC tool to derive a top level state machine from a particular C function:
 ```c
 // Hooks to derive hardware FSMs from C code
 // Derived fsm from func
