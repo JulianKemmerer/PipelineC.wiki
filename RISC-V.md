@@ -11,10 +11,11 @@ This page describes creating a RISC-V CPU in PipelineC.
 * [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
 * [Blinking LEDs](#blinking-leds-demo)
 * [Game of Life Demo](#game-of-life-demo):
-  * [Initial CPU Only Twitter Post](https://twitter.com/pipelinec_hdl/status/1579641446617214977?s=20&t=is_Uqh6fLwY0fV12UDGdqw) `~1/7 frames per second`
-  * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock) `~1/3 frames per second`
+  * [Initial CPU Only Twitter Post](https://twitter.com/pipelinec_hdl/status/1579641446617214977?s=20&t=is_Uqh6fLwY0fV12UDGdqw) `~1/7 frame per second`
+  * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock) `~1/3 frame per second`
   * [Frame Buffer](#frame-buffer)
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
+  * [Computing Cell Next State](#computing-cell-next-state) `~1.5 frame per second` 
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
