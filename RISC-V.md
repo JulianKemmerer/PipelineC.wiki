@@ -972,7 +972,7 @@ In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master
   }
 ```
 
-Finally after making setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
+Finally after setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
 ### Results
 
