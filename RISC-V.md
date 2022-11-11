@@ -924,7 +924,7 @@ static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_stat
 static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
 ```
 
-In the CPU's [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h](mem_map.h) and [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c](mem.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
+In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
 ```c
   static cell_next_state_hw_in_t cell_next_state_in_reg;
   static cell_next_state_hw_out_t cell_next_state_out_reg;
@@ -972,7 +972,7 @@ In the CPU's [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/r
   }
 ```
 
-Finally after making setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c](hw.c) the design can be synthesized.
+Finally after making setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
 ### Results
 
