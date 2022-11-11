@@ -976,6 +976,13 @@ Finally after making setting the configuration as needed in hw_config.h and hw.c
 
 TODO
 
+Resources
+
+Timing
+
+`Game of Life at ~1.5 FPS`
+
+
 ***
 
 ## What to accelerate in hardware next?
