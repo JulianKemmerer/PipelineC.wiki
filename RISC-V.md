@@ -863,7 +863,7 @@ The additional memory mapping logic causes a slight slow down in the CPU write-b
 
 ## Computing Cell Next State
 
-Similar to counting living neighbor cells, the C function for determining a cells next state can be used to derive a hardware state machine (it will invoke the same counting neighbors state machine as was used prior). See [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) code.
+Similar to counting living neighbor cells, the C function for determining a cells next state can be used to derive a hardware state machine (it will invoke the same counting neighbors state machine as was used prior). See snippet below from the [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) file:
 
 ```c
 // Game of Life logic to determine if cell at x,y lives or dies
