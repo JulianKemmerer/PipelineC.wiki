@@ -852,7 +852,7 @@ Resources:
 |26    |FDSE       |     5|
 +------+-----------+------+
 ```
-FMAX:
+Timing:
 ```
 Source:           top_inst/risc_v...pc
 Destination:      top_inst/reg_file...the_ram
@@ -975,8 +975,7 @@ In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master
 Finally after setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
 ### Results
-
-Resources
+Resources:
 ```
 +------+-----------+------+
 |      |Cell       |Count |
@@ -1009,7 +1008,7 @@ Resources
 |26    |FDSE       |     5|
 +------+-----------+------+
 ```
-Timing
+Timing:
 ```
 Source:          riscv...pc
 Destination:     reg_file...the_ram
