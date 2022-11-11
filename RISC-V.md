@@ -1014,8 +1014,11 @@ Make sure to use IO regs around frame buffer when accessing from FSM style modul
         line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
       }
     ```
+  * Do as sequential loop
+  * DO ALSO as N parallel instances of the loop body subroutines, splitting across FRAME_WIDTH
+
 * The entire GoL line by line rendering loop in FSM style
-* Adding more memory ports + more FSM threads?
+  * Just show twitter demo?
 * Change memory architecture 
   * Two full frame buffers to avoid going line by line?
   * not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
