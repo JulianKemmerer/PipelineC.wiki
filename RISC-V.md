@@ -899,6 +899,8 @@ void cell_next_state_wrapper()
 }
 ```
 
+[Global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `cell_next_state_fsm_in|out` are made available for use but the CPU memory map.
+
 ### Memory Map
 
 First types are defined for the function inputs and outputs in [https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.h](cell_next_state_hw.h):
