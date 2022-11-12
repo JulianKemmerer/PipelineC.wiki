@@ -933,6 +933,14 @@ In the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master
 
 The `FSM_IO_REGS_DECL_2INPUTS`, `FSM_IN|OUT_REG_STRUCT_MM_ENTRY`, `FSM_OUT_REG` helper macros are defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
 
+The CPU now uses the accelerated version of the next state function as shown in [cell_next_state_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.c):
+```c
+int32_t cell_next_state(int32_t x, int32_t y){
+  FSM_MEM_MAP_VARS_FUNC_BODY_2INPUTS(CELL_NEXT_STATE_HW, x, y)
+}
+```
+The `FSM_MEM_MAP_VARS_FUNC_BODY_2INPUTS` macros is defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
+
 Finally after setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
 ### Results
