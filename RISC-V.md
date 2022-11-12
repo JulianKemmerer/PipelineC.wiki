@@ -892,7 +892,7 @@ The [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) wrap
 FSM_MAIN_IO_WRAPPER(cell_next_state)
 ```
 
-The `FSM_MAIN_IO_WRAPPER` macro from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) creates [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `cell_next_state_fsm_in|out` that are made available for use but the CPU memory map.
+The `FSM_MAIN_IO_WRAPPER` macro from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) instantiates a top level single instance of the derived FSM and creates [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `cell_next_state_fsm_in|out` that are made available for use by the CPU memory map.
 
 ### Memory Map
 
@@ -905,7 +905,7 @@ typedef struct cell_next_state_hw_out_t{
   FSM_OUT_TYPE_FIELDS // is_alive
 }cell_next_state_hw_out_t;
 ```
-The `FSM_IN_TYPE_FIELDS_2INPUTS` and `FSM_OUT_TYPE_FIELDS` helper macros are from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h). 
+The `FSM_IN_TYPE_FIELDS_2INPUTS` and `FSM_OUT_TYPE_FIELDS` helper macros are from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and help create valid signals used as part of handshaking with derived FSMs.
 
 Then the pair of input and output variables has their memory mapped addresses defined in [cell_next_state_hw's mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
 ```c
@@ -917,7 +917,7 @@ FSM_IO_MEM_MAP_VARS_DECL(
   cell_next_state_hw_out_t, CELL_NEXT_STATE_HW_OUT_ADDR, 
   cell_next_state_hw_in_t, CELL_NEXT_STATE_HW_IN_ADDR)
 ```
-The `FSM_IO_MEM_MAP_VARS_DECL` helper macro is from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
+The `FSM_IO_MEM_MAP_VARS_DECL` helper macro is from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and declares input and output static volatile variables with fixed memory addresses.
 
 In the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
 ```c
@@ -931,7 +931,7 @@ In the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master
   FSM_OUT_REG(cell_next_state)
 ```
 
-The `FSM_IO_REGS_DECL_2INPUTS`, `FSM_IN|OUT_REG_STRUCT_MM_ENTRY`, `FSM_OUT_REG` helper macros are defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
+The `FSM_IO_REGS_DECL_2INPUTS`, `FSM_IN|OUT_REG_STRUCT_MM_ENTRY`, `FSM_OUT_REG` helper macros are defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and contain derived FSM specific helper functionality related to IO registers.
 
 The CPU now uses the accelerated version of the next state function as shown in [cell_next_state_hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.c):
 ```c
@@ -939,7 +939,7 @@ int32_t cell_next_state(int32_t x, int32_t y){
   FSM_MEM_MAP_VARS_FUNC_BODY_2INPUTS(CELL_NEXT_STATE_HW, x, y)
 }
 ```
-The `FSM_MEM_MAP_VARS_FUNC_BODY_2INPUTS` macros is defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
+The `FSM_MEM_MAP_VARS_FUNC_BODY_2INPUTS` macro is defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and inserts the code needed to use memory mapped input and output variables to complete the function call using hardware resources.
 
 Finally after setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
