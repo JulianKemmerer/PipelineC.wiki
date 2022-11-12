@@ -11,9 +11,9 @@ This page describes creating a RISC-V CPU in PipelineC.
 * [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
 * [Blinking LEDs](#blinking-leds-demo)
 * [Game of Life Demo](#game-of-life-demo):
+  * [Frame Buffer](#frame-buffer)
   * [Initial CPU Only Twitter Post](https://twitter.com/pipelinec_hdl/status/1579641446617214977?s=20&t=is_Uqh6fLwY0fV12UDGdqw) `~1/7 frame per second`
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock) `~1/3 frame per second`
-  * [Frame Buffer](#frame-buffer)
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
   * [Computing Cell Next State](#computing-cell-next-state) `~1.5 frame per second` 
   * [What's next?](#what-to-accelerate-in-hardware-next)
@@ -405,16 +405,6 @@ The this implementation uses a single frame buffer and two line buffers in order
     }
 ```
 
-## CPU Clock vs Frame Buffer Clock
-
-The frame buffer was run at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
-
-Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
-
-VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
-
-The code for this setup can be found in [vga/vga_pmod_async_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_fifo.c). Which replaced the simple [vga/vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod.c).
-
 ## Frame Buffer
 
 The [Game of Life demo](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) uses a grid of 640x480 black and white pixels. [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/frame_buffer.c) contains the RAM that holds those pixels flattened into a 640*480=307200 element array. 
@@ -676,7 +666,17 @@ uint1_t frame_buf_read_write(uint16_t x, uint16_t y, uint1_t wr_data, uint1_t wr
 #define frame_buf_read(x, y) frame_buf_read_write(x, y, 0, 0)
 #define frame_buf_write(x, y, wr_data) frame_buf_read_write(x, y, wr_data, 1)
 ```
- 
+
+## CPU Clock vs Frame Buffer Clock
+
+The frame buffer was run at `480p pixel clock = 25MHz`. To keep the initial design simple, the CPU also was run on pixel clock. However as the design gets more complex the CPU may not always want to run on pixel clock - likely wanting to run faster. So the design was modified to allow for any arbitrarily slow pixel clock rate. A faster-than-pixel-clock clock is used for the CPU and frame buffer RAM, this allows memory bandwidth to be as fast as the CPU FMAX allows.
+
+Because the CPU clock will now be faster than pixel clock, a simple [asynchronous FIFO clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) is used to buffer pixels that have been read in advance and are waiting to be displayed at pixel clock rate.
+
+VGA timing is generated and pixel RAM lookups occur as they did before, except this time running on a faster clock. The result of the RAM lookup is not immediately streamed out for display, but instead written into an ASYNC FIFO. The read side of the FIFO on the slow pixel clock is constantly reading a steam of pixel to drive the display.
+
+The code for this setup can be found in [vga/vga_pmod_async_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_fifo.c). Which replaced the simple [vga/vga_pmod.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod.c).
+
 
 ## Counting Neighbor Cells
 
