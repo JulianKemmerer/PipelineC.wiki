@@ -50,7 +50,7 @@ uint32_t risc_v()
 
 In verisons preceding what is documented here a few inefficient things were done. Using [basic C arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) the data memory and register file were implemented as simple arrays of registers/signals + many muxes. This is highly resource inefficient because it lacks the the proper structure for inferring register files or LUT/block RAMs by the synthesis tool. The root of the problem comes from the register file where the write back data is not known until after inputting the addresses for register reads. See more details on this [issue here](https://github.com/JulianKemmerer/PipelineC/issues/121). 
 
-So the below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
+The below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
 
 The register file is exposed as three helper functions, two read ports `reg_read0` and `reg_read1`, and one write port `reg_write`:
 ```c
@@ -283,7 +283,7 @@ static volatile uint32_t* RETURN_OUTPUT = (uint32_t*)RETURN_OUTPUT_ADDR;
 
 The above example defined an address that, is used similar to `return x;`, doing `*RETURN_OUTPUT = x;` is setup to stop the simulator and pass the return value on for special handling.
 
-These specially mapped addresses are handled inside the load-store memory unit code [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). Specifically the `mem_map_module` used inside the main `mem` module.
+These specially mapped addresses are handled inside the load-store memory unit code [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c). Specifically the `mem_map_module` used inside the main `mem` module.
 
 `mem_map_module` has a module IO that looks like so:
 ```c
@@ -466,7 +466,7 @@ These [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-H
 
 #### Memory Map
 
-Inside of the CPU's [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) `mem_map_module()` module the frame buffer entry looks like:
+Inside of the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` module the frame buffer entry looks like:
 ```c
   static uint1_t frame_buffer_wr_data_in_reg;
   static uint16_t frame_buffer_x_in_reg;
@@ -536,7 +536,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 At first, similar to the CPU, the frame buffer used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`.
 
-Additional input and output registers were added to the signals to and from the frame buffer LUTRAM. These registers were defined where the RAM signals are used, in [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) (also less to deal with inside `frame_buf_function`) and looks like so:
+Additional input and output registers were added to the signals to and from the frame buffer LUTRAM. These registers were defined where the RAM signals are used, in [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) (also less to deal with inside `frame_buf_function`) and looks like so:
 ```c
   // In+out registers for frame buffer wires, for better fmax
   static frame_buffer_inputs_t cpu_frame_buffer_in_reg;
@@ -748,7 +748,7 @@ static volatile count_neighbors_hw_out_t* COUNT_NEIGHBORS_HW_OUT
     = (count_neighbors_hw_out_t*)COUNT_NEIGHBORS_HW_OUT_ADDR;
 ```
 
-The CPU's [memory map module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) reads+writes those `count_neighbors_hw_in|out_t` structs via conversions [to-from memory byte arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bytes):
+The CPU's [memory map module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) reads+writes those `count_neighbors_hw_in|out_t` structs via conversions [to-from memory byte arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bytes):
 ```c
 else if( (addr>=COUNT_NEIGHBORS_HW_IN_ADDR) & (addr<(COUNT_NEIGHBORS_HW_IN_ADDR+sizeof(count_neighbors_hw_in_t))) ){
     o.addr_is_mapped = 1;
@@ -924,7 +924,7 @@ static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_stat
 static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
 ```
 
-In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
+In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
 ```c
   static cell_next_state_hw_in_t cell_next_state_in_reg;
   static cell_next_state_hw_out_t cell_next_state_out_reg;
