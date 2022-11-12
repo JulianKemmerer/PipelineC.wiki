@@ -889,88 +889,49 @@ The [FSM style](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) wrap
 // Derived fsm from func
 #include "cell_next_state_FSM.h"
 // Wrap up main FSM as top level
-#pragma MAIN cell_next_state_wrapper
-// With global wires for IO
-cell_next_state_INPUT_t cell_next_state_fsm_in;
-cell_next_state_OUTPUT_t cell_next_state_fsm_out;
-void cell_next_state_wrapper()
-{
-  cell_next_state_fsm_out = cell_next_state_FSM(cell_next_state_fsm_in);
-}
+FSM_MAIN_IO_WRAPPER(cell_next_state)
 ```
 
-[Global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `cell_next_state_fsm_in|out` are made available for use but the CPU memory map.
+The `FSM_MAIN_IO_WRAPPER` macro from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) creates [global wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) `cell_next_state_fsm_in|out` that are made available for use but the CPU memory map.
 
 ### Memory Map
 
 First types are defined for the function inputs and outputs in [cell_next_state_hw.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/cell_next_state_hw.h):
 ```c
-typedef struct count_neighbors_hw_in_t{
-  int32_t valid;
-  // Inputs
-  int32_t x;
-  int32_t y;
-}count_neighbors_hw_in_t;
-typedef struct count_neighbors_hw_out_t{
-  int32_t valid;
-  // Outputs
-  int32_t count;
-}count_neighbors_hw_out_t;
+typedef struct cell_next_state_hw_in_t{
+  FSM_IN_TYPE_FIELDS_2INPUTS(int32_t, x, int32_t, y)
+}cell_next_state_hw_in_t;
+typedef struct cell_next_state_hw_out_t{
+  FSM_OUT_TYPE_FIELDS // is_alive
+}cell_next_state_hw_out_t;
+```
+The `FSM_IN_TYPE_FIELDS_2INPUTS` and `FSM_OUT_TYPE_FIELDS` helper macros are from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h). 
+
+Then the pair of input and output variables has their memory mapped addresses defined in [cell_next_state_hw's mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
+```c
+#define CELL_NEXT_STATE_HW_IN_ADDR CELL_NEXT_STATE_MEM_MAP_BASE_ADDR
+#define CELL_NEXT_STATE_HW_OUT_ADDR (CELL_NEXT_STATE_HW_IN_ADDR + sizeof(cell_next_state_hw_in_t))
+#define CELL_NEXT_STATE_MEM_MAP_NEXT_ADDR (CELL_NEXT_STATE_HW_OUT_ADDR + sizeof(cell_next_state_hw_out_t))
+FSM_IO_MEM_MAP_VARS_DECL(
+  CELL_NEXT_STATE_HW, 
+  cell_next_state_hw_out_t, CELL_NEXT_STATE_HW_OUT_ADDR, 
+  cell_next_state_hw_in_t, CELL_NEXT_STATE_HW_IN_ADDR)
+```
+The `FSM_IO_MEM_MAP_VARS_DECL` helper macro is from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
+
+In the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
+```c
+  FSM_IO_REGS_DECL_2INPUTS(
+    cell_next_state, cell_next_state_hw_out_t,
+    cell_next_state_hw_in_t, x, y)
+...
+  FSM_IN_REG_STRUCT_MM_ENTRY(CELL_NEXT_STATE_HW_IN_ADDR, cell_next_state_hw_in_t, cell_next_state)
+  FSM_OUT_REG_STRUCT_MM_ENTRY(CELL_NEXT_STATE_HW_OUT_ADDR, cell_next_state_hw_out_t, cell_next_state)
+...
+  FSM_OUT_REG(cell_next_state)
 ```
 
-Then the pair of input and output variables has their memory mapped addresses defined in [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/cell_next_state_hw/mem_map.h):
-```c
-static volatile cell_next_state_hw_in_t* CELL_NEXT_STATE_HW_IN = (cell_next_state_hw_in_t*)CELL_NEXT_STATE_HW_IN_ADDR;
-static volatile cell_next_state_hw_out_t* CELL_NEXT_STATE_HW_OUT = (cell_next_state_hw_out_t*)CELL_NEXT_STATE_HW_OUT_ADDR;
-```
-
-In the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) and [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) the input and output connections to-from the hardware FSM are connected to the memory mapped addresses:
-```c
-  static cell_next_state_hw_in_t cell_next_state_in_reg;
-  static cell_next_state_hw_out_t cell_next_state_out_reg;
-  cell_next_state_fsm_in.input_valid = cell_next_state_in_reg.valid;
-  cell_next_state_fsm_in.x = cell_next_state_in_reg.x;
-  cell_next_state_fsm_in.y = cell_next_state_in_reg.y;
-  // Clear input to fsm once accepted ready
-  if(cell_next_state_fsm_out.input_ready){
-    cell_next_state_in_reg.valid = 0;
-  }
-...
-  else if( (addr>=CELL_NEXT_STATE_HW_IN_ADDR) & (addr<(CELL_NEXT_STATE_HW_IN_ADDR+sizeof(cell_next_state_hw_in_t))) ){
-    o.addr_is_mapped = 1;
-    // Convert to bytes
-    cell_next_state_hw_in_t_bytes_t cell_next_state_hw_in_bytes
-      = cell_next_state_hw_in_t_to_bytes(cell_next_state_in_reg);
-    uint32_t bytes_offset = addr - CELL_NEXT_STATE_HW_IN_ADDR;
-    // Assemble rd data bytes
-    uint32_t i;
-    uint8_t rd_bytes[4];
-    for(i=0;i<4;i+=1){
-      rd_bytes[i] = cell_next_state_hw_in_bytes.data[bytes_offset+i];
-    }
-    o.rd_data = uint8_array4_le(rd_bytes);
-    // Drive write bytes
-    for(i=0;i<4;i+=1){
-      if(wr_byte_ens[i]){
-        cell_next_state_hw_in_bytes.data[bytes_offset+i] = wr_data >> (i*8);
-      }
-    }
-    // Convert back to type
-    cell_next_state_in_reg = bytes_to_cell_next_state_hw_in_t(cell_next_state_hw_in_bytes);
-  }
-  //... and again for output signals too
-...
-  // Connect outputs from fsm to regs
-  cell_next_state_fsm_in.output_ready = 1;
-  if(cell_next_state_fsm_in.input_valid & cell_next_state_fsm_out.input_ready){
-    // Starting fsm clears output regs valid bit
-    cell_next_state_out_reg.valid = 0;
-  }else if(cell_next_state_fsm_out.output_valid){
-    // Output from FSM updated return values and sets valid flag
-    cell_next_state_out_reg.count = cell_next_state_fsm_out.return_output;
-    cell_next_state_out_reg.valid = 1;
-  }
-```
+The `FSM_IO_REGS_DECL_2INPUTS`, `FSM_IN|OUT_REG_STRUCT_MM_ENTRY`, `FSM_OUT_REG` helper macros are defined in the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h).
 
 Finally after setting the configuration as needed in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) and [hw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw.c) the design can be synthesized.
 
