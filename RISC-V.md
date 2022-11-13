@@ -994,25 +994,27 @@ The [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/maste
 
 `Compute next state for cell and write to line buffer:`
 ```c
-void cell_next_state_line_buf_write(int32_t frame_x, int32_t frame_y, int32_t line_sel)
-{
   int32_t cell_alive_next = cell_next_state(frame_x, frame_y);
   line_buf_write(line_sel, frame_x, cell_alive_next);
-}
 ```
 
 `Read from line buffer, write data to frame buffer:`
 ```c
-void line_buf_read_frame_buf_write(
-  int32_t line_sel,
-  int32_t frame_x, int32_t frame_y)
-{
   int32_t rd_data = line_buf_read(line_sel, frame_x);
   frame_buf_write(frame_x, frame_y, rd_data);
-}
 ```
 
+Those operations were wrapped into a single helper function to accelerate called `next_state_buf_rw`:
 
+```
+TODO CODE
+```
+
+Summarizing the steps for moving the function into hardware: (for details see earlier sections and code linked below)
+
+1. Define input and output types in a .h
+2. Memory map inputs and outputs in CPU
+3. Configure C code to use memory mapped IO
 
 
 
