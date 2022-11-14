@@ -1020,13 +1020,22 @@ next_state_buf_rw_out_t next_state_buf_rw(next_state_buf_rw_in_t inputs)
 }
 ```
 
-Using design patterns like having a `single inputs struct and a single output struct` along with `helper macros` from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) the steps for moving the function into hardware as seen in the single file [next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/next_state_buf_rw/next_state_buf_rw.c): (for more verbose details see earlier sections above)
+Using design patterns like having a `single inputs struct and a single output struct` along with `helper macros` from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) the steps for moving the function into hardware as seen in the single file [next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/next_state_buf_rw/next_state_buf_rw.c) are summarized as follows: (for more verbose details see earlier sections above)
 
-1. Define input and output types in a .h
-2. Memory map inputs and outputs in CPU
-3. Configure C code to use memory mapped IO
+1. Define the input struct type and the output struct type
+2. Use the input and output structs to write your function
+3. Add code to derive a hardware state machine from your function
+4. Define memory mapped variables for the input and output struct, and function that uses those memory mapped addresses
+ 
+Then inside the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` these steps make the connection to and from hardware module with input+output registers:
 
+1. `FSM_IO_REGS_DECL` macro for declaring IO registers, connecting inputs
+2. `FSM_IN_REG_STRUCT_MM_ENTRY` macro to connect to the load|store write|read logic
+3. `FSM_OUT_REG` macro for using output registers
 
+### Results
+
+resources, timing fmax fps
 
 
 
