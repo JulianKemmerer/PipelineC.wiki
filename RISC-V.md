@@ -1030,7 +1030,7 @@ Using design patterns like having a `single inputs struct and a single output st
 Then inside the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` these steps finalize the connection to+from the CPU and hardware module with input+output registers:
 
 1. `FSM_IO_REGS_DECL` macro for declaring IO registers, connecting inputs
-2. `FSM_IN_REG_STRUCT_MM_ENTRY` macro to connect to the load|store write|read logic
+2. `FSM_IN|OUT_REG_STRUCT_MM_ENTRY` macros to connect to the load|store write|read logic
 3. `FSM_OUT_REG` macro for using output registers
 
 The overall system configuration (what functions to use and accelerate, etc) is configured in [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h).
