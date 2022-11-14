@@ -993,18 +993,18 @@ The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cel
 The [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/main.c) main function uses a single frame buffer and two line buffers. Looping over each line in the frame two common operations are repeated:
 
 `Compute next state for cell and write to line buffer:`
-```c
+  ```c
   int32_t cell_alive_next = cell_next_state(frame_x, frame_y);
   line_buf_write(line_sel, frame_x, cell_alive_next);
-```
+  ```
 
 `Read from line buffer, write data to frame buffer:`
-```c
+  ```c
   int32_t rd_data = line_buf_read(line_sel, frame_x);
   frame_buf_write(frame_x, frame_y, rd_data);
-```
+  ```
 
-Those operations were wrapped into a single helper function to move into hardware called `next_state_buf_rw`:
+Those operations were wrapped into a single helper function called `next_state_buf_rw`:
 ```c
 next_state_buf_rw_out_t next_state_buf_rw(next_state_buf_rw_in_t inputs)
 {
@@ -1023,11 +1023,11 @@ next_state_buf_rw_out_t next_state_buf_rw(next_state_buf_rw_in_t inputs)
 Using design patterns like having a `single inputs struct and a single output struct` along with `helper macros` from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) the steps for moving the function into hardware as seen in the single file [next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/next_state_buf_rw/next_state_buf_rw.c) are summarized as follows: (for more verbose details see earlier sections above)
 
 1. Define the input struct type and the output struct type
-2. Use the input and output structs to write your function
-3. Add code to derive a hardware state machine from your function
-4. Define memory mapped variables for the input and output struct, and function that uses those memory mapped addresses
+2. Use the input and output structs to write the function
+3. Use macros to tag the function as deriving a hardware state machine
+4. Define memory mapped variables for the input and output struct, and a version of the function that uses those memory mapped addresses instead of executing on the CPU.
  
-Then inside the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` these steps make the connection to and from hardware module with input+output registers:
+Then inside the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` these steps finalize the connection to+from the CPU and hardware module with input+output registers:
 
 1. `FSM_IO_REGS_DECL` macro for declaring IO registers, connecting inputs
 2. `FSM_IN_REG_STRUCT_MM_ENTRY` macro to connect to the load|store write|read logic
