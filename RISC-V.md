@@ -1004,13 +1004,23 @@ The [Game of Life main.c](https://github.com/JulianKemmerer/PipelineC/blob/maste
   frame_buf_write(frame_x, frame_y, rd_data);
 ```
 
-Those operations were wrapped into a single helper function to accelerate called `next_state_buf_rw`:
-
+Those operations were wrapped into a single helper function to move into hardware called `next_state_buf_rw`:
+```c
+next_state_buf_rw_out_t next_state_buf_rw(next_state_buf_rw_in_t inputs)
+{
+  next_state_buf_rw_out_t outputs;
+  if(inputs.op_sel==NEXT_STATE_LINE_WRITE){
+    int32_t cell_alive_next = cell_next_state(inputs.frame_x, inputs.frame_y);
+    line_buf_write(inputs.line_sel, inputs.frame_x, cell_alive_next);
+  }else{ // LINE_READ_FRAME_WRITE
+    int32_t rd_data = line_buf_read(inputs.line_sel, inputs.frame_x);
+    frame_buf_write(inputs.frame_x, inputs.frame_y, rd_data);
+  }
+  return outputs;
+}
 ```
-TODO CODE
-```
 
-Summarizing the steps for moving the function into hardware: (for details see earlier sections and code linked below)
+Using design patterns like having a `single inputs struct and a single output struct` along with `helper macros` from the CPU's [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) the steps for moving the function into hardware as seen in the single file [next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/next_state_buf_rw/next_state_buf_rw.c): (for more verbose details see earlier sections above)
 
 1. Define input and output types in a .h
 2. Memory map inputs and outputs in CPU
