@@ -16,6 +16,7 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock) `~1/3 frame per second`
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
   * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
+  * [Frame Buffer + Next State + Line Buffers](#frame-buffer--cell-next-state--line-buffers) `~1 frame per second`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
@@ -1037,9 +1038,50 @@ The overall system configuration (what functions to use and accelerate, etc) is 
 
 ### Results
 
-TODO
-resources, timing fmax fps  ~1 FPS still
+Resources:
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   279|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   122|
+|5     |LUT2       |   734|
+|6     |LUT3       |   447|
+|7     |LUT4       |   925|
+|8     |LUT5       |   879|
+|9     |LUT6       |  1721|
+|10    |MUXF7      |    64|
+|11    |MUXF8      |    32|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       |  1638|
+|27    |FDSE       |     5|
++------+-----------+------+
+```
 
+Timing:
+```
+Source:          next_state_buf_rw...FSM_STATE_reg
+Destination:     next_state_buf_rw....FSM_STATE_reg
+Data Path Delay: 18.719ns  (logic 6.493ns (34.687%)  route 12.226ns (65.313%))
+Logic Levels:    30  (CARRY4=11 LUT1=1 LUT3=2 LUT4=4 LUT5=3 LUT6=9)
+```
+
+Similar to before, there appears to be a slight increase in FPS but still `~1 Game of Life FPS`.
 
 
 
@@ -1047,18 +1089,6 @@ resources, timing fmax fps  ~1 FPS still
 
 ## What to accelerate in hardware next?
 
-* FSM style pairs of funcs from main loop
-  * Line buf read, frame buf write
-    ```c
-    cell_alive_next = line_buf_read(y_minus_2_line_sel, x);
-    frame_buf_write(x, y_write, cell_alive_next);
-    ```
-  * Cell next state, line buf write
-    ```c
-    cell_alive_next = cell_next_state(x, y);
-    line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
-    ```
-  * CPU no longer needs its own frame+line buffer write or read funcs - removes memory ports/bandwidth needs
 * FSM style entire lines of pixels by repeatedly doing pairs of funcs from above
   * Line buf read, frame buf write loop
     ```c
