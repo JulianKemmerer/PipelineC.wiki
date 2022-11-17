@@ -15,7 +15,7 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Initial CPU Only Twitter Post](https://twitter.com/pipelinec_hdl/status/1579641446617214977?s=20&t=is_Uqh6fLwY0fV12UDGdqw) `~1/7 frame per second`
   * [Faster CPU Clock](#cpu-clock-vs-frame-buffer-clock) `~1/3 frame per second`
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
-  * [Computing Cell Next State](#computing-cell-next-state) `~1.5 frame per second` 
+  * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
@@ -985,7 +985,7 @@ Data Path Delay: 18.810ns  (logic 4.825ns (25.651%)  route 13.985ns (74.349%))
 Logic Levels:    20  (CARRY4=2 LUT1=1 LUT3=1 LUT4=2 LUT5=1 LUT6=10 MUXF7=2 RAMD64E=1)
 ```
 
-The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cell next state computation being moved into a hardware FSM increases the frame rate a little from the 1FPS seen prior: `Game of Life renders at ~1.5 FPS`.
+The operating frequency was roughly the same as before, `FMAX ~= 48MHz`. The cell next state computation being moved into a hardware FSM increases the frame rate a little from seen prior but still around a second per frame: `Game of Life renders at ~1 FPS`.
 
 
 ## Frame Buffer + Cell Next State + Line Buffers
@@ -1038,7 +1038,7 @@ The overall system configuration (what functions to use and accelerate, etc) is 
 ### Results
 
 TODO
-resources, timing fmax fps
+resources, timing fmax fps  ~1 FPS still
 
 
 
