@@ -1081,7 +1081,7 @@ Data Path Delay: 18.719ns  (logic 6.493ns (34.687%)  route 12.226ns (65.313%))
 Logic Levels:    30  (CARRY4=11 LUT1=1 LUT3=2 LUT4=4 LUT5=3 LUT6=9)
 ```
 
-Similar to before, there appears to be a slight increase in FPS but still `~1 Game of Life FPS`.
+Similar to before the FMAX is around `~48MHz` and there appears to be a slight increase in FPS but still `~1 Game of Life FPS`. It is good to note that the critical path is no longer through the single cycle CPU PC->write back, but in the derived `next_state_buf_rw` state machine.
 
 
 
