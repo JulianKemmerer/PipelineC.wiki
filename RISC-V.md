@@ -1232,6 +1232,49 @@ Logic Levels:     34  (CARRY4=4 LUT2=1 LUT3=3 LUT4=7 LUT5=8 LUT6=11)
 ```
 `FMAX ~= 35MHz, ~2FPS`
 
+#### 8 Threads
+Resources:
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |  1025|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   163|
+|5     |LUT2       |  2460|
+|6     |LUT3       |  2406|
+|7     |LUT4       |  2387|
+|8     |LUT5       |  3415|
+|9     |LUT6       |  4606|
+|10    |MUXF7      |   237|
+|11    |MUXF8      |    65|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       |  5320|
+|27    |FDSE       |     5|
++------+-----------+------+
+```
+Timing:
+```
+Source:           multi_wrapper.../next_state_buf_rw...2/FSM_STATE_reg
+Destination:      mem_SPLIT2.../mem.../mem_map_module.../multi_next_state_buf_rw_out_reg
+Data Path Delay:  29.279ns  (logic 6.681ns (22.818%)  route 22.598ns (77.182%))
+Logic Levels:     40  (CARRY4=7 LUT2=1 LUT3=2 LUT4=6 LUT5=8 LUT6=16)
+```
+`FMAX ~= 32Mhz, ~XFPS`
 
 ***
 
