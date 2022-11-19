@@ -1090,10 +1090,9 @@ The above section discussed implementing a derived finite state machine version 
 
 In this section that FSM is instantiated multiple times to parallelize the work across the `FRAME_WIDTH`.
 
+Using helper macros and some specific design patterns makes connecting the accelerator hardware to the CPU easy (for more verbose details see earlier sections above).
 
-Using helper macros and some specific design patterns again makes connecting the accelerator hardware to the CPU easy (for more verbose details see earlier sections above). In [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c):
-
-Specifically this version ~fakes the interface of a single derived `multi_next_state_buf_rw` FSM. However, it is not actually a derived FSM as its implementation is hardware description that isntantiates multiple copies of the original `next_state_buf_rw` dervied FSM.
+Specifically in [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c) this version ~fakes the interface of a single derived `multi_next_state_buf_rw` FSM function. However, it is not actually a derived FSM as its implementation is plain hardware description that instantiates multiple copies of the original `next_state_buf_rw` derived FSM.
 ```c
 multi_next_state_buf_rw_INPUT_t multi_next_state_buf_rw_fsm_in;
 multi_next_state_buf_rw_OUTPUT_t multi_next_state_buf_rw_fsm_out;
@@ -1144,13 +1143,50 @@ As before the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob
 
 ### Results
 
+#### 2 Threads
 Resources:
 ```
-TODO
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   387|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   127|
+|5     |LUT2       |   867|
+|6     |LUT3       |   832|
+|7     |LUT4       |  1206|
+|8     |LUT5       |  1184|
+|9     |LUT6       |  2314|
+|10    |MUXF7      |    96|
+|11    |MUXF8      |    32|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       |  2192|
+|27    |FDSE       |     5|
++------+-----------+------+
 ```
-
 Timing:
-`TODO`
+```
+Source:           multi_wrapper.../...next_state_buf_rw...0.../FSM_STATE_reg                          
+Destination:      multi_wrapper.../..next_state_buf_rw_c...0/FUNC_CALL_RETURN_FSM_STATE
+Data Path Delay:  23.128ns  (logic 5.356ns (23.158%)  route 17.772ns (76.842%))
+Logic Levels:     30  (CARRY4=4 LUT2=1 LUT3=3 LUT4=6 LUT5=8 LUT6=8)
+```
+`~FMAX=40MHz, ~2FPS`
+
 
 
 ***
