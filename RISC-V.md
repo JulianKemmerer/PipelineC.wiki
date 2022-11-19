@@ -1181,8 +1181,8 @@ Resources:
 ```
 Timing:
 ```
-Source:           multi_wrapper.../...next_state_buf_rw...0.../FSM_STATE_reg                          
-Destination:      multi_wrapper.../..next_state_buf_rw_c...0/FUNC_CALL_RETURN_FSM_STATE
+Source:           multi_wrapper.../...next_state_buf_rw...0/FSM_STATE_reg                          
+Destination:      multi_wrapper.../..next_state_buf_rw...0/FUNC_CALL_RETURN_FSM_STATE
 Data Path Delay:  23.128ns  (logic 5.356ns (23.158%)  route 17.772ns (76.842%))
 Logic Levels:     30  (CARRY4=4 LUT2=1 LUT3=3 LUT4=6 LUT5=8 LUT6=8)
 ```
