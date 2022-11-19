@@ -1194,27 +1194,6 @@ Logic Levels:     30  (CARRY4=4 LUT2=1 LUT3=3 LUT4=6 LUT5=8 LUT6=8)
 
 ## What to accelerate in hardware next?
 
-* FSM style entire lines of pixels by repeatedly doing pairs of funcs from above
-  * Line buf read, frame buf write loop
-    ```c
-      for(x=0; x<FRAME_WIDTH; x+=1)
-      {
-        cell_alive_next = line_buf_read(y_minus_2_line_sel, x);
-        frame_buf_write(x, y_write, cell_alive_next);
-      }
-    ```
-  * Cell next state, line buf write loop
-    ```c
-      for(x=0; x<FRAME_WIDTH; x+=1)
-      {
-        cell_alive_next = cell_next_state(x, y);
-        line_buf_write(y_minus_2_line_sel, x, cell_alive_next);
-      }
-    ```
-  * Do as sequential loop then jump to old all in fsm version
-  * DO ALSO as N parallel instances of the loop body subroutines, splitting across FRAME_WIDTH
-    * After compare of old entire design in FSM at frame clk twitte rpsot
-
 * The entire GoL line by line rendering loop in FSM style
   * Just show twitter demo?
 * Change memory architecture 
