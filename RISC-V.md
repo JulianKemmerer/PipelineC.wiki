@@ -1195,7 +1195,7 @@ Logic Levels:     30  (CARRY4=4 LUT2=1 LUT3=3 LUT4=6 LUT5=8 LUT6=8)
 ## What to accelerate in hardware next?
 
 * The entire GoL line by line rendering loop in FSM style
-  * Just show twitter demo?
+  * Just show no-cpu twitter demo?
 * Change memory architecture 
   * Two full frame buffers to avoid going line by line?
   * not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
