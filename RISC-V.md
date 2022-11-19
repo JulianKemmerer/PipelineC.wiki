@@ -17,7 +17,7 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
   * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
   * [Frame Buffer + Next State + Line Buffers](#frame-buffer--cell-next-state--line-buffers) `~1 frame per second`
-  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~1.5FPS w/ 2 threads`
+  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~2FPS w/ 4 threads`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
@@ -1230,8 +1230,7 @@ Destination:      mem_SPLIT2.../mem.../mem_map_module.../multi_next_state_buf_rw
 Data Path Delay:  26.562ns  (logic 5.878ns (22.129%)  route 20.684ns (77.871%))
 Logic Levels:     34  (CARRY4=4 LUT2=1 LUT3=3 LUT4=7 LUT5=8 LUT6=11)
 ```
-
-`FMAX ~= 35MHz, X FPS`
+`FMAX ~= 35MHz, ~2FPS`
 
 
 ***
