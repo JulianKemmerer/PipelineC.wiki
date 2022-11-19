@@ -1084,6 +1084,74 @@ Logic Levels:    30  (CARRY4=11 LUT1=1 LUT3=2 LUT4=4 LUT5=3 LUT6=9)
 Similar to before the FMAX is around `~48MHz` and there appears to be a slight increase in FPS but still `~1 Game of Life FPS`. It is good to note that the critical path is no longer through the single cycle CPU PC->write back, but in the derived `next_state_buf_rw` state machine.
 
 
+## Multiple FSM Threads
+
+The above section discussed implementing a derived finite state machine version of the "Compute next state for cell and write to line buffer or read from line buffer, write data to frame buffer" `next_state_buf_rw` function.
+
+In this section that FSM is instantiated multiple times to parallelize the work across the `FRAME_WIDTH`.
+
+
+Using helper macros and some specific design patterns again makes connecting the accelerator hardware to the CPU easy (for more verbose details see earlier sections above). In [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c):
+
+Specifically this version ~fakes the interface of a single derived `multi_next_state_buf_rw` FSM. However, it is not actually a derived FSM as its implementation is hardware description that isntantiates multiple copies of the original `next_state_buf_rw` dervied FSM.
+```c
+multi_next_state_buf_rw_INPUT_t multi_next_state_buf_rw_fsm_in;
+multi_next_state_buf_rw_OUTPUT_t multi_next_state_buf_rw_fsm_out;
+#pragma MAIN multi_wrapper
+void multi_wrapper()
+{
+  // IO for each FSM isntance
+  next_state_buf_rw_INPUT_t fsm_in[NUM_THREADS];
+  next_state_buf_rw_OUTPUT_t fsm_out[NUM_THREADS];
+
+  // Inputs are only valid if all FSM instances ready to start
+  uint1_t all_fsms_input_ready;
+  // Value isnt known until 'after', is feedback
+  #pragma FEEDBACK all_fsms_input_ready
+  
+  // Only ready for output once all are done and valid
+  uint1_t all_fsms_valid_output;
+  // Value isnt known until 'after', is feedback
+  #pragma FEEDBACK all_fsms_valid_output
+
+  // The N instances of FSM with input valid ready gated
+  uint32_t i;
+  for (i = 0; i < NUM_THREADS; i+=1)
+  {
+    fsm_in[i].input_valid = all_fsms_input_ready & multi_next_state_buf_rw_fsm_in.input_valid;
+    fsm_in[i].output_ready = all_fsms_valid_output & multi_next_state_buf_rw_fsm_in.output_ready;
+    fsm_in[i].inputs = multi_next_state_buf_rw_fsm_in.inputs.next_state_buf_rw_inputs;
+    fsm_in[i].inputs.frame_x = multi_next_state_buf_rw_fsm_in.inputs.next_state_buf_rw_inputs.frame_x + i;
+    fsm_out[i] = next_state_buf_rw_FSM(fsm_in[i]);
+  }
+
+  // Were all FSMs ready/valid? (feedback)
+  all_fsms_input_ready = 1;
+  all_fsms_valid_output = 1;
+  for (i = 0; i < NUM_THREADS; i+=1)
+  {
+    all_fsms_input_ready &= fsm_out[i].input_ready;
+    all_fsms_valid_output &= fsm_out[i].output_valid;
+  }
+
+  // Gated output valid ready
+  multi_next_state_buf_rw_fsm_out.output_valid = all_fsms_valid_output;
+  multi_next_state_buf_rw_fsm_out.input_ready = all_fsms_input_ready;
+}
+```
+
+As before the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` was updated to connect the accelerator hardware IO registers. And finally [hw_config.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/hw_config.h) sets the configuration definitions as needed.
+
+### Results
+
+Resources:
+```
+TODO
+```
+
+Timing:
+`TODO`
+
 
 ***
 
