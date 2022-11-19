@@ -1,4 +1,4 @@
-This page describes creating a RISC-V CPU in PipelineC.
+This page describes creating a RISC-V CPU in PipelineC:
 
 * [CPU Design](#cpu-design-intent)
   * [Top Level](#top-level)
@@ -10,6 +10,9 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Synthesis](#synthesis-results)
 * [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
 * [Blinking LEDs](#blinking-leds-demo)
+
+Followed by accelerating a 'Game of Life' demo, doing more in raw hardware and less as CPU instructions:
+
 * [Game of Life Demo](#game-of-life-demo):
   * [Frame Buffer](#frame-buffer)
   * [Initial CPU Only Twitter Post](https://twitter.com/pipelinec_hdl/status/1579641446617214977?s=20&t=is_Uqh6fLwY0fV12UDGdqw) `~1/7 frame per second`
