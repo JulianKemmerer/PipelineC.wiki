@@ -1362,7 +1362,7 @@ Destination:     multi_wrapper.../next_state_buf_rw...0/FSM_STATE_reg
 Data Path Delay: 33.176ns  (logic 7.203ns (21.711%)  route 25.973ns (78.289%))
 Logic Levels:    44  (CARRY4=7 LUT2=2 LUT3=2 LUT4=6 LUT5=8 LUT6=19)
 ```
-`FMAX ~28FMHZ, XFPS`
+`FMAX ~26MHZ, XFPS`
 
 ***
 
