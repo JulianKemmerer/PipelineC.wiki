@@ -17,7 +17,7 @@ This page describes creating a RISC-V CPU in PipelineC.
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
   * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
   * [Frame Buffer + Next State + Line Buffers](#frame-buffer--cell-next-state--line-buffers) `~1 frame per second`
-  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~2FPS w/ 2 threads`
+  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~1.5FPS w/ 2 threads`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
