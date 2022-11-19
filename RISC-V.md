@@ -1186,8 +1186,52 @@ Destination:      multi_wrapper.../..next_state_buf_rw...0/FUNC_CALL_RETURN_FSM_
 Data Path Delay:  23.128ns  (logic 5.356ns (23.158%)  route 17.772ns (76.842%))
 Logic Levels:     30  (CARRY4=4 LUT2=1 LUT3=3 LUT4=6 LUT5=8 LUT6=8)
 ```
-`~FMAX=40MHz, ~2FPS`
+`~FMAX=40MHz, 1.5FPS`
 
+#### 4 Threads
+Resources:
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |   600|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   142|
+|5     |LUT2       |  1396|
+|6     |LUT3       |  1315|
+|7     |LUT4       |  1599|
+|8     |LUT5       |  1990|
+|9     |LUT6       |  2906|
+|10    |MUXF7      |   130|
+|11    |MUXF8      |    32|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       |  3236|
+|27    |FDSE       |     5|
++------+-----------+------+
+```
+Timing:
+```
+Source:           multi_wrapper.../...next_state_buf_rw_...1/FSM_STATE_reg                 
+Destination:      mem_SPLIT2.../mem.../mem_map_module.../multi_next_state_buf_rw_out_reg
+Data Path Delay:  26.562ns  (logic 5.878ns (22.129%)  route 20.684ns (77.871%))
+Logic Levels:     34  (CARRY4=4 LUT2=1 LUT3=3 LUT4=7 LUT5=8 LUT6=11)
+```
+
+`FMAX ~= 35MHz, X FPS`
 
 
 ***
