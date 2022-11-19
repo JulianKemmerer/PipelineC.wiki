@@ -526,7 +526,7 @@ Finally - the Game of Life demo also include `two more small RAMs, one for each 
 
 ### Zero Cycle Latency LUTRAM
 
-At first, similar to the CPU, the frame buffer used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`.
+At first, similar to the CPU register file and memory, the frame buffer used a `zero latency LUTRAM` for the single bit pixel frame buffer, `depth = 640*480=307200`.
 
 Additional input and output registers were added to the signals to and from the frame buffer LUTRAM. These registers were defined where the RAM signals are used, in [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) (also less to deal with inside `frame_buf_function`) and looks like so:
 ```c
