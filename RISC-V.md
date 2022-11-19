@@ -1274,7 +1274,18 @@ Destination:      mem_SPLIT2.../mem.../mem_map_module.../multi_next_state_buf_rw
 Data Path Delay:  29.279ns  (logic 6.681ns (22.818%)  route 22.598ns (77.182%))
 Logic Levels:     40  (CARRY4=7 LUT2=1 LUT3=2 LUT4=6 LUT5=8 LUT6=16)
 ```
-`FMAX ~= 32Mhz, ~XFPS`
+`FMAX ~= 32Mhz, ~2.8FPS`
+
+#### 16 Threads
+Resources
+```
+TODO
+```
+Timing
+```
+TODO
+```
+`FMAX ~XMHz, ~YFPS`
 
 ***
 
