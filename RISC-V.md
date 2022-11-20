@@ -20,7 +20,8 @@ Followed by accelerating a 'Game of Life' demo, doing more in raw hardware and l
   * [Counting Alive Neighbor Cells](#counting-neighbor-cells) `~1 frame per second`
   * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
   * [Frame Buffer + Next State + Line Buffers](#frame-buffer--cell-next-state--line-buffers) `~1 frame per second`
-  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~3.5FPS w/ 16 threads`
+  * [No-CPU, All Derived FSMs Twitter Post](https://twitter.com/pipelinec_hdl/status/1558315348310560769) `~2 frames per second`
+  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~3.5 frame per second w/ 16 threads`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
