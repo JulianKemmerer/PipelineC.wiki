@@ -1325,7 +1325,7 @@ Logic Levels:     42  (CARRY4=7 LUT2=1 LUT3=2 LUT4=6 LUT5=9 LUT6=16 MUXF7=1)
 
 #### 16 Threads w/ Extra Registers
 
-Noticing that in the above configurations the critical path is to the multi-thread wrapper module output register `multi_next_state_buf_rw_out_reg`, some extra registers can be added to break the path. Inside the `multi_wrapper()` function in [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c) this means registering the inputs+outputs from from each copy of the `next_state_buf_rw` derived FSM (in addition to the registering thats done the entire `multi_wrapper()` instance):
+Noticing that in the above configurations the critical path is to the multi-thread wrapper module output register `multi_next_state_buf_rw_out_reg`, some extra registers can be added to break the path. Inside the `multi_wrapper()` function in [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c) this means registering the inputs+outputs from from each copy of the `next_state_buf_rw` derived FSM (in addition to the registering thats done the entire `multi_wrapper()` instance inputs+outputs):
 
 
 
