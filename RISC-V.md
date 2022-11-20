@@ -21,7 +21,7 @@ Followed by accelerating a 'Game of Life' demo, doing more in raw hardware (most
   * [Computing Cell Next State](#computing-cell-next-state) `~1 frame per second`
   * [Frame Buffer + Next State + Line Buffers](#frame-buffer--cell-next-state--line-buffers) `~1 frame per second`
   * [No-CPU, All Derived FSMs Twitter Post](https://twitter.com/pipelinec_hdl/status/1558315348310560769) `~2 frames per second`
-  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~3.6 frames per second w/ 16 threads`
+  * [Multiple Parallel FSMs](#multiple-fsm-threads) `~4.4 frames per second w/ 16 threads`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
 
@@ -1370,6 +1370,70 @@ Data Path Delay:  27.258ns  (logic 7.736ns (28.381%)  route 19.522ns (71.619%))
 Logic Levels:     40  (CARRY4=10 LUT2=2 LUT4=5 LUT5=7 LUT6=15 MUXF7=1)
 ```
 `FMAX ~35MHZ, ~3.6FPS`
+
+#### 16 Threads w/ Extra Clock Cycles
+
+The critical paths have been inside `next_state_buf_rw` derived state machines. It is possible to increase the operating freqyency of FSMs by placing `__clk()` extra clock cycles to break combinatorial logic. Extra cycles were added like so:
+```c
+next_state_buf_rw_out_t next_state_buf_rw(next_state_buf_rw_in_t inputs)
+{
+  next_state_buf_rw_out_t outputs;
+  if(inputs.op_sel==NEXT_STATE_LINE_WRITE){
+    __clk();
+    int32_t cell_alive_next = cell_next_state(inputs.frame_x, inputs.frame_y);
+    line_buf_write(inputs.line_sel, inputs.frame_x, cell_alive_next);  
+  }else{ // LINE_READ_FRAME_WRITE
+    __clk();
+    int32_t rd_data = line_buf_read(inputs.line_sel, inputs.frame_x);
+    frame_buf_write(inputs.frame_x, inputs.frame_y, rd_data);
+  }
+  return outputs;
+}
+```
+
+Resources
+```
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |  1875|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   210|
+|5     |LUT2       |  4849|
+|6     |LUT3       |  4565|
+|7     |LUT4       |  4118|
+|8     |LUT5       |  4616|
+|9     |LUT6       |  9871|
+|10    |MUXF7      |   440|
+|11    |MUXF8      |   153|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       | 10106|
+|27    |FDSE       |     5|
++------+-----------+------+
+```
+
+Timing:
+```
+Source:         multi_wrapper.../fsm_in_reg                         
+Destination:     multi_wrapper.../next_state_buf_rw...14/cell_next_state../count_neighbors../FSM_STATE_reg
+Data Path Delay: 23.306ns  (logic 6.016ns (25.813%)  route 17.290ns (74.187%))
+Logic Levels:    32  (CARRY4=7 LUT2=2 LUT4=3 LUT5=6 LUT6=13 MUXF7=1)
+```
+`FMAX ~= 40MHz, ~4.4FPS`
 
 ## What to accelerate in hardware next?
 
