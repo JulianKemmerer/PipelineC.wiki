@@ -1454,7 +1454,7 @@ This section quickly summarizes what is discussed at length in above sections re
 
 ## Memory Mapping Registers
 `TODO`
-Clockcounter demo? Allow reading and writing of clock time
+Clockcounter demo? start w copy blinking demo Allow reading and writing of clock time
 
 
 ## Memory Mapped Derived Finite State Machines
