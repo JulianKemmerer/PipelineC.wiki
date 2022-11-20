@@ -1453,16 +1453,20 @@ First the frame buffer RAM could be moved to its own faster clock domain giving 
 This section quickly summarizes what is discussed at length in above sections relating to Game of Life acceleration.
 
 ## Memory Mapping Registers
-`TODO`
-Clockcounter demo? start w copy blinking demo Allow reading and writing of clock time
+```TODO
+Clock counter demostart w copy blinking demo
+then explain should have IO registers
+Allow reading and writing of clock time
+```
 
 
 ## Memory Mapped Derived Finite State Machines
-`TODO`
-Starts with memory mapping registers for FSM input and output.
-
-Then little extra valid ready logic + polling
-
+```TODO
+C function
+mark as FSM
+memory mapping registers for FSM input and output.
+C func vetion w extra valid ready logic + polling
+```
 
 ***
 Thanks for your time - feel free to reach out with questions :)
