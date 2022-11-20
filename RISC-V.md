@@ -1450,7 +1450,13 @@ First the frame buffer RAM could be moved to its own faster clock domain giving 
 
 # RISC-V + PipelineC Integration Summary
 
-`TODO summarize mem map vars and derived FSMs`
+This section quickly summarizes what is discussed at length in above sections relating to Game of Life acceleration.
+
+## Memory Mapping Registers
+`TODO`
+## Memory Mapped Derived Finite State Machines
+`TODO`
 
 
+***
 Thanks for your time - feel free to reach out with questions :)
