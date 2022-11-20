@@ -1326,19 +1326,50 @@ Logic Levels:     42  (CARRY4=7 LUT2=1 LUT3=2 LUT4=6 LUT5=9 LUT6=16 MUXF7=1)
 
 #### 16 Threads w/ Extra Registers
 
-Noticing that in the above configurations the critical path is to the multi-thread wrapper module output register `multi_next_state_buf_rw_out_reg`, some extra registers can be added to break the path. Inside the `multi_wrapper()` function in [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c) this means registering the inputs+outputs from from each copy of the `next_state_buf_rw` derived FSM (in addition to the registering thats done the entire `multi_wrapper()` instance inputs+outputs):
-
-
+Noticing that in the above configurations the critical path is to the multi-thread wrapper module output register `multi_next_state_buf_rw_out_reg`, some extra registers can be added to break the path and increase fmax. Inside the `multi_wrapper()` function in [multi_next_state_buf_rw.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/gol/multi_next_state_buf_rw/multi_next_state_buf_rw.c) this means registering the inputs+outputs from from each copy of the `next_state_buf_rw` derived FSM (in addition to the registering that's done the for the entire `multi_wrapper()` instance inputs+outputs in the memory map connections):
 
 Resources:
 ```
-TODO
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |CARRY4     |  1875|
+|2     |DSP48E1    |     1|
+|3     |DSP48E1_1  |     1|
+|4     |LUT1       |   226|
+|5     |LUT2       |  4739|
+|6     |LUT3       |  4569|
+|7     |LUT4       |  3490|
+|8     |LUT5       |  4455|
+|9     |LUT6       |  9674|
+|10    |MUXF7      |   440|
+|11    |MUXF8      |   153|
+|12    |RAM128X1D  |   128|
+|13    |RAM16X1D   |     6|
+|14    |RAM32M     |    31|
+|15    |RAMB18E1   |     2|
+|16    |RAMB36E1   |     1|
+|17    |RAMB36E1_1 |     1|
+|18    |RAMB36E1_2 |     1|
+|19    |RAMB36E1_3 |     1|
+|20    |RAMB36E1_4 |     1|
+|21    |RAMB36E1_5 |     1|
+|22    |RAMB36E1_6 |     1|
+|23    |RAMB36E1_7 |     1|
+|24    |RAMB36E1_8 |     1|
+|25    |RAMB36E1_9 |     1|
+|26    |FDRE       | 10096|
+|27    |FDSE       |     5|
++------+-----------+------+
 ```
-Timing
+Timing:
 ```
-
+Source:           multi_wrapper.../next_state_buf_rw...4/FSM_STATE_reg
+Destination:      multi_wrapper.../next_state_buf_rw...14/cell_next_state.../count_neighbors.../FSM_STATE_reg
+Data Path Delay:  27.258ns  (logic 7.736ns (28.381%)  route 19.522ns (71.619%))
+Logic Levels:     40  (CARRY4=10 LUT2=2 LUT4=5 LUT5=7 LUT6=15 MUXF7=1)
 ```
-`FMAX ~FMHZ, XFPS`
+`FMAX ~35MHZ, ~3.6FPS`
 
 ***
 
