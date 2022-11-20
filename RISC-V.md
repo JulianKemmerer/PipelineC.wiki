@@ -11,7 +11,7 @@ This page describes creating a RISC-V CPU in PipelineC:
 * [Basic Memory Mapped Peripherals](#basic-memory-mapped-peripherals)
 * [Blinking LEDs](#blinking-leds-demo)
 
-Followed by accelerating a 'Game of Life' demo, doing more in raw hardware and less as CPU instructions:
+Followed by accelerating a 'Game of Life' demo, doing more in raw hardware (mostly [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style)) and less as compiled RISC-V CPU instructions:
 
 * [Game of Life Demo](#game-of-life-demo):
   * [Frame Buffer](#frame-buffer)
