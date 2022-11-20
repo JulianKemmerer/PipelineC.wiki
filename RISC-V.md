@@ -24,6 +24,9 @@ Followed by accelerating a 'Game of Life' demo, doing more in raw hardware (most
   * [Multiple Parallel FSMs](#multiple-fsm-threads) `~4.4 frames per second w/ 16 threads`
   * [What's next?](#what-to-accelerate-in-hardware-next)
 
+Finally, things learned from the Game of Life demo regarding how to easily connect the RISC-V CPU to are summarized:
+  * [RISC-V + PipelineC Summary](#risc-v--pipelinec-integration-summary)
+
 
 # CPU Design Intent
 
