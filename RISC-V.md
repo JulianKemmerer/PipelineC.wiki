@@ -1371,12 +1371,15 @@ Logic Levels:     40  (CARRY4=10 LUT2=2 LUT4=5 LUT5=7 LUT6=15 MUXF7=1)
 ```
 `FMAX ~35MHZ, ~3.6FPS`
 
-***
-
 ## What to accelerate in hardware next?
 
-* The entire GoL line by line rendering loop in FSM style
-  * Just show no-cpu twitter demo?
+The above series of steps describes taking a version of the 'Game of Life' executing on a single cycle RISC-V CPU and moving progressively more and more functionality into [derived hardware finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). This style of hardware is 'sequential', ex. compiled instructions or FSM states. 
+
+There are of course options to continue this sequential style of optimization. Moving the entire `FRAME_WIDTH` inner loops into hardware FSMs should shave a few cycles compared to still having the loop control done in CPU instructions. Changes to the Game of Life algorithm to reduce duplicate reads and perhaps some 32b CPU word focused memory packing could make things more efficient. 
+
+However rarely is it ~optimal hardware design to merely ~copy the state machine a CPU was executing as instructions and instead implement it as a finite state machine. Even trying to have multiple threads of execution eventually hits a familiar obstacle: the memory wall. That is, that the limiting factor in the design ends up being the way in which data is read+written from memory. In this case, reading and writing single pixels across the entire frame buffer limits the ultimate throughput for computing Game of Life.
+
+
 * Change memory architecture 
   * Two full frame buffers to avoid going line by line?
   * not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
