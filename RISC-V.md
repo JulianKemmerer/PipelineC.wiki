@@ -1373,21 +1373,12 @@ Logic Levels:     40  (CARRY4=10 LUT2=2 LUT4=5 LUT5=7 LUT6=15 MUXF7=1)
 
 ## What to accelerate in hardware next?
 
-The above series of steps describes taking a version of the 'Game of Life' executing on a single cycle RISC-V CPU and moving progressively more and more functionality into [derived hardware finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). This style of hardware is 'sequential', ex. compiled instructions or FSM states. 
+The above series of steps describes taking a C code version of the 'Game of Life' executing on a single cycle RISC-V CPU and moving progressively more and more functionality into [PipelineC derived hardware finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). This style of hardware is 'sequential', ex. compiled instructions and/or FSM states.
 
-There are of course options to continue this sequential style of optimization. Moving the entire `FRAME_WIDTH` inner loops into hardware FSMs should shave a few cycles compared to still having the loop control done in CPU instructions. Changes to the Game of Life algorithm to reduce duplicate reads and perhaps some 32b CPU word focused memory packing could make things more efficient. 
+There are of course options to continue this sequential style of optimization. Moving the entire `FRAME_WIDTH` inner loops into hardware FSMs should shave a few cycles compared to still having the loop control done in CPU instructions. Changes to the Game of Life algorithm to reduce duplicate reads and perhaps some 32b CPU word focused memory packing could make things more efficient. If memory is plentiful a complete second copy of the frame buffer could be used to parallelize across the entire frame (as opposed to only across line by line using a pair of line buffers).
 
-However rarely is it ~optimal hardware design to merely ~copy the state machine a CPU was executing as instructions and instead implement it as a finite state machine. Even trying to have multiple threads of execution eventually hits a familiar obstacle: the memory wall. That is, that the limiting factor in the design ends up being the way in which data is read+written from memory. In this case, reading and writing single pixels across the entire frame buffer limits the ultimate throughput for computing Game of Life.
+However rarely is it ~optimal hardware design to merely ~copy the state machine a CPU was executing as instructions and instead implement it as a finite state machine. Even trying to scale that idea to use multiple 'threads' of execution eventually hits a familiar obstacle: the memory wall. That is, that the limiting factor in the design ends up being the way in which data is read+written from memory. In this case, reading and writing single pixels at a time from anywhere across the entire frame buffer limits the ultimate throughput for computing Game of Life.
 
+There is no reason to have a single frame buffer RAM with just a single port or two. There is no reason to limit memory to reading and writing single pixels at a time from memory locations. Reads and writes are not currently pipelined, that is for ex., a read is started, and a few cycles later it completed returning read data. It is instead possible to pipeline operations to be back to back with several operations 'in flight' and returning one after the other. Another major point is that shallower and wider RAMs can increase the throughput at which pixels can be read+written to RAM. With points like those in mind, there are many hardware architectures that might scale better for this Game of Life computation. Future work might do a more general PipelineC hardware design that is less/not CPU focused, maybe even using autopipelining as well.
 
-* Change memory architecture 
-  * Two full frame buffers to avoid going line by line?
-  * not single pixel addressed, chunks even wider than CPU 32b, add caching for reads?
-  * Pipeline multiple reads/writes to frame buffer 
-    * needs to use valid ready handshaking since RAM wont always be ready for each user
-    * Could reduce number of ports, using single port faster
-  * Distributed frame buffer divided among N 'threads'?
-* Change entire architecture
-  * Dont do as FSM
-  * try to setup something using autopipelining?
-  * More distributed workers approach
+Thanks for your time - feel free to reach out with questions.
