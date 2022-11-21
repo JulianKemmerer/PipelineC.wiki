@@ -1466,10 +1466,10 @@ Anywhere in C code the `MY_REG` pointer can be used to read/load write/store to 
 ```c
 // Like any other pointer, etc
 *MY_REG = 1;
-x = *MY_REG + 1;
+uint32_t x = *MY_REG + 1;
 ```
 
-In PipelineC code the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` contains the hook between load-store instructions and reading+writing the hardware register. For example an entry for connecting the `MY_REG` at address `MY_REG_ADDR`:
+In PipelineC code the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` contains the hook between load-store instructions and reading+writing the hardware register. For example an entry for connecting the software `MY_REG` to a hardware `my_reg` register mapped to address `MY_REG_ADDR`:
 
 ```c
   static uint32_t my_reg; // A register
@@ -1482,15 +1482,38 @@ In PipelineC code the CPU's [mem_map.c](https://github.com/JulianKemmerer/Pipeli
     }
   }
 ```
+There are many helper macros available in [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h). The above address checking, read data, and write data enable logic could instead be written as:
+```c
+WORD_MM_ENTRY(MY_REG_ADDR, my_reg)
+```
 
-```TODO
-Clock counter demostart w copy blinking demo
-then explain should have IO registers
-Allow reading and writing of clock time
+Structs can be mapped like:
+```c
+STRUCT_MM_ENTRY(ADDR, type, reg_name)
+```
+
+## Memory Mapped Derived Finite State Machines
+
+In PipelineC it possible to [derive finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) from C functions. 
+
+Consider a `my_fsm` function with a signature like so:
+```c
+my_fsm_out_t my_fsm(my_fsm_in_t inputs);
+```
+
+Using design patterns like having a input and output structs named above `<func_name>_out_t`|`<func_name>_in_t inputs` allows for some concise helper macros from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) to be used:
+
+```c
+// Add valid+ready handshaking IO as needed
+FSM_IO_TYPES_WRAPPER(my_fsm)
+// and to-from bytes conversion funcs
+#include "my_fsm_in_valid_t_bytes_t.h"
+#include "my_fsm_valid_t_bytes_t.h"
+...
+// 
 ```
 
 
-## Memory Mapped Derived Finite State Machines
 ```TODO
 C function
 mark as FSM
