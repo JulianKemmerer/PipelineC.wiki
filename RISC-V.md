@@ -1503,22 +1503,51 @@ my_fsm_out_t my_fsm(my_fsm_in_t inputs);
 
 Using design patterns like having a input and output structs named above `<func_name>_out_t`|`<func_name>_in_t inputs` allows for some concise helper macros from [mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.h) to be used:
 
+### C Code
+
 ```c
-// Add valid+ready handshaking IO as needed
+// Add valid+ready handshaking as needed around `my_fsm_in|out_t`
 FSM_IO_TYPES_WRAPPER(my_fsm)
-// and to-from bytes conversion funcs
-#include "my_fsm_in_valid_t_bytes_t.h"
-#include "my_fsm_valid_t_bytes_t.h"
-...
-// 
 ```
 
+```c
+// Define addresses for FSM inputs and outputs as memory mapped registers
+#define MY_FSM_HW_IN_ADDR 0x00000000
+#define MY_FSM_HW_OUT_ADDR (MY_FSM_HW_IN_ADDR + sizeof(my_fsm_in_valid_t))
+```
 
-```TODO
-C function
-mark as FSM
-memory mapping registers for FSM input and output.
-C func vetion w extra valid ready logic + polling
+```c
+// Declare a version of the my_fsm function to run on the CPU
+// that uses variables at memory mapped address to invoke the derived FSM
+FSM_MEM_MAP_FUNC_DECL(my_fsm, MY_FSM_HW)
+```
+
+### PipelineC Code
+
+```c
+// Hardware specific to and from bytes conversion functions
+#include "my_fsm_in_valid_t_bytes_t.h"
+#include "my_fsm_out_valid_t_bytes_t.h"
+```
+
+```c
+// Tell PipelineC tool to generate FSM hardware my_fsm_FSM module
+#include "my_fsm_FSM.h"
+// Declare a top level instance of the FSM 
+// with global wires for inputs and outputs
+FSM_MAIN_IO_WRAPPER(my_fsm)
+```
+
+Connect to the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()`:
+```c
+// Input+Output registers declared
+FSM_IO_REGS_DECL(my_fsm)
+...
+// The address compare memory map entry
+FSM_IO_REG_STRUCT_MM_ENTRY(MY_FSM_HW, my_fsm)
+...
+// Output registers connected
+FSM_OUT_REG(my_fsm)
 ```
 
 ***
