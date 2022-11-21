@@ -1520,6 +1520,18 @@ FSM_IO_TYPES_WRAPPER(my_fsm)
 // Declare a version of the my_fsm function to run on the CPU
 // that uses variables at memory mapped address to invoke the derived FSM
 FSM_MEM_MAP_FUNC_DECL(my_fsm, MY_FSM_HW)
+// ^Macro expands to a function doing simple polling like so:
+my_fsm_out_t func_name(my_fsm_in_t inputs){
+  /* Set input data without valid*/
+  MY_FSM_HW_IN->data = inputs;
+  /* Set valid bit */
+  MY_FSM_HW_IN->valid = 1;
+  /* (optionally wait for valid to be cleared indicating started work)*/
+  /* Then wait for valid output*/
+  while(MY_FSM_HW_OUT->valid==0){}
+  /* Return output data*/
+  return MY_FSM_HW_OUT->data;
+}
 ```
 
 ### PipelineC Code
