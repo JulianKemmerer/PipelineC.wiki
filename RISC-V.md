@@ -1450,9 +1450,39 @@ First the frame buffer RAM could be moved to its own faster clock domain giving 
 
 # RISC-V + PipelineC Integration Summary
 
-This section quickly summarizes what is discussed at length in above sections relating to Game of Life acceleration.
+This section quickly summarizes what demonstrated at length in above sections relating to Game of Life acceleration.
 
-## Memory Mapping Registers
+## Memory Mapped Registers
+
+Store and load instructions can be turned into register writes and reads by mapping certain memory addresses to registers. 
+
+C code for declaring a memory mapped register:
+```c
+// My Register
+#define MY_REG_ADDR 0x10000000
+static volatile uint32_t* MY_REG = (uint32_t*)MY_REG_ADDR;
+```
+Anywhere in C code the `MY_REG` pointer can be used to read/load write/store to a hardware register.
+```c
+// Like any other pointer, etc
+*MY_REG = 1;
+x = *MY_REG + 1;
+```
+
+In PipelineC code the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()` contains the hook between load-store instructions and reading+writing the hardware register. For example an entry for connecting the `MY_REG` at address `MY_REG_ADDR`:
+
+```c
+  static uint32_t my_reg; // A register
+...
+  if(addr==MY_REG_ADDR){
+    o.addr_is_mapped = 1;
+    o.rd_data = my_reg;
+    if(wr_en){
+      my_reg = wr_data;
+    }
+  }
+```
+
 ```TODO
 Clock counter demostart w copy blinking demo
 then explain should have IO registers
