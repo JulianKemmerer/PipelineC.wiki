@@ -1494,7 +1494,7 @@ STRUCT_MM_ENTRY(ADDR, type, reg_name)
 
 ## Memory Mapped Derived Finite State Machines
 
-In PipelineC it possible to [derive finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) from C functions. 
+In PipelineC it possible to [derive finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) from C functions.
 
 Consider a `my_fsm` function with a signature like so:
 ```c
@@ -1507,6 +1507,8 @@ Using design patterns like having a input and output structs named above `<func_
 
 ```c
 // Add valid+ready handshaking as needed around `my_fsm_in|out_t`
+// The extra signals are used to connect to the valid+ready handshake
+// that is built into PipelineC derived FSMs already
 FSM_IO_TYPES_WRAPPER(my_fsm)
 ```
 
