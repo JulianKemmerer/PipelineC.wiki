@@ -1552,13 +1552,14 @@ FSM_MAIN_IO_WRAPPER(my_fsm)
 
 Connect to the CPU's [mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_map.c) `mem_map_module()`:
 ```c
-// Input+Output registers declared
+// Input+Output registers 
+// to connect global wires for FSM IO
 FSM_IO_REGS_DECL(my_fsm)
 ...
-// The address compare memory map entry
+// The address compare memory map entry for IO structs
 FSM_IO_REG_STRUCT_MM_ENTRY(MY_FSM_HW, my_fsm)
 ...
-// Output registers connected
+// Register the FSM output wires
 FSM_OUT_REG(my_fsm)
 ```
 
