@@ -18,6 +18,7 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * W/ FIFO
   * Pipeline 
 
+# Build
 
 ```
 These scripts are used to generate Vitis HLS IP's that transfer data to/from PipelineC generated IP. 
