@@ -11,6 +11,14 @@ Begins with Bartus's work in https://github.com/JulianKemmerer/PipelineC/pull/12
 
 The files discussed here are in the PipelineC repo at [examples/vitis_import](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import).
 
+# Files
+
+* [axis.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/axis.c): PipelineC main file
+  * IO and CTRL
+    * W/ FIFO
+  * Pipeline 
+
+
 ```
 These scripts are used to generate Vitis HLS IP's that transfer data to/from PipelineC generated IP. 
 Streaming interfaces are used as communication channel. PipelineC IP is packaged as .XO and connected with Vitis at linking stage.
@@ -21,3 +29,17 @@ Source Xilinx env first -> for example: "source /tools/Xilinx/Vitis/2022.2/setti
 Use build_all.sh to build and run example project.
 If you wish to build for hw change target in build_all.sh script.
 ```
+
+# Software Emulation
+
+`sw_emu`
+
+
+# Hardware Emulation (Simulation)
+
+`hw_emu`
+
+
+# Hardware Test
+
+`TODO`
