@@ -5,18 +5,22 @@
 This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration.
 
 ***
-
-Begins with Bartus's work in https://github.com/JulianKemmerer/PipelineC/pull/127
-
+Beginning in [PR 127](https://github.com/JulianKemmerer/PipelineC/pull/127), the primary person behind this fantastic work is @bartokon. If you have any questions or comments they are likely the best person to reach out to.
 
 The files discussed here are in the PipelineC repo at [examples/vitis_import](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import).
 
 # Files
 
 * [axis.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/axis.c): PipelineC main file
-  * IO and CTRL
-    * W/ FIFO
-  * Pipeline 
+  * Pipeline `the_pipeline()`
+    * Function is autopipelined to meet `MAIN_MHZ` specified
+    * Has input and output wires connected to the IO and Control logic
+  * IO and Control `io_and_ctrl()`
+    * Has wires to and from the pipeline
+    * Inputs go directly into pipeline
+    * After being output from the pipeline, output data is stored in FIFO
+    * Output data FIFO is used to ready data out as `out_ready` is signaled
+   
 
 # Build
 
