@@ -2,7 +2,7 @@
 
 ***
 
-This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration.
+This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis AXIS based design.
 
 ***
 Beginning in [PR 127](https://github.com/JulianKemmerer/PipelineC/pull/127), the primary person behind this fantastic work is [@bartokon](https://github.com/bartokon). If you have any Vitis-related questions or comments they are likely the best person to contact.
@@ -34,6 +34,10 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * Vitis Config: [vitis_hls.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_hls.cfg) and [vitis_link.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_link.cfg)
     * [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl) script used by Vivado to package VHDL files with an AXIS interface into an IP `.XO` file
       * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
+    * [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/main.cpp): 
+      * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo
+      * TODO
+      * Uses helper conversions of streaming data to and from AXI bus access: [maxi_to_stream.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/maxi_to_stream.cpp) and [stream_to_maxi.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/stream_to_maxi.cpp)
 
 # Build
 
