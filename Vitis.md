@@ -4,7 +4,6 @@
 
 This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis AXIS based design.
 
-***
 Beginning in [PR 127](https://github.com/JulianKemmerer/PipelineC/pull/127), the primary person behind this fantastic work is [@bartokon](https://github.com/bartokon). If you have any Vitis-related questions or comments they are likely the best person to contact.
 
 The files discussed here are in the PipelineC repo at [examples/vitis_import](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import).
@@ -41,27 +40,31 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
 
 # Build
 
-```
-These scripts are used to generate Vitis HLS IP's that transfer data to/from PipelineC generated IP. 
-Streaming interfaces are used as communication channel. PipelineC IP is packaged as .XO and connected with Vitis at linking stage.
+`Tested with Vivado/Vitis tools version 2022.2`
 
-Tested with Vivado/Vitis tools version 2022.2
+Scripts are used to generate Vitis HLS IPs that transfer data to/from PipelineC generated IP.
 
-Source Xilinx env first -> for example: "source /tools/Xilinx/Vitis/2022.2/settings64.sh"
-Use build_all.sh to build and run example project.
-If you wish to build for hw change target in build_all.sh script.
-```
+Streaming interfaces are used as communication channel. 
+
+PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
+
+* Source Xilinx env first
+  * for example: "source /tools/Xilinx/Vitis/2022.2/settings64.sh"
+* Use build_all.sh to build and run example project.
+  * If you wish to build for hw change target in build_all.sh script.
 
 # Software Emulation
 
-`sw_emu`
+`sw_emu` TODO Does this exist for this project? What is software emulation, how to run it?
 
 
 # Hardware Emulation (Simulation)
 
-`hw_emu`
+`hw_emu` TODO what is hardware emulation, how to run it?
+`TARGET=hw_emu` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
 
 
 # Hardware Test
 
-`TODO` Tested on Alveo hardware
+`TODO` Tested on Alveo hardware , how to run it?
+`TARGET=hw` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
