@@ -35,7 +35,7 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
       * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
     * [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/main.cpp): 
       * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo
-      * TODO
+      * TODO What does main.cpp do? Setup environment and transfer data?
       * Uses helper conversions of streaming data to and from AXI bus access: [maxi_to_stream.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/maxi_to_stream.cpp) and [stream_to_maxi.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/stream_to_maxi.cpp)
 
 # Build
@@ -53,18 +53,16 @@ PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 * Use build_all.sh to build and run example project.
   * If you wish to build for hw change target in build_all.sh script.
 
-# Software Emulation
-
-`sw_emu` TODO Does this exist for this project? What is software emulation, how to run it?
-
 
 # Hardware Emulation (Simulation)
 
-`hw_emu` TODO what is hardware emulation, how to run it?
-`TARGET=hw_emu` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
+`hw_emu` TODO what is hardware emulation, `xsim` simulation? `modelsim`? how to run it?
+`TARGET=hw_emu` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)?
+What does it do, also uses main.cpp? 
 
 
 # Hardware Test
 
 TODO Tested on Alveo hardware , how to run it?
 `TARGET=hw` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
+Runs main.cpp for test? 
