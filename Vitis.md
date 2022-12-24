@@ -20,7 +20,9 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * Inputs go directly into pipeline
     * After being output from the pipeline, output data is stored in FIFO
     * Output data FIFO is used to ready data out as `out_ready` is signaled
-   
+* [build.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/build.sh): script to run `pipelinec` tool and produce VHDL
+* [vitis_scripts](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts): All Vitis files
+
 
 # Build
 
