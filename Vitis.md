@@ -19,10 +19,19 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * Has wires to and from the pipeline
     * Inputs go directly into pipeline
     * After being output from the pipeline, output data is stored in FIFO
-    * Output data FIFO is used to ready data out as `out_ready` is signaled
+    * Output data FIFO is used to read data out as `out_ready` is signaled
 * [build.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/build.sh): script to run `pipelinec` tool and produce VHDL
 * [vitis_scripts](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts): All Vitis files
-
+  * [build_all.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/build_all.sh): Run all builds for specified `TARGET`
+    * Vivado: [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl)
+    * Vitis: [vitis_compile.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/vitis_compile.sh) and [vitis_link.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/vitis_link.sh)
+    * [gpp.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/gpp.sh) C++ compile
+    * Runs tests: [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)
+  * [includes](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/includes) directory:
+    * TODO
+  * [sources](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/sources) directory:
+    * TODO
+  
 
 # Build
 
