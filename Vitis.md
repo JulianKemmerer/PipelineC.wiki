@@ -66,5 +66,5 @@ PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 
 # Hardware Test
 
-`TODO` Tested on Alveo hardware , how to run it?
+TODO Tested on Alveo hardware , how to run it?
 `TARGET=hw` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
