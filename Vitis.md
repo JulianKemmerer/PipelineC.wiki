@@ -28,7 +28,7 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * [gpp.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/gpp.sh) C++ compile
     * Runs tests: [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)
   * [includes](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/includes) directory:
-    * TODO
+    * Xilinx Core Library [xcl2.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/includes/xcl2.cpp) and [xcl2.hpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/includes/xcl2.hpp)
   * [sources](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/sources) directory:
     * TODO
   
@@ -58,4 +58,4 @@ If you wish to build for hw change target in build_all.sh script.
 
 # Hardware Test
 
-`TODO`
+`TODO` Tested on Alveo hardware
