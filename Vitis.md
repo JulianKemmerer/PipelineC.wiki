@@ -57,12 +57,12 @@ PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 # Hardware Emulation (Simulation)
 
 `hw_emu` TODO what is hardware emulation, `xsim` simulation? `modelsim`? how to run it?
-`TARGET=hw_emu` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)?
+`TARGET=hw_emu` and `test.sh`?
 What does it do, also uses main.cpp? 
 
 
 # Hardware Test
 
 TODO Tested on Alveo hardware , how to run it?
-`TARGET=hw` and [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)? 
+`TARGET=hw` and `test.sh`? 
 Runs main.cpp for test? 
