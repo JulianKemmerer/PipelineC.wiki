@@ -30,8 +30,10 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
   * [includes](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/includes) directory:
     * Xilinx Core Library [xcl2.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/includes/xcl2.cpp) and [xcl2.hpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/includes/xcl2.hpp)
   * [sources](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/sources) directory:
-    * TODO
-  
+    * [xrt.ini](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/xrt.ini) Xilinx Runtime Config
+    * Vitis Config: [vitis_hls.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_hls.cfg) and [vitis_link.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_link.cfg)
+    * [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl) script used by Vivado to package VHDL files with an AXIS interface into an IP `.XO` file
+      * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
 
 # Build
 
