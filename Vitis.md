@@ -46,31 +46,28 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
 
 `Tested with Vivado/Vitis tools version 2022.2`
 
-Scripts are used to generate Vitis HLS IPs that transfer data to/from PipelineC generated IP.
-
 Streaming interfaces are used as communication channel. 
+
+Scripts, ex. `build_all.sh`, are used to generate Vitis HLS IP from PipelineC generated VHDL. That IP can be used to simulate or drive real hardware that transfers streaming data to+from PipelineC hardware modules.
 
 PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 
 * Source Xilinx env first
   * for example: `source /tools/Xilinx/Vitis/2022.2/settings64.sh`
-* Use build_all.sh to build and run example project.
-  * If you wish to build for `hw` change `TARGET` in build_all.sh script.
+* Use `build_all.sh` to build and run example project.
+  * If you wish to build for `hw` change `TARGET` in `build_all.sh` script.
 
 
 # Hardware Emulation (Simulation)
-Setting `TARGET=hw_emu` in the `Makefile` will cause `test.sh` to run `main.cpp` configured to do the following: 
+Setting `TARGET=hw_emu` in the `build_all.sh` will cause `test.sh` to run `main.cpp` configured to do the following: 
 * Reads `xrt.ini` file that specifies that `hw_emu` should be run with `xsim` and `gui`
-* Can monitor debug ports
 * Data received from simulation is stored and checked against expected results.
 
-
 # Hardware Test
-
 Tested on Alveo hardware.
 
-Setting `TARGET=hw` in the `Makefile` will cause `test.sh` to run `main.cpp` configured to do the following: 
+Setting `TARGET=hw` in the `build_all.sh` will cause `test.sh` to run `main.cpp` configured to do the following: 
 * Programs the programmable logic 
 * Creates IO buffers in the HBM memory.
 * Runs the hardware kernel that sends and receives streams to-from the FPGA.
-* Data received is stored and checked against expected results.
+* Data received from hardware is checked against expected results.
