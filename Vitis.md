@@ -63,14 +63,18 @@ PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 
 
 # Hardware Emulation (Simulation)
-
-`hw_emu` TODO what is hardware emulation, `xsim` simulation? `modelsim`? how to run it?
-`TARGET=hw_emu` and `test.sh`?
-What does it do, also uses main.cpp? 
+Setting `TARGET=hw_emu` in the `Makefile` will cause `test.sh` to run `main.cpp` configured to do the following: 
+* Reads `xrt.ini` file that specifies that `hw_emu` should be run with `xsim` and `gui`
+* Can monitor debug ports
+* Data received from simulation is stored and checked against expected results.
 
 
 # Hardware Test
 
-TODO Tested on Alveo hardware , how to run it?
-`TARGET=hw` and `test.sh`? 
-Runs main.cpp for test? 
+Tested on Alveo hardware.
+
+Setting `TARGET=hw` in the `Makefile` will cause `test.sh` to run `main.cpp` configured to do the following: 
+* Programs the programmable logic 
+* Creates IO buffers in the HBM memory.
+* Runs the hardware kernel that sends and receives streams to-from the FPGA.
+* Data received is stored and checked against expected results.
