@@ -35,8 +35,15 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl) script used by Vivado to package VHDL files with an AXIS interface into an IP `.XO` file
       * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
     * [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/main.cpp): 
-      * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo
-      * TODO What does main.cpp do? Setup environment and transfer data?
+      * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo and [Stream Kernel Integration Tutorial](https://xilinx.github.io/Vitis-Tutorials/2022-1/build/html/docs/Hardware_Acceleration/Design_Tutorials/03-rtl_stream_kernel_integration/doc/hw_emu_tutorial.html)
+      * Host CPU program
+      * Hardware Emulation (Simulation):
+        * Xilinx runtime config `xrt.ini` file configures running `Vivado` `xsim` simulation.
+      * Hardware Test (Alveo board):
+        * Programs the programmable logic (target hardware is [Alveo](https://www.xilinx.com/products/boards-and-kits/alveo.html) in this example).
+        * Creates IO buffers in the HBM memory.
+        * Runs the hardware kernel that sends and receives streams to-from the FPGA.
+      * Data received from FPGA is stored and checked against expected results.
       * Uses helper conversions of streaming data to and from AXI bus access: [maxi_to_stream.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/maxi_to_stream.cpp) and [stream_to_maxi.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/stream_to_maxi.cpp)
 
 # Build
