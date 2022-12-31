@@ -1,8 +1,4 @@
-**WORK IN PROGRESS**
-
-***
-
-This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis AXIS based design.
+This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis streaming kernel based design.
 
 Beginning in [PR 127](https://github.com/JulianKemmerer/PipelineC/pull/127), the primary person behind this fantastic work is [@bartokon](https://github.com/bartokon). If you have any Vitis-related questions or comments they are likely the best person to contact.
 
