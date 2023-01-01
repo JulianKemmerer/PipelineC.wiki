@@ -1,4 +1,4 @@
-This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis streaming kernel based design.
+This page describes the current state of PipelineC+[Xilinx Vitis](https://www.xilinx.com/products/design-tools/vitis/vitis-platform.html) integration. It primarily consists of a demo showing a PipelineC pipeline in a Vitis streaming kernel based design running on [Alveo](https://www.xilinx.com/products/boards-and-kits/alveo.html) hardware.
 
 Beginning in [PR 127](https://github.com/JulianKemmerer/PipelineC/pull/127), the primary person behind this fantastic work is [@bartokon](https://github.com/bartokon). If you have any Vitis-related questions or comments they are likely the best person to contact. The flow is very flexible and could be easily modified to work for another platform, ex. Zynq ARM based designed.
 
@@ -64,7 +64,7 @@ Setting `TARGET=hw_emu` in the `build_all.sh` will cause `test.sh` to run `main.
 * Data received from simulation is stored and checked against expected results.
 
 # Hardware Test
-Tested on Alveo hardware.
+Tested on [Alveo](https://www.xilinx.com/products/boards-and-kits/alveo.html) hardware.
 
 Setting `TARGET=hw` in the `build_all.sh` will cause `test.sh` to run `main.cpp` configured to do the following: 
 * Programs the programmable logic 
