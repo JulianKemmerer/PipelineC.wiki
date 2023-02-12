@@ -124,7 +124,7 @@ In the above code, multiple simultaneous instances of `incrementer_thread` are t
 
 ![instance array arbitration](https://imgur.com/6yHzn8c.png)
 
-To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or written as well, the corresponding array will represent write values or read values.
+To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. For example, below, `#pragma INST_ARRAY increment_input_value increment_input_values` associates multiple uses of the global variable `increment_input_value` to use of the array `increment_input_values`. Depending on how the original global variable is used, as a read-only, or written as well, the corresponding array will represent write values or read values.
 ```c
 // The module doing the incrementing/accumulating
 // sees an array of values, one from each thread
