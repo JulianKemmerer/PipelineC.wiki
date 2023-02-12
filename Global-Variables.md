@@ -122,7 +122,7 @@ uint32_t incrementer_thread(uint8_t tid)
 ```
 In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with a value to increment the shared accumulator. The output after the thread increments is expect on the `increment_output_sum` wire. Normally this would be an issue as 1) the tool would have no way to resolve which function instance input value of `increment_input_value` to use this cycle, another multiple driver situation and 2) The code can't associate/resolve which output `increment_output_sum` corresponds to which of the inputs/threads.
 
-TODO INST ARRAY ARB IMAGE
+![instance array arbitration](https://imgur.com/6yHzn8c.png)
 
 To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or written as well, the corresponding array will represent write values or read values.
 ```c
