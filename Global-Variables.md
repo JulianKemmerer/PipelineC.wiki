@@ -91,9 +91,9 @@ In order to have the register part of your global variable optimize away: never 
 
 # Shared Global Variable Instance Arrays
 
-Wires typically have one driver connected to one-or-more things driven by that wire. That is, a global variable is written to in one function instance, and can be read from in many other function instances. If a global variable is written to in multiple function instances this is a 'multiple driver' problem common to all HDLs.
+Wires typically have one driver connected to one-or-more things driven by that wire. That is, a global variable is written to in just a single function instance, but can be read from in many other simultaneous function instances. If a global variable is written to in more than one function instance then this is a 'multiple driver' problem common to all HDLs.
 
-The below example is based on another 'shared resources' kind of concept [FSM Style ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that past example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
+The below example is based on another 'shared resources' kind of concept [FSM Style single instance ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that past example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
 
 Instead, using `#pragma INST_ARRAY` the below example shows a more basic way of dealing with similar multiple driver 'shared simultaneous access to the same resource' situations: (basic here meaning, 'from this more complicated things can be built', ex. custom arbitration can be written by the user as opposed to relying on built in using FSM style built in generated arbitration logic as mentioned above).
 
@@ -118,9 +118,9 @@ uint32_t incrementer_thread(uint8_t tid)
   }
 }
 ```
-In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with their value to increment the shared accumulator. The output after increment is expect on the `increment_output_sum` wire. Normally this would be an issue as 1) the tool would have no way to resolve which function instance input value of `increment_input_value` to use this cycle, another multiple driver situation and 2) The code can't associate/resolve which output `increment_output_sum` corresponds to which of the inputs.
+In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with a value to increment the shared accumulator. The output after the thread increments is expect on the `increment_output_sum` wire. Normally this would be an issue as 1) the tool would have no way to resolve which function instance input value of `increment_input_value` to use this cycle, another multiple driver situation and 2) The code can't associate/resolve which output `increment_output_sum` corresponds to which of the inputs/threads.
 
-To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or as writeable, the corresponding array will represent write values or read values.
+To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or written as well, the corresponding array will represent write values or read values.
 ```c
 // The module handling the increment values from each thread
 // sees an array of values, one from each thread
@@ -151,6 +151,7 @@ void increment_handler()
 }
 ```
 
+The below image shows running `--sim --modelsim` for two cycles of the above design. Unlike the past FSM style arbitrated version, this design uses input values from and drives outputs to all threads each cycle:
 
 
 TODO
