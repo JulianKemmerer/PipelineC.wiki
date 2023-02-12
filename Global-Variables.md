@@ -95,7 +95,30 @@ Wires typically have one driver connected to one-or-more things driven by that w
 
 The below example is based on another 'shared resources' kind of concept [FSM Style ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
 
-Instead, using `#pragma INST_ARRAY` the below example shows a more basic way of dealing a the similar 'shared simultaneous access to the same resource' situation: (basic here meaning: 'from this more complicated things can be built', ex. custom arbitration can be written by the user as opposed to relying on built in using FSM style built in generated arbitration logic as mentioned above).
+Instead, using `#pragma INST_ARRAY` the below example shows a more basic way of dealing with similar multiple driver 'shared simultaneous access to the same resource' situations: (basic here meaning, 'from this more complicated things can be built', ex. custom arbitration can be written by the user as opposed to relying on built in using FSM style built in generated arbitration logic as mentioned above).
+
+```c
+// Each thread is providing these values to the increment handler module simultaneously
+uint32_t increment_input_value;
+uint32_t increment_input_tid;
+// And expects an output of the sum after the thread's addition (same cycle)
+uint32_t increment_output_sum;
+// A 'thread'/FSM instance definition trying to increment some accumulator this clock cycle
+uint32_t incrementer_thread(uint8_t tid)
+{
+  while(1)
+  {
+    increment_input_value = tid + 1;
+    increment_input_tid = tid;
+    // increment_output_sum ready same cycle
+    printf("Thread %d trying to increment by %d, got new total %d.\n",
+            tid, increment_input_value, increment_output_sum);
+    __out(increment_output_sum); // "return" that continues
+    //return increment_output_sum;
+  }
+}
+```
+In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with their value to increment the shared accumulator.
 
 
 
