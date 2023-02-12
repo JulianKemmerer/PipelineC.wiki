@@ -93,7 +93,7 @@ In order to have the register part of your global variable optimize away: never 
 
 Wires typically have one driver connected to one-or-more things driven by that wire. That is, a global variable is written to in just a single function instance, but can be read from in many other simultaneous function instances. If a global variable is written to in more than one function instance then this is a 'multiple driver' problem common to all HDLs.
 
-TODO FSM ARB IMAGE
+![fsm arbitration](https://imgur.com/OSqXaaVl.png)
 
 The below example is based on another 'shared resources' kind of concept [FSM Style single instance ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that past example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
 
