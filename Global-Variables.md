@@ -91,4 +91,8 @@ In order to have the register part of your global variable optimize away: never 
 
 # Shared Global Variable Instance Arrays
 
+Wires typically have one driver connected to one-or-more things driven by that wire. That is, a global variable is written to in one function instance, and can be read from in many other function instances. If a global variable is written to in multiple function instances this is a 'multiple driver' problem common to all HDLs.
+
+
+
 TODO
