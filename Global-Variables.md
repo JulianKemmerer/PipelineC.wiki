@@ -126,7 +126,7 @@ TODO INST ARRAY ARB IMAGE
 
 To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or written as well, the corresponding array will represent write values or read values.
 ```c
-// The module handling the increment values from each thread
+// The module doing the incrementing/accumulating
 // sees an array of values, one from each thread
 uint32_t increment_input_values[N_THREADS];
 uint32_t increment_input_tids[N_THREADS];
