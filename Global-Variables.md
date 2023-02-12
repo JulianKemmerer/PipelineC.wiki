@@ -157,5 +157,5 @@ void increment_handler()
 
 The below image shows running `--sim --modelsim` for two cycles of the above design. Unlike the past FSM style arbitrated version, this design uses input values from and drives outputs to all threads each cycle:
 
-
-TODO MODELSIM IMAGE
+![modelsim waveform](https://imgur.com/Q7zBRlK.png)
+![modelsim log](https://imgur.com/8JgFnz5.png)
