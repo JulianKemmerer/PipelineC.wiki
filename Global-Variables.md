@@ -118,7 +118,9 @@ uint32_t incrementer_thread(uint8_t tid)
   }
 }
 ```
-In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with their value to increment the shared accumulator.
+In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with their value to increment the shared accumulator. The output after increment is expect on the `increment_output_sum` wire. Normally this would be an issue as 1) the tool would have no way to resolve which function instance input value of `increment_input_value` to use this cycle, another multiple driver situation and 2) The code can't associate/resolve which output `increment_output_sum` corresponds to which of the inputs.
+
+To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code.
 
 
 
