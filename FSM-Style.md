@@ -59,16 +59,6 @@ uint32_t main(uint32_t a)
  return c;
 }
 ```
-![fsmdiagram](https://imgur.com/LrWroQll.png)
-
-* Functions are still modules
-  * Just with built in handshaking for function entry+return
-  * Function body code derives states
-* Logical state diagram above
-  * Actual clock-by-clock states determined by `__clk()` use
-* Each every subroutine module has a single instance inside calling-from 'main' function.
-  * Modules can be marked as single instance with inferred arbitration to share handshaking ports
-
 
 # Syntax
 
@@ -151,9 +141,9 @@ The `wait_test()` function does not need a `__clk()` in it's loop body since use
 
 # Single Instance FSMs / Shared Regions
 
-By default in PipelineC, multiple function calls at multiple times/places in code does not refer to the same hardware. Instead, new duplicate instances of the subroutine FSM logic are created for each ~'call location'.
+By default in PipelineC there one instance of function hardware per `MAIN` top level FSM ~thread. Multiple calls to the same function from different threads does not use/refer to the same underlying hardware.
 
-This can be overridden by signalling that a certain function call should not be duplicated, and only a single instance will be shared among many calling locations in code.
+This can be overridden by signalling that a certain function calls should not be duplicated, and only a single instance will be shared among many calling locations in code:
 
 ```c
 uint8_t atomic_add(uint8_t val, uint8_t tid)
