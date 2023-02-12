@@ -120,7 +120,36 @@ uint32_t incrementer_thread(uint8_t tid)
 ```
 In the above code, multiple simultaneous instances of `incrementer_thread` are trying to drive the global wire `increment_input_value` with their value to increment the shared accumulator. The output after increment is expect on the `increment_output_sum` wire. Normally this would be an issue as 1) the tool would have no way to resolve which function instance input value of `increment_input_value` to use this cycle, another multiple driver situation and 2) The code can't associate/resolve which output `increment_output_sum` corresponds to which of the inputs.
 
-To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code.
+To address this PipelineC introduced the `INST_ARRAY` pragma. This pragma tells the tool how to resolve multiple input drivers, and multiple outputs in a way that makes sense to use in code. `#pragma INST_ARRAY increment_input_value increment_input_values` for example associates multiple uses of the global variable `increment_input_value` to the array use `increment_input_values`. Depending on how the original global variable is used, as a read-only, or as writeable, the corresponding array will represent write values or read values.
+```c
+// The module handling the increment values from each thread
+// sees an array of values, one from each thread
+uint32_t increment_input_values[N_THREADS];
+uint32_t increment_input_tids[N_THREADS];
+#pragma INST_ARRAY increment_input_value increment_input_values
+#pragma INST_ARRAY increment_input_tid increment_input_tids
+// And drives output totals back to each thread as an array
+uint32_t increment_output_sums[N_THREADS];
+#pragma INST_ARRAY increment_output_sum increment_output_sums
+#pragma MAIN increment_handler
+void increment_handler()
+{
+  // Accumulator reg
+  static uint32_t total;
+
+  // In one cycle accumulate from each thread with chained adders
+  uint32_t i;
+  for(i=0; i<N_THREADS; i+=1)
+  {
+    increment_output_sums[i] = total + increment_input_values[i];
+    printf("Thread %d incrementing total %d by %d -> new total %d.\n",
+            increment_input_tids[i], total, increment_input_values[i], increment_output_sums[i]);
+    total = increment_output_sums[i]; // accumulate
+  }
+
+  return total;
+}
+```
 
 
 
