@@ -88,3 +88,7 @@ uint32_t not_same_clk_read_main()
 Shared global wires are declared identically to shared global registers as above. A shared global register that stores no value from cycle to cycle instead infers a shared global wire:
 
 In order to have the register part of your global variable optimize away: never use the stored state of the global variable. Instead always be writing a write a value to the global variable that is a combination of other signals (and not state), then no storage register is needed.
+
+# Shared Global Variable Instance Arrays
+
+TODO
