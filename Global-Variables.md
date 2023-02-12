@@ -95,7 +95,7 @@ Wires typically have one driver connected to one-or-more things driven by that w
 
 ![fsm arbitration](https://imgur.com/OSqXaaV.png)
 
-The below example is based on another 'shared resources' kind of concept [FSM Style single instance ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that past example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
+The global variable instance arrays example discussed below is based a previous 'shared resources' kind of concept example for [FSM Style single instance ~atomic shared function calls](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style#single-instance-fsms--shared-regions). In that past example 10 state machine 'threads' attempt to increment an accumulator at the same time and arbitration logic is generated that resolves the multiple simultaneous calls to the increment function, allowing one thread at a time access to increment the accumulator. It takes 10 cycles total to process all the increments to the accumulator, one cycle per thread.
 
 Instead, the below example shows a more basic way of dealing with similar multiple driver 'shared simultaneous access to the same resource' situations: (basic here meaning, 'from this more complicated things can be built', ex. custom arbitration can be written by the user as opposed to relying on built in using FSM style built in generated arbitration logic as mentioned above).
 
