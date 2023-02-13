@@ -4,6 +4,7 @@
 * [All Examples](Examples)
 * [Hardware Description Specific](Automatically-Generated-Functionality)
 * [Modules and other Composability](Modules,-Hierarchy,-Composability)
+* [Global Variables](Global-Variables)
 * [Clock Crossings](Main-Function-Clock-Crossings)
 * [Finite State Machine Style Code](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style)
 * [Existing VHDL/IP Use](Raw-HDL-Insertion)
