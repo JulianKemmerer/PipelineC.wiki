@@ -16,10 +16,10 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
     * After being output from the pipeline, output data is stored in FIFO
     * Output data FIFO is used to read data out as `out_ready` is signaled
     * FIFO is required because [auto-pipelined functions cannot be directly connected to feedback/ready signals yet](https://github.com/JulianKemmerer/PipelineC/issues/122)
-* [build.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/build.sh): script to run `pipelinec` tool and produce VHDL
+* [build.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/build.sh): script to run `pipelinec` tool and produce VHDL + Vivado `.XO` packaging `.tcl` script.
+  * The `.tcl` script is used by Vivado to package VHDL files with an AXIS interface into an IP `.XO` file
 * [vitis_scripts](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts): All Vitis files
   * [build_all.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/build_all.sh): Run all builds for specified `TARGET`
-    * Vivado: [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl)
     * Vitis: [vitis_compile.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/vitis_compile.sh) and [vitis_link.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/vitis_link.sh)
     * [gpp.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/gpp.sh) C++ compile
     * Runs tests: [test.sh](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/test.sh)
@@ -28,7 +28,6 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
   * [sources](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/sources) directory:
     * [xrt.ini](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/xrt.ini) Xilinx Runtime Config
     * Vitis Config: [vitis_hls.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_hls.cfg) and [vitis_link.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_link.cfg)
-    * [package_xo.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/package_xo.tcl) script used by Vivado to package VHDL files with an AXIS interface into an IP `.XO` file
       * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
     * [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/main.cpp): 
       * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo and [Stream Kernel Integration Tutorial](https://xilinx.github.io/Vitis-Tutorials/2022-1/build/html/docs/Hardware_Acceleration/Design_Tutorials/03-rtl_stream_kernel_integration/doc/hw_emu_tutorial.html)
@@ -52,7 +51,7 @@ Scripts, ex. `build_all.sh`, are used to generate Vitis HLS IP from PipelineC ge
 
 PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 
-* From in the `vitis_import` directory use `build.sh` run the PipelineC tool and produce Vivado `.xo` packaging `.tcl` script
+* From in the `vitis_import` directory use `build.sh` run the PipelineC tool and produce Vivado `.XO` packaging `.tcl` script
 * Source Xilinx env
   * for example: `source /tools/Xilinx/Vitis/2022.2/settings64.sh`
 * From in the `vitis_scripts` directory use `build_all.sh` to build and run the example Vitis project.
