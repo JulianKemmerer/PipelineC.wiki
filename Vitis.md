@@ -28,7 +28,6 @@ The files discussed here are in the PipelineC repo at [examples/vitis_import](ht
   * [sources](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/vitis_import/vitis_scripts/sources) directory:
     * [xrt.ini](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/xrt.ini) Xilinx Runtime Config
     * Vitis Config: [vitis_hls.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_hls.cfg) and [vitis_link.cfg](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/vitis_link.cfg)
-      * [utils.tcl](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/utils.tcl) has helpers for configuring clocks and AXIS signals
     * [main.cpp](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/vitis_import/vitis_scripts/sources/main.cpp): 
       * Based on Vitis [Hello World](https://github.com/Xilinx/Vitis_Accel_Examples/blob/master/hello_world/src/host.cpp) demo and [Stream Kernel Integration Tutorial](https://xilinx.github.io/Vitis-Tutorials/2022-1/build/html/docs/Hardware_Acceleration/Design_Tutorials/03-rtl_stream_kernel_integration/doc/hw_emu_tutorial.html)
       * Host CPU program
