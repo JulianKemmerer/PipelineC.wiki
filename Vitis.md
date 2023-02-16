@@ -52,9 +52,10 @@ Scripts, ex. `build_all.sh`, are used to generate Vitis HLS IP from PipelineC ge
 
 PipelineC IP is packaged as an `.XO` and connected with Vitis at linking stage.
 
-* Source Xilinx env first
+* From in the `vitis_import` directory use `build.sh` run the PipelineC tool and produce Vivado `.xo` packaging `.tcl` script
+* Source Xilinx env
   * for example: `source /tools/Xilinx/Vitis/2022.2/settings64.sh`
-* Use `build_all.sh` to build and run example project.
+* From in the `vitis_scripts` directory use `build_all.sh` to build and run the example Vitis project.
   * If you wish to build for `hw` change `TARGET` in `build_all.sh` script.
 
 
