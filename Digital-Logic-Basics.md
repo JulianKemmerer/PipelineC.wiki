@@ -166,7 +166,7 @@ uint32_t main(uint32_t x, uint32_t y)
 
 
 
-These backwards flowing signals can be though of as leaving a function, outside of the function propagating backwards towards the inputs, and then reentering the function in a forward direction to be read like a normal wire (though carrying backwards propagated value).
+These backwards flowing signals can be thought of as leaving a function, outside of the function propagating backwards towards the inputs, and then reentering the function in a forward direction to be read like a normal wire (though carrying backwards propagated value).
 
 Clock crossing/wires traveling out and then back into the same function are identical to these locally declared `FEEDBACK` wires [(a clock crossing between the same clock domain == a wire)](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings). 
 
