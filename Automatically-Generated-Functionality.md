@@ -84,15 +84,15 @@ Little helper functions for common 'math' operations. These functions are implem
 * Absolute value
   * `uintN_t <type_prefix>_abs(intN_t input)`
   * Ex. `uint32_t int32_abs(int32_t input); // Absolute value removes sign bit`
-* N Mux
+* N->1 Mux
   * Binary tree of multiplexers selecting a single value from N values
   * `<type> <type_prefix>_muxN(select, input0, input1, ... inputN);`
   * Ex. `uint8_t uint8_mux4(uint2_t select, uint8_t input0, uint8_t input1, uint8_t input2, uint8_t input3);`
 * Count zeros starting from upper/left bits
   * `<count_type> count0s_<type_prefix>(type)`
   * Ex. `uint3_t count0s_uint7(uint7_t data); // Max zeros possible is 7`
-* N Binary Operations
-  * Binary tree of binary operations.
+* N->1 Binary Operations
+  * Binary tree of binary operations
   * Only AND, OR, SUM(add) supported right now
   * Only `float` and `u/intN_t` types supported. 
   * `<output_type> <type_prefix>_<operation>N(input0, input1, ... inputN);`
