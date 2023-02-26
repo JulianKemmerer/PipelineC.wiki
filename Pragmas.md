@@ -21,7 +21,7 @@ But - essentially being a custom C compiler - there are some pragmas involved:
 
 # Function Definitions
 
-* `FUNC_MULT_STYLE` : Function is multiplier style. Primarily used to switch off DSP primitive inference. Ex.
+* `FUNC_MULT_STYLE` : Function multiplier style. Primarily used to switch off DSP primitive inference. Ex.
   * `#pragma FUNC_MULT_STYLE my_mult_func fabric // default: inferred`
 * `FUNC_MARK_DEBUG` : All registers used by the function are marked with the VHDL `mark_debug` attribute. Ex.
   * `#pragma FUNC_MARK_DEBUG my_func`
