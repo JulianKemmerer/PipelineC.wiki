@@ -194,7 +194,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
     }
     ```
     
-      * Simulating with cocotb and ghdl --sim --comb --cocotb --ghdl
+      * Simulating with cocotb and ghdl `--sim --comb --cocotb --ghdl`
     ```
     Clock:  0
     Write: addr=0,data=0. Read addr=0. Read data=0
