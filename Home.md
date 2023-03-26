@@ -50,7 +50,7 @@ Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 
 **[What is PipelineC in < 10 mins? Overview Presentation:](https://youtu.be/uDYx7VfJ78o) [w/ slides](https://docs.google.com/presentation/d/1J_r2tMaK-HK7qykgFhkN31wlt1xJmuv3B4w5eMQyN_k/edit?usp=sharing):**
 
-[![pcoverview](https://img.youtube.com/vi/41nqzbSqBbA/0.jpg)](https://www.youtube.com/watch?v=41nqzbSqBbA)
+[![pcoverview](https://img.youtube.com/vi/uDYx7VfJ78o/0.jpg)](https://www.youtube.com/watch?v=uDYx7VfJ78o)
 
 * Keep reading the [quick start](https://github.com/JulianKemmerer/PipelineC/wiki#quick-start) below...
 * [Set up the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for simulation, synthesis, and bitstream generation.
