@@ -48,7 +48,7 @@ Writing finalized comb. logic synthesis tool files...
 Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
-**[What is PipelineC and what can it do? Overview Presentation:](https://www.youtube.com/watch?v=41nqzbSqBbA) [w/ slides](https://docs.google.com/presentation/d/1RN4dUdD3NDb8C4GciALtK7Tg6PbfMX2BjjW5HZKfgOU/edit?usp=sharing):**
+**[What is PipelineC in < 10 mins? Overview Presentation:](https://youtu.be/uDYx7VfJ78o) [w/ slides](https://docs.google.com/presentation/d/1J_r2tMaK-HK7qykgFhkN31wlt1xJmuv3B4w5eMQyN_k/edit?usp=sharing):**
 
 [![pcoverview](https://img.youtube.com/vi/41nqzbSqBbA/0.jpg)](https://www.youtube.com/watch?v=41nqzbSqBbA)
 
