@@ -56,7 +56,7 @@ For more information on modules check out [this page](https://github.com/JulianK
 
 # Wires
 
-These wires are contained within a single function/module/process. As in C, data flows from inputs to return, thus these wires are all unidirectional (typical C 'execution order'). These wires differ from the 'clock crossing wires' and 'feedback wires' discussed below. To be clear: using and assigning to non-static local variables _creates wires_, as opposed to hose variables being identical to a single wire.
+These wires are contained within a single function/module/process. As in C, data flows from inputs to return, thus these wires are all unidirectional (typical C 'execution order'). These wires differ from the 'clock crossing wires' and 'feedback wires' discussed below. To be clear: using and assigning to non-static local variables _creates wires_, as opposed to those variables _being_ the single wire.
 
 ```c
 ... 
