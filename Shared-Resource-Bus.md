@@ -87,11 +87,70 @@ A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macros decl
 TODO code example
 ```
 
+# Connecting the Device to the Shared Bus
+
+TODO controller module explain
+```c
+// How frame buffer port is 'converted' to shared bus connection
+typedef enum frame_buf_ram_port_dev_ctrl_state_t
+{
+  REQ,
+  DATA,
+  WR_RESP
+}frame_buf_ram_port_dev_ctrl_state_t;
+typedef struct frame_buf_ram_port_dev_ctrl_t{
+  frame_buffer_in_ports_t to_frame_buf;
+  dev_to_host_t to_host;
+}frame_buf_ram_port_dev_ctrl_t;
+frame_buf_ram_port_dev_ctrl_t frame_buf_ram_port_dev_ctrl(
+  frame_buffer_out_ports_t from_frame_buf,
+  host_to_dev_t from_host
+)
+```
+
+
+
 
 ## Temporary Extra Syntax Required
 Not everything can be squeezed into the `SHARED_BUS_DECL` macro. Specifically, the `five asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` must be declared and wired separately like so:
 ```c
-TODO code example
+TODO CODE 
+// SHARED_BUS_USER0
+SHARED_BUS_ASYNC_FIFO_DECL(shared_bus_fifo0, CLK_CROSS_FIFO_DEPTH,
+  frame_buf_req_t, write_burst_word_t, uint1_t,
+  frame_buf_req_t, read_burst_word_t
+)
+//#include "shared_bus_fifos/shared_bus_fifo0.h"
+#include "clock_crossing/shared_bus_fifo0_write_req.h"
+#include "clock_crossing/shared_bus_fifo0_write_data.h"
+#include "clock_crossing/shared_bus_fifo0_write_resp.h"
+#include "clock_crossing/shared_bus_fifo0_read_req.h"
+#include "clock_crossing/shared_bus_fifo0_read_data.h"
+
+// Wire ASYNC FIFOs to dev-host wires
+#define HOST_CLK_MHZ 50.0
+MAIN_MHZ(host_side_fifo_wiring, HOST_CLK_MHZ)
+void host_side_fifo_wiring()
+{
+  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(
+    shared_bus_fifo0,
+    dev_to_host_wires_on_host_clk[0],
+    host_to_dev_wires_on_host_clk[0],
+    frame_buf_req_t, write_burst_word_t, uint1_t,
+    frame_buf_req_t, read_burst_word_t
+  )
+}
+MAIN_MHZ(dev_side_fifo_wiring, DEV_CLK_MHZ)
+void dev_side_fifo_wiring()
+{
+  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(
+    shared_bus_fifo0,
+    host_to_dev_wires_on_dev_clk[0],
+    dev_to_host_wires_on_dev_clk[0],
+    frame_buf_req_t, write_burst_word_t, uint1_t,
+    frame_buf_req_t, read_burst_word_t
+  )
+}
 ```
 
 
