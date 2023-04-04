@@ -109,10 +109,34 @@ frame_buf_ram_port_dev_ctrl_t frame_buf_ram_port_dev_ctrl(
 ```
 
 
+## Multiple Hosts and Instances of Devices
+TODO explain connect ARB to controller
+```c
+MAIN_MHZ(frame_buf_ram_dev_arb_connect, DEV_CLK_MHZ)
+void frame_buf_ram_dev_arb_connect()
+{
+  // Arbitrate M hosts to N devs
+  dev_to_host_t from_devs[NUM_DEV_PORTS];
+  #pragma FEEDBACK from_devs // Value from last assignment
+  dev_arb_t arb = dev_arb(from_devs, host_to_dev_wires_on_dev_clk);
+  host_to_dev_t to_devs[NUM_DEV_PORTS];
+  to_devs = arb.to_devs;
+  dev_to_host_wires_on_dev_clk = arb.to_hosts;
 
+  // Connect devs to frame buffer ports
+  uint32_t i;
+  for (i = 0; i < NUM_DEV_PORTS; i+=1)
+  {
+    frame_buf_ram_port_dev_ctrl_t port_ctrl
+      = frame_buf_ram_port_dev_ctrl(frame_buffer_out_ports[i], to_devs[i]);
+    frame_buffer_in_ports[i] = port_ctrl.to_frame_buf;
+    from_devs[i] = port_ctrl.to_host;
+  }
+}
+```
 
-## Temporary Extra Syntax Required
-Not everything can be squeezed into the `SHARED_BUS_DECL` macro. Specifically, the `five asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` must be declared and wired separately like so:
+### Temporary Extra Syntax Required
+Not everything can be squeezed into the `SHARED_BUS_DECL` macro. Specifically, the `five asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually declared and wired separately like so:
 ```c
 TODO CODE 
 // SHARED_BUS_USER0
