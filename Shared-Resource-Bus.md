@@ -178,11 +178,45 @@ void dev_side_fifo_wiring()
 ```
 
 
+# Using the Device from Host Threads
+
+TODO exposes FSM style funcs can be used from N HOST threads
+
+```c
+// frame_buf_read and write
+// wrappers around shared_resource_bus.h read() and write() dealing with request types etc
+n_pixels_t frame_buf_read(uint16_t x_buffer_index, uint16_t y)
+{
+  frame_buf_req_t req;
+  //req.x_buffer_index = x_buffer_index;
+  //req.y = y;
+  req.addr = pos_to_addr(x_buffer_index, y);
+  n_pixels_t resp = read(req);
+  return resp;
+}
+void frame_buf_write(uint16_t x_buffer_index, uint16_t y, n_pixels_t wr_data)
+{
+  frame_buf_req_t req;
+  //req.x_buffer_index = x_buffer_index;
+  //req.y = y;
+  req.addr = pos_to_addr(x_buffer_index, y);
+  uint1_t resp = write(req, wr_data); // dummy return resp val
+}
+```
 
 
 
+# Graphics Demo
 
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file contains an examples that exposes a dual frame buffer device as a shared bus resource.
 
+TODO reads and writes 
+
+kernel
+
+threads sequential
+
+game of life
 
 
 
