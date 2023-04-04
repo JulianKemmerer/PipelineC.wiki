@@ -11,7 +11,7 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
 
 * `write_req_data_t`: Write request data
   * RAM needs `address` to request write
-  ```c
+  * ```c
 typedef struct write_req_data_t
 {
   uint32_t addr;
