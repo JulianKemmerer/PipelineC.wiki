@@ -15,7 +15,7 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
     typedef struct write_req_data_t
     {
       uint32_t addr;
-      /*// AXI-like:
+      /*// AXI:
       // Address
       //  "Write this stream to a location in memory"
       id_t awid;
@@ -31,7 +31,7 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
     typedef struct write_data_word_t
     {
       uint8_t data;
-      /*// AXI-like:
+      /*// AXI:
       // Data stream to be written to memory
       uint8_t wdata[4]; // 4 bytes, 32b
       uint1_t wstrb[4];*/
@@ -43,7 +43,7 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
     typedef struct write_resp_data_t
     {
       uint1_t dummy;
-      /*// AXI-like
+      /*// AXI-like:
       // Write response
       id_t bid;
       uint2_t bresp; // Error code*/
@@ -55,8 +55,8 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
     typedef struct read_req_data_t
     {
       uint32_t addr;
-      /*// AXI-like
-      // Addresswrite_data_t
+      /*// AXI:
+      // Address
       //   "Give me a stream from a place in memory"
       id_t arid;
       addr_t araddr;
@@ -71,7 +71,7 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
     typedef struct read_data_resp_word_t
     {
       uint8_t data;
-      /*// AXI-like
+      /*// AXI:
       // Read response
       id_t rid;
       uint2_t rresp;
