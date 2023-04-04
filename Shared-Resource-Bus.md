@@ -58,7 +58,6 @@ For example, if a device is `byte address memory mapped RAM`, request and respon
       /*// AXI-like
       // Addresswrite_data_t
       //   "Give me a stream from a place in memory"
-      //   Must be valid before data starts
       id_t arid;
       addr_t araddr;
       uint8_t arlen; // Number of transfer cycles minus one
