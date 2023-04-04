@@ -7,7 +7,7 @@ This page describes 'shared resource busses' which is very similar to system bus
 # Requests and Responses
 PipelineC's [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) generic shared bus header is used to create `hosts` that make `read+write requests` to and receive `read+write responses` from `devices`. 
 
-For example, if the device is simple `byte address memory mapped RAM`, request and responses can be configured like so:
+For example, if the device is a simple `byte address memory mapped RAM`, request and responses can be configured like so:
 
 * `write_req_data_t`: Write request data
   * RAM needs `address` to request write
