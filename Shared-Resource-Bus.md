@@ -208,7 +208,7 @@ void frame_buf_write(uint16_t x_buffer_index, uint16_t y, n_pixels_t wr_data)
 
 # Graphics Demo
 
-The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file contains an examples that exposes a dual frame buffer device as a shared bus resource.
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file contains an examples that exposes two frame buffer devices as a shared bus resources.
 
 TODO reads and writes 
 
