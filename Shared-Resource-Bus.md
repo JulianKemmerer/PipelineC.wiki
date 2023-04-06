@@ -102,46 +102,51 @@ SHARED_BUS_DECL(
 
 The `SHARED_BUS_DECL` declares types like `<name>_dev_to_host_t` and `<name>_host_to_dev_t`.
 
-Arbitrary devices are connected to the bus via 'controller' modules that ~converts host to-from device signals into device specifics.
+Arbitrary devices are connected to the bus via `controller` modules that ~convert host to-from device signals into device specifics.
 
 Again for example, a simple RAM device might have a controller module like:
 ```c
 typedef struct ram_ctrl_t{
+  // ex. RAM inputs
   uint32_t addr;
   uint32_t wr_data;
   uint32_t wr_enable;
+  // Bus signals driven to host
   the_bus_name_dev_to_host_t to_host;
 }ram_ctrl_t;
 ram_ctrl_t ram_ctrl(
+  // Ex. RAM outputs
   uint32_t rd_data;
+  // Bus signals from the host
   the_bus_name_host_to_dev_t from_host
 );
 ```
 Where RAM signals are connected `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
 
+### Valid + Ready Handshakes
+
+TODO summarize AXI-like 5 handshakes
 
 ## Multiple Hosts and Instances of Devices
-TODO explain connect ARB to controller
+
+In above sections a `controller` function, ex. `ram_ctrl` describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB_INST` macro the below code instantiate the multiple hosts and devices connected together through an `arbitration` module and a controller for each device.
+
 ```c
-MAIN_MHZ(frame_buf_ram_dev_arb_connect, DEV_CLK_MHZ)
-void frame_buf_ram_dev_arb_connect()
+MAIN_MHZ(ram_arb_connect, DEV_CLK_MHZ)
+void ram_arb_connect()
 {
   // Arbitrate M hosts to N devs
-  dev_to_host_t from_devs[NUM_DEV_PORTS];
-  #pragma FEEDBACK from_devs // Value from last assignment
-  dev_arb_t arb = dev_arb(from_devs, host_to_dev_wires_on_dev_clk);
-  host_to_dev_t to_devs[NUM_DEV_PORTS];
-  to_devs = arb.to_devs;
-  dev_to_host_wires_on_dev_clk = arb.to_hosts;
+  // Macro declares arb0_to_devs and arb0_from_devs
+  SHARED_BUS_ARB_INST(the_bus_name, arb0, NUM_DEV_PORTS)
 
-  // Connect devs to frame buffer ports
+  // Connect devs to arbiter ports
   uint32_t i;
   for (i = 0; i < NUM_DEV_PORTS; i+=1)
   {
-    frame_buf_ram_port_dev_ctrl_t port_ctrl
-      = frame_buf_ram_port_dev_ctrl(frame_buffer_out_ports[i], to_devs[i]);
-    frame_buffer_in_ports[i] = port_ctrl.to_frame_buf;
-    from_devs[i] = port_ctrl.to_host;
+    ram_dev_ctrl_t port_ctrl
+      = ram_ctrl(...RAM outputs..., arb0_to_devs[i]);
+    ...RAM inputs... = port_ctrl....;
+    arb0_from_devs[i] = port_ctrl.to_host;
   }
 }
 ```
@@ -149,42 +154,37 @@ void frame_buf_ram_dev_arb_connect()
 ### Temporary Extra Syntax Required
 Not everything can be squeezed into the `SHARED_BUS_DECL` macro. Specifically, the `five asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually declared and wired separately like so:
 ```c
-TODO CODE 
-// SHARED_BUS_USER0
-SHARED_BUS_ASYNC_FIFO_DECL(shared_bus_fifo0, CLK_CROSS_FIFO_DEPTH,
-  frame_buf_req_t, write_burst_word_t, uint1_t,
-  frame_buf_req_t, read_burst_word_t
-)
-//#include "shared_bus_fifos/shared_bus_fifo0.h"
-#include "clock_crossing/shared_bus_fifo0_write_req.h"
-#include "clock_crossing/shared_bus_fifo0_write_data.h"
-#include "clock_crossing/shared_bus_fifo0_write_resp.h"
-#include "clock_crossing/shared_bus_fifo0_read_req.h"
-#include "clock_crossing/shared_bus_fifo0_read_data.h"
+SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 0, CLK_CROSS_FIFO_DEPTH)
+#include "clock_crossing/the_bus_name_fifo0_write_req.h"
+#include "clock_crossing/the_bus_name_fifo0_write_data.h"
+#include "clock_crossing/the_bus_name_fifo0_write_resp.h"
+#include "clock_crossing/the_bus_name_fifo0_read_req.h"
+#include "clock_crossing/the_bus_name_fifo0_read_data.h"
+SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 1, CLK_CROSS_FIFO_DEPTH)
+#include "clock_crossing/the_bus_name_fifo1_write_req.h"
+#include "clock_crossing/the_bus_name_fifo1_write_data.h"
+#include "clock_crossing/the_bus_name_fifo1_write_resp.h"
+#include "clock_crossing/the_bus_name_fifo1_read_req.h"
+#include "clock_crossing/the_bus_name_fifo1_read_data.h"
+// fifo2, etc
+```
 
+Each of those FIFOs must be connected on the host-side and device-side of the clock crossing like so:
+```c
 // Wire ASYNC FIFOs to dev-host wires
-#define HOST_CLK_MHZ 50.0
 MAIN_MHZ(host_side_fifo_wiring, HOST_CLK_MHZ)
 void host_side_fifo_wiring()
 {
-  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(
-    shared_bus_fifo0,
-    dev_to_host_wires_on_host_clk[0],
-    host_to_dev_wires_on_host_clk[0],
-    frame_buf_req_t, write_burst_word_t, uint1_t,
-    frame_buf_req_t, read_burst_word_t
-  )
+  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(the_bus_name, 0)
+  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(the_bus_name, 1)
+  // 2, etc
 }
 MAIN_MHZ(dev_side_fifo_wiring, DEV_CLK_MHZ)
 void dev_side_fifo_wiring()
 {
-  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(
-    shared_bus_fifo0,
-    host_to_dev_wires_on_dev_clk[0],
-    dev_to_host_wires_on_dev_clk[0],
-    frame_buf_req_t, write_burst_word_t, uint1_t,
-    frame_buf_req_t, read_burst_word_t
-  )
+  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(the_bus_name, 0)
+  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(the_bus_name, 1)
+  // 2, etc
 }
 ```
 
