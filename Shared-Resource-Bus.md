@@ -81,6 +81,11 @@ For example, if the device is a simple `byte-address memory mapped RAM`, request
     ```
 
 
+## Valid + Ready Handshakes
+
+TODO summarize AXI-like 5 handshakes
+
+
 # The Shared Bus Declaration
 A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macros declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wires pair into shared resource bus arbitration.
 ```c
@@ -122,10 +127,6 @@ ram_ctrl_t ram_ctrl(
 );
 ```
 Where RAM signals are connected `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
-
-### Valid + Ready Handshakes
-
-TODO summarize AXI-like 5 handshakes
 
 ## Multiple Hosts and Instances of Devices
 
