@@ -7,10 +7,10 @@ This page describes 'shared resource busses' which is very similar to system bus
 # Requests and Responses
 PipelineC's [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) generic shared bus header is used to create `hosts` that make `read+write requests` to and receive `read+write responses` from `devices`. 
 
-For example, if the device is a simple `byte address memory mapped RAM`, request and responses can be configured like so:
+For example, if the device is a simple `byte-address memory mapped RAM`, request and responses can be configured like so:
 
 * `write_req_data_t`: Write request data
-  * RAM needs `address` to request write
+  * ex. RAM needs `address` to request write
     ```c
     typedef struct write_req_data_t
     {
@@ -26,7 +26,7 @@ For example, if the device is a simple `byte address memory mapped RAM`, request
     }write_req_data_t;
     ```
 * `write_data_word_t`: Write data word
-  * RAM writes some `data` element, some number of bytes, to addressed location
+  * ex. RAM writes some `data` element, some number of bytes, to addressed location
     ```c
     typedef struct write_data_word_t
     {
@@ -38,7 +38,7 @@ For example, if the device is a simple `byte address memory mapped RAM`, request
     }write_data_word_t;
     ```
 * `write_resp_data_t`: Write response data
-  * RAM write returns dummy single valid/done/complete bit 
+  * ex. RAM write returns dummy single valid/done/complete bit 
     ```c
     typedef struct write_resp_data_t
     {
@@ -50,7 +50,7 @@ For example, if the device is a simple `byte address memory mapped RAM`, request
     } write_resp_data_t;
     ```
 * `read_req_data_t`: Read request data
-  * RAM needs `address` to request read
+  * ex. RAM needs `address` to request read
     ```c
     typedef struct read_req_data_t
     {
@@ -66,7 +66,7 @@ For example, if the device is a simple `byte address memory mapped RAM`, request
     } read_req_data_t;
     ```
 * `read_data_resp_word_t`: Read data and response word
-  * RAM read returns some `data` element
+  * ex. RAM read returns some `data` element
     ```c
     typedef struct read_data_resp_word_t
     {
@@ -84,7 +84,16 @@ For example, if the device is a simple `byte address memory mapped RAM`, request
 # The Shared Bus Declaration
 A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macros declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wires pair into shared resource bus arbitration.
 ```c
-TODO code example
+SHARED_BUS_DECL(
+  the_bus_name,
+  NUM_HOST_PORTS,
+  NUM_DEV_PORTS,
+  uint32_t, // Write request (ex. RAM address)
+  uint8_t, // Write data
+  uint1_t, // Write response
+  uint32_t, // Read request (ex. RAM address)
+  uint8_t // Read data
+)
 ```
 
 # Connecting the Device to the Shared Bus
