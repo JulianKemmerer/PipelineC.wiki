@@ -88,34 +88,32 @@ SHARED_BUS_DECL(
   the_bus_name,
   NUM_HOST_PORTS,
   NUM_DEV_PORTS,
-  uint32_t, // Write request (ex. RAM address)
-  uint8_t, // Write data
-  uint1_t, // Write response
-  uint32_t, // Read request (ex. RAM address)
-  uint8_t // Read data
+  uint32_t, // Write request type (ex. RAM address)
+  uint8_t, // Write data type (ex. RAM data)
+  uint1_t, // Write response type
+  uint32_t, // Read request type (ex. RAM address)
+  uint8_t // Read data type (ex. RAM data)
 )
 ```
+
+
 
 # Connecting the Device to the Shared Bus
 
-TODO controller module explain
+Arbitrary devices are connected to the bus via 'controller' modules that ~converts host to-from device signals into device specifics. Again for example, a simple RAM device might have a controller module like:
 ```c
-// How frame buffer port is 'converted' to shared bus connection
-typedef enum frame_buf_ram_port_dev_ctrl_state_t
-{
-  REQ,
-  DATA,
-  WR_RESP
-}frame_buf_ram_port_dev_ctrl_state_t;
-typedef struct frame_buf_ram_port_dev_ctrl_t{
-  frame_buffer_in_ports_t to_frame_buf;
-  dev_to_host_t to_host;
-}frame_buf_ram_port_dev_ctrl_t;
-frame_buf_ram_port_dev_ctrl_t frame_buf_ram_port_dev_ctrl(
-  frame_buffer_out_ports_t from_frame_buf,
-  host_to_dev_t from_host
-)
+typedef struct ram_ctrl_t{
+  uint32_t addr;
+  uint32_t wr_data;
+  uint32_t wr_enable;
+  the_bus_name_dev_to_host_t to_host;
+}ram_ctrl_t;
+ram_ctrl_t ram_ctrl(
+  uint32_t rd_data;
+  the_bus_name_host_to_dev_t from_host
+);
 ```
+Where RAM signals are connected `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
 
 
 ## Multiple Hosts and Instances of Devices
