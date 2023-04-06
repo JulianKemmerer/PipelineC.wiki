@@ -153,7 +153,7 @@ void ram_arb_connect()
 ```
 
 ### Temporary Extra Syntax Required
-Not everything can be squeezed into the `SHARED_BUS_DECL` macro. Specifically, the `five asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually declared and wired separately like so:
+Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually declared and wired separately like so:
 ```c
 SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 0, CLK_CROSS_FIFO_DEPTH)
 #include "clock_crossing/the_bus_name_fifo0_write_req.h"
