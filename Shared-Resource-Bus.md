@@ -111,6 +111,7 @@ Arbitrary devices are connected to the bus via `controller` modules that ~conver
 
 Again for example, a simple RAM device might have a controller module like:
 ```c
+// Controller Outputs:
 typedef struct ram_ctrl_t{
   // ex. RAM inputs
   uint32_t addr;
@@ -120,6 +121,7 @@ typedef struct ram_ctrl_t{
   the_bus_name_dev_to_host_t to_host;
 }ram_ctrl_t;
 ram_ctrl_t ram_ctrl(
+  // Controller Inputs:
   // Ex. RAM outputs
   uint32_t rd_data;
   // Bus signals from the host
