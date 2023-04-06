@@ -100,7 +100,11 @@ SHARED_BUS_DECL(
 
 # Connecting the Device to the Shared Bus
 
-Arbitrary devices are connected to the bus via 'controller' modules that ~converts host to-from device signals into device specifics. Again for example, a simple RAM device might have a controller module like:
+The `SHARED_BUS_DECL` declares types like `<name>_dev_to_host_t` and `<name>_host_to_dev_t`.
+
+Arbitrary devices are connected to the bus via 'controller' modules that ~converts host to-from device signals into device specifics.
+
+Again for example, a simple RAM device might have a controller module like:
 ```c
 typedef struct ram_ctrl_t{
   uint32_t addr;
