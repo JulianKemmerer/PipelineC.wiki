@@ -192,37 +192,26 @@ void dev_side_fifo_wiring()
 
 # Using the Device from Host Threads
 
-The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for reading and writing the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
+The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
 
-Below shows TODO
-
+Below, for example, shows generated signatures for `read`ing and `write`ing the shared bus RAM:
 ```c
-// frame_buf_read and write
-// wrappers around shared_resource_bus.h read() and write() dealing with request types etc
-n_pixels_t frame_buf_read(uint16_t x_buffer_index, uint16_t y)
-{
-  frame_buf_req_t req;
-  req.addr = pos_to_addr(x_buffer_index, y);
-  n_pixels_t resp = read(req);
-  return resp;
-}
-void frame_buf_write(uint16_t x_buffer_index, uint16_t y, n_pixels_t wr_data)
-{
-  frame_buf_req_t req;
-  req.addr = pos_to_addr(x_buffer_index, y);
-  uint1_t resp = write(req, wr_data); // dummy return resp val
-}
+uint8_t the_bus_name_read(uint32_t addr);
+uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 ```
 
 
 
 # Graphics Demo
 
-The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file contains an examples that exposes two frame buffer devices as a shared bus resources.
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
-TODO reads and writes 
+READ WRITE
+```c
+TODO code wrapper doing framebuf0/1 read write based on select
+```
 
-kernel
+kernel code
 
 threads sequential
 
