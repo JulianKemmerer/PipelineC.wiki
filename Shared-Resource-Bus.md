@@ -95,7 +95,7 @@ SHARED_BUS_DECL(
   NUM_DEV_PORTS,
   uint32_t, // Write request type (ex. RAM address)
   uint8_t, // Write data type (ex. RAM data)
-  uint1_t, // Write response type
+  uint1_t, // Write response type (ex. dummy value for RAM)
   uint32_t, // Read request type (ex. RAM address)
   uint8_t // Read data type (ex. RAM data)
 )
