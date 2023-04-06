@@ -126,7 +126,7 @@ ram_ctrl_t ram_ctrl(
   the_bus_name_host_to_dev_t from_host
 );
 ```
-Where RAM signals are connected `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
+Where RAM specific signals are connected to the five `valid+ready` handshakes going `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
 
 ## Multiple Hosts and Instances of Devices
 
@@ -192,7 +192,9 @@ void dev_side_fifo_wiring()
 
 # Using the Device from Host Threads
 
-TODO exposes FSM style funcs can be used from N HOST threads
+The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for reading and writing the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
+
+Below shows TODO
 
 ```c
 // frame_buf_read and write
@@ -200,8 +202,6 @@ TODO exposes FSM style funcs can be used from N HOST threads
 n_pixels_t frame_buf_read(uint16_t x_buffer_index, uint16_t y)
 {
   frame_buf_req_t req;
-  //req.x_buffer_index = x_buffer_index;
-  //req.y = y;
   req.addr = pos_to_addr(x_buffer_index, y);
   n_pixels_t resp = read(req);
   return resp;
@@ -209,8 +209,6 @@ n_pixels_t frame_buf_read(uint16_t x_buffer_index, uint16_t y)
 void frame_buf_write(uint16_t x_buffer_index, uint16_t y, n_pixels_t wr_data)
 {
   frame_buf_req_t req;
-  //req.x_buffer_index = x_buffer_index;
-  //req.y = y;
   req.addr = pos_to_addr(x_buffer_index, y);
   uint1_t resp = write(req, wr_data); // dummy return resp val
 }
