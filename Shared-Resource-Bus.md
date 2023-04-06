@@ -123,7 +123,7 @@ typedef struct ram_ctrl_t{
 ram_ctrl_t ram_ctrl(
   // Controller Inputs:
   // Ex. RAM outputs
-  uint32_t rd_data;
+  uint32_t rd_data,
   // Bus signals from the host
   the_bus_name_host_to_dev_t from_host
 );
