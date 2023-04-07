@@ -130,11 +130,13 @@ ram_ctrl_t ram_ctrl(
   the_bus_name_host_to_dev_t from_host
 );
 ```
-Where RAM specific signals are connected to the five `valid+ready` handshakes going `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
+Inside that `ram_ctrl` module RAM specific signals are connected to the five `valid+ready` handshakes going `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
+
+A full example of a controller can be found in the [shared frame buffer example code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) discussed in later sections.
 
 ## Multiple Hosts and Instances of Devices
 
-In above sections a `controller` function, ex. `ram_ctrl` describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB_INST` macro the below code instantiate the multiple hosts and devices connected together through an `arbitration` module and a controller for each device.
+In above sections a `controller` function, ex. `ram_ctrl`, describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB_INST` macro the below code instantiate the multiple hosts and devices connected together through an `arbitration` module with a controller for each device.
 
 ```c
 MAIN_MHZ(ram_arb_connect, DEV_CLK_MHZ)
@@ -198,13 +200,11 @@ void dev_side_fifo_wiring()
 
 The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
 
-Below, for example, shows generated signatures for `read`ing and `write`ing the shared bus RAM:
+Below, for example, shows generated signatures for `read`ing and `write`ing the example shared bus RAM:
 ```c
 uint8_t the_bus_name_read(uint32_t addr);
 uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 ```
-
-
 
 # Graphics Demo
 
