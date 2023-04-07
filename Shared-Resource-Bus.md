@@ -2,7 +2,7 @@
 
 ***
 
-This page describes 'shared resource busses' which is very similar to system busses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
+This page describes 'shared resource busses' which are very similar to system busses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
 
 # Requests and Responses
 PipelineC's [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) generic shared bus header is used to create `hosts` that make `read+write requests` to and receive `read+write responses` from `devices`. 
@@ -82,12 +82,14 @@ For example, if the device is a simple `byte-address memory mapped RAM`, request
 
 
 ## Valid + Ready Handshakes
+Shared resource busses use [valid+ready](http://fpgacpu.ca/fpga/handshake.html) handshaking just like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-transfers-and-transactions). Each of the five channels (write request, write data, write response, read request, and read data) has its own handshaking signals.
 
-TODO summarize AXI-like 5 handshakes
+### Bursts and Pipelining
+Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-signals), these busses have burst (packet `last` boundary) and pipelining (multiple `ID`s for transactions in flight) signals.
 
 
 # The Shared Bus Declaration
-A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macros declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wires pair into shared resource bus arbitration.
+A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macro declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
 ```c
 SHARED_BUS_DECL(
   the_bus_name,
