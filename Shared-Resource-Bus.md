@@ -161,15 +161,19 @@ void ram_arb_connect()
 ```
 
 ### Temporary Extra Syntax Required
-Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually declared and wired separately like so:
+Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually `#include` separately like so:
 ```c
+// First host port FIFO declaration
 SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 0)
+// Temporary extra syntax specifically for 5 handshaking FIFOs
 #include "clock_crossing/the_bus_name_fifo0_write_req.h"
 #include "clock_crossing/the_bus_name_fifo0_write_data.h"
 #include "clock_crossing/the_bus_name_fifo0_write_resp.h"
 #include "clock_crossing/the_bus_name_fifo0_read_req.h"
 #include "clock_crossing/the_bus_name_fifo0_read_data.h"
+// Second host port FIFO declaration
 SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 1)
+// Temporary extra syntax specifically for 5 handshaking FIFOs
 #include "clock_crossing/the_bus_name_fifo1_write_req.h"
 #include "clock_crossing/the_bus_name_fifo1_write_data.h"
 #include "clock_crossing/the_bus_name_fifo1_write_resp.h"
