@@ -117,7 +117,7 @@ SHARED_BUS_DECL(
 
 # Connecting the Device to the Shared Bus
 
-The `SHARED_BUS_TYPE_DEF` declares types like `<bus_name>_dev_to_host_t` and `<bus_name>_host_to_dev_t`.
+The `SHARED_BUS_TYPE_DEF` declares types like `<bus_type>_dev_to_host_t` and `<bus_type>_host_to_dev_t`.
 
 Arbitrary devices are connected to the bus via `controller` modules that ~convert host to-from device signals into device specifics.
 
@@ -153,7 +153,7 @@ MAIN_MHZ(ram_arb_connect, DEV_CLK_MHZ)
 void ram_arb_connect()
 {
   // Arbitrate M hosts to N devs
-  // Macro declares arb0_to_devs and arb0_from_devs
+  // Macro declares the_bus_name_from_host and the_bus_name_to_host
   SHARED_BUS_ARB(ram_bus, the_bus_name, NUM_DEV_PORTS)
 
   // Connect devs to arbiter ports
