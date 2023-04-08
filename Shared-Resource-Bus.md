@@ -146,7 +146,7 @@ A full example of a controller can be found in the [shared frame buffer example 
 
 ## Multiple Hosts and Instances of Devices
 
-In above sections a `controller` function, ex. `ram_ctrl`, describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB_INST` macro the below code instantiate the multiple hosts and devices connected together through an `arbitration` module with a controller for each device.
+In above sections a `controller` function, ex. `ram_ctrl`, describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB` macro the below code instantiate the multiple hosts and devices are connected together through `<instance_name>_from_host`, `<instance_name>_to_host` wires and an `arbitration` module with a controller for each device.
 
 ```c
 MAIN_MHZ(ram_arb_connect, DEV_CLK_MHZ)
@@ -154,40 +154,40 @@ void ram_arb_connect()
 {
   // Arbitrate M hosts to N devs
   // Macro declares arb0_to_devs and arb0_from_devs
-  SHARED_BUS_ARB_INST(the_bus_name, arb0, NUM_DEV_PORTS)
+  SHARED_BUS_ARB(ram_bus, the_bus_name, NUM_DEV_PORTS)
 
   // Connect devs to arbiter ports
   uint32_t i;
   for (i = 0; i < NUM_DEV_PORTS; i+=1)
   {
     ram_dev_ctrl_t port_ctrl
-      = ram_ctrl(...RAM outputs..., arb0_to_devs[i]);
-    ...RAM inputs... = port_ctrl....;
-    arb0_from_devs[i] = port_ctrl.to_host;
+      = ram_ctrl(<RAM outputs>, the_bus_name_from_host[i]);
+    <RAM inputs> = port_ctrl....;
+    the_bus_name_to_host[i] = port_ctrl.to_host;
   }
 }
 ```
 
 ### Temporary Extra Syntax Required
-Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually `#include` separately like so:
+Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually `#include`d separately like so:
 ```c
 // First host port FIFO declaration
-SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 0)
+SHARED_BUS_ASYNC_FIFO_DECL(ram_bus, the_bus_name, 0)
 // Temporary extra syntax specifically for 5 handshaking FIFOs
 #include "clock_crossing/the_bus_name_fifo0_write_req.h"
 #include "clock_crossing/the_bus_name_fifo0_write_data.h"
 #include "clock_crossing/the_bus_name_fifo0_write_resp.h"
 #include "clock_crossing/the_bus_name_fifo0_read_req.h"
 #include "clock_crossing/the_bus_name_fifo0_read_data.h"
-// Second host port FIFO declaration
-SHARED_BUS_ASYNC_FIFO_DECL(the_bus_name, 1)
+// A second host port FIFO declaration
+SHARED_BUS_ASYNC_FIFO_DECL(ram_bus, the_bus_name, 1)
 // Temporary extra syntax specifically for 5 handshaking FIFOs
 #include "clock_crossing/the_bus_name_fifo1_write_req.h"
 #include "clock_crossing/the_bus_name_fifo1_write_data.h"
 #include "clock_crossing/the_bus_name_fifo1_write_resp.h"
 #include "clock_crossing/the_bus_name_fifo1_read_req.h"
 #include "clock_crossing/the_bus_name_fifo1_read_data.h"
-// fifo2, etc
+// As many host ports, fifo2, etc
 ```
 
 Each of those FIFOs must be connected on the host-side and device-side of the clock crossing like so:
@@ -196,16 +196,16 @@ Each of those FIFOs must be connected on the host-side and device-side of the cl
 MAIN_MHZ(host_side_fifo_wiring, HOST_CLK_MHZ)
 void host_side_fifo_wiring()
 {
-  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(the_bus_name, 0)
-  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(the_bus_name, 1)
-  // 2, etc
+  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(ram_bus, the_bus_name, 0)
+  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(ram_bus, the_bus_name, 1)
+  // As many host ports, 2, etc
 }
 MAIN_MHZ(dev_side_fifo_wiring, DEV_CLK_MHZ)
 void dev_side_fifo_wiring()
 {
-  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(the_bus_name, 0)
-  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(the_bus_name, 1)
-  // 2, etc
+  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(ram_bus, the_bus_name, 0)
+  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(ram_bus, the_bus_name, 1)
+  // As many host ports, 2, etc
 }
 ```
 
