@@ -91,25 +91,33 @@ Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-si
 
 
 # The Shared Bus Declaration
-A 'shared bus' is declared by using the `SHARED_BUS_DECL` macro. The macro declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
+A kind/type of 'shared bus' is declared by using the `SHARED_BUS_TYPE_DEF` macro. Instances of the shared bus are declared using the `SHARED_BUS_DECL` macro. The macros declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
 ```c
-SHARED_BUS_DECL(
-  the_bus_name,
-  NUM_HOST_PORTS,
-  NUM_DEV_PORTS,
+SHARED_BUS_TYPE_DEF(
+  ram_bus, // Bus 'type' name
   uint32_t, // Write request type (ex. RAM address)
   uint8_t, // Write data type (ex. RAM data)
   uint1_t, // Write response type (ex. dummy value for RAM)
   uint32_t, // Read request type (ex. RAM address)
   uint8_t // Read data type (ex. RAM data)
 )
+
+SHARED_BUS_DECL(
+  ram_bus, // Bus 'type' name
+  uint32_t, // Write request type (ex. RAM address)
+  uint8_t, // Write data type (ex. RAM data)
+  uint1_t, // Write response type (ex. dummy value for RAM)
+  uint32_t, // Read request type (ex. RAM address)
+  uint8_t, // Read data type (ex. RAM data)
+  the_bus_name, // Instance name
+  NUM_HOST_PORTS,
+  NUM_DEV_PORTS
+)
 ```
-
-
 
 # Connecting the Device to the Shared Bus
 
-The `SHARED_BUS_DECL` declares types like `<name>_dev_to_host_t` and `<name>_host_to_dev_t`.
+The `SHARED_BUS_TYPE_DEF` declares types like `<bus_name>_dev_to_host_t` and `<bus_name>_host_to_dev_t`.
 
 Arbitrary devices are connected to the bus via `controller` modules that ~convert host to-from device signals into device specifics.
 
@@ -122,14 +130,14 @@ typedef struct ram_ctrl_t{
   uint32_t wr_data;
   uint32_t wr_enable;
   // Bus signals driven to host
-  the_bus_name_dev_to_host_t to_host;
+  ram_bus_dev_to_host_t to_host;
 }ram_ctrl_t;
 ram_ctrl_t ram_ctrl(
   // Controller Inputs:
   // Ex. RAM outputs
   uint32_t rd_data,
   // Bus signals from the host
-  the_bus_name_host_to_dev_t from_host
+  ram_bus_host_to_dev_t from_host
 );
 ```
 Inside that `ram_ctrl` module RAM specific signals are connected to the five `valid+ready` handshakes going `to_host` (ex. out from RAM) and `from_host` (ex. into RAM).
