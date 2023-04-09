@@ -222,18 +222,56 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 
 # Graphics Demo
 
+## Dual Frame Buffer
+
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
-READ WRITE
+For example the state machine that reads to one frame buffer or the other:
 ```c
-TODO code wrapper doing framebuf0/1 read write based on select
+n_pixels_t frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16_t y)
+{
+  uint32_t addr = pos_to_addr(x_buffer_index, y);
+  n_pixels_t resp;
+  if(frame_buf_sel){
+    resp = frame_buf1_shared_bus_read(addr);
+  }else{
+    resp = frame_buf0_shared_bus_read(addr);
+  }
+  return resp;
+}
 ```
+
+One of the host threads reading from the frame buffers is logic to push pixels out the VGA port for display.
+```c
+uint1_t frame_buffer_read_port_sel;
+void host_vga_reader()
+{
+  vga_pos_t vga_pos;
+  while(1)
+  {
+    // Read the pixels at x,y pos
+    uint16_t x_buffer_index = vga_pos.x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+    n_pixels_t pixels = frame_buf_read(frame_buffer_read_port_sel, x_buffer_index, vga_pos.y);
+    
+    // Write it into async fifo feeding vga pmod for display
+    pmod_async_fifo_write(pixels);
+
+    // Execute a cycle of vga timing to get x,y and increment for next time
+    vga_pos = vga_frame_pos_increment(vga_pos, RAM_PIXEL_BUFFER_SIZE);
+  }
+}
+```
+
+## Threads + Kernel
+TODO
 
 kernel code
 
 threads sequential
 
-game of life
+# Game of Life Demo
+
+TODO
 
 
 
