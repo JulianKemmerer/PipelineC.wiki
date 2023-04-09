@@ -226,7 +226,7 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
-For example the state machine that reads to one frame buffer or the other:
+For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
 n_pixels_t frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16_t y)
 {
@@ -241,7 +241,7 @@ n_pixels_t frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16
 }
 ```
 
-One of the host threads reading from the frame buffers is logic to push pixels out the VGA port for display.
+One of the host threads reading from the frame buffers is always-reading logic to push pixels out the VGA port for display.
 ```c
 uint1_t frame_buffer_read_port_sel;
 void host_vga_reader()
