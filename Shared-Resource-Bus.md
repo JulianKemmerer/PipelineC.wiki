@@ -91,7 +91,7 @@ Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-si
 
 
 # The Shared Bus Declaration
-A kind/type of 'shared bus' is declared by using the `SHARED_BUS_TYPE_DEF` macro. Instances of the shared bus are declared using the `SHARED_BUS_DECL` macro. The macros declares types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
+A kind/type of 'shared bus' is declared by using the `SHARED_BUS_TYPE_DEF` macro. Instances of the shared bus are declared using the `SHARED_BUS_DECL` macro. The macros declare types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
 ```c
 SHARED_BUS_TYPE_DEF(
   ram_bus, // Bus 'type' name
@@ -146,7 +146,7 @@ A full example of a controller can be found in the [shared frame buffer example 
 
 ## Multiple Hosts and Instances of Devices
 
-In above sections a `controller` function, ex. `ram_ctrl`, describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB` macro the below code instantiate the multiple hosts and devices are connected together through `<instance_name>_from_host`, `<instance_name>_to_host` wires and an `arbitration` module with a controller for each device.
+In the above sections a `controller` function, ex. `ram_ctrl`, describes how a device connects to a shared bus. Using the `SHARED_BUS_ARB` macro the below code instantiates the `arbitration` that connects the multiple hosts and devices together through `<instance_name>_from_host`, `<instance_name>_to_host` wires for each device.
 
 ```c
 MAIN_MHZ(ram_arb_connect, DEV_CLK_MHZ)
