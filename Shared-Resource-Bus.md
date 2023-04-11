@@ -227,7 +227,7 @@ The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/ex
 For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
 uint1_t frame_buffer_read_port_sel;
-n_pixels_t dual_frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16_t y)
+n_pixels_t dual_frame_buf_read(uint16_t x_buffer_index, uint16_t y)
 {
   uint32_t addr = pos_to_addr(x_buffer_index, y);
   n_pixels_t resp;
@@ -242,7 +242,6 @@ n_pixels_t dual_frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, u
 
 One of the host threads using the frame buffers is always-reading logic to push pixels out the VGA port for display.
 ```c
-uint1_t frame_buffer_read_port_sel;
 void host_vga_reader()
 {
   vga_pos_t vga_pos;
@@ -250,7 +249,7 @@ void host_vga_reader()
   {
     // Read the pixels at x,y pos
     uint16_t x_buffer_index = vga_pos.x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-    n_pixels_t pixels = dual_frame_buf_read(frame_buffer_read_port_sel, x_buffer_index, vga_pos.y);
+    n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, vga_pos.y);
     
     // Write it into async fifo feeding vga pmod for display
     pmod_async_fifo_write(pixels);
