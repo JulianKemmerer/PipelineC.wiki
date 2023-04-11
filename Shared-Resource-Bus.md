@@ -314,7 +314,7 @@ void pixels_kernel_seq_range(
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating the multiple derived FSM thread module `pixels_kernel_seq_range_FSM` functions inside of function called `render_frame`. The `NUM_THREADS` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple derived FSM thread `pixels_kernel_seq_range_FSM` module inside of a function called `render_frame`. The `NUM_THREADS` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
@@ -353,21 +353,60 @@ void render_frame()
 }
 ```
 
-The 
-
-
-The 
-
-
-TODO
-
-kernel code
-
-threads sequential
+`render_frame` is then simply run in a loop, trying for the fastest frames per second possible.
+```c
+void main()
+{
+  while(1)
+  {
+    render_frame();
+  }
+}
+```
 
 # Game of Life Demo
 
+Use the general graphics demo setup discussed above the final specifics for a `Game of Life` demo are ready to assemble:
+
+TODO how GoL works
+```c
+// Func run for every n_pixels_t chunk
+void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+
+  // Run Game of Life kernel for each pixel
+  uint32_t i;
+  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
+  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
+  { 
+    pixels.data[i] = cell_next_state(pixels.data[i], x+i, y);
+  }  
+  
+  // Write pixels back to the 'write' frame buffer 
+  dual_frame_buf_write(x_buffer_index, y, pixels);
+}
+```
+
+## Working N Pixels at a Time
+Memory is accessed `RAM_PIXEL_BUFFER_SIZE` pixels/cells at a time. 
 TODO
+```c
+// Frame buffer reads N pixels at a time
+// ~Convert that into function calls reading 1 pixel/cell at a time
+// Very inefficient, reading N pixels to return just 1 for now...
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  __clk(); // Good 9 groups
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
+}
+```
 
 
 
