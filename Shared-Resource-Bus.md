@@ -211,7 +211,6 @@ void dev_side_fifo_wiring()
 
 
 # Using the Device from Host Threads
-
 The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
 
 Below, for example, shows generated signatures for `read`ing and `write`ing the example shared bus RAM:
@@ -223,16 +222,16 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 # Graphics Demo
 
 ## Dual Frame Buffer
-
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
 For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
-n_pixels_t frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16_t y)
+uint1_t frame_buffer_read_port_sel;
+n_pixels_t dual_frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16_t y)
 {
   uint32_t addr = pos_to_addr(x_buffer_index, y);
   n_pixels_t resp;
-  if(frame_buf_sel){
+  if(frame_buffer_read_port_sel){
     resp = frame_buf1_shared_bus_read(addr);
   }else{
     resp = frame_buf0_shared_bus_read(addr);
@@ -241,7 +240,7 @@ n_pixels_t frame_buf_read(uint1_t frame_buf_sel, uint16_t x_buffer_index, uint16
 }
 ```
 
-One of the host threads reading from the frame buffers is always-reading logic to push pixels out the VGA port for display.
+One of the host threads using the frame buffers is always-reading logic to push pixels out the VGA port for display.
 ```c
 uint1_t frame_buffer_read_port_sel;
 void host_vga_reader()
@@ -251,7 +250,7 @@ void host_vga_reader()
   {
     // Read the pixels at x,y pos
     uint16_t x_buffer_index = vga_pos.x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-    n_pixels_t pixels = frame_buf_read(frame_buffer_read_port_sel, x_buffer_index, vga_pos.y);
+    n_pixels_t pixels = dual_frame_buf_read(frame_buffer_read_port_sel, x_buffer_index, vga_pos.y);
     
     // Write it into async fifo feeding vga pmod for display
     pmod_async_fifo_write(pixels);
@@ -263,6 +262,103 @@ void host_vga_reader()
 ```
 
 ## Threads + Kernel
+
+### RAM Access Width
+The frame buffer from [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/frame_buffer.c) stores `RAM_PIXEL_BUFFER_SIZE` pixels at each RAM address. This is done by defining a wrapper 'chunk of n pixels' struct.
+```c
+// Must be divisor of FRAME_WIDTH across x direction
+typedef struct n_pixels_t{
+  uint1_t data[RAM_PIXEL_BUFFER_SIZE];
+}n_pixels_t;
+```
+
+### Computation Kernel
+The `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them sequentially, and then writes the results back.
+```c
+void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+
+  // Run kernel for each pixel
+  uint32_t i;
+  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
+  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
+  { 
+    pixels.data[i] = some_kernel_func(pixels.data[i], x+i, y);
+  }  
+  
+  // Write pixels back to the 'write' frame buffer 
+  dual_frame_buf_write(x_buffer_index, y, pixels);
+}
+```
+
+The `pixels_kernel_seq_range` function sequentially iterates in the `x` direction in units of `RAM_PIXEL_BUFFER_SIZE` pixels. It does this for a range of `x` and `y` values.
+```c
+void pixels_kernel_seq_range(
+  uint16_t x_start, uint16_t x_end, 
+  uint16_t y_start, uint16_t y_end)
+{
+  uint16_t x_buffer_index_start = x_start >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  uint16_t x_buffer_index_end = x_end >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  uint16_t x_buffer_index;
+  uint16_t y;
+  for(y=y_start; y<=y_end; y+=1)
+  {
+    for(x_buffer_index=x_buffer_index_start; x_buffer_index<=x_buffer_index_end; x_buffer_index+=1)
+    {
+      pixels_buffer_kernel(x_buffer_index, y);
+    }
+  }
+}
+```
+
+### Multiple Threads
+Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating the multiple derived FSM thread module `pixels_kernel_seq_range_FSM` functions inside of function called `render_frame`. The `NUM_THREADS` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
+```c
+// Module that runs pixel_kernel for every pixel
+// by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
+void render_frame()
+{
+  // Wire up N parallel pixel_kernel_seq_range_FSM instances
+  uint1_t thread_done[NUM_THREADS];
+  uint32_t i;
+  uint1_t all_threads_done;
+  while(!all_threads_done)
+  {
+    pixels_kernel_seq_range_INPUT_t fsm_in[NUM_THREADS];
+    pixels_kernel_seq_range_OUTPUT_t fsm_out[NUM_THREADS];
+    all_threads_done = 1;
+    
+    uint16_t THREAD_X_SIZE = FRAME_WIDTH / NUM_THREADS;
+    for (i = 0; i < NUM_THREADS; i+=1)
+    {
+      if(!thread_done[i])
+      {
+        fsm_in[i].input_valid = 1;
+        fsm_in[i].output_ready = 1;
+        fsm_in[i].x_start = THREAD_X_SIZE*i;
+        fsm_in[i].x_end = (THREAD_X_SIZE*(i+1))-1;
+        fsm_in[i].y_start = 0;
+        fsm_in[i].y_end = FRAME_HEIGHT-1;
+        fsm_out[i] = pixels_kernel_seq_range_FSM(fsm_in[i]);
+        thread_done[i] = fsm_out[i].output_valid;
+      }
+      all_threads_done &= thread_done[i];
+    }
+    __clk();
+  }
+  // Final step in rendering frame is switching to read from newly rendered frame buffer
+  frame_buffer_read_port_sel = !frame_buffer_read_port_sel;
+}
+```
+
+The 
+
+
+The 
+
+
 TODO
 
 kernel code
