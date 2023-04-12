@@ -274,7 +274,7 @@ typedef struct n_pixels_t{
 ```
 
 ### Computation Kernel
-The `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them sequentially, and then writes the results back.
+The `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them running some kernel function on each pixel sequentially, and then writes the resulting group of pixel values back.
 ```c
 void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
 {
@@ -294,7 +294,7 @@ void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
 }
 ```
 
-The `pixels_kernel_seq_range` function sequentially iterates in the `x` direction in units of `RAM_PIXEL_BUFFER_SIZE` pixels. It does this for a range of `x` and `y` values.
+The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixels_buffer_kernel` for reach set of pixels. The frame area is defined by start and end `x` and `y` positions.
 ```c
 void pixels_kernel_seq_range(
   uint16_t x_start, uint16_t x_end, 
