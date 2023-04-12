@@ -367,9 +367,9 @@ void main()
 
 # Game of Life Demo
 
-Use the general graphics demo setup discussed above the final specifics for a `Game of Life` demo are ready to assemble:
+Use the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
 
-TODO how GoL works
+The per-pixel kernel function implementing Game of Life runs the [familiar alive neighbor cell counting algorithm](https://www.geeksforgeeks.org/program-for-conways-game-of-life/) to compute the cell's next alive/dead state:
 ```c
 // Func run for every n_pixels_t chunk
 void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
@@ -391,23 +391,25 @@ void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
 ```
 
 ## Working N Pixels at a Time
-Memory is accessed `RAM_PIXEL_BUFFER_SIZE` pixels/cells at a time. 
-TODO
+Memory is accessed `RAM_PIXEL_BUFFER_SIZE` pixels/cells at a time. However, simple implementations of Game of Life typically have individually addressable pixels/cells. To accommodate this a wrapper `pixel_buf_read` function is used to read single pixels.
 ```c
 // Frame buffer reads N pixels at a time
 // ~Convert that into function calls reading 1 pixel/cell at a time
-// Very inefficient, reading N pixels to return just 1 for now...
+// VERY INEFFICIENT, reading N pixels to return just 1 for now...
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
   // Read the pixels from the 'read' frame buffer
   uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
   n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
-  __clk(); // Good 9 groups
   // Select the single pixel offset of interest (bottom bits of x)
   ram_pixel_offset_t x_offset = x;
   return pixels.data[x_offset];
 }
 ```
+
+## Results and Improvements
+
+The first test runs at __ FPS. TODO
 
 
 
