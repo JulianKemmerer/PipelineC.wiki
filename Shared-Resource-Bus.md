@@ -315,7 +315,7 @@ void pixels_kernel_seq_range(
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple derived FSM thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_THREADS` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_THREADS` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
