@@ -221,6 +221,8 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 
 # Graphics Demo
 
+![graphicsdemodiagram](https://i.imgur.com/2Zpmg9F.png)
+
 ## Dual Frame Buffer
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
