@@ -416,8 +416,9 @@ The first test setup initially runs at `2.3 FPS`:
 // Split screen into 4 columns, one thread per columm
 #define NUM_X_THREADS 4 
 #define NUM_Y_THREADS 1
-#define HOST_CLK_MHZ 25.0
-#define RAM_PIXEL_BUFFER_SIZE 32
+#define HOST_CLK_MHZ 25.0 // Threads
+#define DEV_CLK_MHZ 100.0 // Frame buffers
+#define RAM_PIXEL_BUFFER_SIZE 32 // Frame buffer data size
 ```
 
 TODO next steps
