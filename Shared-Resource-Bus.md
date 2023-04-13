@@ -411,7 +411,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 ## Results and Improvements
 
-The first test using `4 threads at 25MHz` runs at `2.3 FPS`.
+The first test using `4 host threads at 25MHz` w/ `RAM_PIXEL_BUFFER_SIZE=32` runs at `2.3 FPS`.
 
 TODO next steps
 
