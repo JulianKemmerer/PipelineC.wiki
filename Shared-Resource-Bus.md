@@ -412,7 +412,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 ## Results and Improvements
 
 The first test setup initially runs at `2.3 FPS`:
-```
+```c
 // Split screen into 4 columns, one thread per columm
 #define NUM_X_THREADS 4 
 #define NUM_Y_THREADS 1
