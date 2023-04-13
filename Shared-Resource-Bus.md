@@ -411,7 +411,14 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 ## Results and Improvements
 
-The first test using `4 host threads at 25MHz` w/ `RAM_PIXEL_BUFFER_SIZE=32` runs at `2.3 FPS`.
+The first test setup initially runs at `2.3 FPS`:
+```
+// Split screen into 4 columns, one thread per columm
+#define NUM_X_THREADS 4 
+#define NUM_Y_THREADS 1
+#define HOST_CLK_MHZ 25.0
+#define RAM_PIXEL_BUFFER_SIZE 32
+```
 
 TODO next steps
 
