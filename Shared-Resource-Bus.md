@@ -317,37 +317,41 @@ void pixels_kernel_seq_range(
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_THREADS` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` into units of multiple `n_pixels_t` chunks.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
 void render_frame()
 {
   // Wire up N parallel pixel_kernel_seq_range_FSM instances
-  uint1_t thread_done[NUM_THREADS];
-  uint32_t i;
+  uint1_t thread_done[NUM_X_THREADS][NUM_Y_THREADS];
+  uint32_t i,j;
   uint1_t all_threads_done;
   while(!all_threads_done)
   {
-    pixels_kernel_seq_range_INPUT_t fsm_in[NUM_THREADS];
-    pixels_kernel_seq_range_OUTPUT_t fsm_out[NUM_THREADS];
+    pixels_kernel_seq_range_INPUT_t fsm_in[NUM_X_THREADS][NUM_Y_THREADS];
+    pixels_kernel_seq_range_OUTPUT_t fsm_out[NUM_X_THREADS][NUM_Y_THREADS];
     all_threads_done = 1;
     
-    uint16_t THREAD_X_SIZE = FRAME_WIDTH / NUM_THREADS;
-    for (i = 0; i < NUM_THREADS; i+=1)
+    uint16_t THREAD_X_SIZE = FRAME_WIDTH / NUM_X_THREADS;
+    uint16_t THREAD_Y_SIZE = FRAME_HEIGHT / NUM_Y_THREADS;
+    for (i = 0; i < NUM_X_THREADS; i+=1)
     {
-      if(!thread_done[i])
+      for (j = 0; j < NUM_Y_THREADS; j+=1)
       {
-        fsm_in[i].input_valid = 1;
-        fsm_in[i].output_ready = 1;
-        fsm_in[i].x_start = THREAD_X_SIZE*i;
-        fsm_in[i].x_end = (THREAD_X_SIZE*(i+1))-1;
-        fsm_in[i].y_start = 0;
-        fsm_in[i].y_end = FRAME_HEIGHT-1;
-        fsm_out[i] = pixels_kernel_seq_range_FSM(fsm_in[i]);
-        thread_done[i] = fsm_out[i].output_valid;
+        if(!thread_done[i][j])
+        {
+          fsm_in[i][j].input_valid = 1;
+          fsm_in[i][j].output_ready = 1;
+          fsm_in[i][j].x_start = THREAD_X_SIZE*i;
+          fsm_in[i][j].x_end = (THREAD_X_SIZE*(i+1))-1;
+          fsm_in[i][j].y_start = THREAD_Y_SIZE*j;
+          fsm_in[i][j].y_end = (THREAD_Y_SIZE*(j+1))-1;
+          fsm_out[i][j] = pixels_kernel_seq_range_FSM(fsm_in[i][j]);
+          thread_done[i][j] = fsm_out[i][j].output_valid;
+        }
+        all_threads_done &= thread_done[i][j];
       }
-      all_threads_done &= thread_done[i];
     }
     __clk();
   }
@@ -411,13 +415,13 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 ## Results and Improvements
 
-The first test setup initially runs at `2.3 FPS`:
+The first test setup initially runs at `__ FPS`:
 ```c
 // Split screen into 4 columns, one thread per columm
-#define NUM_X_THREADS 4 
+#define NUM_X_THREADS 1 
 #define NUM_Y_THREADS 1
-#define HOST_CLK_MHZ 25.0 // Threads
-#define DEV_CLK_MHZ 100.0 // Frame buffers
+#define HOST_CLK_MHZ 25.0 // Threads clock
+#define DEV_CLK_MHZ 50.0 // Frame buffers clock
 #define RAM_PIXEL_BUFFER_SIZE 32 // Frame buffer data size
 ```
 
