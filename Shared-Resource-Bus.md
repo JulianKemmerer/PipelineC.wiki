@@ -415,17 +415,49 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 ## Results and Improvements
 
-The first test setup initially runs at `__ FPS`:
+The initially with one thread for the entire screen the rendering runs at `__ FPS`:
 ```c
-// One thread for the entire screen
 #define NUM_X_THREADS 1 
 #define NUM_Y_THREADS 1
 #define HOST_CLK_MHZ 25.0 // Threads clock
-#define DEV_CLK_MHZ 50.0 // Frame buffers clock
-#define RAM_PIXEL_BUFFER_SIZE 32 // Frame buffer RAM width in pixels
+#define DEV_CLK_MHZ 100.0 // Frame buffers clock
+#define RAM_PIXEL_BUFFER_SIZE 16 // Frame buffer RAM width in pixels
 ```
 
-TODO next steps
+### Multiple Threads
+The first and easiest way of scaling up this design for higher FPS is to use more threads.
 
+TODO MEASURE FPS
+
+```c
+// 2 threads
+#define NUM_X_THREADS 2
+#define NUM_Y_THREADS 1
+#define HOST_CLK_MHZ 25.0
+#define DEV_CLK_MHZ 100.0
+#define RAM_PIXEL_BUFFER_SIZE 16
+```
+
+```c
+// 4 threads
+#define NUM_X_THREADS 2
+#define NUM_Y_THREADS 2
+#define HOST_CLK_MHZ 25.0
+#define DEV_CLK_MHZ 100.0
+#define RAM_PIXEL_BUFFER_SIZE 16
+```
+
+```c
+// 8 threads
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 2
+#define HOST_CLK_MHZ 25.0
+#define DEV_CLK_MHZ 100.0
+#define RAM_PIXEL_BUFFER_SIZE 16
+```
+
+At this point my personal FPGA runs out of room for more threads. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what limit expansion to more threads.
+ 
+### TODO NEXT STEPS
 
 
