@@ -417,12 +417,12 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 The first test setup initially runs at `__ FPS`:
 ```c
-// Split screen into 4 columns, one thread per columm
+// One thread for the entire screen
 #define NUM_X_THREADS 1 
 #define NUM_Y_THREADS 1
 #define HOST_CLK_MHZ 25.0 // Threads clock
 #define DEV_CLK_MHZ 50.0 // Frame buffers clock
-#define RAM_PIXEL_BUFFER_SIZE 32 // Frame buffer data size
+#define RAM_PIXEL_BUFFER_SIZE 32 // Frame buffer RAM width in pixels
 ```
 
 TODO next steps
