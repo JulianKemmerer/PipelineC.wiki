@@ -373,7 +373,7 @@ void main()
 
 # Game of Life Demo
 
-Use the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
+Using the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
 
 The per-pixel kernel function implementing Game of Life runs the [familiar alive neighbor cell counting algorithm](https://www.geeksforgeeks.org/program-for-conways-game-of-life/) to compute the cell's next alive/dead state:
 ```c
