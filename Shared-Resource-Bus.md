@@ -501,21 +501,65 @@ This increases rendering to `8.0 FPS`.
 
 Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3` so one read can capture the entire `x` direction for several cells, but multiple reads are needed for the `three y direction lines`:
 ```c
-TODO
+// TODO FPS
+// 3 'y' lines of reads cached
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
-  // Read the pixels from the 'read' frame buffer
+  // Cache registers
+  static uint16_t cache_x_buffer_index = FRAME_WIDTH;
+  static uint16_t cache_y[3] = {FRAME_HEIGHT, FRAME_HEIGHT, FRAME_HEIGHT};
+  static n_pixels_t cache_pixels[3];
+  // Read the pixels from the 'read' frame buffer or from cache
+  n_pixels_t pixels;
   uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  // Check cache for match (only one will match)
+  uint1_t cache_match = 0;
+  uint8_t cache_sel; // Which of 3 cache lines
+  uint32_t i;
+  for(i=0; i< 3; i+=1)
+  {
+    cache_match |=(x_buffer_index==cache_x_buffer_index) & (y==cache_y[i]);
+    cache_sel = i;
+  } 
+  if(cache_match)
+  {
+    pixels = cache_pixels[cache_sel];
+  }
+  else
+  {
+    // Read RAM and update cache
+    pixels = dual_frame_buf_read(x_buffer_index, y);
+    // If got a new x pos to read then default clear/invalidate entire cache
+    if(x_buffer_index != cache_x_buffer_index)
+    {
+      ARRAY_SET(cache_y, FRAME_HEIGHT, 3)
+    }
+    cache_x_buffer_index = x_buffer_index;
+    // Least recently used style shift out cache entries
+    // to make room for keeping new one most recent at [0]
+    ARRAY_1SHIFT_INTO_BOTTOM(cache_y, 3, y)
+    ARRAY_1SHIFT_INTO_BOTTOM(cache_pixels, 3, pixels)
+  }
   // Select the single pixel offset of interest (bottom bits of x)
   ram_pixel_offset_t x_offset = x;
   return pixels.data[x_offset];
 }
 ```
+Rendering speed is increased to `TODO FPS`.
+
+### Wider RAM Data Bus
+
+In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels is stored at each RAM address. Increasing the width of the data bus (while keeping clock rates the same) will result in more memory bandwidth, more pixels per second written/read from RAM.
+
+If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is line buffer of `FRAME_HEIGHT` lines (the entire screen).
+
+TODO
 
 
 ### Faster Clock Rates
 
-Note fmax limits as derived from current implementation inefficiencies 
+TODO Note fmax limits as derived from current implementation inefficiencies 
+
+Can fix arb func to not do some many VAR REF big muxes
 
 
