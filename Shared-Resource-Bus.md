@@ -516,10 +516,13 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
   uint1_t cache_match = 0;
   uint8_t cache_sel; // Which of 3 cache lines
   uint32_t i;
-  for(i=0; i< 3; i+=1)
+  for(i=0; i<3; i+=1)
   {
-    cache_match |=(x_buffer_index==cache_x_buffer_index) & (y==cache_y[i]);
-    cache_sel = i;
+    uint1_t match_i = (x_buffer_index==cache_x_buffer_index) & (y==cache_y[i]);
+    cache_match |= match_i;
+    if(match_i){
+      cache_sel = i;
+    }
   } 
   if(cache_match)
   {
