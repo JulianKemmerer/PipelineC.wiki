@@ -454,12 +454,12 @@ At this point my personal FPGA runs out of resources for more threads. These [de
 
 ### Cached Reads
 
-As described above the current 'read a cell' function is very inefficient. It reads `RAM_PIXEL_BUFFER_SIZE` pixels to return just one.  
+As described above the current 'read a single cell' function is very inefficient. It reads `RAM_PIXEL_BUFFER_SIZE` pixels and selects just one to return.
 ```c
 uint1_t pixel_buf_read(uint32_t x, uint32_t y);
 ```
 
-However, in computing the Game of Life next state kernel function the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times (when counting the living neighbor cells in).
+However, in computing the Game of Life next state kernel function the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times (when counting living neighbor cells).
 
 #### Simple 1 Entry Cache
 
