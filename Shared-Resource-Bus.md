@@ -448,8 +448,21 @@ TODO MEASURE FPS
 #define NUM_Y_THREADS 2
 ```
 
-At this point my personal FPGA runs out of room for more threads. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what limit expansion to more threads.
+At this point my personal FPGA runs out of resources for more threads. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what limit expansion to more threads at this time.
  
-### TODO NEXT STEPS
+
+### Cached Reads
+
+As described above the current 'read a cell' function is very inefficient. It reads `RAM_PIXEL_BUFFER_SIZE` pixels to return just one.  
+```c
+uint1_t pixel_buf_read(uint32_t x, uint32_t y);
+```
+
+However, the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times when counting the living neighbor cells when computing the Game of Life next state kernel function.
+
+
+### Faster Clock Rates
+
+Note fmax limits as derived from current implementation inefficiencies 
 
 
