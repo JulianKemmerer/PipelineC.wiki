@@ -496,7 +496,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 #### 3 Line Cache
 
-Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3` so one read can capture the entire `x` direction, but multiple reads are needed for the `3 y direction lines`:
+Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3`, `ex. `RAM_PIXEL_BUFFER_SIZE=16` so one read can capture the entire `x` direction for several cells, but multiple reads are needed for the `3 y direction lines`:
 ```c
 TODO
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
