@@ -464,12 +464,30 @@ However, in computing the Game of Life next state kernel function the same secti
 
 The simplest way to avoid repeated reads is to keep around the last read's result and re-use it if requested again:
 ```c
-TODO
+// 1 cached read
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
-  // Read the pixels from the 'read' frame buffer
+  // Cache registers
+  static uint16_t cache_x_buffer_index = FRAME_WIDTH; // invalid init
+  static uint16_t cache_y = FRAME_HEIGHT; // invalid init
+  static n_pixels_t cache_pixels;
+  // Read the pixels from the 'read' frame buffer or from cache
+  n_pixels_t pixels;
   uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  uint1_t cache_match = (x_buffer_index==cache_x_buffer_index) & (y==cache_y);
+  if(cache_match)
+  {
+    // Use cache
+    pixels = cache_pixels;
+  }
+  else
+  {
+    // Read RAM and update cache
+    pixels = dual_frame_buf_read(x_buffer_index, y);
+    cache_x_buffer_index = x_buffer_index;
+    cache_y = y;
+    cache_pixels = pixels;
+  }
   // Select the single pixel offset of interest (bottom bits of x)
   ram_pixel_offset_t x_offset = x;
   return pixels.data[x_offset];
