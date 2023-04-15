@@ -436,6 +436,7 @@ TODO MEASURE FPS
 ```
 
 ```c
+// 2.3 FPS
 // 4 threads
 #define NUM_X_THREADS 2
 #define NUM_Y_THREADS 2
