@@ -458,7 +458,39 @@ As described above the current 'read a cell' function is very inefficient. It re
 uint1_t pixel_buf_read(uint32_t x, uint32_t y);
 ```
 
-However, the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times when counting the living neighbor cells when computing the Game of Life next state kernel function.
+However, the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple when counting the living neighbor cells in computing the Game of Life next state kernel function.
+
+#### Simple 1 Entry Cache
+
+The simplest way to avoid repeated reads is to keep around the last read's result and re-use it if requested again:
+```c
+TODO
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
+}
+```
+
+#### 3 Line Cache
+
+Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3` so one read can capture the entire `x` direction, but multiple reads are needed for the `3 y direction lines`:
+```c
+TODO
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
+}
+```
 
 
 ### Faster Clock Rates
