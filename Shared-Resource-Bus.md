@@ -458,7 +458,7 @@ As described above the current 'read a cell' function is very inefficient. It re
 uint1_t pixel_buf_read(uint32_t x, uint32_t y);
 ```
 
-However, the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple when counting the living neighbor cells in computing the Game of Life next state kernel function.
+However, in computing the Game of Life next state kernel function the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times (when counting the living neighbor cells in).
 
 #### Simple 1 Entry Cache
 
