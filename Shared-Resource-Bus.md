@@ -415,7 +415,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 ## Results and Improvements
 
-The initially with one thread for the entire screen would be rendered at ~`0.5 FPS`:
+The initially with just one thread rendering the entire screen the frame rate is a slow ~`0.5 FPS`:
 ```c
 // ~0.5 FPS
 #define NUM_X_THREADS 1 
