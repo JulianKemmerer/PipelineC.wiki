@@ -417,6 +417,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 
 The initially with one thread for the entire screen would be rendered at ~`0.5 FPS`:
 ```c
+// ~0.5 FPS
 #define NUM_X_THREADS 1 
 #define NUM_Y_THREADS 1
 #define HOST_CLK_MHZ 25.0 // Threads clock
@@ -464,6 +465,7 @@ However, in computing the Game of Life next state kernel function the same secti
 
 The simplest way to avoid repeated reads is to keep around the last read's result and re-use it if requested again:
 ```c
+// 8.0 FPS
 // 1 cached read
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
@@ -493,6 +495,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
   return pixels.data[x_offset];
 }
 ```
+This increases rendering to `8.0 FPS`.
 
 #### 3 Line Cache
 
