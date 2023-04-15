@@ -501,7 +501,7 @@ This increases rendering to `8.0 FPS`.
 
 Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3` so one read can capture the entire `x` direction for several cells, but multiple reads are needed for the `three y direction lines`:
 ```c
-// TODO FPS
+// 13.9 FPS
 // 3 'y' lines of reads cached
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
@@ -548,7 +548,7 @@ uint1_t pixel_buf_read(uint32_t x, uint32_t y)
   return pixels.data[x_offset];
 }
 ```
-Rendering speed is increased to `TODO FPS`.
+Rendering speed is increased to `13.9 FPS`.
 
 ### Wider RAM Data Bus
 
