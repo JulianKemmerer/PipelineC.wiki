@@ -427,9 +427,8 @@ The initially with one thread for the entire screen the rendering runs at `__ FP
 ### Multiple Threads
 The first and easiest way of scaling up this design for higher FPS is to use more threads to tile the screen rendering.
 
-TODO MEASURE FPS
-
 ```c
+// 1.1 FPS
 // 2 threads
 #define NUM_X_THREADS 2
 #define NUM_Y_THREADS 1
