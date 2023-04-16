@@ -556,12 +556,12 @@ In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels i
 
 If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is line buffer of `FRAME_HEIGHT` lines (the entire screen).
 
-```
+```c
 // 16.1 FPS
 #define RAM_PIXEL_BUFFER_SIZE 32
 ```
 
-```
+```c
 // TODO FPS
 #define RAM_PIXEL_BUFFER_SIZE 64
 ```
