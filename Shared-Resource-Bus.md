@@ -562,12 +562,16 @@ If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then es
 ```
 
 ```c
-// TODO FPS
+// 17.6 FPS
 #define RAM_PIXEL_BUFFER_SIZE 64
 ```
 
+TODO leveling off since not memory bound
+
 
 ### Faster Clock Rates
+
+Want compute to be faster, can try to increase clocks
 
 TODO Note fmax limits as derived from current implementation inefficiencies 
 
