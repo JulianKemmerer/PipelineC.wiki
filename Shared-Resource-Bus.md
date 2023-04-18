@@ -552,29 +552,27 @@ Rendering speed is increased to `13.9 FPS`.
 
 ### Wider RAM Data Bus
 
-In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels is stored at each RAM address. Increasing the width of the data bus (while keeping clock rates the same) will result in more memory bandwidth, more pixels per second written/read from RAM.
-
-If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is line buffer of `FRAME_HEIGHT` lines (the entire screen).
+In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels is stored at each RAM address. Increasing the width of the data bus (while keeping clock rates the same) will result in more available memory bandwidth, possible for more pixels per second written/read from RAM.
 
 ```c
 // 16.1 FPS
 #define RAM_PIXEL_BUFFER_SIZE 32
 ```
 
-```c
-// 17.6 FPS
-#define RAM_PIXEL_BUFFER_SIZE 64
-```
+If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is a per-line buffer of `FRAME_HEIGHT` lines (the entire screen).
 
-TODO leveling off since not memory bound
-
+However, especially given the read data caching described above, this design is not currently memory bandwidth limited. Increaseing the RAM data width shows diminishing returns, ex. 64 bits gets to just 17 FPS for double the caching resources.
 
 ### Faster Clock Rates
+Increasing the clock rates and eventually 'overclocking' the design is the final easy axis to explore for increasing rendering speed.
 
-Want compute to be faster, can try to increase clocks
+```c
+#define HOST_CLK_MHZ 25.0 // Threads clock
+#define DEV_CLK_MHZ 100.0 // Frame buffers clock
+```
+The host and device clock domains were chosen as easily meet timing. However, there is room to push the design further and see where timing fails, and where visible glitches occur.
 
-TODO Note fmax limits as derived from current implementation inefficiencies 
+The host clock domain of user threads is currently frequency limited by excess logic produced from [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). The device clock domain containing the frame buffer RAM and arbitration logic is currently limited by the arbitration implementation built into [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h).
 
-Can fix arb func to not do some many VAR REF big muxes
-
+TODO FASTER CLOCK MEASUREMENTS
 
