@@ -572,7 +572,7 @@ Increasing the clock rates and eventually 'overclocking' the design is the final
 ```
 The host and device clock domains were chosen as easily meet timing. However, there is room to push the design further and see where timing fails, and where visible glitches occur.
 
-The host clock domain of user threads is currently frequency limited by excess logic produced from [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). The device clock domain containing the frame buffer RAM and arbitration logic is currently limited by the arbitration implementation built into [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h).
+The host clock domain of user threads is currently frequency limited by [excess logic](https://github.com/JulianKemmerer/PipelineC/issues/163) produced from [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). The device clock domain containing the frame buffer RAM and arbitration logic is currently limited by the arbitration implementation built into [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h).
 
 TODO FASTER CLOCK MEASUREMENTS
 
