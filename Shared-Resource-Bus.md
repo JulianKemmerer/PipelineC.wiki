@@ -2,9 +2,9 @@
 
 ***
 
-This page describes 'shared resource busses' which are very similar to system busses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
+This page describes 'shared resource buses' which are very similar to system buses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
 
-These busses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to play [Game of Life](#game-of-life-demo) at `480p`.
+These buses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to play [Game of Life](#game-of-life-demo) at `480p`.
 
 # Requests and Responses
 PipelineC's [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) generic shared bus header is used to create `hosts` that make `read+write requests` to and receive `read+write responses` from `devices`. 
@@ -86,10 +86,10 @@ For example, if the device is a simple `byte-address memory mapped RAM`, request
 
 
 ## Valid + Ready Handshakes
-Shared resource busses use [valid+ready](http://fpgacpu.ca/fpga/handshake.html) handshaking just like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-transfers-and-transactions). Each of the five channels (write request, write data, write response, read request, and read data) has its own handshaking signals.
+Shared resource buses use [valid+ready](http://fpgacpu.ca/fpga/handshake.html) handshaking just like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-transfers-and-transactions). Each of the five channels (write request, write data, write response, read request, and read data) has its own handshaking signals.
 
 ### Bursts and Pipelining
-Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-signals), these busses have burst (packet `last` boundary) and pipelining (multiple `ID`s for transactions in flight) signals.
+Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-signals), these buses have burst (packet `last` boundary) and pipelining (multiple `ID`s for transactions in flight) signals.
 
 
 # The Shared Bus Declaration
