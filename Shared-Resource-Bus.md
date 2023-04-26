@@ -1,7 +1,3 @@
-**WORK IN PROGRESS**
-
-***
-
 This page describes 'shared resource buses' which are very similar to system buses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
 
 These buses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to play [Game of Life](#game-of-life-demo) at `480p`.
@@ -449,7 +445,7 @@ The first and easiest way of scaling up this design for higher FPS is to use mor
 #define NUM_Y_THREADS 2
 ```
 
-At this point my personal FPGA runs out of resources for more threads. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what limit expansion to more threads at this time.
+At this point my personal FPGA runs is at about 50% LUT resource usage. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what generally limit expansion to more threads at this time.
  
 
 ### Cached Reads
@@ -466,7 +462,7 @@ However, in computing the Game of Life next state kernel function the same secti
 The simplest way to avoid repeated reads is to keep around the last read's result and re-use it if requested again:
 ```c
 // 8.0 FPS
-// 1 cached read
+// 8 threads, 1 cached read
 uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
   // Cache registers
@@ -561,18 +557,51 @@ In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels i
 
 If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is a per-line buffer of `FRAME_HEIGHT` lines (the entire screen).
 
-However, especially given the read data caching described above, this design is not currently memory bandwidth limited. Increaseing the RAM data width shows diminishing returns, ex. 64 bits gets to just 17 FPS for double the caching resources.
+However, especially given the read data caching described above, this design is not currently memory bandwidth limited. Increasing the RAM data width shows diminishing returns, ex. 64 bits gets to just 17 FPS for double the caching resources.
+
+It is actually of greater benefit to save resources using the original `16b wide RAM` data as this `just barely allows for another doubling of the number of threads`:
+
+```c
+// ~30 FPS, 16 threads
+#define RAM_PIXEL_BUFFER_SIZE 16
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 4
+```
 
 ### Faster Clock Rates
 Increasing the clock rates and eventually 'overclocking' the design is the final easy axis to explore for increasing rendering speed.
 
 ```c
+// ~30 FPS, 16 threads
 #define HOST_CLK_MHZ 25.0 // Threads clock
 #define DEV_CLK_MHZ 100.0 // Frame buffers clock
+#define RAM_PIXEL_BUFFER_SIZE 16
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 4
 ```
 The host and device clock domains were chosen as easily meet timing. However, there is room to push the design further and see where timing fails, and where visible glitches occur.
 
 The host clock domain of user threads is currently frequency limited by [excess logic](https://github.com/JulianKemmerer/PipelineC/issues/163) produced from [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). The device clock domain containing the frame buffer RAM and arbitration logic is currently limited by the arbitration implementation built into [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h).
 
-TODO FASTER CLOCK MEASUREMENTS
+The design begins to fail timing with just a slightly higher host clock of 30MHz:
+```c
+// 32 FPS, 16 threads
+#define HOST_CLK_MHZ 30.0 
+#define DEV_CLK_MHZ 100.0
+```
 
+However, in hardware testing the design can run with no visible issues using as fast as 45MHz for the host clock:
+```c
+// 46 FPS, 16 threads
+#define HOST_CLK_MHZ 45 
+#define DEV_CLK_MHZ 100.0
+```
+Any fast host clock results in design that fails to work: shows a still image, execution is stalled, locked on the very first frame.
+
+Finally, the device clock running the frame buffers can be increased as well:
+```c
+// 48 FPS, 16 threads
+#define HOST_CLK_MHZ 45 
+#define DEV_CLK_MHZ 150.0
+```
+This frame buffer RAM clock has been seen to work at as high as ~250MHz, however, this is unecessary since the design is not memory bandwidth limited and the returns quickly diminish, jumping only by 2FPS for an extra 50MHz clock rate increase from the original 100Mhz.
