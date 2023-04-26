@@ -605,3 +605,12 @@ Finally, the device clock running the frame buffers can be increased as well:
 #define DEV_CLK_MHZ 150.0
 ```
 This frame buffer RAM clock has been seen to work at as high as ~250MHz, however, this is unnecessary since the design is not memory bandwidth limited and the returns quickly diminish, jumping only by 2FPS for an extra 50MHz clock rate increase from the original 100Mhz. Beyond 250MHz device clock the design fails to display any image on the monitor.
+
+# Conclusion
+
+Using these shared resource buses its possible to picture even more complex host threads and computation devices. For instance, a long pixel rendering pipeline like used in [Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) could be adapted to be a device resource shared among many rendering threads.
+
+Generally the functionality in [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) will continue to be improved and made easier to adapt in more design situations.
+
+Please reach out if interested in giving anything a try or making improvements, happy to help! -Julian
+
