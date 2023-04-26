@@ -596,7 +596,7 @@ However, in hardware testing the design can run with no visible issues using as 
 #define HOST_CLK_MHZ 45 
 #define DEV_CLK_MHZ 100.0
 ```
-Any fast host clock results in design that fails to work: shows a still image, execution is stalled, locked on the very first frame.
+Any faster host clock results in design that fails to work: shows only a still image, execution is stalled, locked on the very first frame it seems.
 
 Finally, the device clock running the frame buffers can be increased as well:
 ```c
@@ -604,4 +604,4 @@ Finally, the device clock running the frame buffers can be increased as well:
 #define HOST_CLK_MHZ 45 
 #define DEV_CLK_MHZ 150.0
 ```
-This frame buffer RAM clock has been seen to work at as high as ~250MHz, however, this is unecessary since the design is not memory bandwidth limited and the returns quickly diminish, jumping only by 2FPS for an extra 50MHz clock rate increase from the original 100Mhz.
+This frame buffer RAM clock has been seen to work at as high as ~250MHz, however, this is unnecessary since the design is not memory bandwidth limited and the returns quickly diminish, jumping only by 2FPS for an extra 50MHz clock rate increase from the original 100Mhz. Beyond 250MHz device clock the design fails to display any image on the monitor.
