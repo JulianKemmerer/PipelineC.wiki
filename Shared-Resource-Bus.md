@@ -445,7 +445,7 @@ The first and easiest way of scaling up this design for higher FPS is to use mor
 #define NUM_Y_THREADS 2
 ```
 
-At this point my personal FPGA runs is at about 50% LUT resource usage. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what generally limit expansion to more threads at this time.
+At this point my personal FPGA is at about 50% LUT resource usage. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what generally limit expansion to more threads at this time.
  
 
 ### Cached Reads
