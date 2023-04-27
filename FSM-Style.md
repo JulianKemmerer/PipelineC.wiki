@@ -139,7 +139,16 @@ The `wait_test()` function does not need a `__clk()` in it's loop body since use
 ![sim1](https://imgur.com/BoTyVHV.png)
 
 
-# Single Instance FSMs / Shared Regions
+# Multiple Threads
+
+## General Arbitration
+When having multiple simultaneous instances of a derived state machine 'thread' running there are a few ways to deal with sharing resources.
+
+First are the lower level [global variable instance arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) for resolving multiple drivers, etc. But on top of that is the more general ~AXI-like [shared resource buses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) header which can generated arbitration for any arbitrary module.
+
+If specifically looking to arbitrate access to another derived state machine, the single instances FSMs / shared regions below are another option.
+
+## Single Instance FSMs / Shared Regions
 
 By default in PipelineC there one instance of function hardware per `MAIN` top level FSM ~thread. Multiple calls to the same function from different threads does not use/refer to the same underlying hardware.
 
