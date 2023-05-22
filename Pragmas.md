@@ -33,11 +33,6 @@ But - essentially being a custom C compiler - there are some pragmas involved:
   * Great for IP existing elsewhere/in another flow. Ex.
   * `#pragma FUNC_BLACKBOX my_func`
 
-# Type Information
-
-* `ONE_HOT` : Enum type name is implemented as one hot instead of default binary encoding.
-  * `#pragma ONE_HOT my_enum_type_t`
-
 # Globally Visible Wires
 
 * `ID_INST` : Associated an identifier (typically clock crossing/wires) and an instance name (see `INST_NAME` pragma).
