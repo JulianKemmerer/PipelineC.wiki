@@ -89,7 +89,7 @@ Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-si
 
 
 # The Shared Bus Declaration
-A kind/type of 'shared bus' is declared by using the `SHARED_BUS_TYPE_DEF` macro. Instances of the shared bus are declared using the `SHARED_BUS_DECL` macro. The macros declare types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
+A kind/type of 'shared bus' is declared by using the `SHARED_BUS_TYPE_DEF` macro. Instances of the shared bus are declared using the `"shared_resource_bus_decl.h"` header-as-macro. The macros declare types, helper functions, and a pair of global wires. One of the global variable wires is used for `device to host` data, while the other wire is for the opposite direction `host to device`. PipelineC's `#pragma INST_ARRAY` [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables#shared-global-variable-instance-arrays) are used to resolve multiple simultaneous drivers of the wire pairs into shared resource bus arbitration.
 ```c
 SHARED_BUS_TYPE_DEF(
   ram_bus, // Bus 'type' name
