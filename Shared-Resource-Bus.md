@@ -168,7 +168,7 @@ void ram_arb_connect()
 ```
 
 # Using the Device from Host Threads
-The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
+The `"shared_resource_bus_decl.h"` header-as-macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
 
 Below, for example, shows generated signatures for `read`ing and `write`ing the example shared bus RAM:
 ```c
