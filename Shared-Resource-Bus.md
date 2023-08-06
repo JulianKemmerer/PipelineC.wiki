@@ -100,17 +100,18 @@ SHARED_BUS_TYPE_DEF(
   uint8_t // Read data type (ex. RAM data)
 )
 
-SHARED_BUS_DECL(
-  ram_bus, // Bus 'type' name
-  uint32_t, // Write request type (ex. RAM address)
-  uint8_t, // Write data type (ex. RAM data)
-  uint1_t, // Write response type (ex. dummy value for RAM)
-  uint32_t, // Read request type (ex. RAM address)
-  uint8_t, // Read data type (ex. RAM data)
-  the_bus_name, // Instance name
-  NUM_HOST_PORTS,
-  NUM_DEV_PORTS
-)
+#define SHARED_RESOURCE_BUS_NAME          the_bus_name // Instance name
+#define SHARED_RESOURCE_BUS_TYPE_NAME     ram_bus // Bus 'type' name    
+#define SHARED_RESOURCE_BUS_WR_REQ_TYPE   uint32_t // Write request type (ex. RAM address)
+#define SHARED_RESOURCE_BUS_WR_DATA_TYPE  uint8_t // Write data type (ex. RAM data)
+#define SHARED_RESOURCE_BUS_WR_RESP_TYPE  uint1_t // Write response type (ex. dummy value for RAM)
+#define SHARED_RESOURCE_BUS_RD_REQ_TYPE   uint32_t // Read request type (ex. RAM address)
+#define SHARED_RESOURCE_BUS_RD_DATA_TYPE  uint8_t // Read data type (ex. RAM data)  
+#define SHARED_RESOURCE_BUS_HOST_PORTS    NUM_HOST_PORTS
+#define SHARED_RESOURCE_BUS_HOST_CLK_MHZ  HOST_CLK_MHZ
+#define SHARED_RESOURCE_BUS_DEV_PORTS     NUM_DEV_PORTS
+#define SHARED_RESOURCE_BUS_DEV_CLK_MHZ   DEV_CLK_MHZ
+#include "shared_resource_bus_decl.h"
 ```
 
 # Connecting the Device to the Shared Bus
@@ -165,48 +166,6 @@ void ram_arb_connect()
   }
 }
 ```
-
-### Temporary Extra Syntax Required
-Not everything can be squeezed into macros. Specifically, the `five clock crossing asynchronous FIFOs` (one for each request/response handshake) needed `for each host<->device connection` being arbitrated must be individually `#include`d separately like so:
-```c
-// First host port FIFO declaration
-SHARED_BUS_ASYNC_FIFO_DECL(ram_bus, the_bus_name, 0)
-// Temporary extra syntax specifically for 5 handshaking FIFOs
-#include "clock_crossing/the_bus_name_fifo0_write_req.h"
-#include "clock_crossing/the_bus_name_fifo0_write_data.h"
-#include "clock_crossing/the_bus_name_fifo0_write_resp.h"
-#include "clock_crossing/the_bus_name_fifo0_read_req.h"
-#include "clock_crossing/the_bus_name_fifo0_read_data.h"
-// A second host port FIFO declaration
-SHARED_BUS_ASYNC_FIFO_DECL(ram_bus, the_bus_name, 1)
-// Temporary extra syntax specifically for 5 handshaking FIFOs
-#include "clock_crossing/the_bus_name_fifo1_write_req.h"
-#include "clock_crossing/the_bus_name_fifo1_write_data.h"
-#include "clock_crossing/the_bus_name_fifo1_write_resp.h"
-#include "clock_crossing/the_bus_name_fifo1_read_req.h"
-#include "clock_crossing/the_bus_name_fifo1_read_data.h"
-// As many host ports, fifo2, etc
-```
-
-Each of those FIFOs must be connected on the host-side and device-side of the clock crossing like so:
-```c
-// Wire ASYNC FIFOs to dev-host wires
-MAIN_MHZ(host_side_fifo_wiring, HOST_CLK_MHZ)
-void host_side_fifo_wiring()
-{
-  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(ram_bus, the_bus_name, 0)
-  SHARED_BUS_ASYNC_FIFO_HOST_WIRING(ram_bus, the_bus_name, 1)
-  // As many host ports, 2, etc
-}
-MAIN_MHZ(dev_side_fifo_wiring, DEV_CLK_MHZ)
-void dev_side_fifo_wiring()
-{
-  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(ram_bus, the_bus_name, 0)
-  SHARED_BUS_ASYNC_FIFO_DEV_WIRING(ram_bus, the_bus_name, 1)
-  // As many host ports, 2, etc
-}
-```
-
 
 # Using the Device from Host Threads
 The `SHARED_BUS_DECL` macro declares [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) helper functions for `reading and writing` the shared resource bus. These functions are to be used from `NUM_HOST_PORTS` simultaneous host FSM 'threads'.
