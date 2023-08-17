@@ -15,7 +15,7 @@ The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/ex
 
 The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.xilinx.com/search/support-keyword-search.html#q=DDR&firstQueryCause=searchFromLink&firstQueryMeta={%22JSUIVersion%22:%222.10101.0%3B2.10101.0%22}) starting inside [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c).
 
-The basic shared resource bus setup for connecting to the Xilinx DDR memory controller AXI bus to can be found in [axi_xil_mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_ddr/axi_xil_mem.c).
+The basic shared resource bus setup for connecting to the Xilinx DDR memory controller AXI bus can be found in [axi_xil_mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_ddr/axi_xil_mem.c). In that file a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) is declared using the [shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_decl.h) file include-as-macro helper.
 
 
 todo
