@@ -6,11 +6,12 @@ For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live 
 
 # New Shared Resource Bus Graphics Demo
 
+This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo). Instead of using on-chip block RAM, the new demo uses off-chip DDR memory. Additionally, this demo focuses on a more complex rendering computation.
 
 *TODO GENERAL GRAPHICS DEMO DIAGRAM*
 
 ## Dual Frame Buffer
-The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c).
 
 For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
