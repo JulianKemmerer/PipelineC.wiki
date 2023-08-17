@@ -13,7 +13,12 @@ This graphics demo differs from [the old one](https://github.com/JulianKemmerer/
 ## Dual Frame Buffer
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c). The demo slowly cycles through R,G,B color ranges, requiring for each pixel: a read from frame buffer RAM, minimal computation to update pixel color, and a write back to frame buffer RAM for display.
 
-The frame buffer is configured to use the Xilinx AXI DDR controller starting inside [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c). 
+The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.xilinx.com/search/support-keyword-search.html#q=DDR&firstQueryCause=searchFromLink&firstQueryMeta={%22JSUIVersion%22:%222.10101.0%3B2.10101.0%22}) starting inside [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c).
+
+The basic shared resource bus setup for connecting to the Xilinx DDR memory controller AXI bus to can be found in [axi_xil_mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_ddr/axi_xil_mem.c).
+
+
+todo
 
 For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
