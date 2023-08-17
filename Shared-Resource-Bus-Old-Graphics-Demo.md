@@ -19,7 +19,76 @@ The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.
 
 One of the host threads using the frame buffers is always-reading logic to push pixels out the VGA port for display.
 
-TODO
+Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), this demo uses a simpler and more efficient wiring of VGA counter to shared bus ports requesting pixel reads, and wiring of response pixel read data directly into the output VGA display stream.
+
+### Shared Resource Bus Variant
+
+The first step in allowing for a 'simple wiring' to the bus is declaring a version 
+
+TODO dont need SHARED_BUS_READ_START_FINISH_DECL and read_start_finish_one_bus_connection if can combine 
+
+host_vga_read_starter and host_vga_read_finisher
+
+```c
+// Async multi in flight two thread with start and finish versions:
+axi_shared_bus_t_read_req_t axi_xil_mem_read_only_req;
+uint1_t axi_xil_mem_read_only_req_ready;
+axi_shared_bus_t_read_data_t axi_xil_mem_read_only_data;
+uint1_t axi_xil_mem_read_only_data_ready;
+
+// Wire together the separate FSMs doing start and finish
+// together to look like a single host shared bus thread
+#pragma MAIN read_start_finish_one_bus_connection
+void read_start_finish_one_bus_connection()
+{
+  // TODO MACROS SHARED_BUS_READ_WIRES_CONNECT()?
+  // ram0
+  // Start/req
+  axi_xil_mem_host_to_dev_wire_on_host_clk.read.req = axi_xil_mem_read_only_req;
+  axi_xil_mem_read_only_req_ready = axi_xil_mem_dev_to_host_wire_on_host_clk.read.req_ready;
+  // Finish/data
+  axi_xil_mem_read_only_data = axi_xil_mem_dev_to_host_wire_on_host_clk.read.data;
+  axi_xil_mem_host_to_dev_wire_on_host_clk.read.data_ready = axi_xil_mem_read_only_data_ready;
+}
+
+// HDL style version of VGA read start and finish (simple not derived FSM)
+// TODO wrap into helper functions defined in shared_axi_TODO_rams.c
+MAIN_MHZ(host_vga_read_starter, HOST_CLK_MHZ)
+void host_vga_read_starter()
+{
+  // Increment VGA counters and do read for each position
+  static vga_pos_t vga_pos;
+  
+  // Read from the current read frame buffer addr
+  uint32_t addr = pos_to_addr(vga_pos.x, vga_pos.y);
+  axi_xil_mem_read_only_req.data.user.araddr = dual_ram_to_addr(frame_buffer_read_port_sel, addr);
+  axi_xil_mem_read_only_req.data.user.arlen = 1-1; // size=1 minus 1: 1 transfer cycle (non-burst)
+  axi_xil_mem_read_only_req.data.user.arsize = 2; // 2^2=4 bytes per transfer
+  axi_xil_mem_read_only_req.data.user.arburst = BURST_FIXED; // Not a burst, single fixed address per transfer
+  axi_xil_mem_read_only_req.valid = 1;
+  uint1_t do_increment = axi_xil_mem_read_only_req_ready;
+  vga_pos = vga_frame_pos_increment(vga_pos, do_increment);
+}
+MAIN_MHZ(host_vga_read_finisher, HOST_CLK_MHZ)
+void host_vga_read_finisher()
+{
+  // Get read data from the AXI RAM bus
+  uint8_t data[4];
+  uint1_t data_valid = 0;
+  data = axi_xil_mem_read_only_data.burst.data_resp.user.rdata;
+  data_valid = axi_xil_mem_read_only_data.valid;
+  // Write pixel data into fifo
+  pixel_t pixel;
+  pixel.a = data[0];
+  pixel.r = data[1];
+  pixel.g = data[2];
+  pixel.b = data[3];
+  pixel_t pixels[1];
+  pixels[0] = pixel;
+  uint1_t fifo_ready = pmod_async_fifo_write_logic(pixels, data_valid);
+  axi_xil_mem_read_only_data_ready = fifo_ready;
+}
+```
 
 
 
