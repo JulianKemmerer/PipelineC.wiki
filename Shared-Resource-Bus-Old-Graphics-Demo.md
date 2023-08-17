@@ -19,7 +19,7 @@ The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.
 
 One of the host threads using the frame buffer shared bus resource is always-reading logic to get pixels streaming out of the VGA port for display.
 
-Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), this demo simply wires a VGA counter to the read request side, and the response pixels directly to the display stream.
+Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), this demo simply wires a VGA counter to the read request side, and the response pixels directly to the [vga_pmod_async_pixels_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_pixels_fifo.c) display stream.
 
 ```c
 MAIN_MHZ(host_vga_reader, HOST_CLK_MHZ)
@@ -56,7 +56,7 @@ void host_vga_reader()
   axi_xil_mem_host_to_dev_wire_on_host_clk.read.data_ready = fifo_ready;
 }
 ```
-The above code directly connects to the `axi_xil_mem` bus instance wires `_host_to_dev_wire_on_host` and `axi_xil_mem_dev_to_host_wire_on_host_clk`.
+The above code directly connects to the `axi_xil_mem` bus instance wires `_host_to_dev_wire_on_host` and `_dev_to_host_wire_on_host_clk`.
 
 ## Threads + Kernel
 
