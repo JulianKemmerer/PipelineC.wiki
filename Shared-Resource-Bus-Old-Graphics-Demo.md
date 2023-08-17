@@ -7,7 +7,7 @@ For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live 
 # New Shared Resource Bus Graphics Demo
 
 
-![graphicsdemodiagram](https://i.imgur.com/2Zpmg9F.png)
+*TODO GENERAL GRAPHICS DEMO DIAGRAM*
 
 ## Dual Frame Buffer
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
