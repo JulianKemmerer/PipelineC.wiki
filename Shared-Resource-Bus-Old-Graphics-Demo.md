@@ -15,26 +15,16 @@ The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/ex
 
 The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.xilinx.com/search/support-keyword-search.html#q=DDR&firstQueryCause=searchFromLink&firstQueryMeta={%22JSUIVersion%22:%222.10101.0%3B2.10101.0%22}) starting inside [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c). The basic shared resource bus setup for connecting to the Xilinx DDR memory controller AXI bus can be found in [axi_xil_mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_ddr/axi_xil_mem.c). In that file an instance of an `axi_shared_bus_t` [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) (defined in [axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_shared_bus.h)) called `axi_xil_mem` is declared using the [shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_decl.h) file include-as-macro helper.
 
-
-todo
-
-For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
-```c
-uint1_t frame_buffer_read_port_sel;
-n_pixels_t dual_frame_buf_read(uint16_t x_buffer_index, uint16_t y)
-{
-  uint32_t addr = pos_to_addr(x_buffer_index, y);
-  n_pixels_t resp;
-  if(frame_buffer_read_port_sel){
-    resp = frame_buf1_shared_bus_read(addr);
-  }else{
-    resp = frame_buf0_shared_bus_read(addr);
-  }
-  return resp;
-}
-```
+## Displaying Frame Buffer Pixels
 
 One of the host threads using the frame buffers is always-reading logic to push pixels out the VGA port for display.
+
+TODO
+
+
+
+
+
 ```c
 void host_vga_reader()
 {
