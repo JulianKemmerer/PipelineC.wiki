@@ -11,7 +11,7 @@ This graphics demo differs from [the old one](https://github.com/JulianKemmerer/
 *TODO GENERAL GRAPHICS DEMO DIAGRAM*
 
 ## Dual Frame Buffer
-The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c).
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c). The demo slowly cycles through R,G,B color ranges, requiring for reach pixel: aread from frame buffer, minimal computation to update pixel, and a write back for displaying pixel.
 
 For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
