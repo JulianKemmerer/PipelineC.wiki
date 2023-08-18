@@ -60,24 +60,33 @@ The above code directly connects to the `axi_xil_mem` bus instance wires `_host_
 
 ## Threads + Kernel
 
-### Computation Kernel
-The `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them running some kernel function on each pixel sequentially, and then writes the resulting group of pixel values back.
-```c
-void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
-{
-  // Read the pixels from the 'read' frame buffer
-  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
 
-  // Run kernel for each pixel
-  uint32_t i;
-  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
-  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
-  { 
-    pixels.data[i] = some_kernel_func(pixels.data[i], x+i, y);
-  }  
-  
-  // Write pixels back to the 'write' frame buffer 
-  dual_frame_buf_write(x_buffer_index, y, pixels);
+
+### Computation Kernel
+In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c)
+
+TODO - did 2 thread .bit work?
+
+ `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them running some kernel function on each pixel sequentially, and then writes the resulting group of pixel values back.
+```c
+typedef struct kernel_args_t{
+  uint1_t do_clear;
+  uint2_t color_channel_to_increment;
+}kernel_args_t;
+pixel_t pixel_kernel(kernel_args_t args, pixel_t pixel, uint16_t x, uint16_t y)
+{
+  if(args.color_channel_to_increment==0){
+    pixel.r += 1;
+  }else if(args.color_channel_to_increment==1){
+    pixel.g += 1;
+  }else if(args.color_channel_to_increment==2){
+    pixel.b += 1;
+  }else{
+    pixel.r += 1;
+    pixel.g += 1;
+    pixel.b += 1;
+  }
+  return pixel;
 }
 ```
 
