@@ -60,62 +60,44 @@ The above code directly connects to the `axi_xil_mem` bus instance wires `_host_
 
 ## Threads + Kernel
 
-
-
 ### Computation Kernel
-In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c)
+In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a test pattern. 
 
-TODO - did 2 thread .bit work?
-
- `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them running some kernel function on each pixel sequentially, and then writes the resulting group of pixel values back.
+The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixel_kernel` for reach pixel. The frame area is defined by start and end `x` and `y` positions.
 ```c
-typedef struct kernel_args_t{
-  uint1_t do_clear;
-  uint2_t color_channel_to_increment;
-}kernel_args_t;
-pixel_t pixel_kernel(kernel_args_t args, pixel_t pixel, uint16_t x, uint16_t y)
-{
-  if(args.color_channel_to_increment==0){
-    pixel.r += 1;
-  }else if(args.color_channel_to_increment==1){
-    pixel.g += 1;
-  }else if(args.color_channel_to_increment==2){
-    pixel.b += 1;
-  }else{
-    pixel.r += 1;
-    pixel.g += 1;
-    pixel.b += 1;
-  }
-  return pixel;
-}
-```
-
-The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixels_buffer_kernel` for reach set of pixels. The frame area is defined by start and end `x` and `y` positions.
-```c
+// Single 'thread' state machine running pixel_kernel "sequentially" across an x,y range
 void pixels_kernel_seq_range(
+  kernel_args_t args,
   uint16_t x_start, uint16_t x_end, 
   uint16_t y_start, uint16_t y_end)
 {
-  uint16_t x_buffer_index_start = x_start >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-  uint16_t x_buffer_index_end = x_end >> RAM_PIXEL_BUFFER_SIZE_LOG2;
-  uint16_t x_buffer_index;
+  uint16_t x;
   uint16_t y;
-  for(y=y_start; y<=y_end; y+=1)
+  for(y=y_start; y<=y_end; y+=TILE_FACTOR)
   {
-    for(x_buffer_index=x_buffer_index_start; x_buffer_index<=x_buffer_index_end; x_buffer_index+=1)
+    for(x=x_start; x<=x_end; x+=TILE_FACTOR)
     {
-      pixels_buffer_kernel(x_buffer_index, y);
+      if(args.do_clear){
+        pixel_t pixel = {0};
+        frame_buf_write(x, y, pixel);
+      }else{
+        // Read the pixel from the 'read' frame buffer
+        pixel_t pixel = frame_buf_read(x, y);
+        pixel = pixel_kernel(args, pixel, x, y);
+        // Write pixel back to the 'write' frame buffer
+        frame_buf_write(x, y, pixel);
+      }
     }
   }
 }
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own sequential iterations of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_demo_kernel`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
-void render_frame()
+void render_demo_kernel()
 {
   // Wire up N parallel pixel_kernel_seq_range_FSM instances
   uint1_t thread_done[NUM_X_THREADS][NUM_Y_THREADS];
@@ -149,21 +131,20 @@ void render_frame()
     }
     __clk();
   }
-  // Final step in rendering frame is switching to read from newly rendered frame buffer
-  frame_buffer_read_port_sel = !frame_buffer_read_port_sel;
 }
 ```
 
-`render_frame` is then simply run in a loop, trying for the fastest frames per second possible.
+`render_demo_kernel` can then simply run in a loop, trying for the fastest frames per second possible.
 ```c
 void main()
 {
   while(1)
   {
-    render_frame();
+    render_demo_kernel();
   }
 }
 ```
+The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file does some extra DDR initialization, is slowed down to render the test pattern slowly, and manages the toggling of the dual frame buffer 'which is the read buffer' select signal after each `render_demo_kernel` iteration: `frame_buffer_read_port_sel = !frame_buffer_read_port_sel;`.
 
 # Mandelbrot Demo
 
