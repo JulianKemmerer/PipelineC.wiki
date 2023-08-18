@@ -97,8 +97,11 @@ Multiple host threads can be reading and writing the frame buffers trying to exe
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
-void render_demo_kernel()
-{
+void render_demo_kernel(
+  kernel_args_t args,
+  uint16_t x, uint16_t width,
+  uint16_t y, uint16_t height
+){
   // Wire up N parallel pixel_kernel_seq_range_FSM instances
   uint1_t thread_done[NUM_X_THREADS][NUM_Y_THREADS];
   uint32_t i,j;
