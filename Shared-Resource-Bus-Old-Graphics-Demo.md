@@ -151,7 +151,7 @@ void main()
   }
 }
 ```
-The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file does some extra DDR initialization, is slowed down to render the test pattern slowly, and manages the toggling of the dual frame buffer 'which is the read buffer' select signal after each `render_demo_kernel` iteration: `frame_buffer_read_port_sel = !frame_buffer_read_port_sel;`.
+The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file `main()` does some extra DDR initialization, is slowed down to render the test pattern slowly, and manages the toggling of the dual frame buffer 'which is the read buffer' select signal after each `render_demo_kernel` iteration: `frame_buffer_read_port_sel = !frame_buffer_read_port_sel;`.
 
 # Mandelbrot Demo
 
