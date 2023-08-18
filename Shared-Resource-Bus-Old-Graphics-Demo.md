@@ -93,7 +93,7 @@ void pixels_kernel_seq_range(
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own sequential iterations of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_demo_kernel`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own sequential run of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_demo_kernel`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
@@ -109,8 +109,8 @@ void render_demo_kernel()
     pixels_kernel_seq_range_OUTPUT_t fsm_out[NUM_X_THREADS][NUM_Y_THREADS];
     all_threads_done = 1;
     
-    uint16_t THREAD_X_SIZE = FRAME_WIDTH / NUM_X_THREADS;
-    uint16_t THREAD_Y_SIZE = FRAME_HEIGHT / NUM_Y_THREADS;
+    uint16_t thread_x_size = width >> NUM_X_THREADS_LOG2;
+    uint16_t thread_y_size = height >> NUM_Y_THREADS_LOG2;
     for (i = 0; i < NUM_X_THREADS; i+=1)
     {
       for (j = 0; j < NUM_Y_THREADS; j+=1)
@@ -119,10 +119,11 @@ void render_demo_kernel()
         {
           fsm_in[i][j].input_valid = 1;
           fsm_in[i][j].output_ready = 1;
-          fsm_in[i][j].x_start = THREAD_X_SIZE*i;
-          fsm_in[i][j].x_end = (THREAD_X_SIZE*(i+1))-1;
-          fsm_in[i][j].y_start = THREAD_Y_SIZE*j;
-          fsm_in[i][j].y_end = (THREAD_Y_SIZE*(j+1))-1;
+          fsm_in[i][j].args = args;
+          fsm_in[i][j].x_start = (thread_x_size*i) + x;
+          fsm_in[i][j].x_end = fsm_in[i][j].x_start + thread_x_size - 1;
+          fsm_in[i][j].y_start = (thread_y_size*j) + y;
+          fsm_in[i][j].y_end = fsm_in[i][j].y_start + thread_y_size - 1;
           fsm_out[i][j] = pixels_kernel_seq_range_FSM(fsm_in[i][j]);
           thread_done[i][j] = fsm_out[i][j].output_valid;
         }
