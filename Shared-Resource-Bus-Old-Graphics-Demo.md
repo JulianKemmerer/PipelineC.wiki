@@ -142,9 +142,12 @@ void render_demo_kernel(
 ```c
 void main()
 {
+  kernel_args_t args;
+  ...
   while(1)
   {
-    render_demo_kernel();
+    // Render entire frame
+    render_demo_kernel(args, 0, FRAME_WIDTH, 0, FRAME_HEIGHT);
   }
 }
 ```
