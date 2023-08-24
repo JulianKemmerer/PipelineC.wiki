@@ -153,9 +153,38 @@ void main()
 ```
 The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file `main()` does some extra DDR initialization, is slowed down to render the test pattern slowly, and manages the toggling of the dual frame buffer 'which is the read buffer' select signal after each `render_demo_kernel` iteration: `frame_buffer_read_port_sel = !frame_buffer_read_port_sel;`.
 
-# Mandelbrot Demo
+
+## Pipelines as Shared Resource
+
+TODO Describe new shared res bus pipeline decl helper header
+
+
+## Mandelbrot Demo
 
 TODO
+
+* describe shared res bus devices:
+  * screen to complex
+  * mandebrot iters
+  * iter count to color
+  * frame buffer
+* next state function
+  * signal to compute next state each time frame rendered
+
+### Simulation
+
+### Scaling
+
+resources fmax etc
+
+TODO 'cpu style single floating point unit?'
+
+
+
+
+
+***
+
 
 Using the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
 
