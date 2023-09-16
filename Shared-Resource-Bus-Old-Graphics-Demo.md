@@ -162,27 +162,23 @@ The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/ma
 
 ## Pipelines as Shared Resource
 
-The above graphics demo uses an AXI RAM frame buffer as the resource shared on the bus. 
+The above graphics demo uses an AXI RAM frame buffer as the resource shared on a bus. 
 
-Another common use case is having an automatically pipelined function as the shared resource.[shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for delaring a pipeline connected to multiple host state machine via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
+Another common use case is having an automatically pipelined function as the shared resource. [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for declaring a pipeline instance connected to multiple host state machine via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
 
 ```c
 // Example declaration using helper header-as-macro
-#define SHARED_RESOURCE_BUS_PIPELINE_NAME         screen_to_complex
-#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     complex_t
-#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         screen_to_complex_func
-#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      screen_to_complex_in_t
-#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_USER_THREADS
+#define SHARED_RESOURCE_BUS_PIPELINE_NAME         name
+#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     output_t
+#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         the_func_to_pipeline
+#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      input_t
+#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_THREADS
 #define SHARED_RESOURCE_BUS_PIPELINE_HOST_CLK_MHZ HOST_CLK_MHZ
-#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  MANDELBROT_DEV_CLK_MHZ
+#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  DEV_CLK_MHZ
 #include "shared_resource_bus_pipeline.h"
 ```
 
-
-
- 
-
-TODO Describe new shared res bus pipeline decl helper header
+In the above example a function `output_t the_func_to_pipeline(input_t)` is made into a pipeline instance used like `output_t name(input_t)` from [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) `NUM_THREADS` threads host threads (running at `HOST_CLK_MHZ`). The pipeline is automatically pipelined to meet the target `DEV_CLK_MHZ` operating frequency. 
 
 
 ## Mandelbrot Demo
