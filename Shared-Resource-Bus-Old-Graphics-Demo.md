@@ -164,7 +164,7 @@ The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/ma
 
 The above graphics demo uses an AXI RAM frame buffer as the resource shared on a bus. 
 
-Another common use case is having an automatically pipelined function as the shared resource. [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for declaring a pipeline instance connected to multiple host state machine via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
+Another common use case is having an automatically pipelined function as the shared resource. [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for declaring a pipeline instance connected to multiple host state machines via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
 
 ```c
 // Example declaration using helper header-as-macro
