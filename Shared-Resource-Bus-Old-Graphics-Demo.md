@@ -162,6 +162,26 @@ The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/ma
 
 ## Pipelines as Shared Resource
 
+The above graphics demo uses an AXI RAM frame buffer as the resource shared on the bus. 
+
+Another common use case is having an automatically pipelined function as the shared resource.[shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for delaring a pipeline connected to multiple host state machine via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
+
+```c
+// Example declaration using helper header-as-macro
+#define SHARED_RESOURCE_BUS_PIPELINE_NAME         screen_to_complex
+#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     complex_t
+#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         screen_to_complex_func
+#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      screen_to_complex_in_t
+#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_USER_THREADS
+#define SHARED_RESOURCE_BUS_PIPELINE_HOST_CLK_MHZ HOST_CLK_MHZ
+#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  MANDELBROT_DEV_CLK_MHZ
+#include "shared_resource_bus_pipeline.h"
+```
+
+
+
+ 
+
 TODO Describe new shared res bus pipeline decl helper header
 
 
