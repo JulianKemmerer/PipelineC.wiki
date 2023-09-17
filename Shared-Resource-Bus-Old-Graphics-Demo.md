@@ -183,6 +183,9 @@ In the above example a function `output_t the_func_to_pipeline(input_t)` is made
 
 ## Mandelbrot Demo
 
+As a demonstration of [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) the [mandelbrot_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/mandelbrot_demo.c) file instantiates several pipeline devices for computation inside [shared_mandelbrot_dev.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev.c).
+
+
 TODO
 
 * describe shared res bus devices:
