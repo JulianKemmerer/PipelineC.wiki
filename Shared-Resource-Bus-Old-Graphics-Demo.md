@@ -233,7 +233,7 @@ void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
 
 # Conclusion
 
-Using these shared resource buses its possible to picture even more complex host threads and computation devices. For instance, a long pixel rendering pipeline like used in [Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) could be adapted to be a device resource shared among many rendering threads.
+Using these shared resource buses its possible to picture even more complex host threads and computation devices. For instance, it is possible to have a single thread start multiple shared resource bus transactions at once, further increasing the parallelism possible to exploit.
 
 Generally the functionality in [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) will continue to be improved and made easier to adapt in more design situations.
 
