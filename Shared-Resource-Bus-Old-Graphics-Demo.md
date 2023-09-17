@@ -185,54 +185,63 @@ In the above example a function `output_t the_func_to_pipeline(input_t)` is made
 
 As a demonstration of [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) the [mandelbrot_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/mandelbrot_demo.c) file instantiates several pipeline devices for computation inside [shared_mandelbrot_dev.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev.c).
 
-
-TODO
-
-* describe shared res bus devices:
-  * screen to complex
-  * mandebrot iters
-  * iter count to color
-  * frame buffer
-* next state function
-  * signal to compute next state each time frame rendered
+For example the device for computing Mandelbrot iterations is declared as such:
+```c
+// Do N Mandelbrot iterations per call to mandelbrot_iter_func
+#define ITER_CHUNK_SIZE 6
+#define MAX_ITER 32
+typedef struct mandelbrot_iter_t{
+  complex_t c;
+  complex_t z;
+  complex_t z_squared;
+  uint1_t escaped;
+  uint32_t n;
+}mandelbrot_iter_t;
+#define ESCAPE 2.0
+mandelbrot_iter_t mandelbrot_iter_func(mandelbrot_iter_t inputs)
+{
+  mandelbrot_iter_t rv = inputs;
+  uint32_t i;
+  for(i=0;i<ITER_CHUNK_SIZE;i+=1)
+  {
+    // Mimic while loop
+    if(!rv.escaped & (rv.n < MAX_ITER))
+    {
+      // float_lshift is division by add/sub on exponent only
+      rv.z.im = float_lshift((rv.z.re*rv.z.im), 1) + rv.c.im;
+      rv.z.re = rv.z_squared.re - rv.z_squared.im + rv.c.re;
+      rv.z_squared.re = rv.z.re * rv.z.re;
+      rv.z_squared.im = rv.z.im * rv.z.im;
+      rv.n = rv.n + 1;
+      rv.escaped = (rv.z_squared.re+rv.z_squared.im) > (ESCAPE*ESCAPE);
+    }
+  }
+  return rv;
+}
+#define SHARED_RESOURCE_BUS_PIPELINE_NAME         mandelbrot_iter
+#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     mandelbrot_iter_t
+#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         mandelbrot_iter_func
+#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      mandelbrot_iter_t
+#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_USER_THREADS
+#define SHARED_RESOURCE_BUS_PIPELINE_HOST_CLK_MHZ HOST_CLK_MHZ
+#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  MANDELBROT_DEV_CLK_MHZ
+#include "shared_resource_bus_pipeline.h"
+```
+Other devices include `screen_to_complex` for computing screen position to complex plane position value, as well as `iter_to_color` which takes and integer number of iterations and returns and RGB color.
 
 ### Simulation
 
+TODO VERILATOR
+
+Using the setup from the [PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics) repo...
+
+
 ### Scaling
 
-resources fmax etc
+TODO resources fmax etc
 
 TODO 'cpu style single floating point unit?'
 
-
-
-
-
-***
-
-
-Using the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
-
-The per-pixel kernel function implementing Game of Life runs the [familiar alive neighbor cell counting algorithm](https://www.geeksforgeeks.org/program-for-conways-game-of-life/) to compute the cell's next alive/dead state:
-```c
-// Func run for every n_pixels_t chunk
-void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
-{
-  // Read the pixels from the 'read' frame buffer
-  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
-
-  // Run Game of Life kernel for each pixel
-  uint32_t i;
-  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
-  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
-  { 
-    pixels.data[i] = cell_next_state(pixels.data[i], x+i, y);
-  }  
-  
-  // Write pixels back to the 'write' frame buffer 
-  dual_frame_buf_write(x_buffer_index, y, pixels);
-}
-```
 
 # Conclusion
 
