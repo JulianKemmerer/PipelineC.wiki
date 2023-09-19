@@ -6,6 +6,7 @@
 * [Modules and other Composability](Modules,-Hierarchy,-Composability)
 * [Global Variables](Global-Variables)
 * [Clock Crossings](Main-Function-Clock-Crossings)
-* [Finite State Machine Style Code](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style)
+* [Finite State Machine Style Code](FSM-Style)
+* [Shared Resource Buses](Shared-Resource-Bus)
 * [Existing VHDL/IP Use](Raw-HDL-Insertion)
 * [How does the compiler work?](How-does-the-compiler-work%3F)
