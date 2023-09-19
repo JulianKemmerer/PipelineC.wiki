@@ -231,10 +231,10 @@ Other devices include `screen_to_complex` for computing screen position to compl
 
 ### Simulation
 
-Using the setup from the [PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics) repo the following commands will compile and run the demo at `480p display with 8x tiling down to 80x60 pixels in frame buffer`.
+Using the setup from inside the [PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics) repo the following commands will compile and run the demo at `480p display with 8x tiling down to 80x60 pixels in frame buffer`.
 ```
 rm -Rf ./build
-./PipelineC/src/pipelinec mandelbrot_pipelinec_app.c --out_dir ./build --comb --sim --verilator --run -1
+../PipelineC/src/pipelinec mandelbrot_pipelinec_app.c --out_dir ./build --comb --sim --verilator --run -1
 verilator -Mdir ./obj_dir -Wno-UNOPTFLAT -Wno-WIDTH -Wno-CASEOVERLAP --top-module top -cc ./build/top/top.v -O3 --exe main.cpp -I./build/verilator -CFLAGS -DUSE_VERILATOR -CFLAGS -DFRAME_WIDTH=640 -CFLAGS -DFRAME_HEIGHT=480 -LDFLAGS $(shell sdl2-config --libs)
 cp ./main.cpp ./obj_dir
 make CXXFLAGS="-DUSE_VERILATOR -I../../PipelineC/ -I../../PipelineC/pipelinec/include -I../build/verilator -I.." -C ./obj_dir -f Vtop.mk
