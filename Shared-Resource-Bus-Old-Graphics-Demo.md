@@ -207,7 +207,7 @@ mandelbrot_iter_t mandelbrot_iter_func(mandelbrot_iter_t inputs)
     // Mimic while loop
     if(!rv.escaped & (rv.n < MAX_ITER))
     {
-      // float_lshift is division by add/sub on exponent only
+      // float_lshift is division by subtraction on exponent only
       rv.z.im = float_lshift((rv.z.re*rv.z.im), 1) + rv.c.im;
       rv.z.re = rv.z_squared.re - rv.z_squared.im + rv.c.re;
       rv.z_squared.re = rv.z.re * rv.z.re;
