@@ -1,4 +1,3 @@
-
 # Problem
 Imagine a sequence of zeros and ones: `1,1,0,1,0,0,1` etc
 
@@ -30,72 +29,28 @@ uint8_t the_function(bool seq_val){
 
 # Test
 
-these input_values sequences encode "Hi" with N=1 and N=2
+You can compile and run your version of `the_function` (along with a working solution) as shown in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c):
+
+Set `#define N` to either `1` or `2`. The `input_values` array sequences encodes two characters `"Hi"`.
 
 ```c
-#ifndef __PIPELINEC__
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#else 
-#include "uintN_t.h"
-#define bool uint1_t
-#endif
 
 #define N 2 // Some integer 1,2,3 etc
 #define SKIP3 ((3*N)-1)
 #define SKIP2 ((2*N)-1)
 
 uint8_t the_function(bool seq_val){
-  static uint8_t char_buffer; // Buffer to hold eight bits
-  static uint8_t bit_counter; // Count of how many bits in buffer
-  // State machine state
-  static bool waiting_for_one_zero_transition = 1; 
-  static uint8_t counter = 0;
-  static bool prev_seq_val = 0;
-  uint8_t rv = 0;
-  if(waiting_for_one_zero_transition){
-    // Wait for 1->0
-    if(prev_seq_val & !seq_val){
-      // Setup first wait
-      counter = SKIP3;
-      bit_counter = 0;
-      waiting_for_one_zero_transition = 0;
-    }
-  }else{
-    // Skipping data until counter elapses
-    if(counter==0){
-      // Make room in buffer (shifting in zero)
-      char_buffer = char_buffer >> 1;
-      // OR-in top bit as it comes in
-      if(seq_val){
-        char_buffer |= 0b10000000;
-      }
-      // Reset counter/state
-      if(bit_counter==7){
-        // Last bit, back to waiting for next byte
-        rv = char_buffer;
-        waiting_for_one_zero_transition = 1;
-      }else{
-        // counter reset to SKIP2 for next bit
-        counter = SKIP2;
-      }
-      bit_counter += 1;
-    }else{
-      counter -= 1;
-    }
-  }
-  prev_seq_val = seq_val;
-  return rv; 
+  // CODE HERE
+  // Hint: static uint8_t char_buffer; // Buffer to hold eight bits
 }
 
-#ifdef __PIPELINEC__
-#pragma MAIN testbench
-// pipelinec examples/c_puzzle.c --sim --comb --cocotb --ghdl --run 87
-#endif
+// Wrapper function for unrelated reasons... 
 void testbench(){
-  // For example these input_values sequences encode "Hi" with N=1 and N=2
+  // These input_values sequences encode "Hi" with N=1 or N=2
 
   #if N==1
   // N=1
