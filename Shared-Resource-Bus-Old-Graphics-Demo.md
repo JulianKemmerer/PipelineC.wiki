@@ -6,7 +6,7 @@ For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live 
 
 # New Shared Resource Bus Graphics Demo
 
-This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of using on-chip block RAM, this new demo uses off-chip DDR memory for full color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
+This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory for full color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
 
 *TODO GENERAL GRAPHICS DEMO DIAGRAM*
 
@@ -19,7 +19,7 @@ The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.
 
 In addition to 'user' rendering threads, the frame buffer memory shared resource needs to be reading pixels at a rate that can meet the streaming requirement of the VGA resolution pixel clock timing for connecting a display.
 
-Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), in this demo [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c) uses a separate 'read-only priority port' `axi_xil_rd_pri_port_mem_host_to_dev_wire` wire to simply wire a VGA counter to a dedicated read request side of the shared resource bus. Responses from the bus are the pixels that are written directly into the [vga_pmod_async_pixels_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_pixels_fifo.c) display stream.
+Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), in this demo [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c) uses a separate 'read-only priority port' `axi_xil_rd_pri_port_mem_host_to_dev_wire` wire to simply connect a VGA position counter to a dedicated read request side of the shared resource bus. Responses from the bus are the pixels that are written directly into the [vga_pmod_async_pixels_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_pixels_fifo.c) display stream.
 
 ```c
 MAIN_MHZ(host_vga_reader, XIL_MEM_MHZ)
@@ -67,7 +67,7 @@ void host_vga_reader()
 ## Threads + Kernel
 
 ### Computation Kernel
-In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a test pattern. 
+In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a simply test pattern. 
 
 The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixel_kernel` for reach pixel. The frame area is defined by start and end `x` and `y` positions.
 ```c
