@@ -17,13 +17,17 @@ until a full eight bit byte/character is parsed.
 * The function is run once for each element in the sequence in order
 * Only add code inside the function
 * Only return a completed non-zero/null character once
+  * Use a single return statement at the end of the function
 * No global variables, no pointers, pass by value only
 * No libraries, no OS functionality, etc 
 * Hint: static local variables maintain state
 
 ```c
 uint8_t the_function(bool seq_val){
+  uint8_t return_value = 0;
   // CODE HERE
+  // One return statement at end of function
+  return return_value;
 }
 ```
 
@@ -44,8 +48,11 @@ Set `#define N` to either `1` or `2`. The `input_values` array sequences encodes
 #define SKIP2 ((2*N)-1)
 
 uint8_t the_function(bool seq_val){
-  // CODE HERE
   // Hint: static uint8_t char_buffer; // Buffer to hold eight bits
+  uint8_t return_value = 0;
+  // CODE HERE
+  // One return statement at end of function
+  return return_value;
 }
 
 // Wrapper function for unrelated reasons... 
