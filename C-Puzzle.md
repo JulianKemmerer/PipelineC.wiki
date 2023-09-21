@@ -39,7 +39,7 @@ Set `#define N` to either `1` or `2`. The `input_values` array sequences encodes
 #include <stdio.h>
 #include <stdlib.h>
 
-#define N 2 // Some integer 1,2,3 etc
+#define N 2 // Some integer ex. 1,2
 #define SKIP3 ((3*N)-1)
 #define SKIP2 ((2*N)-1)
 
