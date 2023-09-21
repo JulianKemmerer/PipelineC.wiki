@@ -6,7 +6,7 @@ For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live 
 
 # New Shared Resource Bus Graphics Demo
 
-This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory for full color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
+This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
 
 *TODO GENERAL GRAPHICS DEMO DIAGRAM*
 
