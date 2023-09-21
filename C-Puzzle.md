@@ -2,7 +2,7 @@
 Imagine a sequence of zeros and ones: `1,1,0,1,0,0,1` etc
 
 Binary bytes (ASCII characters) have been encoded into the sequence
-based on some integer constant N(ex.=1,2,etc) as follows:
+based on some given integer constant N(ex.=1,2,etc) as follows:
 * The sequence begins with 2N or more 1's
 * Upon seeing the first 1->0 transition skip the next 3N-1 values
 * The value arrived at is the first and least significant bit in the byte
