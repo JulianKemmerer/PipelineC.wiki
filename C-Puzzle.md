@@ -297,10 +297,14 @@ This solution was submitted by another person and not intended to target hardwar
 
 ![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
+TODO
 
 
+## Original Solution
 
+![picture of solution0 code](https://imgur.com/eBGltVOl.png)
 
+TODO
 
 
 
