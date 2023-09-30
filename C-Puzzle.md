@@ -20,6 +20,8 @@ until a full eight bit byte/character is parsed.
   * Use a single return statement at the end of the function
 * No global variables, no pointers, pass by value only
 * No libraries, no OS functionality, etc 
+* Use `+=1` or `-=1` instead of `++` or `--`
+* Use `bool|u/int_t` types
 * Hint: static local variables maintain state
 
 ```c
