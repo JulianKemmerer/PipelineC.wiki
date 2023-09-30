@@ -285,7 +285,7 @@ Read [this](https://nandland.com/uart-serial-port-module/) and see if it sounds 
 
 # Solutions
 
-C code written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool.
+C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
 
 Looking at the `pipeline_map.log` file that is output from the tool, the dataflow of operations inside `the_function` is listed. 
 
@@ -295,7 +295,7 @@ C code directly maps to hardware modules and the solutions can be compared based
 
 This solution was submitted by another person and not intended to target hardware, so it makes a great experiment for evaluating 'what is natural for software folks to write' vs. 'what makes good hardware':
 
-TODO PICTURE
+![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
 
 
