@@ -293,7 +293,7 @@ C code directly maps to hardware modules and the solutions can be compared based
 
 ## First New Solution
 
-This solution was submitted by another person and not intended to target hardware, so it makes a great experiment for evaluating 'what is natural for software folks to write' vs. 'what makes good hardware':
+This solution was submitted by another person and not intended to target hardware, so it makes a great experiment for evaluating 'what is natural for software folks to write' vs. 'what hardware it makes':
 
 ![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
