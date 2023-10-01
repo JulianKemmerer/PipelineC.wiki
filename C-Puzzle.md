@@ -297,6 +297,8 @@ This solution was submitted by another person and not intended to target hardwar
 
 ![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
+![solution1 dataflow graph](https://i.imgur.com/VBLtvXZ.png)
+
 TODO
 
 
