@@ -287,7 +287,7 @@ Read [this](https://nandland.com/uart-serial-port-module/) and see if it sounds 
 
 This puzzle is the same problem present in digital universal asynchronous receivers(/transmitters) `UART`. `N=one half of one bit period in time`. 2N=uart bit period, 3N is skipping 1.5 bits to get into center of bit for sampling (minus 1 is for counting/off by one reasons).  `Units are the clock cycle time` (ex. 100MHz = 10ns per tick, per run of function).
 
-C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
+C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code) to simulate and synthesize for FPGAs + ASICs.
 
 ## Hardware Dataflow
 
