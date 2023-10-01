@@ -291,7 +291,7 @@ C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/e
 
 ## Hardware Dataflow
 
-Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operation's 'box'/node in the graph is scaled to the time+space requirement of the computation ~+ combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
+Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operation's 'box'/node in the graph is scaled to the time+space requirement of the computation ~= combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
 
 ## First New Solution
 
