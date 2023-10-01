@@ -289,6 +289,8 @@ This puzzle is the same problem present in digital universal asynchronous receiv
 
 C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
 
+## Hardware Dataflow
+
 Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operation's 'box'/node in the graph is scaled to the time+space requirement of the computation ~+ combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
 
 ## First New Solution
@@ -325,9 +327,9 @@ Report Cell Usage:
   Logic Levels:           9  (CARRY4=6 LUT4=1 LUT5=1 LUT6=1)
 ```
 
+The reported critically long delay path is from the `bit_pos` register to the `returned output`. This can be confirmed by tracing the path in the dataflow from the `bit_pos | NOW` current value of the `bit_pos` register through the noted-as-large `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns` node all the way to the right `OUT | return_output` return value of the function.
 
-
-TODO
+TODO recommendations after solution0...
 
 
 ## Original Solution
