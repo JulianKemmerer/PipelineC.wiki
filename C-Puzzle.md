@@ -329,7 +329,8 @@ Report Cell Usage:
 
 The reported critically long delay path is from the `bit_pos` register to the `returned output`. This can be confirmed by tracing the path in the dataflow from the `bit_pos | NOW` current value of the `bit_pos` register through the noted-as-large `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns` node all the way to the right `OUT | return_output` return value of the function.
 
-TODO recommendations after solution0...
+TODO recommendations after solution0... smaller types and dont use dynamic shift
+make short list ranking op slowness...
 
 
 ## Original Solution
