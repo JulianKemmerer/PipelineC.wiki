@@ -287,9 +287,7 @@ Read [this](https://nandland.com/uart-serial-port-module/) and see if it sounds 
 
 C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
 
-Looking at the `examples/c_puzzle.c/the_function/pipeline_map.log` file in the tool output directory, the dataflow of operations inside `the_function` is listed from top to bottom.
-
-C code directly maps to hardware modules and the solutions can be compared based on what hardware is synthesized.
+Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operations 'box'/node in the graph is scaled to the time+space requirement of the computation, combinatorial delay ~ a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
 
 ## First New Solution
 
@@ -297,7 +295,10 @@ This solution was submitted by another person and not intended to target hardwar
 
 ![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
+Dataflow:
 ![solution1 dataflow graph](https://i.imgur.com/VBLtvXZ.png)
+
+The above dataflow graph is output from the Pipelinec
 
 TODO
 
