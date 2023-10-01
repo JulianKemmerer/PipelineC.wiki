@@ -336,7 +336,26 @@ TODO recommendations after solution0...
 
 ![picture of solution0 code](https://imgur.com/eBGltVOl.png)
 
-TODO
+Dataflow:
+![solution 0 dataflow](https://i.imgur.com/HSmUXn0.png)
 
 
+```
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT3 |     1|
+|2     |LUT4 |     3|
+|3     |LUT5 |     5|
+|4     |LUT6 |    14|
+|5     |FDRE |    29|
++------+-----+------+
 
+  Source:                 the_function_0CLK_83e31706/counter_reg[0]/C
+  Destination:            return_output_output_reg_reg[0]/R
+  Data Path Delay:        2.925ns  (logic 0.875ns (29.915%)  route 2.050ns (70.085%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+```
+
+TODO critical path and resources summary
