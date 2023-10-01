@@ -339,6 +339,10 @@ TODO recommendations after solution0...
 Dataflow:
 ![solution 0 dataflow](https://i.imgur.com/HSmUXn0.png)
 
+In the the above dataflow graph, some of the larger and first items you see should be:
+* `BIN_OP_MINUS_uint8_t_uint1_t` `line 88` `2.3ns`
+* `BIN_OP_EQ_uint8_t_uint3_t` `line 78` `2.3ns`
+
 
 ```
 Report Cell Usage: 
@@ -358,4 +362,5 @@ Report Cell Usage:
   Logic Levels:           2  (LUT4=1 LUT6=1)
 ```
 
-TODO critical path and resources summary
+The reported critically long delay path is from the `counter` register to the `returned output`. This can be confirmed by tracing the path in the dataflow from the `counter | NOW` current value of the `counter` register through the noted-as-large `BIN_OP_MINUS_uint8_t_uint1_t` `line 88` `2.3ns` node all the way to the right `OUT | return_output` return value of the function.
+
