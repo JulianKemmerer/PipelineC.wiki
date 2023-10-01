@@ -285,9 +285,11 @@ Read [this](https://nandland.com/uart-serial-port-module/) and see if it sounds 
 
 # Solutions
 
+This puzzle is the same problem present in digital electronics universal asynchronous receiver(/transmit) `UART`. `N=one half of one bit period in time (2N=uart bit period, 3N is skipping 1.5 bits to get into center of bit for sampling)` (minus 1 is for counting/off by one reasons).  Units are your clock cycle time (ex. 100MHz = 10ns per tick, per run of function).
+
 C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
 
-Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operations 'box'/node in the graph is scaled to the time+space requirement of the computation, combinatorial delay ~ a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
+Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operations 'box'/node in the graph is scaled to the time+space requirement of the computation ~+ combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
 
 ## First New Solution
 
