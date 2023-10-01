@@ -304,7 +304,7 @@ In the the above dataflow graph, some of the larger and first items you see shou
 * `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns`
 * `BIN_OP_PLUS_int32_t_int33_t` `line 109` `2.9ns`
 
-After synthesizing for an example `Xilinx Artix 7` part, `Vivado` logs produced by the tool show how `the_function` has an operating frequency of ~ `142.07 (MHz) (7.04 ns period)`:
+After synthesizing for an example `Xilinx Artix 7` part, `Vivado` logs produced by the tool show how `the_function` has an operating frequency of ~ `142 MHz`:
 ```
 Report Cell Usage: 
 +------+-------+------+
