@@ -285,11 +285,11 @@ Read [this](https://nandland.com/uart-serial-port-module/) and see if it sounds 
 
 # Solutions
 
-This puzzle is the same problem present in digital electronics universal asynchronous receiver(/transmit) `UART`. `N=one half of one bit period in time (2N=uart bit period, 3N is skipping 1.5 bits to get into center of bit for sampling)` (minus 1 is for counting/off by one reasons).  Units are your clock cycle time (ex. 100MHz = 10ns per tick, per run of function).
+This puzzle is the same problem present in digital universal asynchronous receivers(/transmitters) `UART`. `N=one half of one bit period in time`. 2N=uart bit period, 3N is skipping 1.5 bits to get into center of bit for sampling (minus 1 is for counting/off by one reasons).  Units are your clock cycle time (ex. 100MHz = 10ns per tick, per run of function).
 
 C code in [c_puzzle.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/c_puzzle.c) written to solve this puzzle can be used with the [PipelineC](https://github.com/JulianKemmerer/PipelineC/wiki) tool (see comments in code).
 
-Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operations 'box'/node in the graph is scaled to the time+space requirement of the computation ~+ combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
+Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow graph you can see how each operation maps to which locations in the C code. The size of each operation's 'box'/node in the graph is scaled to the time+space requirement of the computation ~+ combinatorial delay x a rough estimate of size based on number of IO wires ([TODO measuring/optimizing for fewer registers/LUTs](https://github.com/JulianKemmerer/PipelineC/issues/64)).
 
 ## First New Solution
 
@@ -300,7 +300,37 @@ This solution was submitted by another person and not intended to target hardwar
 Dataflow:
 ![solution1 dataflow graph](https://i.imgur.com/VBLtvXZ.png)
 
-The above dataflow graph is output from the Pipelinec
+In the the above dataflow graph, some of the larger and first items you see should be:
+* `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns`
+* `BIN_OP_PLUS_int32_t_int33_t` `line 109` `2.9ns`
+
+Additionally the output from the PipelineC tool (synthesizing for an example Xilinx Artix 7 part) is:
+```
+the_function ... 142.07 (MHz)(7.04 ns)
+```
+
+Opening `Xilinx Vivado` logs produced by the tool shows:
+```
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    43|
+|2     |LUT1   |     5|
+|3     |LUT2   |     2|
+|4     |LUT4   |    18|
+|5     |LUT5   |    40|
+|6     |LUT6   |    55|
+|7     |FDRE   |   113|
++------+-------+------+
+
+  Source:                 the_function_0CLK_a6fd0288/bit_pos_reg[4]/C
+  Destination:            return_output_output_reg_reg[0]/R
+  Data Path Delay:        6.522ns  (logic 2.414ns (37.013%)  route 4.108ns (62.987%))
+  Logic Levels:           9  (CARRY4=6 LUT4=1 LUT5=1 LUT6=1)
+```
+
+
 
 TODO
 
