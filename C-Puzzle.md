@@ -302,7 +302,7 @@ This solution was submitted by another person and not intended to target hardwar
 Dataflow:
 ![solution1 dataflow graph](https://i.imgur.com/VBLtvXZ.png)
 
-In the the above dataflow graph, some of the larger and first items you see should be:
+In the the above dataflow graph, some of the larger and first items you might see are:
 * `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns`
 * `BIN_OP_PLUS_int32_t_int33_t` `line 109` `2.9ns`
 
@@ -340,7 +340,7 @@ make short list ranking op slowness...
 Dataflow:
 ![solution 0 dataflow](https://i.imgur.com/HSmUXn0.png)
 
-In the the above dataflow graph, some of the larger and first items you see should be:
+In the the above dataflow graph, some of the larger and first items you might see are:
 * `BIN_OP_MINUS_uint8_t_uint1_t` `line 88` `2.3ns`
 * `BIN_OP_EQ_uint8_t_uint3_t` `line 78` `2.3ns`
 
