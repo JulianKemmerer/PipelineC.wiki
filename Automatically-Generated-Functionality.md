@@ -165,7 +165,7 @@ The READ and WRITE function signatures generated in that file depend on how and 
     * `SP_RF_<latency>` Single port, read first
     * `DP_RF_<latency>` Dual port, read first
       * One port is write-only, the other port is read-only
-      * Other dual port styles [are currently not built in yet](https://github.com/JulianKemmerer/PipelineC/issues/93). As a work around [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) [is used in ram.h](https://github.com/JulianKemmerer/PipelineC/blob/master/ram.h).
+      * Other dual port styles [are currently not built in yet](https://github.com/JulianKemmerer/PipelineC/issues/93). As a work around [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) [is used in ram.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/ram.h).
     * `0 clock latency` RAMs are implemented as LUTRAMs for same cycle access
     * `1,2 clock latency` RAMs are implemented as either block RAMs or LUTRAMs (synthesis tool decides).
   * Ex. `elem_t the_ram_RAM_SP_RF_2(uint3_t addr0, uint3_t addr1, uint3_t addr2, uint3_t addr3, elem_t write_data, uint1_t write_enable);`
