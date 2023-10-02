@@ -337,13 +337,13 @@ Based on the results below for the original solution, these are the recommended 
 
 Here is a short ranking of how slow operations are, fastest first, prefer selecting from the top of the list:
 
-1. Constant amount bit shifts / selecting some constant Nth bit / constant index array access
+1. Constant amount bit shifts / selecting some constant Nth bit / constant index local variable array/struct access
 2. Bitwise operators (&,|,etc)
 3. Multiplexing (if-else logic)
 3. Integer add/sub
 4. Integer mult
 5. Variable amount bit shifting (barrel shifters)
-6. Random array access
+6. Random memory access
 7. Float mult
 8. Float add
 9. Integer divide
