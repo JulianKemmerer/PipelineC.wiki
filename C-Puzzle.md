@@ -295,7 +295,7 @@ Looking at the `examples/c_puzzle.c/the_function/pipeline_map.gv.png` dataflow g
 
 ## First New Solution
 
-This solution was submitted by another person and not intended to target hardware, so it makes a great experiment for evaluating 'what is natural for software folks to write' vs. 'what hardware it makes':
+This solution was kindly submitted by Discord|GitHub user [siddhpant](https://github.com/siddhpant) and was not intended to target hardware, so it makes a great experiment for evaluating 'what is natural for software folks to write' vs. 'what hardware it makes':
 
 ![picture of solution1 code](https://imgur.com/E98OmTYl.png)
 
