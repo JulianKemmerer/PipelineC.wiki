@@ -329,8 +329,25 @@ Report Cell Usage:
 
 The reported critically long delay path is from the `bit_pos` register to the `returned output`. This can be confirmed by tracing the path in the dataflow from the `bit_pos | NOW` current value of the `bit_pos` register through the noted-as-large `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns` node all the way to the right `OUT | return_output` return value of the function.
 
-TODO recommendations after solution0... smaller types and dont use dynamic shift
-make short list ranking op slowness...
+Based on the results below for the original solution, these are the recommended changes for a better hardware result:
+* Don't use a variable-shifter `<<` , ex. `letter |= seq_val << bit_pos;`
+  * Instead of shifting `seq_val` by some 'run-time' value = bit_pos, it uses less resources to shift by a constant amount for each bit (one shift per bit in letter).
+* Use smaller width integer types
+  * Of course on a CPU this barely matters - but in hardware every bit counts, can reduce counter sizes to as small as `N` allows.
+
+Here is a short ranking of how slow operations are, fastest first, prefer selecting from the top of the list:
+
+1. Constant amount bit shifts / selecting some constant Nth bit / constant index array access
+2. Bitwise operators (&,|,etc)
+3. Multiplexing (if-else logic)
+3. Integer add/sub
+4. Integer mult
+5. Variable amount bit shifting (barrel shifters)
+6. Random array access
+7. Float mult
+8. Float add
+9. Integer divide
+10. Float divide
 
 
 ## Original Solution
