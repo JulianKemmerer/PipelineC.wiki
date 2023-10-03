@@ -343,7 +343,7 @@ Here is a short ranking of how slow operations are, fastest first, prefer select
 3. Integer add/sub
 4. Integer mult
 5. Variable amount bit shifting (barrel shifters)
-6. Random memory access
+6. Random [array](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) access
 7. Float mult
 8. Float add
 9. Integer divide
