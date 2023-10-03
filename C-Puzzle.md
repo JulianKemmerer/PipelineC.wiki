@@ -327,7 +327,7 @@ Report Cell Usage:
   Logic Levels:           9  (CARRY4=6 LUT4=1 LUT5=1 LUT6=1)
 ```
 
-The reported critically long delay path is from the `bit_pos` register to the `returned output`. This can be confirmed by tracing the path in the dataflow from the `bit_pos | NOW` current value of the `bit_pos` register through the noted-as-large `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns` node all the way to the right `OUT | return_output` return value of the function.
+The reported critically long delay path is from the `bit_pos` register to the `return output`. This can be confirmed by tracing the path in the dataflow from the `bit_pos | NOW` current value of the `bit_pos` register through the noted-as-large `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns` node all the way to the right `OUT | return_output` return value of the function.
 
 Based on the results below for the original solution, these are the recommended changes for a better hardware result:
 * Don't use a variable-shifter `<<` , ex. `letter |= seq_val << bit_pos;`
