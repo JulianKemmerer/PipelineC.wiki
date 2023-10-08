@@ -267,9 +267,9 @@ In addition to tuning 'CPU-like' scaling parameters as above, it's possible to i
 #### Data Parallelism / Floating Point Units
 As opposed to having pipeline devices that separately compute dedicate things, for ex. `screen_to_complex` screen position and `mandelbrot_iter` the Mandelbrot iterations, it is possible to use fewer resources and, again CPU-like, use smaller single operation floating points units to compute with. In [shared_mandelbrot_dev_fp_ops.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev_fp_ops.c) there is a version of the Mandebrot demo that has two Mandelbrot devices: a floating point adder, and a floating point multiplier. These pipelines are used iteratively for all floating point computations.
 
-`TODO`
 ##### Synchronous/Blocking Function Calls
-`TODO`
+The original `+` and `*` floating point operators must manually be replaced with function calls (pending work on automatic [operator overloading](https://github.com/JulianKemmerer/PipelineC/issues/179)). Functions wrapping the shared resource bus pipelines of the form `float fp_add(float x, float y)` and `float fp_mult(float x, float y)` are made available.
+
 ##### Asynchronous/Non-blocking Function Calls
 `TODO`
 
