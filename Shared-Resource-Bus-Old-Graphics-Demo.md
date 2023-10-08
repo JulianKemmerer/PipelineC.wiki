@@ -271,6 +271,28 @@ As opposed to having pipeline devices that separately compute dedicate things, f
 The original `+` and `*` floating point operators must manually be replaced with function calls (pending work on automatic [operator overloading](https://github.com/JulianKemmerer/PipelineC/issues/179)). Functions wrapping the shared resource bus pipelines of the form `float fp_add(float x, float y)` and `float fp_mult(float x, float y)` are made available.
 
 ##### Asynchronous/Non-blocking Function Calls
+Using generic floating point units as opposed to specialized Mandebrot specific pipeline devices will obviously result in a performance decrease upon simply replacing all of the operators with `fp_add/mult` replacements.
+
+To start, pipelining smaller floating point units is easier than more complex pipelines consisting of multiple operators. So it becomes very easy to simply run the floating point units near the maximum rate. However, best performance comes from saturating those high pipelined operators with multiple operations in flight at once (ex. multiple add/mults at once). An easy way to do that from a single thread is to find paralleism in the data.
+
+Data parallelism in mandelbot 
+```c
+// 
+/*float re_mult_im = */ fp_mult_start(rv.z.re, rv.z.im); /*float re_minus_im = */ fp_sub_start(rv.z_squared.re, rv.z_squared.im);
+float re_mult_im = fp_mult_finish(/*rv.z.re, rv.z.im*/); float re_minus_im = fp_sub_finish(/*rv.z_squared.re, rv.z_squared.im*/);
+//
+/*rv.z.im = */ fp_add_start(float_lshift(re_mult_im, 1), rv.c.im); /*rv.z.re = */ fp_add_start(re_minus_im, rv.c.re);
+rv.z.im = fp_add_finish(/*float_lshift(re_mult_im, 1), rv.c.im*/); rv.z.re = fp_add_finish(/*re_minus_im, rv.c.re*/);
+//
+/*rv.z_squared.re = */ fp_mult_start(rv.z.re, rv.z.re); /*rv.z_squared.im = */ fp_mult_start(rv.z.im, rv.z.im); 
+rv.z_squared.re = fp_mult_finish(/*rv.z.re, rv.z.re*/); rv.z_squared.im = fp_mult_finish(/*rv.z.im, rv.z.im*/); 
+//
+/*float re_plus_im = */ fp_add_start(rv.z_squared.re, rv.z_squared.im); 
+float re_plus_im = fp_add_finish(/*rv.z_squared.re, rv.z_squared.im*/); 
+```
+
+
+
 `TODO`
 
 ##### 'Software threads' / Time Multiplexing / 'Coroutines'
