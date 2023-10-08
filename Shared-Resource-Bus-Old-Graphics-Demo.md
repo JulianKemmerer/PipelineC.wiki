@@ -230,7 +230,7 @@ mandelbrot_iter_t mandelbrot_iter_func(mandelbrot_iter_t inputs)
 
 Note the `ITER_CHUNK_SIZE` scaling constant: This allows the single pipeline to compute multiple iterations (as opposed to using a single iteration pipeline more times sequentially). In this design with a medium sized FPGA the value scales (typically to fill the space not used by the derived FSM threads) to ~`1-8` iterations in the pipeline.
 
-Other devices include `screen_to_complex` for computing screen position to complex plane position value, as well as `iter_to_color` which takes and integer number of iterations and returns and RGB color.
+Other devices include `screen_to_complex` for computing screen position to complex plane position value, as well as `iter_to_color` which takes and integer number of iterations and returns an RGB color.
 
 ### Simulation
 
