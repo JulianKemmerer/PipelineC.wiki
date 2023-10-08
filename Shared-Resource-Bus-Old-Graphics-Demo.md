@@ -265,6 +265,8 @@ Having a few simply sequentially iterating single-threads is very... CPU like. I
 In addition to tuning 'CPU-like' scaling parameters as above, it's possible to instead make ~'algorithmic'/architectural changes to be even more specific to the task, where the source code looks further and further from the original simple Mandelbrot implementation.
 
 #### Data Parallelism / Floating Point Units
+As opposed to having pipeline devices that separately compute dedicate things, for ex. `screen_to_complex` screen position and `mandelbrot_iter` the Mandelbrot iterations, it is possible to use fewer resources and, again CPU-like, use smaller single operation floating points units to compute with. In [shared_mandelbrot_dev_fp_ops.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev_fp_ops.c) there is a version of the Mandebrot demo that has two Mandelbrot devices: a floating point adder, and a floating point multiplier. These pipelines are used iteratively for all floating point computations.
+
 `TODO`
 ##### Synchronous/Blocking Function Calls
 `TODO`
