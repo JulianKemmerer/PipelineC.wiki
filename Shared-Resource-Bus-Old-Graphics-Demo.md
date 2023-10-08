@@ -273,6 +273,24 @@ In addition to tuning 'CPU-like' scaling parameters as above, it's possible to i
 
 ##### 'Software threads' / Time Multiplexing / 'Coroutines'
 `TODO`
+```
+Something interesting I think Ill put together hopefully today continuing the mandebrot <#1152635201558683788> demo:
+
+Have explored parallelism in these ways:
+A) HW threads: typical multiple simultaneous threads
+B) async: async multiple operations in-flight at a time from a single thread
+
+But the mandelbrot iterations where most calculation time is spent does have much parallelism to take advantage of B) 
+So its really A) and splitting the many pixels across N threads where you see the benefit
+
+But at the moment the derived state machine threads of A) are kind of chonky, resource intensive
+There are some ideas about how to improve when I have more time https://github.com/JulianKemmerer/PipelineC/issues/163
+But its hard to have more than ~4 'threads' on a smaller FPGA...
+
+The real performance potential is saturating the pipeline devices
+That means having multiple operations in flight
+So got to thinking how to get B) style async multi-in-flight without requiring lots of hardware threads...
+```
 
 
 # Conclusion
