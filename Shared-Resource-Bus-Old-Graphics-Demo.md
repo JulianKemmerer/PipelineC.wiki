@@ -264,14 +264,14 @@ Having a few simply sequentially iterating single-threads is very... CPU like. I
 
 In addition to tuning 'CPU-like' scaling parameters as above, it's possible to instead make ~'algorithmic'/architectural changes to be even more specific to the task, where the source code looks further and further from the original simple Mandelbrot implementation.
 
-##### 'Software threads' / Time Multiplexing / 'Coroutines'
-`TODO`
-
-#### Floating Point Unit
+#### Data Parallelism / Floating Point Units
 `TODO`
 ##### Synchronous/Blocking Function Calls
 `TODO`
 ##### Asynchronous/Non-blocking Function Calls
+`TODO`
+
+##### 'Software threads' / Time Multiplexing / 'Coroutines'
 `TODO`
 
 
