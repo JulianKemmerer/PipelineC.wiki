@@ -8,8 +8,6 @@ For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live 
 
 This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
 
-*TODO GENERAL GRAPHICS DEMO DIAGRAM*
-
 ## Dual Frame Buffer
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c). The demo slowly cycles through R,G,B color ranges, requiring for each pixel: a read from frame buffer RAM, minimal computation to update pixel color, and a write back to frame buffer RAM for display.
 
@@ -229,6 +227,9 @@ mandelbrot_iter_t mandelbrot_iter_func(mandelbrot_iter_t inputs)
 #define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  MANDELBROT_DEV_CLK_MHZ
 #include "shared_resource_bus_pipeline.h"
 ```
+
+Note the `ITER_CHUNK_SIZE` scaling constant: This allows the single pipeline to compute multiple iterations (as opposed to using a single iteration pipeline more times sequentially). In this design with a medium sized FPGA the value scales (typically to fill the space not used by the derived FSM threads) to ~`1-8` iterations in the pipeline.
+
 Other devices include `screen_to_complex` for computing screen position to complex plane position value, as well as `iter_to_color` which takes and integer number of iterations and returns and RGB color.
 
 ### Simulation
@@ -244,6 +245,15 @@ make CXXFLAGS="-DUSE_VERILATOR -I../../PipelineC/ -I../../PipelineC/pipelinec/in
 ```
 
 Alternatively, cloning the `mandelbrot` branch will allow you run to `make mandelbrot_verilator` instead.
+
+### Performance Tuning + Re-design
+
+#### More Threads
+Having a few simply sequentially iterating single-threads is very... CPU like. In that way, it is possible to scale 'by adding more cores/threads', but this comes with heavy resource use, needing to duplicate the entire state machine. In this example a medium size FPGA comfortable fits 4-8 derived state machine 'threads'.
+
+#### Faster Clock
+`TODO`
+
 
 # Conclusion
 
