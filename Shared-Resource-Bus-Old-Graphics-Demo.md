@@ -246,12 +246,25 @@ make CXXFLAGS="-DUSE_VERILATOR -I../../PipelineC/ -I../../PipelineC/pipelinec/in
 
 Alternatively, cloning the `mandelbrot` branch will allow you run to `make mandelbrot_verilator` instead.
 
-### Performance Tuning + Re-design
+### Performance Tuning
 
 #### More Threads
 Having a few simply sequentially iterating single-threads is very... CPU like. In that way, it is possible to scale 'by adding more cores/threads', but this comes with heavy resource use, needing to duplicate the entire state machine. In this example a medium size FPGA comfortable fits 4-8 derived state machine 'threads'.
 
 #### Faster Clock
+`TODO`
+
+
+### Design Changes
+
+##### 'Software threads' / Time Multiplex
+`TODO`
+
+#### Floating Point Unit
+`TODO`
+##### Synchronous/Blocking Function Calls
+`TODO`
+##### Asynchronous/Non-blocking Function Calls
 `TODO`
 
 
