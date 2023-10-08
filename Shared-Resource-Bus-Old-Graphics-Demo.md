@@ -248,16 +248,23 @@ Alternatively, cloning the `mandelbrot` branch will allow you run to `make mande
 
 ### Performance Tuning
 
+#### Faster Clocks
+In keeping line with _the law_ , its typical to scale frequency as the easiest first option. This design has two relevant clocks: `DEV_CLK` the device clock and `HOST_CLK` the host FSM 'threads' clock. 
+
+Currently [derived FSMs have many optimizations to be done yet](https://github.com/JulianKemmerer/PipelineC/issues/163) and thus typically you won't be able to scale thread clocks reliably, or very far. In this design the `HOST_CLK` is set to ~`40MHz`.
+
+The device clock scaling is where PipelineC's automatic pipelining is critical. Essentially the device clock can be set ~arbitrarily high. However, the latency penalty of asynchronous clock domain crossings and the latency of ever more deeply pipelined devices needs to be weighed, the best solution is not always just to run at the maximum clock rate. In this original single threaded 'CPU style' design it was typical for the optimal device clock to be equal to the slow host clock. That is because the latency of extra pipelining + having the clock domain for the devices running at a higher clock rate was not an overall performance benefit.
+
+
 #### More Threads
 Having a few simply sequentially iterating single-threads is very... CPU like. In that way, it is possible to scale 'by adding more cores/threads', but this comes with heavy resource use, needing to duplicate the entire state machine. In this example a medium size FPGA comfortable fits 4-8 derived state machine 'threads'.
-
-#### Faster Clock
-`TODO`
 
 
 ### Design Changes
 
-##### 'Software threads' / Time Multiplex
+In addition to tuning 'CPU-like' scaling parameters as above, it's possible to instead make hardware architecture changes to be even more specific to the task:
+
+##### 'Software threads' / Time Multiplexing / 'Coroutines'
 `TODO`
 
 #### Floating Point Unit
@@ -270,7 +277,7 @@ Having a few simply sequentially iterating single-threads is very... CPU like. I
 
 # Conclusion
 
-Using these shared resource buses its possible to picture even more complex host threads and computation devices. For instance, it is possible to have a single thread start multiple shared resource bus transactions at once, further increasing the parallelism possible to exploit.
+Using these shared resource buses its possible to picture even more complex architectures of host threads and computation devices.
 
 Generally the functionality in [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) will continue to be improved and made easier to adapt in more design situations.
 
