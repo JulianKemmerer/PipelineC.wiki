@@ -1,4 +1,4 @@
-This page describes 'shared resource buses' which are very similar to system buses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview), where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
+This page describes 'shared resource buses' which are very similar to system buses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview): where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
 
 These buses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to play [Game of Life](#game-of-life-demo) at `480p`.
 
