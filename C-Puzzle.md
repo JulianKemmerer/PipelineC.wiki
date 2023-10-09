@@ -335,6 +335,46 @@ Based on the results below for the original solution, these are the recommended 
 * Use smaller width integer types
   * Of course on a CPU this barely matters - but in hardware every bit counts, can reduce counter sizes to as small as `N` allows.
 
+
+## Second New Solution
+
+This solution was kindly submitted by Discord user `can.l`, as an almost adversarial example of very concise C code. The code was broken apart into multiple lines for PipelineC + readability reasons.
+
+![picture of solution2 code](https://i.imgur.com/M8lJykh.png)
+
+Dataflow:
+![solution2 dataflow graph](https://i.imgur.com/lQ0GcLF.png)
+
+In the the above dataflow graph, some of the larger and first items you might see are:
+* `BIN_OP_SL_uint8_t_uint32_t` `line 112` `4.4ns`
+* `BIN_OP_PLUS_int32_t_int33_t` `line 109` `2.9ns`
+
+After synthesizing for an example `Xilinx Artix 7` part, `Vivado` logs produced by the tool show how `the_function` has a maximum operating frequency of ~`142 MHz`:
+```
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |     2|
+|2     |LUT1   |     1|
+|3     |LUT2   |    10|
+|4     |LUT3   |     5|
+|5     |LUT4   |     5|
+|6     |LUT5   |    15|
+|7     |LUT6   |    22|
+|8     |FDRE   |    33|
++------+-------+------+
+
+Source:          the_function_0CLK_f98a8a12/b_reg[0]/C
+Destination:     the_function_0CLK_f98a8a12/s_reg[2]/D
+Data Path Delay: 4.429ns  (logic 1.917ns (43.283%)  route 2.512ns (56.717%))
+Logic Levels:    6  (CARRY4=2 LUT2=1 LUT4=1 LUT5=1 LUT6=1)
+
+FMAX ~= 223MHz
+```
+
+## Original Solution
+
 Here is a short ranking of how slow operations are, fastest first, prefer selecting from the top of the list:
 
 1. Constant amount bit shifts / selecting some constant Nth bit / constant index local variable array/struct access
@@ -348,9 +388,6 @@ Here is a short ranking of how slow operations are, fastest first, prefer select
 8. Float add
 9. Integer divide
 10. Float divide
-
-
-## Original Solution
 
 ![picture of solution0 code](https://imgur.com/eBGltVOl.png)
 
