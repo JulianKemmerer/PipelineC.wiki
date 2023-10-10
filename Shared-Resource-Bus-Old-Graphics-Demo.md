@@ -275,25 +275,28 @@ Replacing all floating point operators with generic `fp_add/mult` pipeline devic
 
 To start, automatically pipelining smaller single floating point units is easier than more complex pipelines consisting of multiple operators. So it becomes very easy to always run the floating point units near the maximum possible rate. However, best performance requires saturating those highly pipelined operators with multiple operations in flight at once (ex. multiple add/mults at once). An easy way to do that from a single thread is to find parallelism in the data:
 
-Data parallelism in mandelbot 
+The Mandelbrot iteration consists of four add/sub operations and three multiply operations. However, not all operators depend on each other which allows some to be completed at the same time as others.
+
+The below C code completes two floating point operations at the same time. This is accomplished by starting the two ops, then waiting for both to finish.
+
 ```c
-// 
+// Code written in columns - a single op looks like:
+//       _start(args);
+//    out = _finish();
+
+// Mult and sub at same time
 /*float re_mult_im = */ fp_mult_start(rv.z.re, rv.z.im); /*float re_minus_im = */ fp_sub_start(rv.z_squared.re, rv.z_squared.im);
 float re_mult_im = fp_mult_finish(/*rv.z.re, rv.z.im*/); float re_minus_im = fp_sub_finish(/*rv.z_squared.re, rv.z_squared.im*/);
-//
+// Two adds at same time
 /*rv.z.im = */ fp_add_start(float_lshift(re_mult_im, 1), rv.c.im); /*rv.z.re = */ fp_add_start(re_minus_im, rv.c.re);
 rv.z.im = fp_add_finish(/*float_lshift(re_mult_im, 1), rv.c.im*/); rv.z.re = fp_add_finish(/*re_minus_im, rv.c.re*/);
-//
+// Two mult at same time
 /*rv.z_squared.re = */ fp_mult_start(rv.z.re, rv.z.re); /*rv.z_squared.im = */ fp_mult_start(rv.z.im, rv.z.im); 
 rv.z_squared.re = fp_mult_finish(/*rv.z.re, rv.z.re*/); rv.z_squared.im = fp_mult_finish(/*rv.z.im, rv.z.im*/); 
-//
+// Final single adder alone
 /*float re_plus_im = */ fp_add_start(rv.z_squared.re, rv.z_squared.im); 
 float re_plus_im = fp_add_finish(/*rv.z_squared.re, rv.z_squared.im*/); 
 ```
-
-
-
-`TODO`
 
 ##### 'Software threads' / Time Multiplexing / 'Coroutines'
 `TODO`
