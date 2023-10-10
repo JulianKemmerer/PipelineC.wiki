@@ -300,15 +300,13 @@ float re_plus_im = fp_add_finish(/*rv.z_squared.re, rv.z_squared.im*/);
 
 ##### 'Software threads' / Time Multiplexing / 'Coroutines'
 
-As has been noted [derived FSMs have many optimizations to be done yet](https://github.com/JulianKemmerer/PipelineC/issues/163) and so simply adding more 'threads/cores' to the design doesn't scale very far. Additionally, the data parallelism found in the Mandelbrot iteration operations is not as great a level of paralleism as deeply pipelines devices can handle. Ex. You might have 2,4,8 threads/cores of FSM execution and the 1-2 operations in flight from each thread - meaning a maximum pipeline depth of ~8*~2=16 stages is the most the pipelining/frequency scaling the design can benefit from. What is needed is a way to access pixel level parallelism (ex. how threads split rendering parts of the screen) but without the cost of having many hardware threads.
+As has been noted [derived FSMs have many optimizations to be done yet](https://github.com/JulianKemmerer/PipelineC/issues/163) and so simply adding more 'threads/cores' to the design doesn't scale very far. Additionally, the data parallelism found in the Mandelbrot iteration operations is not as great a level of paralleism as deeply pipelines devices can handle. Ex. You might have 2,4,8 threads/cores of FSM execution and the 1-2 operations in flight from each thread - meaning a maximum pipeline depth of ~8*~2=16 stages is the most the pipelining/frequency scaling the design can benefit from. What is needed is a way to access pixel level parallelism (ex. how the many many pixels can all be computed independently of each other by threads splitting parts of the screen to render) but without the cost of having many hardware threads.
 
-`TODO` coroutine manual FSM etc
+Instead its possible to emulate having multiple physical 'cores/threads' of FSM execution by using single physical thread to time multiplex across multiple ~'instruction streams'/state machines. Very similar to how single core CPUs run multiple "simultaneous" threads by having processes time multiplexed onto the core by the operating system. In this case, there is no operating system - and the scheduling is a simple fixed cycling through discrete states of ~coroutine style functions. 
 
-In an effort to save resources and emulate having multiple physical 'cores/threads' of FSM execution, it is possible to use a single thread to time multiplex across multiple ~'instruction streams'. Very similar to how single core CPUs run multiple threads "simultaneously", having processes time multiplex onto cores by the operating system. In this case, there is no operating system - and the scheduling is a simpler ~coroutine style function implemented as discrete states. 
+[Coroutines](https://en.wikipedia.org/wiki/Coroutine) require execution to be suspended and then at a later time resumed. In this case this is accomplished by creating a state machine (In C/PipelineC that itself is 'running' on the derived state machine 'core/thread' - yes it's confusing). This allows a single copy of the hardware (the physical FSM) to 'in software' implement N "simultaneous"(time multiplex quickly) copies of a small 'coroutine' state machine. Physical derived FSM 'cores/threads' get called 'hardware threads' versus the multiple time multiplexed instances of coroutine 'software threads'.
 
-"Coroutines" require execution to be suspended and then at a later time resumed. This is accomplished by creating a state machine (that itself is 'running' on the derived state machine 'core/thread'). This allows there to be a single copy of the hardware to execute the state machine (the physical FSM), but the state machine itself uses that hardware to implementing N "simultaneous"(time multiplex quickly) copies of a small 'coroutine' state machine 'in software'. For this reason derived FSM 'cores/threads' get called 'hardware threads' versus the multiple time multiplexed instances of 'software threads'.
-
-The below code describes the high level mandelbrot_kernel 'coroutine' state machine can be time multiplexed. It is written using async `_start` and `_finish` function calls to the original Mandelbrot specific shared pipeline devices:
+The below code describes the high level mandelbrot_kernel_fsm 'coroutine' state machine. It cycles over computing the screen position, looping for the Mandelbrot iterations, and then computing the final pixel color. It is written using async `_start` and `_finish` function calls to the original Mandelbrot specific shared pipeline devices. Each device has a state for starting an operation, and a state for finishing it.
 ```c
 typedef enum mandelbrot_kernel_fsm_state_t{
   screen_to_complex_START,
@@ -376,6 +374,50 @@ mandelbrot_kernel_state_t mandelbrot_kernel_fsm(mandelbrot_kernel_state_t state)
   return state;
 }
 ```
+Then the below C code is used to execute `NUM_SW_THREADS` time multiplex "simultaneous" instances of the above `mandelbrot_kernel_fsm` coroutine 'software thread' state machine:
+```c
+n_pixels_t n_time_multiplexed_mandelbrot_kernel_fsm(
+  screen_state_t screen_state,
+  uint16_t x[NUM_SW_THREADS], 
+  uint16_t y[NUM_SW_THREADS]
+){
+  n_pixels_t rv;
+  mandelbrot_kernel_state_t kernel_state[NUM_SW_THREADS];
+  // INIT
+  uint32_t i;
+  for(i = 0; i < NUM_SW_THREADS; i+=1)
+  {
+    kernel_state[i].fsm_state = screen_to_complex_START; // Probably not needed
+    kernel_state[i].screen_state = screen_state;
+    kernel_state[i].x = x[i];
+    kernel_state[i].y = y[i];
+  }
+  // LOOP doing N 'coroutine'/fsms until done
+  uint1_t thread_done[NUM_SW_THREADS];
+  uint1_t all_threads_done = 0;
+  do
+  {
+    all_threads_done = 1;
+    for(i = 0; i < NUM_SW_THREADS; i+=1)
+    {
+      // operate on front of shift reg [0] (as opposed to random[i])
+      if(!thread_done[0]){
+        kernel_state[0] = mandelbrot_kernel_fsm(kernel_state[0]);
+        rv.data[0] = kernel_state[0].p;
+        thread_done[0] = kernel_state[0].done;
+        all_threads_done &= thread_done[0];
+      }
+      // And then shift the reg to prepare next at [0]
+      ARRAY_1ROT_DOWN(mandelbrot_kernel_state_t, kernel_state, NUM_SW_THREADS)
+      ARRAY_1ROT_DOWN(pixel_t, rv.data, NUM_SW_THREADS)
+      ARRAY_1ROT_DOWN(uint1_t, thread_done, NUM_SW_THREADS)
+    }
+  }while(!all_threads_done);
+  return rv;
+}
+```
+As seen above, the code loops across all `NUM_SW_THREADS` instances of the coroutine state machine, where each iteration calls `mandelbrot_kernel_fsm` and checks to see if the state machine has completed yet (and supplied a return value). In this way, cycling one state transition at a time across all of the 'soft' instances makes for an easy way to have `NUM_SW_THREADS` operations in flight at once to the pipelined devices.
+
 
 # Conclusion
 
