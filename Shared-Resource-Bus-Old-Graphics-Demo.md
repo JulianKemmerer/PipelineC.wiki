@@ -374,7 +374,7 @@ mandelbrot_kernel_state_t mandelbrot_kernel_fsm(mandelbrot_kernel_state_t state)
   return state;
 }
 ```
-Then the below C code is used to execute `NUM_SW_THREADS` time multiplex "simultaneous" instances of the above `mandelbrot_kernel_fsm` coroutine 'software thread' state machine:
+Then a single hardware 'thread' of the below C code is used to execute `NUM_SW_THREADS` time multiplexed "simultaneous" instances of the above `mandelbrot_kernel_fsm` coroutine 'software thread' state machine:
 ```c
 n_pixels_t n_time_multiplexed_mandelbrot_kernel_fsm(
   screen_state_t screen_state,
