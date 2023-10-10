@@ -304,6 +304,79 @@ As has been noted [derived FSMs have many optimizations to be done yet](https://
 
 `TODO` coroutine manual FSM etc
 
+In an effort to save resources and emulate having multiple physical 'cores/threads' of FSM execution, it is possible to use a single thread to time multiplex across multiple ~'instruction streams'. Very similar to how single core CPUs run multiple threads "simultaneously", having processes time multiplex onto cores by the operating system. In this case, there is no operating system - and the scheduling is a simpler ~coroutine style function implemented as discrete states. 
+
+"Coroutines" require execution to be suspended and then at a later time resumed. This is accomplished by creating a state machine (that itself is 'running' on the derived state machine 'core/thread'). This allows there to be a single copy of the hardware to execute the state machine (the physical FSM), but the state machine itself uses that hardware to implementing N "simultaneous"(time multiplex quickly) copies of a small 'coroutine' state machine 'in software'. For this reason derived FSM 'cores/threads' get called 'hardware threads' versus the multiple time multiplexed instances of 'software threads'.
+
+The below code describes the high level mandelbrot_kernel 'coroutine' state machine can be time multiplexed. It is written using async `_start` and `_finish` function calls to the original Mandelbrot specific shared pipeline devices:
+```c
+typedef enum mandelbrot_kernel_fsm_state_t{
+  screen_to_complex_START,
+  screen_to_complex_FINISH,
+  mandelbrot_iter_START,
+  mandelbrot_iter_FINISH,
+  iter_to_color_START,
+  iter_to_color_FINISH
+}mandelbrot_kernel_fsm_state_t;
+typedef struct mandelbrot_kernel_state_t{
+  // FSM state
+  mandelbrot_kernel_fsm_state_t fsm_state;
+  // Func inputs
+  pixel_t pixel;
+  screen_state_t screen_state;
+  uint16_t x;
+  uint16_t y;
+  // Func local vars
+  mandelbrot_iter_t iter;
+  screen_to_complex_in_t stc;
+  pixel_t p;
+  // Done signal
+  uint1_t done;
+}mandelbrot_kernel_state_t;
+mandelbrot_kernel_state_t mandelbrot_kernel_fsm(mandelbrot_kernel_state_t state)
+{
+  // The state machine starting and finishing async operations
+  state.done = 0;
+  if(state.fsm_state==screen_to_complex_START){
+    // Convert pixel coordinate to complex number 
+    state.stc.state = state.screen_state;
+    state.stc.x = state.x;
+    state.stc.y = state.y;
+    /*state.iter.c = */screen_to_complex_start(state.stc);
+    state.fsm_state = screen_to_complex_FINISH;
+  }else if(state.fsm_state==screen_to_complex_FINISH){
+    state.iter.c = screen_to_complex_finish(/*state.stc*/);
+    // Do the mandelbrot iters
+    state.iter.z.re = 0.0;
+    state.iter.z.im = 0.0;
+    state.iter.z_squared.re = 0.0;
+    state.iter.z_squared.im = 0.0;
+    state.iter.n = 0;
+    state.iter.escaped = 0;
+    state.fsm_state = mandelbrot_iter_START;
+  }else if(state.fsm_state==mandelbrot_iter_START){
+    if(!state.iter.escaped & (state.iter.n < MAX_ITER)){
+      /*state.iter = */mandelbrot_iter_start(state.iter);
+      state.fsm_state = mandelbrot_iter_FINISH;
+    }else{
+      state.fsm_state = iter_to_color_START;
+    }
+  }else if(state.fsm_state==mandelbrot_iter_FINISH){
+    state.iter = mandelbrot_iter_finish(/*state.iter*/);
+    state.fsm_state = mandelbrot_iter_START;
+  }else if(state.fsm_state==iter_to_color_START){
+    // The color depends on the number of iterations
+    /*state.p = */iter_to_color_start(state.iter.n);
+    state.fsm_state = iter_to_color_FINISH;
+  }else if(state.fsm_state==iter_to_color_FINISH){
+    state.p = iter_to_color_finish(/*state.iter.n*/);
+    state.done = 1;
+    state.fsm_state = screen_to_complex_START; // Probably not needed
+  }
+  return state;
+}
+```
+
 # Conclusion
 
 Using these shared resource buses its possible to picture even more complex architectures of host threads and computation devices.
