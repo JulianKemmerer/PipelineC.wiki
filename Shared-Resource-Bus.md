@@ -1,6 +1,6 @@
 This page describes 'shared resource buses' which are very similar to system buses like [AXI](https://developer.arm.com/documentation/102202/0300/AXI-protocol-overview): where `managers` make requests to and receive responses from `subordinates` using five separate `valid+ready handshake` channels for simultaneous `reads` and `writes`.
 
-These buses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to play [Game of Life](#game-of-life-demo) at `480p`.
+These buses are used in a [graphics demo](#graphics-demo) to have multiple 'host threads' share frame buffers to [draw the Mandelbrot set](#TODO).
 
 # Requests and Responses
 PipelineC's [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) generic shared bus header is used to create `hosts` that make `read+write requests` to and receive `read+write responses` from `devices`. 
@@ -181,7 +181,7 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 Old graphics demo diagram:
 ![graphicsdemodiagram](https://i.imgur.com/2Zpmg9F.png)
 
-This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) shown above (but is worth reading about more details). 
+This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) shown in the diagram above (but is worth reading about more details). 
 
 Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
 
