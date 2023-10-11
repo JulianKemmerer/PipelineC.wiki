@@ -1,111 +1,103 @@
-For now the new AXI DDR memory based graphics demo drawing Mandelbrot will live here, to be swapped out for graphics demo currently on shared resource buffer page:
-
-
-***
-
-
-# New Shared Resource Bus Graphics Demo
-
-This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) (which is worth reading for more details). Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
+# Old Shared Resource Bus Graphics Demo
 
 ## Dual Frame Buffer
-The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c). The demo slowly cycles through R,G,B color ranges, requiring for each pixel: a read from frame buffer RAM, minimal computation to update pixel color, and a write back to frame buffer RAM for display.
+The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/graphics_demo.c) file is an example exercising [two frame buffer devices as shared bus resources](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/shared_dual_frame_buffer.c) from `shared_dual_frame_buffer.c`.
 
-The frame buffer is configured to use a [Xilinx AXI DDR controller](https://www.xilinx.com/search/support-keyword-search.html#q=DDR&firstQueryCause=searchFromLink&firstQueryMeta={%22JSUIVersion%22:%222.10101.0%3B2.10101.0%22}) starting inside [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c). The basic shared resource bus setup for connecting to the Xilinx DDR memory controller AXI bus can be found in [axi_xil_mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_ddr/axi_xil_mem.c). In that file an instance of an `axi_shared_bus_t` [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) (defined in [axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_shared_bus.h)) called `axi_xil_mem` is declared using the [shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_decl.h) file include-as-macro helper.
-
-## Displaying Frame Buffer Pixels
-
-In addition to 'user' rendering threads, the frame buffer memory shared resource needs to be reading pixels at a rate that can meet the streaming requirement of the VGA resolution pixel clock timing for connecting a display.
-
-Unlike the [the old demo](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo), in this demo [ddr_dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c) uses a separate 'read-only priority port' `axi_xil_rd_pri_port_mem_host_to_dev_wire` wire to simply connect a VGA position counter to a dedicated read request side of the shared resource bus. Responses from the bus are the pixels that are written directly into the [vga_pmod_async_pixels_fifo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/vga/vga_pmod_async_pixels_fifo.c) display stream.
-
+For example the state machine that `read`s from shared resource `frame_buf0_shared_bus` or `frame_buf1_shared_bus` based on a select variable:
 ```c
-MAIN_MHZ(host_vga_reader, XIL_MEM_MHZ)
+uint1_t frame_buffer_read_port_sel;
+n_pixels_t dual_frame_buf_read(uint16_t x_buffer_index, uint16_t y)
+{
+  uint32_t addr = pos_to_addr(x_buffer_index, y);
+  n_pixels_t resp;
+  if(frame_buffer_read_port_sel){
+    resp = frame_buf1_shared_bus_read(addr);
+  }else{
+    resp = frame_buf0_shared_bus_read(addr);
+  }
+  return resp;
+}
+```
+
+One of the host threads using the frame buffers is always-reading logic to push pixels out the VGA port for display.
+```c
 void host_vga_reader()
 {
-  static uint1_t frame_buffer_read_port_sel_reg;
+  vga_pos_t vga_pos;
+  while(1)
+  {
+    // Read the pixels at x,y pos
+    uint16_t x_buffer_index = vga_pos.x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+    n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, vga_pos.y);
+    
+    // Write it into async fifo feeding vga pmod for display
+    pmod_async_fifo_write(pixels);
 
-  // READ REQUEST SIDE
-  // Increment VGA counters and do read for each position
-  static vga_pos_t vga_pos;
-  // Read and increment pos if room in fifos (cant be greedy since will 100% hog priority port)
-  uint1_t fifo_ready;
-  #pragma FEEDBACK fifo_ready
-  // Read from the current read frame buffer addr
-  uint32_t addr = pos_to_addr(vga_pos.x, vga_pos.y);
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.req.data.user.araddr = dual_ram_to_addr(frame_buffer_read_port_sel_reg, addr);
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.req.data.user.arlen = 1-1; // size=1 minus 1: 1 transfer cycle (non-burst)
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.req.data.user.arsize = 2; // 2^2=4 bytes per transfer
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.req.data.user.arburst = BURST_FIXED; // Not a burst, single fixed address per transfer
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.req.valid = fifo_ready;
-  uint1_t do_increment = fifo_ready & axi_xil_rd_pri_port_mem_dev_to_host_wire.read.req_ready;
-  vga_pos = vga_frame_pos_increment(vga_pos, do_increment);
-
-  // READ RESPONSE SIDE
-  // Get read data from the AXI RAM bus
-  uint8_t data[4];
-  uint1_t data_valid = 0;
-  data = axi_xil_rd_pri_port_mem_dev_to_host_wire.read.data.burst.data_resp.user.rdata;
-  data_valid = axi_xil_rd_pri_port_mem_dev_to_host_wire.read.data.valid;
-  // Write pixel data into fifo
-  pixel_t pixel;
-  pixel.a = data[0];
-  pixel.r = data[1];
-  pixel.g = data[2];
-  pixel.b = data[3];
-  pixel_t pixels[1];
-  pixels[0] = pixel;
-  fifo_ready = pmod_async_fifo_write_logic(pixels, data_valid);
-  axi_xil_rd_pri_port_mem_host_to_dev_wire.read.data_ready = fifo_ready;
-
-  frame_buffer_read_port_sel_reg = frame_buffer_read_port_sel;
+    // Execute a cycle of vga timing to get x,y and increment for next time
+    vga_pos = vga_frame_pos_increment(vga_pos, RAM_PIXEL_BUFFER_SIZE);
+  }
 }
 ```
 
 ## Threads + Kernel
 
-### Computation Kernel
-In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a simply test pattern. 
-
-The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixel_kernel` for reach pixel. The frame area is defined by start and end `x` and `y` positions.
+### RAM Access Width
+The frame buffer from [frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/frame_buffer.c) stores `RAM_PIXEL_BUFFER_SIZE` pixels at each RAM address. This is done by defining a wrapper 'chunk of n pixels' struct.
 ```c
-// Single 'thread' state machine running pixel_kernel "sequentially" across an x,y range
+// Must be divisor of FRAME_WIDTH across x direction
+typedef struct n_pixels_t{
+  uint1_t data[RAM_PIXEL_BUFFER_SIZE];
+}n_pixels_t;
+```
+
+### Computation Kernel
+The `pixels_buffer_kernel` function reads `n_pixels_t` worth of pixels, operates on them running some kernel function on each pixel sequentially, and then writes the resulting group of pixel values back.
+```c
+void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
+{
+  // Read the pixels from the 'read' frame buffer
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+
+  // Run kernel for each pixel
+  uint32_t i;
+  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
+  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
+  { 
+    pixels.data[i] = some_kernel_func(pixels.data[i], x+i, y);
+  }  
+  
+  // Write pixels back to the 'write' frame buffer 
+  dual_frame_buf_write(x_buffer_index, y, pixels);
+}
+```
+
+The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixels_buffer_kernel` for reach set of pixels. The frame area is defined by start and end `x` and `y` positions.
+```c
 void pixels_kernel_seq_range(
-  kernel_args_t args,
   uint16_t x_start, uint16_t x_end, 
   uint16_t y_start, uint16_t y_end)
 {
-  uint16_t x;
+  uint16_t x_buffer_index_start = x_start >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  uint16_t x_buffer_index_end = x_end >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  uint16_t x_buffer_index;
   uint16_t y;
-  for(y=y_start; y<=y_end; y+=TILE_FACTOR)
+  for(y=y_start; y<=y_end; y+=1)
   {
-    for(x=x_start; x<=x_end; x+=TILE_FACTOR)
+    for(x_buffer_index=x_buffer_index_start; x_buffer_index<=x_buffer_index_end; x_buffer_index+=1)
     {
-      if(args.do_clear){
-        pixel_t pixel = {0};
-        frame_buf_write(x, y, pixel);
-      }else{
-        // Read the pixel from the 'read' frame buffer
-        pixel_t pixel = frame_buf_read(x, y);
-        pixel = pixel_kernel(args, pixel, x, y);
-        // Write pixel back to the 'write' frame buffer
-        frame_buf_write(x, y, pixel);
-      }
+      pixels_buffer_kernel(x_buffer_index, y);
     }
   }
 }
 ```
 
 ### Multiple Threads
-Multiple host threads can be reading and writing the frame buffers trying to execute their own sequential run of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_demo_kernel`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
+Multiple host threads can be reading and writing the frame buffers trying to execute their own copy of `pixels_kernel_seq_range`. This is accomplished by manually instantiating multiple [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) thread `pixels_kernel_seq_range_FSM` modules inside of a function called `render_frame`. The `NUM_TOTAL_THREADS = (NUM_X_THREADS*NUM_Y_THREADS)` copies of `pixels_kernel_seq_range` all run in parallel, splitting the `FRAME_WIDTH` by `NUM_X_THREADS` threads and `FRAME_HEIGHT` by `NUM_Y_THREADS`.
 ```c
 // Module that runs pixel_kernel for every pixel
 // by instantiating multiple simultaneous 'threads' of pixel_kernel_seq_range
-void render_demo_kernel(
-  kernel_args_t args,
-  uint16_t x, uint16_t width,
-  uint16_t y, uint16_t height
-){
+void render_frame()
+{
   // Wire up N parallel pixel_kernel_seq_range_FSM instances
   uint1_t thread_done[NUM_X_THREADS][NUM_Y_THREADS];
   uint32_t i,j;
@@ -116,8 +108,8 @@ void render_demo_kernel(
     pixels_kernel_seq_range_OUTPUT_t fsm_out[NUM_X_THREADS][NUM_Y_THREADS];
     all_threads_done = 1;
     
-    uint16_t thread_x_size = width >> NUM_X_THREADS_LOG2;
-    uint16_t thread_y_size = height >> NUM_Y_THREADS_LOG2;
+    uint16_t THREAD_X_SIZE = FRAME_WIDTH / NUM_X_THREADS;
+    uint16_t THREAD_Y_SIZE = FRAME_HEIGHT / NUM_Y_THREADS;
     for (i = 0; i < NUM_X_THREADS; i+=1)
     {
       for (j = 0; j < NUM_Y_THREADS; j+=1)
@@ -126,11 +118,10 @@ void render_demo_kernel(
         {
           fsm_in[i][j].input_valid = 1;
           fsm_in[i][j].output_ready = 1;
-          fsm_in[i][j].args = args;
-          fsm_in[i][j].x_start = (thread_x_size*i) + x;
-          fsm_in[i][j].x_end = fsm_in[i][j].x_start + thread_x_size - 1;
-          fsm_in[i][j].y_start = (thread_y_size*j) + y;
-          fsm_in[i][j].y_end = fsm_in[i][j].y_start + thread_y_size - 1;
+          fsm_in[i][j].x_start = THREAD_X_SIZE*i;
+          fsm_in[i][j].x_end = (THREAD_X_SIZE*(i+1))-1;
+          fsm_in[i][j].y_start = THREAD_Y_SIZE*j;
+          fsm_in[i][j].y_end = (THREAD_Y_SIZE*(j+1))-1;
           fsm_out[i][j] = pixels_kernel_seq_range_FSM(fsm_in[i][j]);
           thread_done[i][j] = fsm_out[i][j].output_valid;
         }
@@ -139,291 +130,267 @@ void render_demo_kernel(
     }
     __clk();
   }
+  // Final step in rendering frame is switching to read from newly rendered frame buffer
+  frame_buffer_read_port_sel = !frame_buffer_read_port_sel;
 }
 ```
 
-`render_demo_kernel` can then simply run in a loop, trying for the fastest frames per second possible.
+`render_frame` is then simply run in a loop, trying for the fastest frames per second possible.
 ```c
 void main()
 {
-  kernel_args_t args;
-  ...
   while(1)
   {
-    // Render entire frame
-    render_demo_kernel(args, 0, FRAME_WIDTH, 0, FRAME_HEIGHT);
+    render_frame();
   }
 }
 ```
-The actual [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file `main()` does some extra DDR initialization, is slowed down to render the test pattern slowly, and manages the toggling of the dual frame buffer 'which is the read buffer' select signal after each `render_demo_kernel` iteration: `frame_buffer_read_port_sel = !frame_buffer_read_port_sel;`.
 
+# Game of Life Demo
 
-## Pipelines as Shared Resource
+Using the multi-threaded dual frame buffer graphics demo setup discussed above, the final specifics for a `Game of Life` demo are ready to assemble:
 
-The above graphics demo uses an AXI RAM frame buffer as the resource shared on a bus. 
-
-Another common use case is having an automatically pipelined function as the shared resource. [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) is a header-as-macro helper for declaring a pipeline instance connected to multiple host state machines via a [shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
-
+The per-pixel kernel function implementing Game of Life runs the [familiar alive neighbor cell counting algorithm](https://www.geeksforgeeks.org/program-for-conways-game-of-life/) to compute the cell's next alive/dead state:
 ```c
-// Example declaration using helper header-as-macro
-#define SHARED_RESOURCE_BUS_PIPELINE_NAME         name
-#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     output_t
-#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         the_func_to_pipeline
-#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      input_t
-#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_THREADS
-#define SHARED_RESOURCE_BUS_PIPELINE_HOST_CLK_MHZ HOST_CLK_MHZ
-#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  DEV_CLK_MHZ
-#include "shared_resource_bus_pipeline.h"
-```
-
-In the above example a function `output_t the_func_to_pipeline(input_t)` is made into a pipeline instance used like `output_t name(input_t)` from [derived FSM](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) `NUM_THREADS` threads host threads (running at `HOST_CLK_MHZ`). The pipeline is automatically pipelined to meet the target `DEV_CLK_MHZ` operating frequency. 
-
-
-## Mandelbrot Demo
-
-![mandelbrot demo diagram](https://i.imgur.com/N1d15Ib.png)
-
-As a demonstration of [shared_resource_bus_pipeline.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus_pipeline.h) the [mandelbrot_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/mandelbrot_demo.c) file instantiates several pipeline devices for computation inside [shared_mandelbrot_dev.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev.c).
-
-For example the device for computing Mandelbrot iterations is declared as such:
-```c
-// Do N Mandelbrot iterations per call to mandelbrot_iter_func
-#define ITER_CHUNK_SIZE 6
-#define MAX_ITER 32
-typedef struct mandelbrot_iter_t{
-  complex_t c;
-  complex_t z;
-  complex_t z_squared;
-  uint1_t escaped;
-  uint32_t n;
-}mandelbrot_iter_t;
-#define ESCAPE 2.0
-mandelbrot_iter_t mandelbrot_iter_func(mandelbrot_iter_t inputs)
+// Func run for every n_pixels_t chunk
+void pixels_buffer_kernel(uint16_t x_buffer_index, uint16_t y)
 {
-  mandelbrot_iter_t rv = inputs;
+  // Read the pixels from the 'read' frame buffer
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+
+  // Run Game of Life kernel for each pixel
   uint32_t i;
-  for(i=0;i<ITER_CHUNK_SIZE;i+=1)
-  {
-    // Mimic while loop
-    if(!rv.escaped & (rv.n < MAX_ITER))
-    {
-      // float_lshift is division by subtraction on exponent only
-      rv.z.im = float_lshift((rv.z.re*rv.z.im), 1) + rv.c.im;
-      rv.z.re = rv.z_squared.re - rv.z_squared.im + rv.c.re;
-      rv.z_squared.re = rv.z.re * rv.z.re;
-      rv.z_squared.im = rv.z.im * rv.z.im;
-      rv.n = rv.n + 1;
-      rv.escaped = (rv.z_squared.re+rv.z_squared.im) > (ESCAPE*ESCAPE);
-    }
-  }
-  return rv;
+  uint16_t x = x_buffer_index << RAM_PIXEL_BUFFER_SIZE_LOG2;
+  for (i = 0; i < RAM_PIXEL_BUFFER_SIZE; i+=1)
+  { 
+    pixels.data[i] = cell_next_state(pixels.data[i], x+i, y);
+  }  
+  
+  // Write pixels back to the 'write' frame buffer 
+  dual_frame_buf_write(x_buffer_index, y, pixels);
 }
-#define SHARED_RESOURCE_BUS_PIPELINE_NAME         mandelbrot_iter
-#define SHARED_RESOURCE_BUS_PIPELINE_OUT_TYPE     mandelbrot_iter_t
-#define SHARED_RESOURCE_BUS_PIPELINE_FUNC         mandelbrot_iter_func
-#define SHARED_RESOURCE_BUS_PIPELINE_IN_TYPE      mandelbrot_iter_t
-#define SHARED_RESOURCE_BUS_PIPELINE_HOST_THREADS NUM_USER_THREADS
-#define SHARED_RESOURCE_BUS_PIPELINE_HOST_CLK_MHZ HOST_CLK_MHZ
-#define SHARED_RESOURCE_BUS_PIPELINE_DEV_CLK_MHZ  MANDELBROT_DEV_CLK_MHZ
-#include "shared_resource_bus_pipeline.h"
 ```
 
-Note the `ITER_CHUNK_SIZE` scaling constant: This allows the single pipeline to compute multiple iterations (as opposed to using a single iteration pipeline more times sequentially). In this design with a medium sized FPGA the value scales (typically to fill the space not used by the derived FSM threads) to ~`1-8` iterations in the pipeline.
-
-Other devices include `screen_to_complex` for computing screen position to complex plane position value, as well as `iter_to_color` which takes and integer number of iterations and returns an RGB color.
-
-### Simulation
-
-Using the setup from inside the [PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics) repo the following commands will compile and run the demo at `480p display with 8x tiling down to 80x60 pixels in frame buffer`.
-```
-rm -Rf ./build
-../PipelineC/src/pipelinec mandelbrot_pipelinec_app.c --out_dir ./build --comb --sim --verilator --run -1
-verilator -Mdir ./obj_dir -Wno-UNOPTFLAT -Wno-WIDTH -Wno-CASEOVERLAP --top-module top -cc ./build/top/top.v -O3 --exe main.cpp -I./build/verilator -CFLAGS -DUSE_VERILATOR -CFLAGS -DFRAME_WIDTH=640 -CFLAGS -DFRAME_HEIGHT=480 -LDFLAGS $(shell sdl2-config --libs)
-cp ./main.cpp ./obj_dir
-make CXXFLAGS="-DUSE_VERILATOR -I../../PipelineC/ -I../../PipelineC/pipelinec/include -I../build/verilator -I.." -C ./obj_dir -f Vtop.mk
-./obj_dir/Vtop
-```
-
-Alternatively, cloning the `mandelbrot` branch will allow you run to `make mandelbrot_verilator` instead.
-
-### Performance Tuning
-
-#### Faster Clocks
-In keeping line with _the law_ , its typical to scale frequency as the easiest first option. This design has two relevant clocks: `DEV_CLK` the device clock and `HOST_CLK` the host FSM 'threads' clock. 
-
-Currently [derived FSMs have many optimizations to be done yet](https://github.com/JulianKemmerer/PipelineC/issues/163) and thus typically you won't be able to scale thread clocks reliably, or very far. In this design the `HOST_CLK` is set to ~`40MHz`.
-
-The device clock scaling is where PipelineC's automatic pipelining is critical. Essentially the device clock can be set ~arbitrarily high. However, the latency penalty of asynchronous clock domain crossings and the latency of ever more deeply pipelined devices needs to be weighed, the best solution is not always just to run at the maximum clock rate. In this original single threaded 'CPU style' design it was typical for the optimal device clock to be equal to the slow host clock. That is because the latency of extra pipelining + having the clock domain for the devices running at a higher clock rate was not an overall performance benefit.
-
-
-#### More Threads
-Having a few simply sequentially iterating single-threads is very... CPU like. In that way, it is possible to scale 'by adding more cores/threads', but this comes with heavy resource use, needing to duplicate the entire state machine. In this example a medium size FPGA comfortable fits 4-8 derived state machine 'threads'.
-
-
-### Design Changes
-
-In addition to tuning 'CPU-like' scaling parameters as above, it's possible to instead make ~'algorithmic'/architectural changes to be even more specific to the task, where the source code looks further and further from the original simple Mandelbrot implementation.
-
-#### Data Parallelism / Floating Point Units
-As opposed to having pipeline devices that separately compute dedicate things, for ex. `screen_to_complex` screen position and `mandelbrot_iter` the Mandelbrot iterations, it is possible to use fewer resources and, again CPU-like, use smaller single operation floating points units to compute with. In [shared_mandelbrot_dev_fp_ops.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev_fp_ops.c) there is a version of the Mandebrot demo that has two Mandelbrot devices: a floating point adder, and a floating point multiplier. These pipelines are used iteratively for all floating point computations.
-
-##### Synchronous/Blocking Function Calls
-The original `+` and `*` floating point operators must manually be replaced with function calls (pending work on automatic [operator overloading](https://github.com/JulianKemmerer/PipelineC/issues/179)). Functions wrapping the shared resource bus pipelines of the form `float fp_add(float x, float y)` and `float fp_mult(float x, float y)` are made available.
-
-##### Asynchronous/Non-blocking Function Calls
-Replacing all floating point operators with generic `fp_add/mult` pipeline device use instead of using specialized Mandebrot specific pipeline devices will obviously result in a performance decrease. However, this structure opens up new ways of using the pipelines.
-
-To start, automatically pipelining smaller single floating point units is easier than more complex pipelines consisting of multiple operators. So it becomes very easy to always run the floating point units near the maximum possible rate. However, best performance requires saturating those highly pipelined operators with multiple operations in flight at once (ex. multiple add/mults at once). An easy way to do that from a single thread is to find parallelism in the data:
-
-The Mandelbrot iteration consists of four add/sub operations and three multiply operations. However, not all operators depend on each other which allows some to be completed at the same time as others.
-
-The below C code completes two floating point operations at the same time. This is accomplished by starting the two ops, then waiting for both to finish.
-
+## Working N Pixels at a Time
+Memory is accessed `RAM_PIXEL_BUFFER_SIZE` pixels/cells at a time. However, simple implementations of Game of Life typically have individually addressable pixels/cells. To accommodate this a wrapper `pixel_buf_read` function is used to read single pixels.
 ```c
-// Code written in columns - a single op looks like:
-//       _start(args);
-//    out = _finish();
-
-// Mult and sub at same time
-/*float re_mult_im = */ fp_mult_start(rv.z.re, rv.z.im); /*float re_minus_im = */ fp_sub_start(rv.z_squared.re, rv.z_squared.im);
-float re_mult_im = fp_mult_finish(/*rv.z.re, rv.z.im*/); float re_minus_im = fp_sub_finish(/*rv.z_squared.re, rv.z_squared.im*/);
-// Two adds at same time
-/*rv.z.im = */ fp_add_start(float_lshift(re_mult_im, 1), rv.c.im); /*rv.z.re = */ fp_add_start(re_minus_im, rv.c.re);
-rv.z.im = fp_add_finish(/*float_lshift(re_mult_im, 1), rv.c.im*/); rv.z.re = fp_add_finish(/*re_minus_im, rv.c.re*/);
-// Two mult at same time
-/*rv.z_squared.re = */ fp_mult_start(rv.z.re, rv.z.re); /*rv.z_squared.im = */ fp_mult_start(rv.z.im, rv.z.im); 
-rv.z_squared.re = fp_mult_finish(/*rv.z.re, rv.z.re*/); rv.z_squared.im = fp_mult_finish(/*rv.z.im, rv.z.im*/); 
-// Final single adder alone
-/*float re_plus_im = */ fp_add_start(rv.z_squared.re, rv.z_squared.im); 
-float re_plus_im = fp_add_finish(/*rv.z_squared.re, rv.z_squared.im*/); 
-```
-
-##### 'Software threads' / Time Multiplexing / 'Coroutines'
-
-As has been noted [derived FSMs have many optimizations to be done yet](https://github.com/JulianKemmerer/PipelineC/issues/163) and so simply adding more 'threads/cores' to the design doesn't scale very far. Additionally, the data parallelism found in the Mandelbrot iteration operations is not as great a level of paralleism as deeply pipelines devices can handle. Ex. You might have 2,4,8 threads/cores of FSM execution and the 1-2 operations in flight from each thread - meaning a maximum pipeline depth of ~8*~2=16 stages is the most the pipelining/frequency scaling the design can benefit from. What is needed is a way to access pixel level parallelism (ex. how the many many pixels can all be computed independently of each other by threads splitting parts of the screen to render) but without the cost of having many hardware threads.
-
-Instead its possible to emulate having multiple physical 'cores/threads' of FSM execution by using single physical thread to time multiplex across multiple ~'instruction streams'/state machines. Very similar to how single core CPUs run multiple "simultaneous" threads by having processes time multiplexed onto the core by the operating system. In this case, there is no operating system - and the scheduling is a simple fixed cycling through discrete states of ~coroutine style functions. 
-
-[Coroutines](https://en.wikipedia.org/wiki/Coroutine) require execution to be suspended and then at a later time resumed. In this case, this is accomplished by creating a state machine (In C/PipelineC that itself is 'running' on the derived state machine 'core/thread' - yes it's confusing). This allows a single copy of the hardware (the physical FSM) to 'in software' implement N "simultaneous"(time multiplex quickly) copies of a small 'coroutine' state machine. In the [mandelbrot_demo_w_fake_time_multiplex_threads.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/mandelbrot_demo_w_fake_time_multiplex_threads.c) version of the demo, physical derived FSM 'cores/threads' get called 'hardware threads' and the multiple time multiplexed instances of coroutines are called 'software threads'.
-
-The below code from [shared_mandelbrot_dev_w_fake_time_multiplex_threads.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/shared_mandelbrot_dev_w_fake_time_multiplex_threads.c) describes the high level mandelbrot_kernel_fsm 'coroutine' state machine. It cycles over computing the screen position, looping for the Mandelbrot iterations, and then computing the final pixel color. It is written using async `_start` and `_finish` function calls to the original Mandelbrot specific shared pipeline devices. Each device has a state for starting an operation, and a state for finishing it.
-```c
-typedef enum mandelbrot_kernel_fsm_state_t{
-  screen_to_complex_START,
-  screen_to_complex_FINISH,
-  mandelbrot_iter_START,
-  mandelbrot_iter_FINISH,
-  iter_to_color_START,
-  iter_to_color_FINISH
-}mandelbrot_kernel_fsm_state_t;
-typedef struct mandelbrot_kernel_state_t{
-  // FSM state
-  mandelbrot_kernel_fsm_state_t fsm_state;
-  // Func inputs
-  pixel_t pixel;
-  screen_state_t screen_state;
-  uint16_t x;
-  uint16_t y;
-  // Func local vars
-  mandelbrot_iter_t iter;
-  screen_to_complex_in_t stc;
-  pixel_t p;
-  // Done signal
-  uint1_t done;
-}mandelbrot_kernel_state_t;
-mandelbrot_kernel_state_t mandelbrot_kernel_fsm(mandelbrot_kernel_state_t state)
+// Frame buffer reads N pixels at a time
+// ~Convert that into function calls reading 1 pixel/cell at a time
+// VERY INEFFICIENT, reading N pixels to return just 1 for now...
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
 {
-  // The state machine starting and finishing async operations
-  state.done = 0;
-  if(state.fsm_state==screen_to_complex_START){
-    // Convert pixel coordinate to complex number 
-    state.stc.state = state.screen_state;
-    state.stc.x = state.x;
-    state.stc.y = state.y;
-    /*state.iter.c = */screen_to_complex_start(state.stc);
-    state.fsm_state = screen_to_complex_FINISH;
-  }else if(state.fsm_state==screen_to_complex_FINISH){
-    state.iter.c = screen_to_complex_finish(/*state.stc*/);
-    // Do the mandelbrot iters
-    state.iter.z.re = 0.0;
-    state.iter.z.im = 0.0;
-    state.iter.z_squared.re = 0.0;
-    state.iter.z_squared.im = 0.0;
-    state.iter.n = 0;
-    state.iter.escaped = 0;
-    state.fsm_state = mandelbrot_iter_START;
-  }else if(state.fsm_state==mandelbrot_iter_START){
-    if(!state.iter.escaped & (state.iter.n < MAX_ITER)){
-      /*state.iter = */mandelbrot_iter_start(state.iter);
-      state.fsm_state = mandelbrot_iter_FINISH;
-    }else{
-      state.fsm_state = iter_to_color_START;
-    }
-  }else if(state.fsm_state==mandelbrot_iter_FINISH){
-    state.iter = mandelbrot_iter_finish(/*state.iter*/);
-    state.fsm_state = mandelbrot_iter_START;
-  }else if(state.fsm_state==iter_to_color_START){
-    // The color depends on the number of iterations
-    /*state.p = */iter_to_color_start(state.iter.n);
-    state.fsm_state = iter_to_color_FINISH;
-  }else if(state.fsm_state==iter_to_color_FINISH){
-    state.p = iter_to_color_finish(/*state.iter.n*/);
-    state.done = 1;
-    state.fsm_state = screen_to_complex_START; // Probably not needed
-  }
-  return state;
+  // Read the pixels from the 'read' frame buffer
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  n_pixels_t pixels = dual_frame_buf_read(x_buffer_index, y);
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
 }
 ```
-Then a single hardware 'thread' of the below C code is used to execute `NUM_SW_THREADS` time multiplexed "simultaneous" instances of the above `mandelbrot_kernel_fsm` coroutine 'software thread' state machine:
-```c
-n_pixels_t n_time_multiplexed_mandelbrot_kernel_fsm(
-  screen_state_t screen_state,
-  uint16_t x[NUM_SW_THREADS], 
-  uint16_t y[NUM_SW_THREADS]
-){
-  n_pixels_t rv;
-  mandelbrot_kernel_state_t kernel_state[NUM_SW_THREADS];
-  // INIT
-  uint32_t i;
-  for(i = 0; i < NUM_SW_THREADS; i+=1)
-  {
-    kernel_state[i].fsm_state = screen_to_complex_START; // Probably not needed
-    kernel_state[i].screen_state = screen_state;
-    kernel_state[i].x = x[i];
-    kernel_state[i].y = y[i];
-  }
-  // LOOP doing N 'coroutine'/fsms until done
-  uint1_t thread_done[NUM_SW_THREADS];
-  uint1_t all_threads_done = 0;
-  do
-  {
-    all_threads_done = 1;
-    for(i = 0; i < NUM_SW_THREADS; i+=1)
-    {
-      // operate on front of shift reg [0] (as opposed to random[i])
-      if(!thread_done[0]){
-        kernel_state[0] = mandelbrot_kernel_fsm(kernel_state[0]);
-        rv.data[0] = kernel_state[0].p;
-        thread_done[0] = kernel_state[0].done;
-        all_threads_done &= thread_done[0];
-      }
-      // And then shift the reg to prepare next at [0]
-      ARRAY_1ROT_DOWN(mandelbrot_kernel_state_t, kernel_state, NUM_SW_THREADS)
-      ARRAY_1ROT_DOWN(pixel_t, rv.data, NUM_SW_THREADS)
-      ARRAY_1ROT_DOWN(uint1_t, thread_done, NUM_SW_THREADS)
-    }
-  }while(!all_threads_done);
-  return rv;
-}
-```
-As seen above, the code loops across all `NUM_SW_THREADS` instances of the coroutine state machine, where each iteration calls `mandelbrot_kernel_fsm` and checks to see if the state machine has completed yet (and supplied a return value). In this way, cycling one state transition at a time across all of the 'soft' instances makes for an easy way to have `NUM_SW_THREADS` operations in flight at once to the pipelined devices from just a single physical hardware derived FSM instance thread.
 
+## Results and Improvements
+
+The initially with just one thread rendering the entire screen the frame rate is a slow ~`0.5 FPS`:
+```c
+// ~0.5 FPS
+#define NUM_X_THREADS 1 
+#define NUM_Y_THREADS 1
+#define HOST_CLK_MHZ 25.0 // Threads clock
+#define DEV_CLK_MHZ 100.0 // Frame buffers clock
+#define RAM_PIXEL_BUFFER_SIZE 16 // Frame buffer RAM width in pixels
+```
+
+### Multiple Threads
+The first and easiest way of scaling up this design for higher FPS is to use more threads to tile the screen rendering.
+
+```c
+// 1.1 FPS
+// 2 threads
+#define NUM_X_THREADS 2
+#define NUM_Y_THREADS 1
+```
+
+```c
+// 2.3 FPS
+// 4 threads
+#define NUM_X_THREADS 2
+#define NUM_Y_THREADS 2
+```
+
+```c
+// 4.5 FPS
+// 8 threads
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 2
+```
+
+At this point my personal FPGA is at about 50% LUT resource usage. These [derived finite state machine](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) threads have [lots of room for optimizations](https://github.com/JulianKemmerer/PipelineC/issues/163) and are what generally limit expansion to more threads at this time.
+ 
+
+### Cached Reads
+
+As described above the current 'read a single cell' function is very inefficient. It reads `RAM_PIXEL_BUFFER_SIZE` pixels and selects just one to return.
+```c
+uint1_t pixel_buf_read(uint32_t x, uint32_t y);
+```
+
+However, in computing the Game of Life next state kernel function the same section of `RAM_PIXEL_BUFFER_SIZE` pixels is read multiple times (when counting living neighbor cells).
+
+#### Simple 1 Entry Cache
+
+The simplest way to avoid repeated reads is to keep around the last read's result and re-use it if requested again:
+```c
+// 8.0 FPS
+// 8 threads, 1 cached read
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
+{
+  // Cache registers
+  static uint16_t cache_x_buffer_index = FRAME_WIDTH; // invalid init
+  static uint16_t cache_y = FRAME_HEIGHT; // invalid init
+  static n_pixels_t cache_pixels;
+  // Read the pixels from the 'read' frame buffer or from cache
+  n_pixels_t pixels;
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  uint1_t cache_match = (x_buffer_index==cache_x_buffer_index) & (y==cache_y);
+  if(cache_match)
+  {
+    // Use cache
+    pixels = cache_pixels;
+  }
+  else
+  {
+    // Read RAM and update cache
+    pixels = dual_frame_buf_read(x_buffer_index, y);
+    cache_x_buffer_index = x_buffer_index;
+    cache_y = y;
+    cache_pixels = pixels;
+  }
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
+}
+```
+This increases rendering to `8.0 FPS`.
+
+#### 3 Line Cache
+
+Game of Life repeatedly reads in a `3x3 grid` around each cell. `RAM_PIXEL_BUFFER_SIZE` is typically `>3` so one read can capture the entire `x` direction for several cells, but multiple reads are needed for the `three y direction lines`:
+```c
+// 13.9 FPS
+// 3 'y' lines of reads cached
+uint1_t pixel_buf_read(uint32_t x, uint32_t y)
+{
+  // Cache registers
+  static uint16_t cache_x_buffer_index = FRAME_WIDTH;
+  static uint16_t cache_y[3] = {FRAME_HEIGHT, FRAME_HEIGHT, FRAME_HEIGHT};
+  static n_pixels_t cache_pixels[3];
+  // Read the pixels from the 'read' frame buffer or from cache
+  n_pixels_t pixels;
+  uint16_t x_buffer_index = x >> RAM_PIXEL_BUFFER_SIZE_LOG2;
+  // Check cache for match (only one will match)
+  uint1_t cache_match = 0;
+  uint8_t cache_sel; // Which of 3 cache lines
+  uint32_t i;
+  for(i=0; i<3; i+=1)
+  {
+    uint1_t match_i = (x_buffer_index==cache_x_buffer_index) & (y==cache_y[i]);
+    cache_match |= match_i;
+    if(match_i){
+      cache_sel = i;
+    }
+  } 
+  if(cache_match)
+  {
+    pixels = cache_pixels[cache_sel];
+  }
+  else
+  {
+    // Read RAM and update cache
+    pixels = dual_frame_buf_read(x_buffer_index, y);
+    // If got a new x pos to read then default clear/invalidate entire cache
+    if(x_buffer_index != cache_x_buffer_index)
+    {
+      ARRAY_SET(cache_y, FRAME_HEIGHT, 3)
+    }
+    cache_x_buffer_index = x_buffer_index;
+    // Least recently used style shift out cache entries
+    // to make room for keeping new one most recent at [0]
+    ARRAY_1SHIFT_INTO_BOTTOM(cache_y, 3, y)
+    ARRAY_1SHIFT_INTO_BOTTOM(cache_pixels, 3, pixels)
+  }
+  // Select the single pixel offset of interest (bottom bits of x)
+  ram_pixel_offset_t x_offset = x;
+  return pixels.data[x_offset];
+}
+```
+Rendering speed is increased to `13.9 FPS`.
+
+### Wider RAM Data Bus
+
+In the above tests `RAM_PIXEL_BUFFER_SIZE=16`, that is, a group of N=16 pixels is stored at each RAM address. Increasing the width of the data bus (while keeping clock rates the same) will result in more available memory bandwidth, possible for more pixels per second written/read from RAM.
+
+```c
+// 16.1 FPS
+#define RAM_PIXEL_BUFFER_SIZE 32
+```
+
+If the width is made very wide, ex. `RAM_PIXEL_BUFFER_SIZE=FRAME_WIDTH`, then essentially the RAM is a per-line buffer of `FRAME_HEIGHT` lines (the entire screen).
+
+However, especially given the read data caching described above, this design is not currently memory bandwidth limited. Increasing the RAM data width shows diminishing returns, ex. 64 bits gets to just 17 FPS for double the caching resources.
+
+It is actually of greater benefit to save resources using the original `16b wide RAM` data as this `just barely allows for another doubling of the number of threads`:
+
+```c
+// ~30 FPS, 16 threads
+#define RAM_PIXEL_BUFFER_SIZE 16
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 4
+```
+
+### Faster Clock Rates
+Increasing the clock rates and eventually 'overclocking' the design is the final easy axis to explore for increasing rendering speed.
+
+```c
+// ~30 FPS, 16 threads
+#define HOST_CLK_MHZ 25.0 // Threads clock
+#define DEV_CLK_MHZ 100.0 // Frame buffers clock
+#define RAM_PIXEL_BUFFER_SIZE 16
+#define NUM_X_THREADS 4
+#define NUM_Y_THREADS 4
+```
+The host and device clock domains were chosen as easily meet timing. However, there is room to push the design further and see where timing fails, and where visible glitches occur.
+
+The host clock domain of user threads is currently frequency limited by [excess logic](https://github.com/JulianKemmerer/PipelineC/issues/163) produced from [derived finite state machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style). The device clock domain containing the frame buffer RAM and arbitration logic is currently limited by the arbitration implementation built into [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h).
+
+The design begins to fail timing with just a slightly higher host clock of 30MHz:
+```c
+// 32 FPS, 16 threads
+#define HOST_CLK_MHZ 30.0 
+#define DEV_CLK_MHZ 100.0
+```
+
+However, in hardware testing the design can run with no visible issues using as fast as 45MHz for the host clock:
+```c
+// 46 FPS, 16 threads
+#define HOST_CLK_MHZ 45 
+#define DEV_CLK_MHZ 100.0
+```
+Any faster host clock results in design that fails to work: shows only a still image, execution is stalled, locked on the very first frame it seems.
+
+Finally, the device clock running the frame buffers can be increased as well:
+```c
+// 48 FPS, 16 threads
+#define HOST_CLK_MHZ 45 
+#define DEV_CLK_MHZ 150.0
+```
+This frame buffer RAM clock has been seen to work at as high as ~250MHz, however, this is unnecessary since the design is not memory bandwidth limited and the returns quickly diminish, jumping only by 2FPS for an extra 50MHz clock rate increase from the original 100Mhz. Beyond 250MHz device clock the design fails to display any image on the monitor.
 
 # Conclusion
 
-Using these shared resource buses its possible to picture even more complex architectures of host threads and computation devices.
+Using these shared resource buses its possible to picture even more complex host threads and computation devices. For instance, a long pixel rendering pipeline like used in [Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) could be adapted to be a device resource shared among many rendering threads.
 
 Generally the functionality in [shared_resource_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/shared_resource_bus.h) will continue to be improved and made easier to adapt in more design situations.
 
 Please reach out if interested in giving anything a try or making improvements, happy to help! -Julian
+
 
