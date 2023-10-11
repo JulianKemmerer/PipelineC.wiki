@@ -242,7 +242,7 @@ void host_vga_reader()
 ## Threads + Kernel
 
 ### Computation Kernel
-In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a simply test pattern. 
+In [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) the `pixel_kernel` function implements incrementing RGB channel values as a simple test pattern. 
 
 The `pixels_kernel_seq_range` function iterates over a range of frame area executing `pixel_kernel` for reach pixel. The frame area is defined by start and end `x` and `y` positions.
 ```c
