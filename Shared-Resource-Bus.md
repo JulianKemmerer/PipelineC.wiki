@@ -181,9 +181,9 @@ uint1_t the_bus_name_write(uint32_t addr, uint8_t data); // Dummy return value
 Old graphics demo diagram:
 ![graphicsdemodiagram](https://i.imgur.com/2Zpmg9F.png)
 
-This graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) shown in the diagram above (but is worth reading about more details). 
+The below graphics demo differs from [the old one](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus-Old-Graphics-Demo) shown in the diagram above (but the old one is also worth reading for more details).
 
-Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
+Instead of requiring on-chip block RAM, this new demo can use off-chip DDR memory for large color frame buffers. Additionally, this demo focuses on a more complex rendering computation that can benefit from PipelineC's auto-pipelining.
 
 ## Dual Frame Buffer
 The [graphics_demo.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/graphics_demo.c) file is an example exercising a dual frame buffer as a shared bus resource from [dual_frame_buffer.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/dual_frame_buffer.c). The demo slowly cycles through R,G,B color ranges, requiring for each pixel: a read from frame buffer RAM, minimal computation to update pixel color, and a write back to frame buffer RAM for display.
