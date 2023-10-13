@@ -214,6 +214,10 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 ![staticvars](https://imgur.com/RXhvmLml.png)
 
+'Invocation is instantiation' is the default behavior of function calls. Each time a function is called instantiated a new instance of the function's module.
+
+![Three iteration loop instantiating module 3 times](https://imgur.com/x3HlHovl.png)
+
 [Global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) work similar to static local variables but also can be used as a mechanism for moving data between functions. Multiple locations can read the global variable but there can only be one instance of a function that writes to the global variable. If a global variable is to be used in multiple clock domains then special [clock crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) functionality is required. Functions that maintain state are called [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and cannot be autopipelined.
 
 [Arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) in code have a specific meaning/hardware implementation. 
@@ -227,7 +231,7 @@ C isn't a great [hardware description](https://github.com/JulianKemmerer/Pipelin
 PipelineC can replace VHDL/Verilog almost entirely. However, if the need arises there are [hooks for writing arbitrary VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) instead of PipelineC code.
 
 Here is the short list of rules for writing PipelineC. It's regular C except...
-1. Each time a functions appears in code is a new instance of the function/module (and any static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
+1. 'Invocation is instantiation'. Each time a functions appears in code is a new instance of the function/module (and any static local variables the function uses - not like regular C). Not able to reenter the same function twice in a single iteration. No recursion.
 2. No dynamic memory. No pointers. 
 3. If it can execute in parallel, it will be implemented as parallel hardware. Can explicitly code sequentially as needed. 
 4. Only loops that can be unrolled are able to be pipelined by the tool. (otherwise is likely a finite state machine)
