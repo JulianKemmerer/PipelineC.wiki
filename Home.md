@@ -214,7 +214,7 @@ Functions = combinatorial logic to be pipelined (a single C function describes a
 
 ![staticvars](https://imgur.com/RXhvmLml.png)
 
-'Invocation is instantiation' is the default behavior of function calls. Each time a function is called instantiated a new instance of the function's module.
+'Invocation is instantiation' is the default behavior of function calls. Each function call location is a new instance of the function's module.
 
 ![Three iteration loop instantiating module 3 times](https://imgur.com/x3HlHovl.png)
 
