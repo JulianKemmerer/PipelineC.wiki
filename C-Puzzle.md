@@ -369,6 +369,35 @@ Logic Levels:    6  (CARRY4=2 LUT2=1 LUT4=1 LUT5=1 LUT6=1)
 FMAX ~= 223MHz
 ```
 
+## Third New Solution
+
+![picture of solution3 code](https://imgur.com/6TmgdAC.png)
+
+Dataflow:
+![solution3 dataflow graph](https://i.imgur.com/AATa2Qy.png)
+
+After synthesizing for an example `Xilinx Artix 7` part, `Vivado` logs produced by the tool show how `the_function` has a maximum operating frequency of ~`311 MHz`:
+```
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT2 |     3|
+|2     |LUT3 |     7|
+|3     |LUT4 |    12|
+|4     |LUT5 |    11|
+|5     |LUT6 |    15|
+|6     |FDRE |    35|
++------+-----+------+
+
+Source:                 the_function_0CLK_8f4d4fc5/remaining_reg[5]/C
+Destination:            return_output_output_reg_reg[0]/D
+Data Path Delay:        3.158ns  (logic 0.999ns (31.634%)  route 2.159ns (68.366%))
+Logic Levels:           3  (LUT4=1 LUT6=2)
+
+FMAX ~= 311MHz
+```
+
 ## Original Solution
 
 Here is a short ranking of how slow operations are, fastest first, prefer selecting from the top of the list:
