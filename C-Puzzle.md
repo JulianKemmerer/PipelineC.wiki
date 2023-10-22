@@ -402,6 +402,7 @@ FMAX ~= 311MHz
 
 The critical path has is shown to be from the `remaining` count storage register to the `return`ed output character (a generated output register).
 
+
 ## Original Solution
 
 Here is a short ranking of how slow operations are, fastest first, prefer selecting from the top of the list:
