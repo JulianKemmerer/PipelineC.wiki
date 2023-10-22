@@ -371,6 +371,8 @@ FMAX ~= 223MHz
 
 ## Third New Solution
 
+This next solution was submitted by [PoignardAzur](https://github.com/PoignardAzur) and has the highest estimated operating frequency (i.e. shortest critical path length) of all solutions thus far.
+
 ![picture of solution3 code](https://imgur.com/6TmgdAC.png)
 
 Dataflow:
@@ -397,6 +399,8 @@ Logic Levels:           3  (LUT4=1 LUT6=2)
 
 FMAX ~= 311MHz
 ```
+
+The critical path has is shown to be from the `remaining` count storage register to the `return`ed output character (a generated output register).
 
 ## Original Solution
 
