@@ -1,4 +1,4 @@
-`static` local variables maintain state between function calls/execution ... like you would expect in C. Each place the function is used in code creates a new instance of the stateful variables associated with that function.
+`static` local variables maintain state between function calls/execution ... **like you would expect in C**. Each place the function is used in code creates a new instance of the stateful variables associated with that function... **NOT LIKE REGULAR C**. Invocation is instantiation in PipelineC.
 
 Global variables used by a single function instance are identical to 'static local variables' discussed here. _Prefer static locals to avoid polluting global namespace and allow for multiple instances._
 
