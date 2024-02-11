@@ -16,6 +16,8 @@
         * Older `ghdl` versions do not support the `IEEE` `float` library.
         * `Yosys` will fail to load the `ghdl` shared library if the `ghdl-yosys-plugin` is not installed.
       * Test: `pipelinec ./examples/tool_tests/open_tools.c`
+    * **Gowin EDA**: Defaults to `gw_sh` executable in user path. Otherwise edit the `GOWIN_PATH` constant at the top of [GOWIN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/GOWIN.py)
+      * Test: `pipelinec ./examples/tool_tests/diamond.c`
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
       * Test: `pipelinec ./examples/tool_tests/efinity.c`
     * **PyRTL Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for ~single `MAIN` function/pipeline designs only.
@@ -45,6 +47,7 @@ _See `pipelinec -h` for all command line options._
     * **Intel Quartus**: A `pipelinec_top.qip` Quartus IP file is also generated.
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
+    * **Gowin EDA**: Refer to generated 'top' module build `.tcl` script in the output directory.
     * **Efinix Efinity**: Refer to generated 'top' module build script `.sh` and project `.xml` in the output directory.
     * **PyRTL Models**: Refer to generated 'top' module build script `.sh` in the output directory.
 
@@ -59,10 +62,11 @@ _See `pipelinec -h` for all command line options._
       ```
 
     * **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
-    * **Lattice Diamond**: Refer to generated vhdl_files.txt and 'top' module project file in the output directory.
+    * **Lattice Diamond**: Refer to generated `vhdl_files.txt` and 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
-    * **Efinix Efinity**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` and project `.xml` in the output directory.
-    * **PyRTL Models**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
+    * **Gowin EDA**: Refer to generated `vhdl_files.txt` and 'top' module files in the output directory.
+    * **Efinix Efinity**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` and project `.xml` in the output directory.
+    * **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
 
 2. Proceed with normal bitstream generation flow. 
     * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). ...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
