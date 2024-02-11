@@ -17,7 +17,7 @@
         * `Yosys` will fail to load the `ghdl` shared library if the `ghdl-yosys-plugin` is not installed.
       * Test: `pipelinec ./examples/tool_tests/open_tools.c`
     * **Gowin EDA**: Defaults to `gw_sh` executable in user path. Otherwise edit the `GOWIN_PATH` constant at the top of [GOWIN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/GOWIN.py)
-      * Test: `pipelinec ./examples/tool_tests/diamond.c`
+      * Test: `pipelinec ./examples/tool_tests/gowin.c`
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
       * Test: `pipelinec ./examples/tool_tests/efinity.c`
     * **PyRTL Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for ~single `MAIN` function/pipeline designs only.
