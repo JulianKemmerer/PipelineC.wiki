@@ -63,7 +63,7 @@ _See `pipelinec -h` for all command line options._
 
     * **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
     * **Lattice Diamond**: Refer to generated `vhdl_files.txt` and 'top' module project file in the output directory.
-    * **GHDL+Yosys+NextPNR**: Refer to generated vhdl_files.txt and 'top' module build script `.sh` in the output directory.
+    * **GHDL+Yosys+NextPNR**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
     * **Gowin EDA**: Refer to generated `vhdl_files.txt` and 'top' module files in the output directory.
     * **Efinix Efinity**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` and project `.xml` in the output directory.
     * **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
