@@ -66,7 +66,8 @@ Synthesis:
   Xilinx Vivado, 
   Intel Quartus, 
   Lattice Diamond, 
-  GHDL+Yosys+nextpnr, 
+  GHDL+Yosys+nextpnr,
+  Gowin EDA, 
   Efinix Efinity, 
   PyRTL Models
 Simulation: 
