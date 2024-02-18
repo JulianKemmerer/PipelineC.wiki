@@ -3,6 +3,8 @@ WIP
 
 ***
 
+![diagramofdesign](https://imgur.com/gnZvzMrl.png)
+
 # `The Design`:
 ```
 Radio tuned center on FM station -> IQ from radio -> 
