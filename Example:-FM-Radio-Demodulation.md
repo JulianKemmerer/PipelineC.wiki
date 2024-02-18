@@ -5,6 +5,8 @@ WIP
 
 ![diagramofdesign](https://imgur.com/gnZvzMr.png)
 
+Files for this demo can be found in [examples/sdr](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/sdr).
+
 # `The Design`:
 ```
 Radio tuned center on FM station -> IQ from radio -> 
