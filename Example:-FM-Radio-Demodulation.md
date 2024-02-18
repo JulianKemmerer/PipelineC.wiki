@@ -3,7 +3,7 @@ WIP
 
 ***
 
-![diagramofdesign](https://imgur.com/gnZvzMrl.png)
+![diagramofdesign](https://imgur.com/gnZvzMr.png)
 
 # `The Design`:
 ```
