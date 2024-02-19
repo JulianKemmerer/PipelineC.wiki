@@ -29,6 +29,10 @@ The specific rates and filtering required for the target SDR platform are as fol
    * then decimate by M=125 = 48KSPS
      * stages=[5,5,5 # reuse 5x decim]
 
+## Top Level Interface
+TODO cmd line for building with --top
+TODO top level .sv file instance of pipelinec top 
+
 ## FIR Design
 * FIR filters were designed with a transition width ~= 1/3 of band
 * Stopband + transition width all fall WITHIN the Nyquist freq
