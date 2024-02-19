@@ -16,7 +16,18 @@ RF samples flow from the radio front end through the data path and are finally o
 4. FIR and decimate down to 15KHz band for mono audio, output 48KSPS audio.
 5. FM deemphasis, flatten high freq noise
 
-## `FIR Design`:
+# Future Radio Platform:
+The specific rates and filtering required for the target SDR platform are as follows:
+1. IQ from radio 125MSPS
+2. 125MSPS decim by D=500 = 250KSPS (~300KSPS requirement)
+   * 3 stages=[5,10,10]
+3. FM Demodulation using differentiator 
+4. Mono audio decimate
+   * 250KSPS upsample by N=24 = 6MSPS
+   * then downsample by M=125 = 48KSPS
+   * stages=[5,5,5 # reuse 5x decim]
+
+## FIR Design:
 * FIR transition width ~= 1/3 of band
 * Stopband + transition width should all fall WITHIN the Nyquist freq
 * http://t-filter.engineerjs.com/
@@ -43,13 +54,7 @@ print_fir_config(6e6, [24])
 ```
 
 
-# `Future Radio Platform`:
-IQ from radio 125MSPS
-125MSPS decim by D=500 = 250KSPS (~300KSPS requirement)
-  stages=[5,10,10]
-250KSPS upsample by N=24 = 6MSPS
-then downsample by M=125 = 48KSPS
-  stages=[5,5,5 # can reuse 5x decim?]
+
 
 
 # `Simulation`:
