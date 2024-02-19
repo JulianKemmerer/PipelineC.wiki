@@ -76,10 +76,3 @@ Hear audio? :)
 
 # TODO:
 How to deal with flow control needed for more complicated interpolation? Currently datapath is free flowing with valid flag - but not ready flag to push back flow control.
-
-
-# Design
-
-# Platform
-
-# Tests
