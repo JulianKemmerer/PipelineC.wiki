@@ -151,10 +151,10 @@ And the function under test returns output samples that are printed to screen:
 
 ## Pre/Post Processing
 
-`compare_samples.py` generates input samples into `"samples.h"` and compares output by parsing the output samples printed to screen during simulation.
+`compare_samples.py` generates input samples into `"samples.h"` and compares output by parsing the `sim_output.log` samples printed to screen during simulation.
 
-The following is an example command line to: clear previous output, generate input samples, run simulation using those samples, save log of output samples, and finally parse+display+compare the expected vs. simulation output waveforms.
-```
+From in [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory, the following is an example command line that will: clear previous output, generate input samples, run simulation using those samples, save log of output samples, and finally parse+display+compare the expected vs. simulation output waveforms.
+```bash
 rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --sim --comb --cocotb --ghdl --run 123 &> sim_output.log && python3 compare_samples.py
 ```
 
