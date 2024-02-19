@@ -1,4 +1,4 @@
-WIP
+_**WORK IN PROGRESS**_
 
 
 ***
@@ -7,19 +7,14 @@ WIP
 
 Files for this demo can be found in [examples/sdr](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/sdr).
 
-# `The Design`:
-```
-Radio tuned center on FM station -> IQ from radio -> 
-FIR w/ decim by D: ~300KHz band-> ~300KSPS IQ ->
-  In this case D is large and needs to be broken into stages:
-    D = d0 * d1 * d2 etc 
-FM DEMOD differentiator -> ~300KSPS 16b Raw FM signal (has mono+stereo+etc)
-FIR w/ decim by (N/M): 15KHz band low pass for mono audio 
-  Interpolate by N w/ FIR
-  Decim by M w/ FIR
-  -> 48KSPS 16b audio samples (noisey)
-FM deemphasis (flatten noise) -> 48KSPS 16b audio samples .wav file
-```
+# Design
+RF samples flow from the radio front end through the data path and are finally output as audio samples.
+
+1. Radio tuned center on FM station
+2. FIR and decimate down to ~300KSPS needed for FM channel, ~150KHz frequency range.
+3. Demodulate FM signal, still ~300KSPS, raw FM signal (has mono+stereo+etc)
+4. FIR and decimate down to 15KHz band for mono audio, output 48KSPS audio.
+5. FM deemphasis, flatten high freq noise
 
 ## `FIR Design`:
 * FIR transition width ~= 1/3 of band
