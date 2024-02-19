@@ -53,8 +53,6 @@ print_fir_config(6e6, [24])
 
 # Code
 
-TODO break down of code files structure etc
-
 Building blocks of the design can be found in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h). The top level using those components comes together in `fm_radio_datapath()` in [fm_radio.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.c).
 
 The data path consists of decimation and interpolation FIR filters, FM demodulation, and FM deemphasis.
@@ -81,7 +79,7 @@ See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/exa
 [dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h) is a header that is included as if invoking a macro. The decimation by N design includes a shifting window of samples, every N cycles the low pass FIR filter function is applied to the window and a single sample is output.
 
 ### Interpolation
-[dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample). Then this stream is filtered using a low pass FIR to smooth out the pulses of samples surrounded by zeros into a smoothly interpolated signal.
+[dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample rate). Then this stream of pulses surrounded by zeros is filtered using a low pass FIR to smoothly interpolate an output signal.
 
 ## Demodulation
 ![demoddifferentiatorimage](https://wirelesspi.com/wp-content/uploads/2023/06/figure-fm-demodulator-differentiate-divide.png)
@@ -165,5 +163,5 @@ TODO commit python script using soapy api
 Hear audio? :)
 
 
-# TODO:
-How to deal with flow control needed for more complicated interpolation? Currently datapath is free flowing with valid flag - but not ready flag to push back flow control.
+# Future Work
+How to deal with flow control needed for more complicated interpolation? Ex. if back-to-back interpolation is needed then stalling/flow control pushing back into data path is required. Currently data path is free flowing with valid flag - but no ready flag to push back flow control exists.
