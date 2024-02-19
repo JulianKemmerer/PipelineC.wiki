@@ -84,6 +84,8 @@ See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/exa
 [dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample). Then this stream is filtered using a low pass FIR to smooth out the pulses of samples surrounded by zeros into a smoothly interpolated signal.
 
 ## Demodulation
+![demoddifferentiatorimage](https://wirelesspi.com/wp-content/uploads/2023/06/figure-fm-demodulator-differentiate-divide.png)
+
 The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) implements [demodulation via differentiation](https://wirelesspi.com/frequency-modulation-fm-and-demodulation-using-dsp-techniques/) and
 could be written like so:
 ```c
@@ -120,13 +122,32 @@ i16_stream_t fm_demodulate(ci16_stream_t iq_sample){
 ```
 Note that in the final design, the demodulation function was modified to not include the output scaling factor, and to isolate the `static` registers into a separate window function for autopipelining.
 
+## Deemphasis
 
+`TODO`
 
 
 # Simulation
-Individual components have been simulated decimation, interpolation, and demodulation.
+Individual components have been simulated: decimation, interpolation, and demodulation.
 
-The files in the testbench [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory.
+The files in the testbench [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory have been setup for testing a single component at a time, ex: the demodulation function alone.
+
+## Testbench
+[tb.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/tb.c) consists of a single `MAIN` function wrapping the module to be tested. The testbench is configured with a set of input samples:
+```c
+  static in_data_t i_samples[I_SAMPLES_SIZE] = I_SAMPLES;
+  static in_data_t q_samples[Q_SAMPLES_SIZE] = Q_SAMPLES;
+  static uint1_t samples_valid[SAMPLES_VALID_SIZE] = SAMPLES_VALID;
+```
+And the function under test returns output samples that are printed to screen:
+```
+  // Print valid output samples
+  if(i_output.valid & q_output.valid){
+    printf("Cycle,%d,Sample IQ =,"out_data_format","out_data_format"\n", cycle_counter, i_output.data, q_output.data);
+  }
+```
+
+## Pre/Post Processing
 
 * `compare_samples.py` produces input samples and compares output.
 * `rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --sim --comb --cocotb --ghdl --run 123 &> sim_output.log && python3 compare_samples.py`
