@@ -84,7 +84,41 @@ See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/exa
 [dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample). Then this stream is filtered using a low pass FIR to smooth out the pulses of samples surrounded by zeros into a smoothly interpolated signal.
 
 ## Demodulation
-The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) 
+The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) implements [demodulation via differentiation](https://wirelesspi.com/frequency-modulation-fm-and-demodulation-using-dsp-techniques/) and
+could be written like so:
+```c
+i16_stream_t fm_demodulate(ci16_stream_t iq_sample){
+  static ci16_t iq_history[3];
+  static ci16_t iq_dot;
+  static int16_t output;
+  if(iq_sample.valid){
+    // save input
+    iq_history[0].real = iq_sample.data.real;
+    iq_history[0].imag = iq_sample.data.imag;
+    // Calculate derivative
+    iq_dot.real = iq_history[0].real - iq_history[2].real;
+    iq_dot.imag = iq_history[0].imag - iq_history[2].imag;
+    // Calculate output (I[1] * Q') - (Q[1] * I') w/ fixed point correction
+    output = (iq_history[1].real * iq_dot.imag) >> 15;
+    output -= (iq_history[1].imag * iq_dot.real) >> 15;
+    // update history & return
+    iq_history[1] = iq_history[0];
+    iq_history[2] = iq_history[1];
+  }
+  // Output scaling factor
+  float df = FM_DEV_HZ/SAMPLE_RATE_HZ;
+  float scale_factor_f = 1.0 / (2.0 * 3.14 * df); // 1/(2 pi df)
+  float f_i16_max = (float)(((int16_t)1<<15)-1);
+  int32_t scale_factor_qN_15 = (int32_t)(scale_factor_f * f_i16_max);
+  int16_t scaled_output_q1_15 = (output * scale_factor_qN_15) >> 15;
+  i16_stream_t output_stream = {
+    .data = scaled_output_q1_15,
+    .valid = iq_sample.valid
+  };
+  return output_stream;
+}
+```
+Note that in the final design, the demodulation function was modified to not include the output scaling factor, and to isolate the `static` registers into a separate window function for autopipelining.
 
 
 
