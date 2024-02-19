@@ -130,11 +130,13 @@ Note that in the final design, the demodulation function was modified to not inc
 # Simulation
 Individual components have been simulated: decimation, interpolation, and demodulation.
 
-The files in the testbench [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory have been setup for testing a single component at a time, ex: the demodulation function alone.
+The files in the test bench [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory have been setup for testing a single component at a time, ex: the demodulation function alone.
 
-## Testbench
-[tb.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/tb.c) consists of a single `MAIN` function wrapping the module to be tested. The testbench is configured with a set of input samples:
+## Test bench
+[tb.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/tb.c) consists of a single `MAIN` function wrapping the module to be tested. The test bench is configured with a set of input samples from a header file:
 ```c
+  #include "samples.h"
+...
   static in_data_t i_samples[I_SAMPLES_SIZE] = I_SAMPLES;
   static in_data_t q_samples[Q_SAMPLES_SIZE] = Q_SAMPLES;
   static uint1_t samples_valid[SAMPLES_VALID_SIZE] = SAMPLES_VALID;
@@ -149,8 +151,12 @@ And the function under test returns output samples that are printed to screen:
 
 ## Pre/Post Processing
 
-* `compare_samples.py` produces input samples and compares output.
-* `rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --sim --comb --cocotb --ghdl --run 123 &> sim_output.log && python3 compare_samples.py`
+`compare_samples.py` generates input samples into `"samples.h"` and compares output by parsing the output samples printed to screen during simulation.
+
+The following is an example command line to: clear previous output, generate input samples, run simulation using those samples, save log of output samples, and finally parse+display+compare the expected vs. simulation output waveforms.
+```
+rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --sim --comb --cocotb --ghdl --run 123 &> sim_output.log && python3 compare_samples.py
+```
 
 
 # Hardware Test
