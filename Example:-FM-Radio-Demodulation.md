@@ -55,7 +55,35 @@ print_fir_config(6e6, [24])
 
 TODO break down of code files structure etc
 
-The build blocks of the design can be found in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h).
+Building blocks of the design can be found in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h). The top level using those components comes together in `fm_radio_datapath()` in [fm_radio.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.c).
+
+The data path consists of decimation and interpolation FIR filters, FM demodulation, and FM deemphasis.
+
+## FIR
+
+[fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) uses [dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h), [dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h), and the base [dsp/fir.h](#include "dsp/fir.h") header to declare various FIR filter functions.
+
+These header files are uses as if invoking a macro. For example, declaring a FIR filter function called `my_fir` looks like
+```c
+#define fir_name my_fir
+#define FIR_N_TAPS 4
+#define FIR_LOG2_N_TAPS 2 // log2(FIR_N_TAPS)
+#define fir_data_t uint16_t
+#define fir_coeff_t uint8_t
+#define fir_out_t uint26_t // data_width + coeff_width + log2(taps#)
+#define FIR_COEFFS {1, 2, 3, 4}
+#include "dsp/fir_decim.h"
+``` 
+
+
+### Decimation
+[dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h) is a header that is included as if invoking a macro. 
+
+### Interpolation
+
+## Demodulation
+
+
 
 
 
