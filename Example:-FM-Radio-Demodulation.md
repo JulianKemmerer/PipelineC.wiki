@@ -18,24 +18,21 @@ RF samples flow from the radio front end through the data path and are finally o
 
 # Future Radio Platform
 The specific rates and filtering required for the target SDR platform are as follows:
-1. IQ from radio 125MSPS
-2. 125MSPS decim by D=500 = 250KSPS
+1. IQ from radio: 125MSPS
+2. 125MSPS decimation by D=500 to 250KSPS
    * 3 decimation stages=[5,10,10]
 3. FM Demodulation using differentiator 
 4. Mono audio decimation
-   * 250KSPS upsample by N=24 = 6MSPS
-   * then downsample by M=125 = 48KSPS
+   * 250KSPS interpolate by N=24 = 6MSPS
+   * then decimate by M=125 = 48KSPS
      * stages=[5,5,5 # reuse 5x decim]
 
 ## FIR Design
-* FIR filters were design with a transition width ~= 1/3 of band
+* FIR filters were designed with a transition width ~= 1/3 of band
 * Stopband + transition width all fall WITHIN the Nyquist freq
 * http://t-filter.engineerjs.com/
   * Helper script to calculate values for `t-filter`
 ```py
-# Last two FIRs are same 
-# 10x decim ratio to sample rate
-# (Same FIR taps)
 def print_fir_config(fs, decim_factors):
   for d in decim_factors: 
     bw_in = fs/2
@@ -62,14 +59,16 @@ The build blocks of the design can be found in [fm_radio.h](https://github.com/J
 
 
 
-# `Simulation`:
+# Simulation
+Individual components have been simulated decimation, interpolation, and demodulation.
 
-* Work in progress `tb/` dir.
+The files in the testbench [tb/](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/tb/) directory.
+
 * `compare_samples.py` produces input samples and compares output.
 * `rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --sim --comb --cocotb --ghdl --run 123 &> sim_output.log && python3 compare_samples.py`
 
 
-# `Hardware Test`:
+# Hardware Test
 
 Hear audio? :)
 
