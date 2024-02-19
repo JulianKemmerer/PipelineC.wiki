@@ -61,9 +61,9 @@ The data path consists of decimation and interpolation FIR filters, FM demodulat
 
 ## FIR
 
-[fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) uses [dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h), [dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h), and the base [dsp/fir.h](#include "dsp/fir.h") header to declare various FIR filter functions.
+[fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) uses [dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h), [dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h), and the base [dsp/fir.h](#include "dsp/fir.h") header to declare various FIR filter configurations.
 
-These header files are uses as if invoking a macro. For example, declaring a FIR filter function called `my_fir` looks like
+These header files are used with 'arguments' as if invoking a macro. For example, declaring a FIR filter function called `my_fir` looks like:
 ```c
 #define fir_name my_fir
 #define FIR_N_TAPS 4
@@ -73,16 +73,18 @@ These header files are uses as if invoking a macro. For example, declaring a FIR
 #define fir_out_t uint26_t // data_width + coeff_width + log2(taps#)
 #define FIR_COEFFS {1, 2, 3, 4}
 #include "dsp/fir_decim.h"
-``` 
+```
+See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fir.c) for more syntax.
 
 
 ### Decimation
-[dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h) is a header that is included as if invoking a macro. 
+[dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h) is a header that is included as if invoking a macro. The decimation by N design includes a shifting window of samples, every N cycles the low pass FIR filter function is applied to the window and a single sample is output.
 
 ### Interpolation
+[dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample). Then this stream is filtered using a low pass FIR to smooth out the pulses of samples surrounded by zeros into a smoothly interpolated signal.
 
 ## Demodulation
-
+The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) 
 
 
 
