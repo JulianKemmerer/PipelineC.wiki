@@ -166,4 +166,8 @@ Hear audio? :)
 
 
 # Future Work
+## More Efficient Resource Use
+TODO CIC filters, combining/multiplexing multiple decim FIRs (ex. I and Q)...
+
+## Flow Control / Stalling Pipeline
 How to deal with flow control needed for more complicated interpolation? Ex. if back-to-back interpolation is needed then stalling/flow control pushing back into data path is required. Currently data path is free flowing with valid flag - but no ready flag to push back flow control exists.
