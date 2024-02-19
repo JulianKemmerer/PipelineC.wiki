@@ -70,6 +70,7 @@ The files in the testbench [tb/](https://github.com/JulianKemmerer/PipelineC/blo
 
 # Hardware Test
 
+TODO commit python script using soapy api
 Hear audio? :)
 
 
