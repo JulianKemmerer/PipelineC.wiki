@@ -3,7 +3,7 @@ _**WORK IN PROGRESS**_
 
 ***
 
-`TODO thanks to dutra and darkknight`
+`TODO thanks to dutra, darkknight, Deepwave`
 
 ![diagramofdesign](https://imgur.com/gnZvzMr.png)
 
