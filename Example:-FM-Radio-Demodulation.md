@@ -16,7 +16,7 @@ RF samples flow from the radio front end through the data path and are finally o
 2. FIR and decimate down to ~300KSPS needed for FM channel, ~150KHz frequency range.
 3. Demodulate FM signal, still ~300KSPS, raw FM signal (has mono+stereo+etc)
 4. FIR and decimate down to 15KHz band for mono audio, output 48KSPS audio.
-5. FM deemphasis, flatten high freq noise
+5. FM radio deemphasis, flatten high freq
 
 # Future Radio Platform
 The specific rates and filtering required for the target SDR platform are as follows:
@@ -28,10 +28,14 @@ The specific rates and filtering required for the target SDR platform are as fol
    * 250KSPS interpolate by N=24 = 6MSPS
    * then decimate by M=125 = 48KSPS
      * stages=[5,5,5 # reuse 5x decim]
+5. Skipped FM radio deemphasis for now...
+6. SDR platform requires output of 32 bits each cycle
+   * two 16b samples buffer is not shown in diagrams
 
 ## Top Level Interface
 TODO cmd line for building with --top
 TODO top level .sv file instance of pipelinec top 
+TODO summary of DWD sandbox build 
 
 ## FIR Design
 * FIR filters were designed with a transition width ~= 1/3 of band
