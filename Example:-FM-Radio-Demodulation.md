@@ -1,9 +1,8 @@
-_**WORK IN PROGRESS**_
+`TODO dutra and dk links names?`
 
+First off, this was a learning experience for me - and I wouldn't have gotten nearly as far as quickly as I did without the huge help from [Discord](https://discord.gg/9sWgH8gARY) users `dutracgi` and [darkknight512](https://voltagedivide.com/). Also, I want to extend a big thanks to [Deepwave Digital](https://deepwavedigital.com/) for 1) allowing me use of their [AIR-T 8201 SDR](https://deepwavedigital.com/hardware-products/air-t-edge-series/) hardware and [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/), and also 2) being a wonderful place to work :nerd_face:.
 
 ***
-
-`TODO thanks to dutra, darkknight, Deepwave`
 
 ![diagramofdesign](https://imgur.com/gnZvzMr.png)
 
