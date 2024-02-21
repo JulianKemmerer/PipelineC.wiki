@@ -27,7 +27,7 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
 4. Mono audio decimation
    * 250KSPS interpolate by N=24 = 6MSPS
    * then decimate by M=125 = 48KSPS
-     * stages=[5,5,5 # reuse 5x decim]
+     * stages=[5,5,5] # reuses 5x decim
 5. Skipped FM radio deemphasis for now...
 6. SDR platform requires output of 32 bits each cycle
    * two 16b samples buffer is not shown in diagrams
