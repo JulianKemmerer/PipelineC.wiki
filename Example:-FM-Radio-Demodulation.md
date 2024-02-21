@@ -8,7 +8,7 @@ First off, this was a learning experience for me - and I wouldn't have gotten ne
 
 Files for this demo can be found in [examples/sdr](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/sdr).
 
-# Design
+# Theory
 RF samples flow from the radio front end through the data path and are finally output as audio samples.
 
 1. Radio tuned center on FM station
