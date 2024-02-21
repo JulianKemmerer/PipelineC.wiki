@@ -34,34 +34,7 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
 6. SDR platform requires output of 32 bits each cycle
    * two 16b samples buffer is not shown in diagrams
 
-## Top Level Interface
-
-Building the design can be done like so:
-```
-./src/pipelinec examples/sdr/fm_radio.c --top fm_radio --out_dir ../pipelinec_output
-```
-
-The output top level interface of the design instantiated with the Deepwave Digital AXIS infrastructure looks like so:
-```sv
-// FM Radio demo for first RX channel
-// Always ready for input samples from radio
-assign dwd_rx0_m_axis_tready = 1;
-fm_radio fm_radio_inst(
-    .clk_125p0(dwd_axis_clk),
-    // Input IQ
-    .i_data_val_input(dwd_rx0_m_axis_tdata[15:0]),
-    .q_data_val_input(dwd_rx0_m_axis_tdata[31:16]),
-    .iq_valid_val_input(dwd_rx0_m_axis_tvalid),
-    // Output audio samples
-    .audio_samples_data_return_output(dwd_rx0_s_axis_tdata),
-    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid)
-);
-// Always outputting two audio samples
-assign dwd_rx0_s_axis_tkeep = '1;
-assign dwd_rx0_s_axis_tlast = 0;
-```
-
-## FIR Design
+## FIR Configuration
 * FIR filters were designed with a transition width ~= 1/3 of band
 * Stopband + transition width all fall WITHIN the Nyquist freq
 * http://t-filter.engineerjs.com/
@@ -90,6 +63,33 @@ print_fir_config(6e6, [24])
 Building blocks of the design can be found in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h). The top level using those components comes together in `fm_radio_datapath()` in [fm_radio.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.c).
 
 The data path consists of decimation and interpolation FIR filters, FM demodulation, and FM deemphasis.
+
+## Top Level Interface
+
+Building the design can be done like so:
+```
+./src/pipelinec examples/sdr/fm_radio.c --top fm_radio --out_dir ../pipelinec_output
+```
+
+The output top level interface of the design instantiated with the Deepwave Digital AXIS infrastructure looks like so:
+```sv
+// FM Radio demo for first RX channel
+// Always ready for input samples from radio
+assign dwd_rx0_m_axis_tready = 1;
+fm_radio fm_radio_inst(
+    .clk_125p0(dwd_axis_clk),
+    // Input IQ
+    .i_data_val_input(dwd_rx0_m_axis_tdata[15:0]),
+    .q_data_val_input(dwd_rx0_m_axis_tdata[31:16]),
+    .iq_valid_val_input(dwd_rx0_m_axis_tvalid),
+    // Output audio samples
+    .audio_samples_data_return_output(dwd_rx0_s_axis_tdata),
+    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid)
+);
+// Always outputting two audio samples
+assign dwd_rx0_s_axis_tkeep = '1;
+assign dwd_rx0_s_axis_tlast = 0;
+```
 
 ## FIR
 
