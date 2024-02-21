@@ -192,8 +192,10 @@ rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --s
 # Hardware Test
 
 The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py) is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples from the AIR-T device. It otherwise includes minor changes to be compatible with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/) build in use.
-
-The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player, ex. VLC. `$ ./airt_test.py`
+```
+$ ./airt_test.py
+```
+The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player, ex. VLC.
 
 
 # Future Work
