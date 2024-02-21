@@ -169,8 +169,9 @@ rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --s
 
 # Hardware Test
 
-TODO commit python script using soapy api
-Hear audio? :)
+The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py). Is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples on the AIR-T device.
+
+TODO hear audio?
 
 
 # Future Work
