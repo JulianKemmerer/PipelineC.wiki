@@ -36,7 +36,7 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
 
 ## FIR Configuration
 * FIR filters were designed with a transition width ~= 1/3 of band
-* Stopband + transition width all fall WITHIN the Nyquist freq
+* Transition width all falls WITHIN the Nyquist freq
 * http://t-filter.engineerjs.com/
   * Helper script to calculate values for `t-filter`
 ```py
