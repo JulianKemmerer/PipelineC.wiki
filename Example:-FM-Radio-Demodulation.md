@@ -35,9 +35,31 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
    * two 16b samples buffer is not shown in diagrams
 
 ## Top Level Interface
-TODO cmd line for building with --top
-TODO top level .sv file instance of pipelinec top 
-TODO summary of DWD sandbox build 
+
+Building the design can be done like so:
+```
+./src/pipelinec examples/sdr/fm_radio.c --top fm_radio --out_dir ../pipelinec_output
+```
+
+The output top level interface of the design instantiated with the Deepwave Digital AXIS infrastructure looks like so:
+```sv
+// FM Radio demo for first RX channel
+// Always ready for input samples from radio
+assign dwd_rx0_m_axis_tready = 1;
+fm_radio fm_radio_inst(
+    .clk_125p0(dwd_axis_clk),
+    // Input IQ
+    .i_data_val_input(dwd_rx0_m_axis_tdata[15:0]),
+    .q_data_val_input(dwd_rx0_m_axis_tdata[31:16]),
+    .iq_valid_val_input(dwd_rx0_m_axis_tvalid),
+    // Output audio samples
+    .audio_samples_data_return_output(dwd_rx0_s_axis_tdata),
+    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid)
+);
+// Always outputting two audio samples
+assign dwd_rx0_s_axis_tkeep = '1;
+assign dwd_rx0_s_axis_tlast = 0;
+```
 
 ## FIR Design
 * FIR filters were designed with a transition width ~= 1/3 of band
@@ -172,26 +194,6 @@ rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --s
 # Hardware Test
 
 The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py). Is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples on the AIR-T device and otherwise follows information provided from the `README.md` provided by the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/).
-
-For example, the top level interface of the design with the Deepwave Digital AXIS infrastructure looks like so:
-```sv
-// FM Radio demo for first RX channel
-// Always ready for input samples from radio
-assign dwd_rx0_m_axis_tready = 1;
-fm_radio fm_radio_inst(
-    .clk_125p0(dwd_axis_clk),
-    // Input IQ
-    .i_data_val_input(dwd_rx0_m_axis_tdata[15:0]),
-    .q_data_val_input(dwd_rx0_m_axis_tdata[31:16]),
-    .iq_valid_val_input(dwd_rx0_m_axis_tvalid),
-    // Output audio samples
-    .audio_samples_data_return_output(dwd_rx0_s_axis_tdata),
-    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid)
-);
-// Always outputting two audio samples
-assign dwd_rx0_s_axis_tkeep = '1;
-assign dwd_rx0_s_axis_tlast = 0;
-```
 
 The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player, ex. VLC.
 
