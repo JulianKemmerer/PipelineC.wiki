@@ -193,7 +193,7 @@ rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --s
 
 # Hardware Test
 
-The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py) is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples from the AIR-T device. It otherwise includes minor changes to be compatible with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/) build in use. For example: the `int16_t` audio samples are pulled from `SOAPY_SDR_CS16` complex IQ data returned by `sdr.readStream()` - instead of interleaved IQ, its just the audio samples directly.
+The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py) is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples from the AIR-T device. It otherwise includes minor changes to be compatible with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/) build in use. For example: the `int16_t` audio samples are pulled from `SOAPY_SDR_CS16` complex IQ data returned by `sdr.readStream()` - instead of interleaved IQ, its just 2 audio samples per complex sample returned.
 ```
 python3 ./airt_test.py
 ```
