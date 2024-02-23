@@ -104,7 +104,7 @@ These header files are used with 'arguments' as if invoking a macro. For example
 #define fir_coeff_t uint8_t
 #define fir_out_t uint26_t // data_width + coeff_width + log2(taps#)
 #define FIR_COEFFS {1, 2, 3, 4}
-#include "dsp/fir_decim.h"
+#include "dsp/fir.h"
 ```
 See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fir.c) for more syntax.
 
@@ -193,9 +193,9 @@ rm sim_output.log; python3 compare_samples.py && ../../../src/pipelinec tb.c --s
 
 # Hardware Test
 
-The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py) is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples from the AIR-T device. It otherwise includes minor changes to be compatible with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/) build in use.
+The hardware test script [airt_test.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/airt_test.py) is based on the [Deepwave provided tutorial](https://docs.deepwavedigital.com/Tutorials/1_hello_world/) for reading samples from the AIR-T device. It otherwise includes minor changes to be compatible with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/) build in use. For example: the `int16_t` audio samples are pulled from `SOAPY_SDR_CS16` complex IQ data returned by `sdr.readStream()` - instead of interleaved IQ, its just the audio samples directly.
 ```
-./airt_test.py
+python3 ./airt_test.py
 ```
 The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player, ex. VLC.
 
