@@ -137,7 +137,7 @@ Building the design can be done like so:
 ./src/pipelinec examples/sdr/fm_radio.c --top fm_radio --out_dir ../pipelinec_output
 ```
 
-The PipelineC tool outputs a `read_vhdl.tcl` script that can be sourced into the AirStack Sandbox Vivado project. Then output top level interface of the design instantiated with the Deepwave Digital AXIS infrastructure looks like so:
+The PipelineC tool outputs a `read_vhdl.tcl` script that can be sourced into the AirStack Sandbox Vivado project. The top level interface of the design when instantiated with the Deepwave Digital AXIS infrastructure looks like so:
 ```sv
 // Always ready for input samples from radio
 assign dwd_rx0_m_axis_tready = ~dwd_rx_axis_rst[0];
