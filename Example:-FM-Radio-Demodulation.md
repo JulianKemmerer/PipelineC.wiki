@@ -189,7 +189,9 @@ See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/exa
 
 ## Demodulation
 ![demoddifferentiatorimage](https://wirelesspi.com/wp-content/uploads/2023/06/figure-fm-demodulator-differentiate-divide.png)
+
 ![demoddifferentiatorimage-hardware](https://imgur.com/VjEY69yl.png)
+
 The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) implements [demodulation via differentiation](https://wirelesspi.com/frequency-modulation-fm-and-demodulation-using-dsp-techniques/) and
 could be written like so:
 ```c
