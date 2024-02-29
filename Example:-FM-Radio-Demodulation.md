@@ -69,7 +69,7 @@ The data path consists of decimation and interpolation FIR filters, FM demodulat
 
 ## Radio Data Path
 
-The entire code the FM radio data path is shown below:
+The entire code for the FM radio data path is shown below:
 ```c
 i16_stream_t fm_radio_datapath(ci16_stream_t in_sample){
   // First FIR+decimate to reduce frontend radio sample rate down to ~300KSPS
