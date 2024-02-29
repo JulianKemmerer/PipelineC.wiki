@@ -1,6 +1,6 @@
 First off, this was a learning experience for me. I took a DSP course in university, but just knowing some calculus doesn't help you implement real world DSP systems: it takes practical experience beyond theory. :fist_raised:
 
-I wouldn't have gotten nearly as far as quickly as I did without the huge help from [Discord](https://discord.gg/9sWgH8gARY) users `Dutra_CGI`[(blog)](https://popolog.me/) and `Darkknight512`[(blog)](https://voltagedivide.com/). Also, I want to extend a big thanks to [Deepwave Digital](https://deepwavedigital.com/) for 1) allowing me use of their [AIR-T 8201 SDR hardware](https://deepwavedigital.com/hardware-products/air-t-edge-series/) with [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/), and also 2) being a wonderful place to work :nerd_face:.
+I wouldn't have gotten nearly as far as quickly as I did without the huge help from [Discord](https://discord.gg/9sWgH8gARY) users `Dutra_CGI`[(blog)](https://popolog.me/) and `Darkknight512`[(blog)](https://voltagedivide.com/). Also, I want to extend a big thanks to [Deepwave Digital](https://deepwavedigital.com/) for 1) their help and allowing me use of [AIR-T 8201 SDR hardware](https://deepwavedigital.com/hardware-products/air-t-edge-series/) with [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/), and also for 2) being a wonderful place to work :nerd_face:.
 
 ***
 
@@ -30,12 +30,15 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
    * 250KSPS interpolate by N=24 = 6MSPS
    * then decimate by M=125 = 48KSPS
      * stages=[5,5,5] # reuses 5x decim
-5. Skipped FM radio deemphasis for now...
+     * last decimation stage has low pass filter for 15KHz audio range
+5. Deemphasis is done like a small one 1 tap FIR filter. `alpha` coefficient is region specific.
 6. SDR platform requires output of 32 bits each cycle
    * two 16b samples buffer is not shown in diagrams
+   * the second SDR channel is used as a debug stream of pre-demodulation 250KSPS data.
 
 ## FIR Configuration
-* FIR filters were designed with a transition width ~= 1/3 of band
+* Anti-alias FIR filters were designed with a transition width ~= 1/3 of band
+  * Except for final decimation stage with 15KHz LPF
 * Transition width all falls WITHIN the Nyquist freq
 * http://t-filter.engineerjs.com/
   * Helper script to calculate values for `t-filter`
@@ -62,7 +65,7 @@ print_fir_config(6e6, [24])
 
 Building blocks of the design can be found in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h). The top level using those components comes together in `fm_radio_datapath()` in [fm_radio.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.c).
 
-The data path consists of decimation and interpolation FIR filters, FM demodulation, and FM deemphasis.
+The data path consists of decimation and interpolation FIR filters, FM demodulation, and FM radio deemphasis.
 
 ## Top Level Interface
 
@@ -73,9 +76,9 @@ Building the design can be done like so:
 
 The PipelineC tool outputs a `read_vhdl.tcl` script that can be sourced into the AirStack Sandbox Vivado project. Then output top level interface of the design instantiated with the Deepwave Digital AXIS infrastructure looks like so:
 ```sv
-// FM Radio demo for first RX channel
 // Always ready for input samples from radio
-assign dwd_rx0_m_axis_tready = 1;
+assign dwd_rx0_m_axis_tready = ~dwd_rx_axis_rst[0];
+assign dwd_rx1_m_axis_tready = ~dwd_rx_axis_rst[1];
 fm_radio fm_radio_inst(
     .clk_125p0(dwd_axis_clk),
     // Input IQ
@@ -84,11 +87,17 @@ fm_radio fm_radio_inst(
     .iq_valid_val_input(dwd_rx0_m_axis_tvalid),
     // Output audio samples
     .audio_samples_data_return_output(dwd_rx0_s_axis_tdata),
-    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid)
+    .audio_samples_valid_return_output(dwd_rx0_s_axis_tvalid),
+    // Output debug data
+    .debug_data_return_output(dwd_rx1_s_axis_tdata),
+    .debug_data_valid_return_output(dwd_rx1_s_axis_tvalid)
 );
 // Always outputting two audio samples
 assign dwd_rx0_s_axis_tkeep = '1;
 assign dwd_rx0_s_axis_tlast = 0;
+// Debug output full word too
+assign dwd_rx1_s_axis_tkeep = '1;
+assign dwd_rx1_s_axis_tlast = 0;
 ```
 
 ## FIR
@@ -113,11 +122,11 @@ See [examples/fir.c](https://github.com/JulianKemmerer/PipelineC/blob/master/exa
 [dsp/fir_decim.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_decim.h) is a header that is included as if invoking a macro. The decimation by N design includes a shifting window of samples, every N cycles the low pass FIR filter function is applied to the window and a single sample is output.
 
 ### Interpolation
-[dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample rate). Then this stream of pulses surrounded by zeros is filtered using a low pass FIR to smoothly interpolate an output signal.
+[dsp/fir_interp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/dsp/fir_interp.h) is a header that is included as if invoking a macro. The interpolation by N design first inserts N-1 zeros into the data stream (increasing sample rate). Then this stream of pulses surrounded by zeros is filtered using a low pass FIR to smoothly interpolate an output signal. The FIR includes output gain adjustment to normalize the signal since interpolation introduced gain of 1/N.
 
 ## Demodulation
 ![demoddifferentiatorimage](https://wirelesspi.com/wp-content/uploads/2023/06/figure-fm-demodulator-differentiate-divide.png)
-
+![demoddifferentiatorimage-hardware](https://imgur.com/VjEY69yl.png)
 The `fm_demodulate()` function defined in [fm_radio.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/sdr/fm_radio.h) implements [demodulation via differentiation](https://wirelesspi.com/frequency-modulation-fm-and-demodulation-using-dsp-techniques/) and
 could be written like so:
 ```c
@@ -155,9 +164,40 @@ i16_stream_t fm_demodulate(ci16_stream_t iq_sample){
 Note that in the final design, the demodulation function was modified to not include the output scaling factor, and to isolate the `static` registers into a separate window function for autopipelining.
 
 ## Deemphasis
+Deemphasis is implemented with a specific coefficient `alpha':
+```c
+// Deemphasis
+// 75e-6 Tau (USA)
+// 50e-6 Tau (EU)
+#define USA
+#if defined(USA)
+#define fm_alpha (int16_t)(7123)
+#else
+#define fm_alpha (int16_t)(9637)
+#endif // TAU
+i16_stream_t deemphasis_wfm(i16_stream_t input){
+  /*
+      Sample rate: 48000Hz
+      typical time constant (tau) values:
+      WFM transmission in USA: 75 us -> tau = 75e-6
+      WFM transmission in EU:  50 us -> tau = 50e-6
+      More info at: http://www.cliftonlaboratories.com/fm_receivers_and_de-emphasis.htm
+      Simulate in octave: tau=75e-6; dt=1/48000; alpha = dt/(tau+dt); freqz([alpha],[1 -(1-alpha)])
+  */
+  static int16_t last_output = 0;
+  int16_t output = 0;
+  if(input.valid){
+    // process
+    output = (fm_alpha*input.data) >> 15;
+    output += ((32767-fm_alpha)*last_output) >> 15;
 
-`TODO`
-
+    // save last & return
+    last_output = output;
+  }
+  i16_stream_t output_stream = {.data = output, .valid = input.valid};
+  return output_stream;
+}
+```
 
 # Simulation
 Individual components have been simulated: decimation, interpolation, and demodulation.
@@ -197,7 +237,7 @@ The hardware test script [airt_test.py](https://github.com/JulianKemmerer/Pipeli
 ```
 python3 ./airt_test.py
 ```
-The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player, ex. VLC.
+The script can be configured with a number of seconds to record, ex. `audio_seconds = 5`. And the output file `fm_radio_audio.wav` can be played with a media player.
 
 
 # Future Work
