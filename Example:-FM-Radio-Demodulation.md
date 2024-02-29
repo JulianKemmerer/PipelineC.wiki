@@ -306,6 +306,9 @@ The script can be configured with a number of seconds to record, ex. `audio_seco
 
 
 # Future Work
+
+Running at 125MHz there should easily be ~500-2000x resource savings possible from the many decimation stages that reduce the sample rate well below the clock rate. Excited to try a go at saving resources? Reach out for more information - always happy to help!
+
 ## More Efficient Resource Use
 TODO CIC filters, combining/multiplexing multiple decim FIRs (ex. I and Q)...
 
