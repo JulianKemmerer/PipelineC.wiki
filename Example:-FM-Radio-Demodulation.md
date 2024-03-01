@@ -1,6 +1,6 @@
 First off, this was a learning experience for me. I took a DSP course in university, but just knowing some calculus doesn't help you implement real world DSP systems: it takes practical experience beyond theory. :fist_raised:
 
-I wouldn't have gotten nearly as far as quickly as I did without the huge help from [Discord](https://discord.gg/9sWgH8gARY) users `Dutra_CGI`[(blog)](https://popolog.me/) and `Darkknight512`[(blog)](https://voltagedivide.com/). Also, I want to extend a big thanks to [Deepwave Digital](https://deepwavedigital.com/) for 1) their help and allowing me use of [AIR-T 8201 SDR hardware](https://deepwavedigital.com/hardware-products/air-t-edge-series/) with [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/), and also for 2) being a wonderful place to work :nerd_face:.
+I wouldn't have gotten nearly as far as quickly as I did without the huge help from [Discord](https://discord.gg/9sWgH8gARY) users `Dutra_CGI`[(blog)](https://popolog.me/) and `Darkknight512`[(blog)](https://voltagedivide.com/). Also, I want to extend a big thanks to [Deepwave Digital](https://deepwavedigital.com/) for 1) their help and allowing me use of [AIR-T 8201 SDR hardware](https://deepwavedigital.com/hardware-products/air-t-edge-series/) with the [AirStack Sandbox FPGA Development Kit](https://deepwavedigital.com/software-products/airstack-sandbox/), and also for 2) being a wonderful place to work :nerd_face:.
 
 ***
 
