@@ -229,7 +229,7 @@ i16_stream_t fm_demodulate(ci16_stream_t iq_sample){
 Note that in the final design, the demodulation function was modified to not include the output scaling factor, and to isolate the `static` registers into a separate window function for autopipelining.
 
 ## Deemphasis
-Deemphasis is implemented with a specific coefficient `alpha':
+Deemphasis is implemented with a region specific coefficient:
 ```c
 // Deemphasis
 // 75e-6 Tau (USA)
