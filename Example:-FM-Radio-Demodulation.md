@@ -31,7 +31,7 @@ The specific rates and filtering required for the Deepwave AIR-T SDR platform ar
    * then decimate by M=125 = 48KSPS
      * stages=[5,5,5] # reuses 5x decim
      * last decimation stage has low pass filter for 15KHz audio range
-5. Deemphasis is done like a small one 1 tap FIR filter. `alpha` coefficient is region specific.
+5. Deemphasis is done like a small one 1 tap FIR filter. Coefficient is region specific.
 6. SDR platform requires output of 32 bits each cycle
    * two 16b samples buffer is not shown in diagrams
    * the second SDR channel is used as a debug stream of pre-demodulation 250KSPS data.
