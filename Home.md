@@ -48,7 +48,7 @@ Writing finalized comb. logic synthesis tool files...
 Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
-**[What is PipelineC in < 10 mins? Overview Presentation:](https://youtu.be/uDYx7VfJ78o) [w/ slides](https://docs.google.com/presentation/d/1J_r2tMaK-HK7qykgFhkN31wlt1xJmuv3B4w5eMQyN_k/edit?usp=sharing) [and paper](https://capra.cs.cornell.edu/latte23/paper/1.pdf)!:**
+**[What is PipelineC in < 10 mins? Overview Presentation:](https://youtu.be/uDYx7VfJ78o) [w/ slides](https://docs.google.com/presentation/d/1J_r2tMaK-HK7qykgFhkN31wlt1xJmuv3B4w5eMQyN_k/edit?usp=sharing) [and paper](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/LATTE23.pdf)!:**
 
 [![pcoverview](https://img.youtube.com/vi/uDYx7VfJ78o/0.jpg)](https://www.youtube.com/watch?v=uDYx7VfJ78o)
 
@@ -57,7 +57,7 @@ Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 * Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
-* I would love to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
+* Happy to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
 
 Tools:
 ```
