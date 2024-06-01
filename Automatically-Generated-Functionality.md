@@ -158,6 +158,18 @@ The READ and WRITE function signatures generated in that file depend on how and 
   * Ex. `elem_t the_ram[8][8][8][8]; // 4096 elements`
     * Four 3b indices/addresses is concatenated to form 12b address
 * State variables are not used directly, [that would infer registers and muxes instead](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays).
+  ```c
+  // Declare an array
+  static uint32_t my_ram[RAM_DEPTH];
+  
+  // Using array variable directly in code is regs+muxes
+  uint32_t rdata = my_ram[addr];
+  if(wr_enable) my_ram[addr] = wr_data;
+  
+  // Doing this _RAM_SP_RF_0 instead is same thing
+  // but will let the synthesis tool infer a proper RAM
+  uint32_t rdata = my_ram_RAM_SP_RF_0(addr, wr_data, wr_enable);
+  ```
 * Access to the RAM takes the form of stateful functions acting on that storage data
   * `elem_t <var_name>_<RAM_type>(address0,...,addressN, write_data, write_enable)`
   * Input arguments are read/write data+flags and output is read data
