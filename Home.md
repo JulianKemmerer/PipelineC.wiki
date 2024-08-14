@@ -277,7 +277,7 @@ Any function that follows these rules should work - only the most basic C stuff 
 5. Autopipelining requires only a single return statement (or none) per function.
 6. No increment or decrement (ex. ++) operators. *Use +=1
 7. Only casting to+from float<->integers is supported. *Can implement others if needed?
-8. Modulo(%) only for floating point  *Will implement integer similar to integer division in time
+8. Modulo(%) only for floating point  *[Trying to implement similar for integers](https://github.com/JulianKemmerer/PipelineC/issues/202)
 9. Unions are not yet supported. *[Will implement in time](https://github.com/JulianKemmerer/PipelineC/issues/162)
 10. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 
