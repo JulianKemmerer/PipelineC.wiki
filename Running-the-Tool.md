@@ -20,6 +20,8 @@
       * Test: `pipelinec ./examples/tool_tests/gowin.c`
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
       * Test: `pipelinec ./examples/tool_tests/efinity.c`
+    * **Cologne Chip Toolchain**: Defaults to `p_r` executable in user path. Otherwise edit the `CC_TOOLS_PATH` path at the top of [CC_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/CC_TOOLS.py). In both cases it is expected that the [most recent build](https://www.colognechip.com/programmable-logic/gatemate/gatemate-download) of `cc-toolchain` directory has been extracted.
+      * Test: `pipelinec ./examples/tool_tests/cc_tools.c`
     * **PyRTL Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for ~single `MAIN` function/pipeline designs only.
       * Test: `pipelinec ./examples/tool_tests/pyrtl.c`
 
@@ -42,13 +44,14 @@ _See `pipelinec -h` for all command line options._
 3. If the tool is stopped before completion you can rerun the tool specifying the same `--out_dir` to try and pick up where you left off. This is good for large designs / long synthesis sweeps. [But bad for other yet-to-be-resolved reasons](https://github.com/JulianKemmerer/PipelineC/issues/82):
     * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from your output directory if code is modified after parsing.
     * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
-4. The output of the tool is generated VHDL in the output directory.
+4. The output of the tool is generated VHDL in the output directory (see `vhdl_files.txt`):
     * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
     * **Intel Quartus**: A `pipelinec_top.qip` Quartus IP file is also generated.
     * **Lattice Diamond**: Refer to generated 'top' module project file in the output directory.
     * **GHDL+Yosys+NextPNR**: Refer to generated 'top' module build script `.sh` in the output directory.
     * **Gowin EDA**: Refer to generated 'top' module build `.tcl` script in the output directory.
     * **Efinix Efinity**: Refer to generated 'top' module build script `.sh` and project `.xml` in the output directory.
+    * **Cologne Chip Toolchain**: Refer to generated 'top' module build script `.sh` in the output directory.
     * **PyRTL Models**: Refer to generated 'top' module build script `.sh` in the output directory.
 
 # Generate Bitstream
@@ -66,6 +69,7 @@ _See `pipelinec -h` for all command line options._
     * **GHDL+Yosys+NextPNR**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
     * **Gowin EDA**: Refer to generated `vhdl_files.txt` and 'top' module files in the output directory.
     * **Efinix Efinity**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` and project `.xml` in the output directory.
+    * **Cologne Chip Toolchain**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
     * **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
 
 2. Proceed with normal bitstream generation flow. 
