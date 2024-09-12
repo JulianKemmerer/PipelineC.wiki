@@ -68,7 +68,8 @@ Synthesis:
   Lattice Diamond, 
   GHDL+Yosys+nextpnr,
   Gowin EDA, 
-  Efinix Efinity, 
+  Efinix Efinity,
+  Cologne Chip Toolchain,
   PyRTL Models
 Simulation: 
   Modelsim, 
