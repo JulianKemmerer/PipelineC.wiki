@@ -41,8 +41,8 @@ include links to code
 
 # Output Display
 * Summarize how VGA output works, cpu interface, functions for drawing, include links to code
-* Chasing beam side reading ddr
-* Write side from CPU
+* Chasing beam side reading AXI DDR interface shared resource bus
+* Write side from CPU AXI DDR interface shared resource bus
 
 # FFT Algorithm
 * Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
