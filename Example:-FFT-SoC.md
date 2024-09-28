@@ -57,4 +57,10 @@ include links to code
 * then switched to fixed
 * How to switch code, results in frame per sec?
 
+## Custom Hardware Accelerators
 
+### Data via CPU Memory Mapped Registers
+* TODO just compute pipeline with CPU managing data movement through regs
+
+### Data via Direct Memory Access
+* TODO custom hardware managing data movement and doing compute
