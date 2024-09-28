@@ -22,3 +22,13 @@ The target platform for this design is the [Digilent Arty FPGA dev board](https:
 * Summarize how VGA output works, cpu interface, functions for drawing
 
 # FFT Algorithm
+* Algorithm overview
+
+## Floating Point
+* First version is float
+
+## Fixed Point
+* then switched to fixed
+
+
+
