@@ -26,13 +26,23 @@ include links to code
     * TODO what stages in which cycles?
   * Long math operations, ex. division take several cycles depending on CPU clock.
   * Data Memory RAM block ram access takes 2 cycles.
+    * TODO what stages in which cycles?
   * Data Memory AXI access takes variable amounts of time.
+
+## Shared Resource Bus Summary
+* AXI like used for i2s samples and frame buffer access to ddr memory
+* TODO link to srb docs page
 
 # Input Samples
 * Summarize how input audio works, cpu interface, include links to code
+* I2S "PHY"
+* AXI DDR interface shared resource bus
+* Include extra discord link to #projects thread for DDR
 
 # Output Display
 * Summarize how VGA output works, cpu interface, functions for drawing, include links to code
+* Chasing beam side reading ddr
+* Write side from CPU
 
 # FFT Algorithm
 * Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
