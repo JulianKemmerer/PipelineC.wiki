@@ -5,7 +5,7 @@ WIP
 
 This page describes creating a System on Chip (SoC) that is capable of computing the [Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT) of an input signal.
 
-The target platform for this design is the [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
+The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
 * The input signal is audio from an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
 * The output is a [VGA PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) based live display of the signal's frequency spectrum and time-domain samples.
 * Compute is done primarily by:
@@ -16,8 +16,10 @@ The target platform for this design is the [Digilent Arty FPGA dev board](https:
 TODO OVERVIEW BLOCK DIAGRAM
 
 
+
 # CPU Summary
 Include just CPU part of diagram?
+include links to code
 
 * Multi Cycle Design: ~2-N clocks per instruction
   * Reg-to-Reg operations take 2 cycles.
@@ -27,13 +29,13 @@ Include just CPU part of diagram?
   * Data Memory AXI access takes variable amounts of time.
 
 # Input Samples
-* Summarize how input audio works, cpu interface
+* Summarize how input audio works, cpu interface, include links to code
 
 # Output Display
-* Summarize how VGA output works, cpu interface, functions for drawing
+* Summarize how VGA output works, cpu interface, functions for drawing, include links to code
 
 # FFT Algorithm
-* Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub
+* Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
 
 
 ## Floating Point
