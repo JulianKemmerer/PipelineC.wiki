@@ -85,7 +85,7 @@ For example, if the device is a simple `byte-address memory mapped RAM`, request
 Shared resource buses use [valid+ready](http://fpgacpu.ca/fpga/handshake.html) handshaking just like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-transfers-and-transactions). Each of the five channels (write request, write data, write response, read request, and read data) has its own handshaking signals.
 
 ### Bursts and Pipelining
-Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-signals), these buses have pipelining via multiple `ID`s for transactions in flight. 
+Again, like [AXI](https://developer.arm.com/documentation/102202/0300/Channel-signals), these buses have pipelining and support multiple `ID`s with transactions in flight. 
 
 Multi cycle bursts of data bounded by packet `last` flags also exist but are unused/untested in most cases.
 
