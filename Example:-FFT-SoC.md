@@ -13,7 +13,17 @@ The target platform for this design is the [Digilent Arty FPGA dev board](https:
   * custom hardware accelerators 
 
 
+TODO OVERVIEW BLOCK DIAGRAM
+
+
 # CPU Summary
+Include just CPU part of diagram?
+
+* Multi Cycle Design: ~2~N clocks per instruction
+  * Reg-to-Reg operations take 2 cycles.
+  * Long math operations, ex. division take several cycles.
+  * BRAM access takes 2 cycles.
+  * AXI access takes variable amount of time.
 
 # Input Samples
 * Summarize how input audio works, cpu interface
@@ -22,13 +32,16 @@ The target platform for this design is the [Digilent Arty FPGA dev board](https:
 * Summarize how VGA output works, cpu interface, functions for drawing
 
 # FFT Algorithm
-* Algorithm overview
+* Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub
+
 
 ## Floating Point
 * First version is float
+* link to original example from web?
+* How to switch code, results in sec per frame?
 
 ## Fixed Point
 * then switched to fixed
-
+* How to switch code, results in frame per sec?
 
 
