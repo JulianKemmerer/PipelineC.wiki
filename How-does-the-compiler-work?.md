@@ -1,4 +1,6 @@
-# / Why don't you write a paper?
+# / Did you write a paper?
+
+You should find at least one paper in [/docs](https://github.com/JulianKemmerer/PipelineC/tree/master/docs).
 
 I have a day job - message me for details please. Happy to talk your ears off. I will update this when not implementing new features, making improvements, and the like...
 
