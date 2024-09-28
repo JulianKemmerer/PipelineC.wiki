@@ -19,11 +19,12 @@ TODO OVERVIEW BLOCK DIAGRAM
 # CPU Summary
 Include just CPU part of diagram?
 
-* Multi Cycle Design: ~2~N clocks per instruction
+* Multi Cycle Design: ~2-N clocks per instruction
   * Reg-to-Reg operations take 2 cycles.
-  * Long math operations, ex. division take several cycles.
-  * BRAM access takes 2 cycles.
-  * AXI access takes variable amount of time.
+    * TODO what stages in which cycles?
+  * Long math operations, ex. division take several cycles depending on CPU clock.
+  * Data Memory RAM block ram access takes 2 cycles.
+  * Data Memory AXI access takes variable amounts of time.
 
 # Input Samples
 * Summarize how input audio works, cpu interface
