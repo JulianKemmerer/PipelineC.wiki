@@ -52,7 +52,7 @@ The memory map connecting data memory reads and write to peripherals can be foun
 ## Shared Resource Bus Summary
 ![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
 
-The arbitration of `managers (M) / 'hosts'` making requests to and receiving responses from `subordinates (S) / 'devices'` is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides the handshaking based arbitration to connect multiple hosts and devices.
+The arbitration of `managers (M) / 'hosts'` making requests to and receiving responses from `subordinates (S) / 'devices'` is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides the handshaking based infrastructure for connecting multiple hosts and devices.
 
 In this design I2S, VGA, and the CPU act as hosts making requests to read and write the shared off chip DDR memory. For example, the CPU connects to the AXI bus for the Xilinx DDR controller `axi_xil_mem` [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L130).
 
