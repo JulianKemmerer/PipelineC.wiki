@@ -24,7 +24,7 @@ TODO update image?
 
 ![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
 
-The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The top level `.c` file for this FSM based design is in [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c).
+The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c).
 
 As seen in the diagram above, the CPU has the following states [defined in code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L318):
 ```
@@ -37,9 +37,6 @@ MEMORY_END
 NEXT_PC / WRITE_BACK
 ```
 
-The memory map connecting DMEM reads and write to perhpericals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60).
-
-
 * Multi Cycle Design: ~3-N clocks per instruction
   * All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK stages.  
   * Can pass through multiple FSM states in a single cycle.
@@ -49,7 +46,12 @@ The memory map connecting DMEM reads and write to perhpericals can be found [her
   * Data Memory RAM block ram access takes an extra clock cycle.
   * Data Memory RAM AXI access takes variable amounts of time.
 
+The memory map connecting data memory reads and write to peripherals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60). PipelineC provided hooks for working with busses like AXI come from the use of the `Shared Resource Bus` library.
+
+
 ## Shared Resource Bus Summary
+![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
+
 * AXI like used for i2s samples and frame buffer access to ddr memory
 * TODO link to srb docs page
 
