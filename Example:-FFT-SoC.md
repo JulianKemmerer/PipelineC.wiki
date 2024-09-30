@@ -24,21 +24,30 @@ TODO update image?
 
 ![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
 
-The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V).
+The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The top level `.c` file for this FSM based design is in [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c).
 
-TODO top level file
-stages info
-memory map file
+As seen in the diagram above, the CPU has the following states [defined in code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L318):
+```
+FETCH_START
+FETCH_END / DECODE / REG_READ_START
+REG_READ_END / EXECUTE_START
+EXECUTE_END
+MEMORY_START
+MEMORY_END
+NEXT_PC / WRITE_BACK
+```
 
-include links to code
+The memory map connecting DMEM reads and write to perhpericals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60).
 
-* Multi Cycle Design: ~2-N clocks per instruction
-  * Reg-to-Reg operations take 2 cycles.
-    * TODO what stages in which cycles?
-  * Long math operations, ex. division take several cycles depending on CPU clock.
-  * Data Memory RAM block ram access takes 2 cycles.
-    * TODO what stages in which cycles?
-  * Data Memory AXI access takes variable amounts of time.
+
+* Multi Cycle Design: ~3-N clocks per instruction
+  * All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK stages.  
+  * Can pass through multiple FSM states in a single cycle.
+    * Red lines in diagram represent single cycle register delays.
+    * For example: The path from register file output, to and from memory mapped registers, and finally through the next PC/write back logic can occur in a single cycle.
+  * Long math operations, ex. division take several cycles depending on CPU clock rate requiring extra pipelining.
+  * Data Memory RAM block ram access takes an extra clock cycle.
+  * Data Memory RAM AXI access takes variable amounts of time.
 
 ## Shared Resource Bus Summary
 * AXI like used for i2s samples and frame buffer access to ddr memory
