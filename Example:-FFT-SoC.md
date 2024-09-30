@@ -97,9 +97,34 @@ void i2s_read(i2s_sample_in_mem_t** samples_ptr_out, int* n_samples_out){
 From there another wrapper layer does some pointer math to output an array of samples as they reside in DDR memory. Reads and writes of samples at those addresses is mapped to transactions over the shared resource AXI bus.
 
 # Output Display
-* Summarize how VGA output works, cpu interface, functions for drawing, include links to code
-* Chasing beam side reading AXI DDR interface shared resource bus
-* Write side from CPU AXI DDR interface shared resource bus
+Building on previous work with a [VGA PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) that is connected to [AXI DDR memory via a shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus#dual-frame-buffer), this design also has a small state machine doing AXI reads to queue up [frame buffer pixels from DDR](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c) memory. These pixels are streamed out as VGA timing chases the beam.
+
+The CPU interface for the frame buffer simply reads and writes an array of pixels that have been [memory mapped to the AXI shared resource bus](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L127). 
+
+```c
+static volatile pixel_t* FB0 = (pixel_t*)FB0_ADDR;
+pixel_t frame_buf_read(uint16_t x, uint16_t y)
+{
+  return FB0[pos_to_pixel_index(x,y)];
+}
+void frame_buf_write(uint16_t x, uint16_t y, pixel_t pixel)
+{
+  FB0[pos_to_pixel_index(x,y)] = pixel;
+}
+```
+
+Using these functions to read and write individual pixels the full final output image is drawn with [three helper functions](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c):
+```c
+void drawRect(int start_x, int start_y, int end_x, int end_y, uint8_t color);
+void draw_spectrum(int width, int height, fft_data_t* pwr_bins);
+void draw_waveform(int width, int height, int line_width, fft_in_t* input_samples);
+```
+
+TODO info on algorithm redraws only changed pixels
+
+
+
+
 
 # FFT Algorithm
 * Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
