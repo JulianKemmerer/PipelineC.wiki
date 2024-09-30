@@ -5,6 +5,8 @@ WIP
 
 _First off, a big thanks to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI`[(blog)](https://popolog.me/) for helping with all the practical FFT implementation advice and bug fixes to get things going._
 
+TODO image of monitor spectrum and waveform output
+
 This page describes creating a [System on Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC) that is capable of computing the [Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT) of an input signal.
 
 The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
@@ -38,13 +40,13 @@ NEXT_PC / WRITE_BACK
 ```
 
 * Multi Cycle Design: ~3-N clocks per instruction
-  * All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK stages.  
-  * Can pass through multiple FSM states in a single cycle.
-    * Red lines in diagram represent single cycle register delays.
-    * For example: The path from register file output, to and from memory mapped registers, and finally through the next PC/write back logic can occur in a single cycle.
-  * Long math operations, ex. division take several cycles depending on CPU clock rate requiring extra pipelining.
-  * Data Memory RAM block ram access takes an extra clock cycle.
-  * Data Memory RAM AXI access takes variable amounts of time.
+* All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK stages.  
+* Can pass through multiple FSM states in a single cycle.
+  * Red lines in diagram represent single cycle register delays.
+  * For example: The path from register file output, to and from memory mapped registers, and finally through the next PC/write back logic can occur in a single cycle.
+* Long math operations, ex. division, take several cycles depending on CPU clock rate requiring extra pipelining.
+* Data Memory RAM block ram access takes an extra clock cycle.
+* Data Memory RAM AXI access takes variable amounts of time.
 
 The memory map connecting data memory reads and write to peripherals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60). PipelineC provided hooks for working with busses like AXI come from the use of the `Shared Resource Bus` library.
 
