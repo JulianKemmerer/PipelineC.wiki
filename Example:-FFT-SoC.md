@@ -65,7 +65,7 @@ Building on previous work with an [I2S PMOD](https://github.com/JulianKemmerer/P
 
 The data path of audio samples into DDR memory and back out again was proved out in [i2s_axi_loopback.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_axi_loopback.c) as [documented on Discord](https://discord.com/channels/545823859006242826/1264750393959780374).
 
-In the full design the CPU gets a copy of the receive descriptors stream.
+In the full design as audio samples pass through the DDR-loopback the CPU is able to get a copy of the received samples.
 
 ```c
 void i2s_rx_out_desc_READ(axi_descriptor_t* desc_out){
@@ -77,7 +77,7 @@ void i2s_rx_out_desc_READ(axi_descriptor_t* desc_out){
   mm_handshake_valid->i2s_rx_out_desc = 0;
 }
 ```
-The lowest level of code wraps the [memory mapped registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L205) where the descriptors are read from the hardware.
+The lowest level of code wraps the [memory mapped registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L205) where the samples descriptors are read from hardware FIFOs.
 
 ```c
 void i2s_read(i2s_sample_in_mem_t** samples_ptr_out, int* n_samples_out){
