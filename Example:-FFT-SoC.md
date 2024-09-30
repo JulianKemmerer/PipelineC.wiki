@@ -17,9 +17,19 @@ The target platform for this design is a [Digilent Arty FPGA dev board](https://
 
 ![overview diagram](https://imgur.com/URrzDzw.png)
 
+TODO update image?
+
 
 # CPU Summary
-Include just CPU part of diagram?
+
+![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
+
+The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V).
+
+TODO top level file
+stages info
+memory map file
+
 include links to code
 
 * Multi Cycle Design: ~2-N clocks per instruction
