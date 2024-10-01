@@ -134,8 +134,29 @@ In both cases, for the line position in time domain waveform, and for the bar he
 
 ![cooley tukey butterfly](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/DIT-FFT-butterfly.svg/1920px-DIT-FFT-butterfly.svg.png)
 
+The input to this algorithm is a power of two sized array of input samples (complex values, in the case of audio, imaginary part=0).
 
-This design is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm). This iterative version uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. 
+The design showing in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) design is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N/2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and a scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiply, addition, and subtractions to update each output value. This is followed by another complex multiplication to update the complex exponential values for the next sample. 
+
+```c
+// t = twiddle factor
+t = omega * output[k + j + m_1_2];
+u = output[k + j];
+// calculating y[k + j]
+output[k + j] = u + t;
+// calculating y[k+j+n/2]
+output[k + j + m_1_2] = u - t;
+// update omega
+omega = omega * omega_m;
+```
+
+The output of this algorithm is equal sized output array of FFT bin values (complex values). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts into the "spectrum" the user sees on screen.
+
+Signature of [the C code used](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) look like:
+```c
+void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
+void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
+```
 
 * TODO Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
 
