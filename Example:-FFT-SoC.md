@@ -22,6 +22,9 @@ The target platform for this design is a [Digilent Arty FPGA dev board](https://
 TODO update image?
 
 
+If you have more questions and comments after reading what's here, feel free to stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) to chat :).
+
+
 # CPU Summary
 
 ![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
