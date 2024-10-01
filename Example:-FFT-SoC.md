@@ -47,7 +47,7 @@ NEXT_PC / WRITE_BACK
 * Can pass through multiple FSM states in a single cycle.
   * Red lines in diagram represent single cycle register delays.
   * For example: The path from register file output, to and from memory mapped registers, and finally through the next PC/write back logic can occur in a single cycle.
-* Long math operations, ex. division, take several cycles depending on CPU clock rate requiring extra pipelining.
+* Long math operations, ex. division, take several cycles depending on CPU clock rate requiring extra auto-pipelining.
 * Data Memory RAM block ram access takes an extra clock cycle.
 * Data Memory RAM AXI access takes variable amounts of time.
 
