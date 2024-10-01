@@ -158,8 +158,9 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
 void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
 ```
 
-* TODO Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
+## Testing
 
+TODO `gcc fft_demo.c -lm -o fft_demo && ./fft_demo | python3 fft_demo.py`
 
 ## Floating Point
 * First version is float
