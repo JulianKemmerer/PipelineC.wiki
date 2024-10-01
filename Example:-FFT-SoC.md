@@ -7,7 +7,7 @@ _First off, a big thanks to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra
 
 TODO image of monitor spectrum and waveform output
 
-This page describes creating a [System on Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC) that is capable of computing the [Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT) of an input signal.
+This page describes creating a [System on Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC) that is capable of computing [an implementation of the Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT).
 
 The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
 * The input signal is audio from an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
@@ -131,7 +131,13 @@ Drawing a rectangle `drawRect` iterates over an x,y range to fill in the require
 In both cases, for the line position in time domain waveform, and for the bar height of the spectrum bin, the helper functions maintain a static local variable of the last drawn height/position. As such, when new time domain samples and frequency spectrum values need to be drawn to the screen, first the old pixels are erased, and then only the changed new pixels are written.
 
 # FFT Algorithm
-* Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
+
+![cooley tukey butterfly](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/DIT-FFT-butterfly.svg/1920px-DIT-FFT-butterfly.svg.png)
+
+
+This design is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm). This iterative version uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. 
+
+* TODO Algorithm overview, Bit reverse order, omega exp values, butterfly loop mult, add, sub, include links to code
 
 
 ## Floating Point
@@ -148,5 +154,8 @@ In both cases, for the line position in time domain waveform, and for the bar he
 ### Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
 
-### Data via Direct Memory Access
-* TODO custom hardware managing data movement and doing compute
+### Data directly to FFT compute unit
+* TODO hardware taking I2S samples as input directly 
+
+### Data indirectly to FFT unit via Direct Memory Access
+* TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
