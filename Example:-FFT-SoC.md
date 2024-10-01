@@ -59,13 +59,15 @@ The arbitration of `managers (M) / 'hosts'` making requests to and receiving res
 In this design I2S, VGA, and the CPU act as hosts making requests to read and write the shared off chip DDR memory. For example, the CPU connects to the AXI bus for the Xilinx DDR controller `axi_xil_mem` [here in the memory map](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L130).
 
 # Input Samples
-Building on previous work with an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) this design adapts the handshake of I2S samples to(transmit/output audio) and from(receive/input audio) the PMOD into reads(of TX data) and writes(of RX data) over the AXI bus leading to off chip memory. 
+Building on previous work with an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) this design adapts the handshake of I2S samples to(transmit/output audio) and from(receive/input audio) the PMOD into reads(of TX data) and writes(of RX data) over the AXI shared resource bus leading to off chip memory. 
 
 ![I2S DDR loopback diagram](https://github.com/user-attachments/assets/2a459b4f-7f73-4986-9497-5545d907b013)
 
 The data path of audio samples into DDR memory and back out again was proved out in [i2s_axi_loopback.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_axi_loopback.c) as [documented on Discord](https://discord.com/channels/545823859006242826/1264750393959780374).
 
 In the full design as audio samples pass through the DDR-loopback the CPU is able to get a copy of the received samples.
+
+The lowest level of code wraps the [memory mapped registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L205) where the samples descriptors are read from hardware FIFOs.
 
 ```c
 void i2s_rx_out_desc_READ(axi_descriptor_t* desc_out){
@@ -77,7 +79,8 @@ void i2s_rx_out_desc_READ(axi_descriptor_t* desc_out){
   mm_handshake_valid->i2s_rx_out_desc = 0;
 }
 ```
-The lowest level of code wraps the [memory mapped registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L205) where the samples descriptors are read from hardware FIFOs.
+
+From there another wrapper layer does some pointer math to output an array of samples as they reside in DDR memory. Reads and writes of samples at those addresses is mapped to transactions over the shared resource AXI bus.
 
 ```c
 void i2s_read(i2s_sample_in_mem_t** samples_ptr_out, int* n_samples_out){
@@ -93,8 +96,6 @@ void i2s_read(i2s_sample_in_mem_t** samples_ptr_out, int* n_samples_out){
   *n_samples_out = n_samples;
 }
 ```
-
-From there another wrapper layer does some pointer math to output an array of samples as they reside in DDR memory. Reads and writes of samples at those addresses is mapped to transactions over the shared resource AXI bus.
 
 # Output Display
 Building on previous work with a [VGA PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) that is connected to [AXI DDR memory via a shared resource bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus#dual-frame-buffer), this design also has a small state machine doing AXI reads to queue up [frame buffer pixels from DDR](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/shared_resource_bus/axi_frame_buffer/ddr_dual_frame_buffer.c) memory. These pixels are streamed out as VGA timing chases the beam.
