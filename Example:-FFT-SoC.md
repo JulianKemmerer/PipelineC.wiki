@@ -16,9 +16,7 @@ The target platform for this design is a [Digilent Arty FPGA dev board](https://
   * a [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V)
   * custom hardware accelerators 
 
-
-
-Being done in PipelineC it's possible to automatically pipelining both the math of some RISC-V instructions as well as the arbitrary pure functions that describe the custom compute pipelines attached to the CPU. This enabled easily exploring a range of operating frequencies, on a range of target FPGA devices, without needing to change any of the hardware description.
+Being done in PipelineC it's possible to automatically pipeline both the math of some RISC-V instructions as well as the arbitrary pure functions that describe the custom compute pipelines attached to the CPU. This enabled easily exploring a range of compute pipelines, with a range of operating frequencies, on a range of target FPGA devices.
 
 
 ![overview diagram](https://imgur.com/URrzDzw.png)
