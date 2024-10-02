@@ -159,7 +159,7 @@ output[k + j + m_1_2] = u - t;
 omega = omega * omega_m;
 ```
 
-The output of this algorithm is an equal sized output array of FFT frequency bin values (complex) covering a frequency range based on the sample rate `fs`: `[0,fs/2] and [-fs/2,0]` (typically shifted in post processing so range is simply -`[fs/2,fs/2]`). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts of positive frequency bins into the "spectrum" histogram the user sees on screen.
+The output of this algorithm is an equal sized output array of FFT frequency bin values (complex) covering a frequency range based on the sample rate `fs`: `[0,fs/2] and [-fs/2,0]` (typically shifted in post processing so range is simply `[-fs/2,fs/2]`). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts of positive frequency bins into the "faked power spectrum" histogram the user sees on screen.
 
 ## Testing
 
