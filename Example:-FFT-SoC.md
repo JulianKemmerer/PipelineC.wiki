@@ -162,8 +162,33 @@ omega = omega * omega_m;
 The output of this algorithm is an equal sized output array of FFT frequency bin values (complex) covering a frequency range based on the sample rate `fs`: `[0,fs/2] and [-fs/2,0]` (typically shifted in post processing so range is simply `[-fs/2,fs/2]`). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts of positive frequency bins into the "faked power spectrum" histogram the user sees on screen.
 
 ## Testing
+Using a command like:
+```sh
+gcc fft_demo.c -lm -o fft_demo && ./fft_demo | python3 fft_demo.py
+```
+it is possible to run a demo of the C code algorithm and plot the resulting output.
 
-TODO `gcc fft_demo.c -lm -o fft_demo && ./fft_demo | python3 fft_demo.py`
+`fft_demo.c` is configured with some parameters:
+```c
+#define NFFT (1<<10)
+// Set sample rate for working out units
+#define SAMPLE_RATE_INT_HZ 44100 // Fs in integer Hz
+#define TONE_RATE_INT_HZ 12345 // integer Hz
+```
+and then demos [fir_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h) functionality by:
+1) Generating a test tone input signal
+2) Dumping input signal values to console stdout
+3) Using `compute_fft_cc` function to compute FFT
+4) Using `compute_fake_power` to compute the power histogram bins
+5) Dumping output FFT values and power bins to console
+6) Uses `drawRect` and `draw_spectrum` modified to dump pixel writes to console.
+
+The following [fir_demo.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.py) Python script parses all of the stdout console contents to produce plots like those shown below:
+
+![example plots from test script](https://imgur.com/Q8RE4dc.png)
+
+The figures step through the computation from: input time domain signal, a known correct FFT computed by `np.fft`, the FFT values as computed by the C code, the power bins as computed by the C code, and finally the VGA pixels written by the C code.
+
 
 ## CPU Main Loop
 
