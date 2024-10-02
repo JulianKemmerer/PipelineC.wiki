@@ -202,19 +202,22 @@ The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/mast
 By closely examining the status LEDs it is clear that the `compute_fft_cc` is the bottleneck longest part of each iteration.
 
 ## Floating Point
-* First version is float
-* link to original example from web?
-* How to switch code, results in sec per frame?
+
+The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/a51ad5149db1444cbd86b80a0390403394ab6c8e/examples/risc-v/gcc_test/fft_demo.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed by software.
+
+TODO data types, not cordic exp 
+
+* Results in sec per frame?
 * scale clock rate to ~10x?
 
 ## Fixed Point
-* then switched to fixed
-* How to switch code, results in frame per sec?
+* then switched to fixed, How to switch code
+* results in frame per sec?
 * scale clock rate to ~10x?
 
 ## Custom Hardware Accelerators
 
-TODO Starting with core pipeline doing the complex mult add sub N=2 point fft butterfly. Benefit of iterative Cooley–Tukey FFT algorithm is easy to unroll loops for running on parallel hardware.
+TODO Starting with core pipeline auto pipelined by pipelinec doing the complex mult add sub N=2 point fft butterfly. Benefit of iterative Cooley–Tukey FFT algorithm is easy to unroll loops for running on parallel hardware.
 
 ### Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
