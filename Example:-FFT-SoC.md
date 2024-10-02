@@ -194,7 +194,7 @@ The figures step through the computation from: input time domain signal, a known
 
 The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c). It does the following repeatedly, while updating status LEDs for each step:
 1) Get a pointer to a batch of N I2S samples in DDR memory using `i2s_read`.
-2) Copy the I2S samples from the DDR part of data memory into a BRAM mapped portion.
+2) Copy the I2S samples from the DDR part of data memory into a BRAM mapped portion while doing any fixed/floating point conversions needed.
 3) Compute the FFT using `compute_fft_cc`.
 4) Compute the approximated power histogram using `compute_fake_power`.
 5) Update the screen with `draw_spectrum` and `draw_spectrum`.
