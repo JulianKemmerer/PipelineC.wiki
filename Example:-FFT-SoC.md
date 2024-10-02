@@ -167,7 +167,7 @@ TODO `gcc fft_demo.c -lm -o fft_demo && ./fft_demo | python3 fft_demo.py`
 
 ## CPU Main Loop
 
-TODO main loop copying samples doing data format conversion, fft, power, draw, repeat, links to code etc
+TODO main loop steps with debug leds, copying samples doing data format conversion, fft, power, draw, repeat, links to code etc
 
 ## Floating Point
 * First version is float
