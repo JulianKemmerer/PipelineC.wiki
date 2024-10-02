@@ -145,7 +145,7 @@ void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
 
 The input to this algorithm is a power of two sized array of input samples (complex values, in the case of audio, imaginary part=0).
 
-The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` values for the next sample. 
+The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
 
 ```c
 // t = twiddle factor
@@ -159,7 +159,7 @@ output[k + j + m_1_2] = u - t;
 omega = omega * omega_m;
 ```
 
-The output of this algorithm is equal sized output array of FFT bin values (complex values) covering a frequency range based on the sample rate `fs`: `[0,fs/2] and [-fs/2,0]` (typically shifted in post processing so range is simply -`[fs/2,fs/2]`). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts of positive frequency bins into the "spectrum" histogram the user sees on screen.
+The output of this algorithm is an equal sized output array of FFT frequency bin values (complex) covering a frequency range based on the sample rate `fs`: `[0,fs/2] and [-fs/2,0]` (typically shifted in post processing so range is simply -`[fs/2,fs/2]`). From there, a power-like(missing squaring and square root) computation of `output_pwr[i] = abs(re) + abs(im);` is used to combine the real and imaginary parts of positive frequency bins into the "spectrum" histogram the user sees on screen.
 
 ## Testing
 
