@@ -132,7 +132,7 @@ Drawing a rectangle `drawRect` iterates over an x,y range to fill in the require
 
 `draw_waveform` relatively simply scales the audio samples time domain signal into points(rectangles of some line width)  in the upper half of the frame (time in x pixels, amplitude into y pixels). `draw_spectrum` does something similar to draw the spectrum as series of narrow rectangles. The power in each bin is used to calculate the y-pixels height of each bar. 
 
-In both cases, for the line position in time domain waveform, and for the bar height of the spectrum bin, the helper functions maintain a static local variable of the last drawn height/position. As such, when new time domain samples and frequency spectrum values need to be drawn to the screen, first the old pixels are erased, and then only the changed new pixels are written.
+In both cases, for the line position in time domain waveform, and for the bar height of the spectrum bin, the helper functions maintain a static local variable of the last drawn height/position. As such, when new time domain samples and frequency spectrum values need to be drawn to the screen only the changed new pixels are written.
 
 # FFT Algorithm
 
