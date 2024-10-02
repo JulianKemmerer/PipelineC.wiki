@@ -192,16 +192,25 @@ The figures step through the computation from: input time domain signal, a known
 
 ## CPU Main Loop
 
-TODO main loop steps with debug leds, copying samples doing data format conversion, fft, power, draw, repeat, links to code etc
+The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c). It does the following repeatedly, while updating status LEDs for each step:
+1) Get a pointer to a batch of N I2S samples in DDR memory using `i2s_read`.
+2) Copy the I2S samples from the DDR part of data memory into a BRAM mapped portion.
+3) Compute the FFT using `compute_fft_cc`.
+4) Compute the approximated power histogram using `compute_fake_power`.
+5) Update the screen with `draw_spectrum` and `draw_spectrum`.
+
+By closely examining the status LEDs it is clear that the `compute_fft_cc` is the bottleneck longest part of each iteration.
 
 ## Floating Point
 * First version is float
 * link to original example from web?
 * How to switch code, results in sec per frame?
+* scale clock rate to ~10x?
 
 ## Fixed Point
 * then switched to fixed
 * How to switch code, results in frame per sec?
+* scale clock rate to ~10x?
 
 ## Custom Hardware Accelerators
 
