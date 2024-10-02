@@ -55,7 +55,7 @@ NEXT_PC / WRITE_BACK
 * Data Memory RAM block ram access takes an extra clock cycle.
 * Data Memory RAM AXI access takes variable amounts of time.
 
-The memory map connecting data memory reads and write to peripherals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60). PipelineC provided hooks for working with busses like AXI come from the use of the `Shared Resource Bus` library.
+The memory map connecting data memory reads and writes to peripherals can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L60). PipelineC provides hooks for working with busses like AXI via the `Shared Resource Bus` library.
 
 
 ## Shared Resource Bus Summary
