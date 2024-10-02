@@ -33,7 +33,7 @@ If you have more questions and comments after reading what's here, feel free to 
 
 ![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
 
-The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c). The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c].
+The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c). The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c).
 
 As seen in the diagram above, the CPU has the following states [defined in code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L318):
 ```
