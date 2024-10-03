@@ -44,7 +44,7 @@ MEMORY_END
 NEXT_PC / WRITE_BACK
 ```
 
-* Multi Cycle Design: ~3-N clocks per instruction
+* `rv32im` Multi Cycle Design: ~3-N clocks per instruction
 * All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK states.  
 * Can pass through multiple FSM states in a single cycle.
   * Red lines in diagram represent single cycle register delays.
