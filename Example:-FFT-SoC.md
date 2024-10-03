@@ -195,9 +195,9 @@ The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/mast
 2) Copy the I2S samples from the DDR part of data memory into a BRAM mapped portion while doing any fixed/floating point conversions needed.
 3) Compute the FFT using `compute_fft_cc`.
 4) Compute the approximated power histogram using `compute_fake_power`.
-5) Update the screen with `draw_spectrum` and `draw_spectrum`.
+5) Update the screen with `draw_spectrum` and `draw_waveform`.
 
-By closely examining the status LEDs it is clear that the `compute_fft_cc` is the bottleneck longest part of each iteration.
+By closely examining the status LEDs it is clear that the `compute_fft_cc` FFT computation is the bottleneck longest part of each iteration.
 
 ## Floating Point
 
