@@ -207,7 +207,7 @@ TODO:
 * scale clock rate to ~10x?
 
 ## Fixed Point
-[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not need to use floating point operations that take multiple instructions to complex. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
+[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 TODO:
 * Results in sec per frame?
@@ -215,7 +215,19 @@ TODO:
 
 ## Custom Hardware Accelerators
 
-TODO Starting with core pipeline auto pipelined by pipelinec doing the complex mult add sub N=2 point fft butterfly. Benefit of iterative Cooley–Tukey FFT algorithm is easy to unroll loops for running on parallel hardware.
+The inner loop 2 point FFT 'butterfly' section of 
+```c
+// t = twiddle factor
+t = omega * output[k + j + m_1_2];
+u = output[k + j];
+// calculating y[k + j]
+output[k + j] = u + t;
+// calculating y[k+j+n/2]
+output[k + j + m_1_2] = u - t;
+// update omega
+omega = omega * omega_m;
+```
+can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of iterative Cooley–Tukey FFT algorithm is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops each of the iterations is independent of each other and multiple of these iterations can be computed simultaneously.
 
 ### Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
