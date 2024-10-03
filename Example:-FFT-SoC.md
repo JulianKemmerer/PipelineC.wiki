@@ -200,16 +200,14 @@ The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/mast
 By closely examining the status LEDs it is clear that the `compute_fft_cc` FFT computation is the bottleneck longest part of each iteration.
 
 ## Floating Point
-
-The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed by software. Complex exponential sine and cosine values are computed using standard `math.h` floating point functions.
+The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed using multiple `rv32im` instructions. Complex exponential sine and cosine values are computed using standard `math.h` floating point functions.
 
 TODO:
 * Results in sec per frame?
 * scale clock rate to ~10x?
 
 ## Fixed Point
-[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the CPU does not need to compute floating point operations as multiple instructions. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of 
-`Q0.15` int16s and `Q15.16 and Q1.30` int32's.
+[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not need to use floating point operations that take multiple instructions to complex. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 TODO:
 * Results in sec per frame?
