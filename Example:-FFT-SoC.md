@@ -207,7 +207,7 @@ TODO:
 * scale clock rate to ~10x?
 
 ## Fixed Point
-[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
+[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 TODO:
 * Results in sec per frame?
