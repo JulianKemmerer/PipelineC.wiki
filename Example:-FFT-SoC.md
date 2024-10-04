@@ -227,11 +227,11 @@ output[k + j + m_1_2] = u - t;
 // update omega
 omega = omega * omega_m;
 ```
-can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative Cooley–Tukey FFT algorithm is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops each of the iterations is mostly independent of each other. Once the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
+can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative Cooley–Tukey FFT algorithm is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops, each of the iterations is mostly independent of each other. Once the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
 
 #### Omega Complex Exponential Lookup Table
 TODO avoid runtime multiplies by pre computing lookup
-an even move LUT completely into hardware maybe
+can even move LUT completely into hardware maybe
 
 ### Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
