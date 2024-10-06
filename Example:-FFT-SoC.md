@@ -12,9 +12,9 @@ This page describes creating a [System on Chip](https://en.wikipedia.org/wiki/Sy
 The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
 * The input signal is audio from an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
 * The output is a [VGA PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) based live display of the signal's frequency spectrum and time-domain samples.
-* Compute is done primarily by:
+* Compute of the N=1024 point FFT is done primarily by:
   * a [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V)
-  * custom hardware accelerators 
+  * [Custom hardware accelerators](#Custom Hardware Accelerators)
 
 Being done in PipelineC it's possible to automatically pipeline both the math of some RISC-V instructions as well as the arbitrary pure functions that describe the custom compute pipelines attached to the CPU. This enabled easily exploring a range of compute pipelines, with a range of operating frequencies, on a range of target FPGA devices.
 
