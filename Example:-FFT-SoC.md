@@ -245,6 +245,8 @@ can even move LUT completely into hardware maybe
 
 ### Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
+* burst style first, works with slow audio
+* use several burst to handle continuous data?
 
 ### Data indirectly to FFT unit via Direct Memory Access
 * TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
