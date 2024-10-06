@@ -33,6 +33,8 @@ If you have more questions and comments after reading what's here, feel free to 
 
 The RISC-V CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c). The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c).
 
+The base not-auto-pipelined version of the CPU has an FMAX ~5-10MHz due to the long division|remainder combinatorial math. This baseline low clock rate combinatorial only (no auto-pipelining) `--comb` output of the tool at `6.25Mhz` is compared to a `62.5MHz` 10x clock version with the long execute combinatorial paths auto-pipelined to meet timing.
+
 As seen in the diagram above, the CPU has the following states [defined in code](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L318):
 ```
 FETCH_START
@@ -202,19 +204,21 @@ By closely examining the status LEDs it is clear that the `compute_fft_cc` FFT c
 ## Floating Point
 The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed using multiple `rv32im` instructions. Complex exponential sine and cosine values are computed using standard `math.h` floating point functions.
 
-The base not-pipelined version of the `rv32im` CPU has an FMAX ~5-10MHz due to the long division and remainder instruction math. As such is easy to compare that combinatorial only (no auto-pipelining) `--comb` output of the tool vs  pipelined to meet a higher FMAX.
-
-Results:
-* `6.25MHz (combinatorial execute stages)`: `~8 seconds per compute_fft_cc`
-* `62.5MHz (auto-pipelined execute stages)`: `~TODO seconds per compute_fft_cc`
+Results with and without auto-pipelined execute stages for higher FMAX:
+* `62.5MHz`: `~TODO seconds per compute_fft_cc`
+  * Division|remainder math has 8 pipeline stages
+  * RV32I math has 2 stages
+* `6.25MHz`: `~8 seconds per compute_fft_cc`
 
 
 ## Fixed Point
 [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
-Results:
-* `6.25MHz (combinatorial execute stages)`: `~TODO seconds per compute_fft_cc`
-* `62.5MHz (auto-pipelined execute stages)`: `~TODO seconds per compute_fft_cc`
+Results with and without auto-pipelined execute stages for higher FMAX:
+* `62.5MHz`: `~TODO seconds per compute_fft_cc`
+  * Division|remainder math has 8 pipeline stages
+  * RV32I math has 2 stages
+* `6.25MHz`: `~TODO seconds per compute_fft_cc`
 
 ## Custom Hardware Accelerators
 
