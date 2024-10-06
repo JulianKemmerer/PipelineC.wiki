@@ -143,7 +143,7 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
 void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
 ```
 
-The input to this algorithm is a power of two sized array of input samples (complex values, in the case of audio, imaginary part=0).
+The input to this algorithm is a power of two (N=1024) sized array of input samples (complex values, in the case of audio, imaginary part=0).
 
 The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
 
@@ -193,7 +193,7 @@ The figures step through the computation from: input time domain signal, a known
 ## CPU Main Loop
 
 The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c). It does the following repeatedly, while updating status LEDs for each step:
-1) Get a pointer to a batch of N I2S samples in DDR memory using `i2s_read`.
+1) Get a pointer to a batch of N=1024 I2S samples in DDR memory using `i2s_read`.
 2) Copy the I2S samples from the DDR part of data memory into a BRAM mapped portion while doing any fixed/floating point conversions needed.
 3) Compute the FFT using `compute_fft_cc`.
 4) Compute the approximated power histogram using `compute_fake_power`.
