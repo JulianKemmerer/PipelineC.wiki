@@ -190,7 +190,7 @@ The following [fir_demo.py](https://github.com/JulianKemmerer/PipelineC/blob/mas
 The figures step through the computation from: input time domain signal, a known correct FFT computed by `np.fft`, the FFT values as computed by the C code, the power bins as computed by the C code, and finally the VGA pixels written by the C code.
 
 
-## CPU Main Loop
+# CPU Software
 
 The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c). It does the following repeatedly, while updating status LEDs for each step:
 1) Get a pointer to a batch of N=1024 I2S samples in DDR memory using `i2s_read`.
@@ -215,12 +215,17 @@ Results with and without auto-pipelined execute stages for higher FMAX (~8x impr
 [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 Results with and without auto-pipelined execute stages for higher FMAX:
-* `62.5 MHz`: `TODO compute_fft_cc's per second`
+* Approximately ~30x faster than the original soft floating point implemented version above.
+* `62.5 MHz`: `~30 compute_fft_cc's per second`
   * RV32 M extension division|remainder math has 8 pipeline stages
   * RV32I execute math has 2 pipeline stages
 * `6.25 MHz`: `~4 compute_fft_cc's per second`
 
-## Custom Hardware Accelerators
+## Omega Complex Exponential Lookup Table
+TODO avoid runtime multiplies by pre computing lookup
+can even move LUT completely into hardware maybe
+
+# Custom Hardware Accelerators
 
 The inner loop 2 point FFT 'butterfly' section of 
 ```c
@@ -236,17 +241,14 @@ omega = omega * omega_m;
 ```
 can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative Cooley–Tukey FFT algorithm is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops, each of the iterations is mostly independent of each other. Once the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
 
-#### Omega Complex Exponential Lookup Table
-TODO avoid runtime multiplies by pre computing lookup
-can even move LUT completely into hardware maybe
-
-### Data via CPU Memory Mapped Registers
+## Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
 
-### Data directly to FFT compute unit
+## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
 * burst style first, works with slow audio
 * use several burst to handle continuous data?
 
-### Data indirectly to FFT unit via Direct Memory Access
+## Data indirectly to FFT unit via Direct Memory Access?
+* More typical for SoCs?
 * TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
