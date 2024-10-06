@@ -205,16 +205,16 @@ The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/example
 The base not-pipelined version of the `rv32im` CPU has an FMAX ~5-10MHz due to the long division and remainder instruction math. As such is easy to compare that combinatorial only (no auto-pipelining) `--comb` output of the tool vs  pipelined to meet a higher FMAX.
 
 Results:
-* `6.25MHz not pipelined`: `~8 seconds per compute_fft_cc`
-* `50 MHz? 100MHz?` : `~TODO seconds per compute_fft_cc`
+* `6.25MHz (combinatorial execute stages)`: `~8 seconds per compute_fft_cc`
+* `62.5MHz (auto-pipelined execute stages)`: `~TODO seconds per compute_fft_cc`
 
 
 ## Fixed Point
 [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 Results:
-* `6.25MHz not pipelined`: `~TODO seconds per compute_fft_cc`
-* `50 MHz? 100MHz?` : `~TODO seconds per compute_fft_cc`
+* `6.25MHz (combinatorial execute stages)`: `~TODO seconds per compute_fft_cc`
+* `62.5MHz (auto-pipelined execute stages)`: `~TODO seconds per compute_fft_cc`
 
 ## Custom Hardware Accelerators
 
