@@ -218,7 +218,7 @@ Results with and without auto-pipelined execute stages for higher FMAX:
 * `62.5 MHz`: `TODO compute_fft_cc's per second`
   * RV32 M extension division|remainder math has 8 pipeline stages
   * RV32I execute math has 2 pipeline stages
-* `6.25 MHz`: `TODO compute_fft_cc's per second`
+* `6.25 MHz`: `~4 compute_fft_cc's per second`
 
 ## Custom Hardware Accelerators
 
