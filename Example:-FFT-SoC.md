@@ -206,8 +206,8 @@ The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/example
 
 Results with and without auto-pipelined execute stages for higher FMAX (~8x improvement for a 10x faster clock):
 * `62.5 MHz`: `~1 second per compute_fft_cc`
-  * Division|remainder math has 8 pipeline stages
-  * RV32I math has 2 stages
+  * RV32 M extension division|remainder math has 8 pipeline stages
+  * RV32I execute math has 2 pipeline stages
 * `6.25 MHz`: `~8 seconds per compute_fft_cc`
 
 
@@ -216,8 +216,8 @@ Results with and without auto-pipelined execute stages for higher FMAX (~8x impr
 
 Results with and without auto-pipelined execute stages for higher FMAX:
 * `62.5 MHz`: `TODO compute_fft_cc's per second`
-  * Division|remainder math has 8 pipeline stages
-  * RV32I math has 2 stages
+  * RV32 M extension division|remainder math has 8 pipeline stages
+  * RV32I execute math has 2 pipeline stages
 * `6.25 MHz`: `TODO compute_fft_cc's per second`
 
 ## Custom Hardware Accelerators
