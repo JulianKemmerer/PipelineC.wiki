@@ -227,7 +227,13 @@ can even move LUT completely into hardware maybe
 
 # Custom Hardware Accelerators
 
-The inner loop 2 point FFT 'butterfly' section of 
+Beginning in a software-only configuration, fixed point, with omega lookup table, the current performance as measured by hardware counters is as such:
+* `1207052 CPU clock cycles` per `compute_fft_cc`
+* at `62.5MHz` thats 1207052 * 16ns
+  * `~19.3 milliseconds per FFT`
+  * `~51 FFT's per sec`
+
+To accelerate this computation in hardware we look to the inner loop 2 point FFT 'butterfly' section of
 ```c
 // t = twiddle factor
 t = omega * output[k + j + m_1_2];
