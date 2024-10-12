@@ -249,7 +249,7 @@ fft_in_t omega_lookup(int s, int j){
     return OMEGA_LUT[index];
 }
 ```
-`init_omega_lookup` uses the same loop structure from the FFT algorithm, but stripped down to only compute the omega values needed for the lookup table. `omega_lookup` can quickly index into the `OMEGA_LUT` eliminating the complex multiplcation that was needed originally.
+`init_omega_lookup` is run once at the start of execution and uses the same loop structure from one iteration of the FFT algorithm, but stripped down to only compute the omega values needed for the lookup table. `omega_lookup` can quickly index into the `OMEGA_LUT` eliminating a complex multiplication from the repeated inner loop.
 
 # Custom Hardware Accelerators
 
