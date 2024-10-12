@@ -222,13 +222,34 @@ Results with and without auto-pipelined execute stages for higher FMAX:
 * `6.25 MHz`: `~4 compute_fft_cc's per second`
 
 ## Omega Complex Exponential Lookup Table
-TODO avoid runtime multiplies by pre computing lookup
-can even move LUT completely into hardware maybe
+The FFT code as originally written requires values from a complex exponential (sine,cosine) function to be computed and updated for each sample as the algorithm iterates. These values are reused in each execution of the FFT function. Instead of re-computing these 'omega' values on the fly, they can be computed once and stored for later in a lookup table.
+
+[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h) can be configured with `#define FFT_USE_OMEGA_LUT` enabling code like so:
+```c
+volatile fft_in_t OMEGA_LUT[NFFT]={0};
+void init_omega_lookup(){
+    int N = NFFT;
+    int index = 0;
+    for (uint32_t s = 1; s < (int)ceil(log2(N) + 1.0); s++)
+    {
+        int32_t m = 1 << s;
+        int32_t m_1_2 = m >> 1;
+        fft_in_t omega_m = exp_complex(-1 / m);
+        fft_in_t omega = {1 , 0}; 
+        for (uint32_t j = 0; j < m_1_2; j++)
+        {
+            OMEGA_LUT[index] = omega;
+            index++;
+            omega = omega * omega_m;
+        }
+    }  
+}
+fft_in_t omega_lookup(int s, int j){
+    int index = (1<<(s-1)) - 1 + j;
+    return OMEGA_LUT[index];
+}
 ```
-TODO code snippet not doing // update omega
-omega = omega * omega_m;
-anymore
-```
+`init_omega_lookup` uses the same loop structure from the FFT algorithm, but stripped down to only compute the omega values needed for the lookup table. `omega_lookup` can quickly index into the `OMEGA_LUT` eliminating the complex multiplcation that was needed originally.
 
 # Custom Hardware Accelerators
 
