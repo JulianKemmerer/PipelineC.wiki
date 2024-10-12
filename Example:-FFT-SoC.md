@@ -230,14 +230,12 @@ volatile fft_in_t OMEGA_LUT[NFFT]={0};
 void init_omega_lookup(){
     int N = NFFT;
     int index = 0;
-    for (uint32_t s = 1; s < (int)ceil(log2(N) + 1.0); s++)
-    {
+    for (uint32_t s = 1; s < (int)ceil(log2(N) + 1.0); s++){
         int32_t m = 1 << s;
         int32_t m_1_2 = m >> 1;
         fft_in_t omega_m = exp_complex(-1 / m);
         fft_in_t omega = {1 , 0}; 
-        for (uint32_t j = 0; j < m_1_2; j++)
-        {
+        for (uint32_t j = 0; j < m_1_2; j++){
             OMEGA_LUT[index] = omega;
             index++;
             omega = omega * omega_m;
