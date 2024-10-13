@@ -136,7 +136,7 @@ In both cases, for the line position in time domain waveform, and for the bar he
 
 # FFT Algorithm
 
-![cooley tukey butterfly](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/DIT-FFT-butterfly.svg/1920px-DIT-FFT-butterfly.svg.png)
+![cooley tukey wiki algorithm pic](https://github.com/user-attachments/assets/6e2d182d-8573-4365-9ded-1dfd064fff9c)
 
 ```c
 void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
@@ -269,7 +269,7 @@ output[k + j + m_1_2] = u - t;
 ```
 The above can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms) is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops, each of the iterations is mostly independent of each other. When the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
 
-![cooley tukey wiki algorithm pic](https://github.com/user-attachments/assets/6e2d182d-8573-4365-9ded-1dfd064fff9c)
+![cooley tukey butterfly](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/DIT-FFT-butterfly.svg/1920px-DIT-FFT-butterfly.svg.png)
 
 Inside [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L301) you will find the inner loop body made into `fft_2pt` functions that look like so:
 ```c
