@@ -267,7 +267,34 @@ output[k + j] = u + t;
 // calculating y[k+j+n/2]
 output[k + j + m_1_2] = u - t;
 ```
-The above can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative Cooley–Tukey FFT algorithm is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops, each of the iterations is mostly independent of each other. When the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
+The above can be accelerated by creating a hardware pipeline for the `omega * output` complex multiply, the `u + t` complex addition, and finally the `u - t` complex subtraction. A benefit of the iterative [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms) is that it makes it easy to unroll loops for running on parallel hardware. Inside of the `k,j` loops, each of the iterations is mostly independent of each other. When the `omega` complex exponential scaling values are computed in advance then each iteration becomes truly independent and multiple of them can be computed simultaneously.
+
+![cooley tukey wiki algorithm pic](https://github.com/user-attachments/assets/6e2d182d-8573-4365-9ded-1dfd064fff9c)
+
+Inside [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L301) you will find the inner loop body made into `fft_2pt` functions that look like so:
+```c
+typedef struct fft_2pt_out_t
+{
+  fft_out_t t;
+  fft_out_t u;
+}fft_2pt_out_t;
+fft_2pt_out_t fft_2pt(
+  fft_out_t t,
+  fft_out_t u,
+  fft_in_t omega
+){
+  // t = twiddle factor
+  t = omega * t;
+  fft_2pt_out_t o;
+  // calculating y[k + j]
+  o.u = u + t;
+  // calculating y[k+j+n/2]
+  o.t = u - t;
+  return o;
+}
+```
+
+This simple pure stateless combinatorial logic function will be the basis for creating hardware accelerated blocks.
 
 ## Data via CPU Memory Mapped Registers
 * TODO just compute pipeline with CPU managing data movement through regs
