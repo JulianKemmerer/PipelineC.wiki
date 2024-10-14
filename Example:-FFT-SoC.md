@@ -145,7 +145,7 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
 void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
 ```
 
-The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
+The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
 
 ```c
 // t = twiddle factor
@@ -175,7 +175,7 @@ it is possible to run a demo of the C code algorithm and plot the resulting outp
 #define SAMPLE_RATE_INT_HZ 44100 // Fs in integer Hz
 #define TONE_RATE_INT_HZ 12345 // integer Hz
 ```
-and then demos [fir_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h) functionality by:
+and then demos [fir_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h) functionality by:
 1) Generating a test tone input signal
 2) Dumping input signal values to console stdout
 3) Using `compute_fft_cc` function to compute FFT
@@ -202,7 +202,7 @@ The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/mast
 By closely examining the status LEDs it is clear that the `compute_fft_cc` FFT computation is the bottleneck longest part of each iteration.
 
 ## Floating Point
-The [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed using multiple `rv32im` instructions. Complex exponential sine and cosine values are computed using standard `math.h` floating point functions.
+The [fft.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h#L13) header can be configured in its original `#define FFT_TYPE_IS_FLOAT` mode. The CPU does not implement RISC-V floating point extensions, so those operations are completed using multiple `rv32im` instructions. Complex exponential sine and cosine values are computed using standard `math.h` floating point functions.
 
 Results with and without auto-pipelined execute stages for higher FMAX (~8x improvement for a 10x faster clock):
 * `62.5 MHz`: `~1 second per compute_fft_cc`
@@ -212,7 +212,7 @@ Results with and without auto-pipelined execute stages for higher FMAX (~8x impr
 
 
 ## Fixed Point
-[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
+[fft.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h#L13) is primarily configured to use the faster `#define FFT_TYPE_IS_FIXED` mode. In this mode the `rv32im` CPU does not use floating point operations that take multiple instructions to complete. Complex exponential sine and cosine values are computed using a [CORDIC](https://en.wikipedia.org/wiki/CORDIC) [cordic.h software and hardware compatible C implementation](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/cordic.h). The fixed point types used are a mix of `Q0.15` int16s and `Q15.16 and Q1.30` int32's.
 
 Results with and without auto-pipelined execute stages for higher FMAX:
 * Approximately ~30x faster than the original soft floating point implemented version above.
@@ -224,7 +224,7 @@ Results with and without auto-pipelined execute stages for higher FMAX:
 ## Omega Complex Exponential Lookup Table
 The FFT code as originally written requires values from a complex exponential (sine,cosine) function to be computed and updated for each sample as the algorithm iterates. These values are reused in each execution of the FFT function. Instead of re-computing these 'omega' values on the fly, they can be computed once and stored for later in a lookup table.
 
-[fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h) can be configured with `#define FFT_USE_OMEGA_LUT` enabling code like so:
+[fft.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h) can be configured with `#define FFT_USE_OMEGA_LUT` enabling code like so:
 ```c
 volatile fft_in_t OMEGA_LUT[NFFT]={0};
 void init_omega_lookup(){
@@ -271,7 +271,7 @@ The above can be accelerated by creating a hardware pipeline for the `omega * ou
 
 ![cooley tukey butterfly](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/DIT-FFT-butterfly.svg/1920px-DIT-FFT-butterfly.svg.png)
 
-Inside [fft_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.h#L301) you will find the inner loop body made into `fft_2pt` functions that look like so:
+Inside [fft.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h#L301) you will find the inner loop body made into `fft_2pt` functions that look like so:
 ```c
 typedef struct fft_2pt_out_t
 {
