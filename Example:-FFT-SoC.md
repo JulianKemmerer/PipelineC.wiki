@@ -324,12 +324,21 @@ fft_2pt_out_t fft_out = fft_2pt_hardware(fft_in);
 output[t_index] = fft_out.t;
 output[u_index] = fft_out.u;
 ```
+You can notice in the above code that the `output` samples/fft array values, along with `omega` from lookup table, are copied into the memory mapped `_in` input registers. `_out` output register contents are then copied back into the `output` array. The improvement of computing `fft_2pt` in a single CPU cycle is mostly offset by incurring these addition loads. Because of this the observed performance is only slightly better:
 
-TODO cost of extra load/stores into mmio regs almost cancels out gain
-* `TODO CPU clock cycles` per `compute_fft_cc`
-* at `62.5MHz` thats TODO * 16ns
-  * `~TODO milliseconds per FFT`
-  * `~TODO FFT's per sec`
+* `1073856 CPU clock cycles` per `compute_fft_cc`
+* at `62.5MHz` thats 1073856 * 16ns
+  * `~17.8 milliseconds per FFT`
+  * `~58 FFT's per sec`
+
+By changing the C code to avoid using the `fft_in` and `fft_out` local variables and manually inlining the function to operate using the MMIO registers pointers in the loop body directly it was possible to squeeze a little more performance out of the setup: 
+
+* `736944 CPU clock cycles` per `compute_fft_cc`
+* at `62.5MHz` thats 736944 * 16ns
+  * `~11.7 milliseconds per FFT`
+  * `~84 FFT's per sec`
+
+This does seem to show that loads and stores are a significant portion of the FFT iteration time. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
 
 ### Omega Lookup in Hardware
 TODO make a ROM in hardware, also include the array index math?
