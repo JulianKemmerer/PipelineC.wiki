@@ -340,7 +340,7 @@ By changing the C code to avoid using the `fft_in` and `fft_out` local variables
   * `~11.7 milliseconds per FFT`
   * `~84 FFT's per sec`
 
-This does seem to show that loads and stores (outside of the multiply,add,sub math) are a significant portion of the FFT iteration time. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
+This does seem to show that loads and stores are a significant portion of the FFT iteration time outside of the complex multiply, add, and subtract math. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
 
 ### Omega Lookup in Hardware
 TODO make a ROM in hardware, also include the array index math?
