@@ -318,6 +318,9 @@ TODO cost of extra load/stores into mmio regs almost cancels out gain
   * `~TODO milliseconds per FFT`
   * `~TODO FFT's per sec`
 
+### Omega Lookup in Hardware
+TODO make a ROM in hardware, also include the array index math?
+
 ## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
 * burst style first, works with slow audio
