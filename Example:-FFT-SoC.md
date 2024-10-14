@@ -297,7 +297,20 @@ fft_2pt_out_t fft_2pt(
 This simple pure stateless combinatorial logic function will be the basis for creating hardware accelerated blocks.
 
 ## Data via CPU Memory Mapped Registers
-* TODO just compute pipeline with CPU managing data movement through regs
+The most simple possible 'accelerator' is some kind of combinatorial logic attached the to CPU. In this case, this is done by [memory mapping registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/mem_map.h#L32) to the CPU, and [between those registers placing the 2-point FFT function](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L200).
+
+![reg comb logic reg](https://github.com/user-attachments/assets/7c37a01d-d933-42e2-b148-8fc0e3b5d8b5)
+
+With that hardware in place, the CPU simply writes to the input register and then returns the contents of the output register:
+```c
+static inline fft_2pt_out_t fft_2pt_hardware(fft_2pt_in_t i){
+  // Write input registers contents
+  mm_ctrl_regs->fft_2pt_in = i;
+  //(takes just 1 CPU clock cycle, output ready immediately)
+  // Return output register contents
+  return mm_status_regs->fft_2pt_out;
+}
+```
 
 ## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
