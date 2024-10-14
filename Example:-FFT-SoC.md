@@ -312,6 +312,18 @@ static inline fft_2pt_out_t fft_2pt_hardware(fft_2pt_in_t i){
 }
 ```
 
+The modified inner loop using this hardware looks like so:
+```c
+fft_2pt_in_t fft_in;
+fft_in.t = output[t_index];
+fft_in.u = output[u_index];
+fft_in.omega = omega;
+// Invoke hardware
+fft_2pt_out_t fft_out = fft_2pt_hardware(fft_in);
+output[t_index] = fft_out.t;
+output[u_index] = fft_out.u;
+```
+
 TODO cost of extra load/stores into mmio regs almost cancels out gain
 * `TODO CPU clock cycles` per `compute_fft_cc`
 * at `62.5MHz` thats TODO * 16ns
