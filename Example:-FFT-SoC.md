@@ -145,7 +145,7 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output, uint32_t N);
 void compute_fake_power(fft_out_t* output, fft_data_t* output_pwr, int N);
 ```
 
-The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h#L242) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
+The design shown in [compute_fft_cc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.c) is based off of the [Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm#Data_reordering,_bit_reversal,_and_in-place_algorithms). This nested loop iterative version (unrolled recursion of N=2 point FFTs) uses two buffers: one for inputs, and one for outputs. The first step in this in-place version copies inputs into the output buffer in bit reversed order. After that `O(log2(N))` levels of butterflies convolve the input signal with a complex exponential and scaling twiddle factor. This is done by computing `O(Nlog2(N))` complex multiplies, additions, and subtractions to update each output value. Each iteration also includes another complex multiplication to update the complex exponential `omega` value for the next sample. 
 
 ```c
 // t = twiddle factor
@@ -175,7 +175,7 @@ it is possible to run a demo of the C code algorithm and plot the resulting outp
 #define SAMPLE_RATE_INT_HZ 44100 // Fs in integer Hz
 #define TONE_RATE_INT_HZ 12345 // integer Hz
 ```
-and then demos [fir_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h) functionality by:
+and then demos [fft.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft.h) functionality by:
 1) Generating a test tone input signal
 2) Dumping input signal values to console stdout
 3) Using `compute_fft_cc` function to compute FFT
@@ -183,7 +183,7 @@ and then demos [fir_demo.h](https://github.com/JulianKemmerer/PipelineC/blob/mas
 5) Dumping output FFT values and power bins to console
 6) Uses `drawRect` and `draw_spectrum` modified to dump pixel writes to console.
 
-The following [fir_demo.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.py) Python script parses all of the stdout console contents to produce plots like those shown below:
+The following [fft_demo.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/fft_demo.py) Python script parses all of the stdout console contents to produce plots like those shown below:
 
 ![example plots from test script](https://imgur.com/Q8RE4dc.png)
 
