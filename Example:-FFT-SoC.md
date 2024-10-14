@@ -312,7 +312,7 @@ static inline fft_2pt_out_t fft_2pt_hardware(fft_2pt_in_t i){
 }
 ```
 
-The modified inner loop using this hardware looks like so:
+The algorithm's modified inner loop body using this hardware looks like so:
 ```c
 fft_in_t omega = omega_lookup(s, j);
 fft_2pt_in_t fft_in;
