@@ -296,8 +296,10 @@ fft_2pt_out_t fft_2pt(
 
 This simple pure stateless combinatorial logic function will be the basis for creating hardware accelerated blocks.
 
+By running the PipelineC tool and reading output timing reports it can be seen that a combinatorial logic version of the complex multiply, add, and subtract inside of the `fft_2pt` function can meet timing as-is in a single CPU cycle at 62.5Mhz (no auto-pipelining is needed).
+
 ## Data via CPU Memory Mapped Registers
-The most simple possible 'accelerator' is some kind of combinatorial logic attached the to CPU. In this case, this is done by [memory mapping registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/mem_map.h#L32) to the CPU, and [between those registers placing the 2-point FFT function](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L200).
+The most simple possible 'accelerator' is some kind of combinatorial logic attached the to CPU. In this case it is done by [memory mapping registers](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/mem_map.h#L32) to the CPU, and [between those registers placing the 2-point FFT function](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c#L200).
 
 ![reg comb logic reg](https://github.com/user-attachments/assets/7c37a01d-d933-42e2-b148-8fc0e3b5d8b5)
 
