@@ -312,6 +312,12 @@ static inline fft_2pt_out_t fft_2pt_hardware(fft_2pt_in_t i){
 }
 ```
 
+TODO cost of extra load/stores into mmio regs almost cancels out gain
+* `TODO CPU clock cycles` per `compute_fft_cc`
+* at `62.5MHz` thats TODO * 16ns
+  * `~TODO milliseconds per FFT`
+  * `~TODO FFT's per sec`
+
 ## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
 * burst style first, works with slow audio
