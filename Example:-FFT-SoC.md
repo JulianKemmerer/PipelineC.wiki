@@ -301,7 +301,7 @@ The most simple possible 'accelerator' is some kind of combinatorial logic attac
 
 ![reg comb logic reg](https://github.com/user-attachments/assets/7c37a01d-d933-42e2-b148-8fc0e3b5d8b5)
 
-With that hardware in place, the CPU simply writes to the input register and then returns the contents of the output register:
+With that hardware in place, the CPU simply writes to the input register and reads the output register:
 ```c
 static inline fft_2pt_out_t fft_2pt_hardware(fft_2pt_in_t i){
   // Write input registers contents
