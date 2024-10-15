@@ -378,7 +378,7 @@ Running the PipelineC tool it was determined that, with the new lookup table add
 
 * `680486 CPU clock cycles` per `compute_fft_cc`
 * at `62.5 MHz` thats 680486 * 16ns
-  * `~10.8 milliseconds`
+  * `~10.8 milliseconds per FFT`
   * `~91 FFT's per sec`
 
 ## Data directly to FFT compute unit
