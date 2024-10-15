@@ -390,7 +390,13 @@ Running the PipelineC tool it was determined that, with the new lookup table add
   * `~20.54 milliseconds`
   * `~48 FFT's per sec`
 
-Though overall slower in wall clock time due to reduced CPU clock rate, the absolute number of clock cycles was reduced by about 25% compared to output from above configurations.
+Using a coding style that works with MMIO pointers directly to reduce loads and stores:
+* `490835 CPU clock cycles` per `compute_fft_cc`
+* at `40 MHz` thats 490835 * 25ns
+  * `~12.27 milliseconds`
+  * `~81 FFT's per sec`
+
+Though overall slower in wall clock time due to reduced CPU clock rate, the absolute number of clock cycles was reduced by about ~25-35% compared to configurations with the omega lookup done in software.
 
 
 ## Data directly to FFT compute unit
