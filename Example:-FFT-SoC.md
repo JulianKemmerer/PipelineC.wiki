@@ -251,7 +251,7 @@ fft_in_t omega_lookup(int s, int j){
 
 # Custom Hardware Accelerators
 
-Beginning in a software-only configuration, fixed point, with omega lookup table, the current performance as measured by hardware counters is as such:
+Beginning in a software-only configuration, fixed point types, with omega lookup table, the current performance as measured by hardware counters is as such:
 * `1207052 CPU clock cycles` per `compute_fft_cc`
 * at `62.5MHz` thats 1207052 * 16ns
   * `~19.3 milliseconds per FFT`
@@ -326,21 +326,12 @@ fft_2pt_out_t fft_out = fft_2pt_hardware(fft_in);
 output[t_index] = fft_out.t;
 output[u_index] = fft_out.u;
 ```
-You can notice in the above code that the `output` samples/fft array values, along with `omega` from lookup table, are copied into the memory mapped `fft_in` input registers. `fft_out` output register contents are then copied back into the `output` array. The improvement of computing `fft_2pt` in a single CPU cycle is mostly offset by incurring these addition memory operations. Because of this only a small increase in performance is seen:
-
-* `1073856 CPU clock cycles` per `compute_fft_cc`
-* at `62.5MHz` thats 1073856 * 16ns
-  * `~17.8 milliseconds per FFT`
-  * `~58 FFT's per sec`
-
-By changing the C code to avoid using the `fft_in` and `fft_out` local variables and manually inlining the function to operate using the MMIO registers pointers in the loop body directly it was possible to squeeze a little more performance out of the setup: 
-
 * `736944 CPU clock cycles` per `compute_fft_cc`
 * at `62.5MHz` thats 736944 * 16ns
   * `~11.7 milliseconds per FFT`
   * `~84 FFT's per sec`
 
-This does seem to show that loads and stores are a significant portion of the FFT iteration time outside of the complex multiply, add, and subtract math. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
+This seems to show that, outside of the complex multiply, add, and subtract math that has been accelerated, the loads and stores of samples and omega values remain as significant portion of the FFT iteration time. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
 
 ### Omega Lookup in Hardware
 By writing a PipelineC function like below, a combinatorial [ROM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) of omega values can be incorporated into design:
@@ -383,21 +374,12 @@ fft_2pt_out_t fft_2pt_w_omega_lut(
 }
 ```
 
-Running the PipelineC tool it was determined that, with the new lookup table added, the `fft_2pt_w_omega_lut` function as unpipelined combinatorial logic has an FMAX of about ~40MHz.
+Running the PipelineC tool it was determined that, with the new lookup table added, the `fft_2pt_w_omega_lut` function as unpipelined combinatorial logic has an FMAX of about ~40MHz. For that reason the lookup table was switched from being purely combinatorial, to one that is registered and infers FPGA block [RAMs/ROMs](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) `return the_rom_RAM_SP_RF_1(i, NULL_WR_DATA, 0);`. These block rams take an extra cycle to receive an output from the ROM. However, no software C code needs to change, it's still fine to write the input registers and immediately read the output register. Since each CPU instruction takes at least 3 cycles, we know these MMIO registers can't be loaded/stored to faster than that anyway, and thus have a few cycles to spare.
 
-* `821600 CPU clock cycles` per `compute_fft_cc`
-* at `40 MHz` thats 821600 * 25ns
-  * `~20.54 milliseconds`
-  * `~48 FFT's per sec`
-
-Using a coding style that works with MMIO pointers directly to reduce loads and stores:
-* `490835 CPU clock cycles` per `compute_fft_cc`
-* at `40 MHz` thats 490835 * 25ns
-  * `~12.27 milliseconds`
-  * `~81 FFT's per sec`
-
-Though overall slower in wall clock time due to reduced CPU clock rate, the absolute number of clock cycles was reduced by about ~25-35% compared to configurations with the omega lookup done in software.
-
+* `680486 CPU clock cycles` per `compute_fft_cc`
+* at `62.5 MHz` thats 680486 * 16ns
+  * `~10.8 milliseconds`
+  * `~91 FFT's per sec`
 
 ## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
