@@ -343,7 +343,55 @@ By changing the C code to avoid using the `fft_in` and `fft_out` local variables
 This does seem to show that loads and stores are a significant portion of the FFT iteration time outside of the complex multiply, add, and subtract math. For that reason it makes sense to consider moving the `omega` software lookup table into hardware.
 
 ### Omega Lookup in Hardware
-TODO make a ROM in hardware, also include the array index math?
+By writing a PipelineC function like below, a combinatorial [ROM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams) of omega values can be incorporated into design:
+```c
+fft_in_t omega_lut_rom(uint16_t i){
+    fft_in_t the_rom[NFFT] = {
+    {.real=32767, .imag=0},
+    ...
+    {.real=0, .imag=0}
+    };
+    return the_rom_RAM_SP_RF_0(i, NULL_WR_DATA, 0);
+}
+```
+
+The existing `fft_2pt` function can be modified to include the omega lookup in addition to the 2 point FFT math:
+```c
+typedef struct fft_2pt_w_omega_lut_in_t
+{
+  fft_out_t t;
+  fft_out_t u;
+  uint32_t s;
+  uint32_t j;
+}fft_2pt_w_omega_lut_in_t;
+fft_2pt_out_t fft_2pt_w_omega_lut(
+  fft_2pt_w_omega_lut_in_t i
+){
+    // Compute omega index
+    uint32_t index = omega_s_j_to_index(i.s, i.j);
+
+    // Omega lookup
+    fft_in_t omega = omega_lut_rom(index);
+
+    // 2 point fft
+    fft_2pt_in_t fft_2pt_in;
+    fft_2pt_in.t = i.t;
+    fft_2pt_in.u = i.u;
+    fft_2pt_in.omega = omega;
+    fft_2pt_out_t fft_2pt_out = fft_2pt_comb_logic(fft_2pt_in);
+    return fft_2pt_out;
+}
+```
+
+Running the PipelineC tool it was determined that, with the new lookup table added, the `fft_2pt_w_omega_lut` function as unpipelined combinatorial logic has an FMAX of about ~40MHz.
+
+* `821600 CPU clock cycles` per `compute_fft_cc`
+* at `40 MHz` thats 821600 * 25ns
+  * `~20.54 milliseconds`
+  * `~48 FFT's per sec`
+
+Though overall slower in wall clock time due to reduced CPU clock rate, the absolute number of clock cycles was reduced by about 25% compared to output from above configurations.
+
 
 ## Data directly to FFT compute unit
 * TODO hardware taking I2S samples as input directly 
