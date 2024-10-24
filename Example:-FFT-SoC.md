@@ -385,6 +385,7 @@ Running the PipelineC tool it was determined that, with the new lookup table add
 * TODO hardware taking I2S samples as input directly 
 * burst style first, works with slow audio
 * use several burst to handle continuous data?
+* future work use derived FSMs instead of hand written?
 
 ## Data indirectly to FFT unit via Direct Memory Access?
 * More typical for SoCs?
