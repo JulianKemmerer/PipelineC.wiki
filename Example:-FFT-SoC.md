@@ -385,7 +385,7 @@ Running the PipelineC tool it was determined that, with the new lookup table add
 
 Using the 2-point butterfly unit (with omega lookup table) combinatorial logic from above, the PipelineC tool can create pipelines to meet arbitrary FMAX goals. This section describes building an FFT accelerator around this automatically pipelined butterfly function.
 
-The two inputs into the butterfly unit come from two different locations in memory. Additionally, the outputs from the butterfly unit go back to those two separate memory locations. This implies memory with two read ports and two write ports simultaneously. Because of this designs like [Xilinx'x FFT IP](https://www.xilinx.com/support/documents/ip_documentation/xfft/v9_1/pg109-xfft.pdf) will show two RAMs with muxing/switching for moving data in and out of a 2-point unit.
+The two inputs into the butterfly unit come from two different locations in memory. Additionally, the outputs from the butterfly unit go back to those two separate memory locations. This implies a memory with two read ports and two write ports simultaneously. Because of this, designs like [Xilinx'x FFT IP](https://www.xilinx.com/support/documents/ip_documentation/xfft/v9_1/pg109-xfft.pdf) will show two RAMs with muxing/switching for moving data in and out of a 2-point unit.
 
 ![xilinx fft ip butterfly and ram](https://github.com/user-attachments/assets/5a325eeb-07d1-4d06-b873-cd6d3859a5f2)
 
@@ -393,7 +393,17 @@ In this design it was chosen to have a single RAM with just one pair of read and
 
 <TODO BLOCK DIAGRAM>
 
-*
+The primary finite state machine (FSM) for orchestrating the execution of the FFT algorithm moves data between the storage RAM and compute pipeline. TODO CODE link.
+
+Accelerator States:
+1) Loading inputs:
+  * Samples directly from the I2S PMOD are pulled from an input FIFO
+  * Stream of samples from FIFO is connected to make RAM write requests
+2) Computing butterfly iterations:
+  * TODO
+3) Unloading outputs:
+  * Reads of FFT output values requested from RAM
+  * Stream of output read response data is connected to output FIFO
 
 
 * TODO hardware taking I2S samples as input directly 
