@@ -382,6 +382,20 @@ Running the PipelineC tool it was determined that, with the new lookup table add
   * `~91 FFT's per sec`
 
 ## Data directly to FFT compute unit
+
+Using the 2-point butterfly unit (with omega lookup table) combinatorial logic from above, the PipelineC tool can create pipelines to meet arbitrary FMAX goals. This section describes building an FFT accelerator around this automatically pipelined butterfly function.
+
+The two inputs into the butterfly unit come from two different locations in memory. Additionally, the outputs from the butterfly unit go back to those two separate memory locations. This implies memory with two read ports and two write ports simultaneously. Because of this designs like [Xilinx'x FFT IP](https://www.xilinx.com/support/documents/ip_documentation/xfft/v9_1/pg109-xfft.pdf) will show two RAMs with muxing/switching for moving data in and out of a 2-point unit.
+
+![xilinx fft ip butterfly and ram](https://github.com/user-attachments/assets/5a325eeb-07d1-4d06-b873-cd6d3859a5f2)
+
+In this design it was chosen to have a single RAM with just one pair of read and write ports. When operated at a 2x clock rate the RAM can expose a two read port and two write port interface in the 1x clock domain. As such the butterfly compute pipeline will be able to operate at full duty cycle taking new inputs and having outputs every cycle.
+
+<TODO BLOCK DIAGRAM>
+
+*
+
+
 * TODO hardware taking I2S samples as input directly 
 * burst style first, works with slow audio
 * use several burst to handle continuous data?
