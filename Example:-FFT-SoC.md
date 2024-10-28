@@ -398,18 +398,20 @@ The primary finite state machine (FSM) for orchestrating the execution of the FF
 Accelerator States:
 1) Loading inputs:
   * Samples directly from the I2S PMOD are pulled from an input FIFO
-  * Stream of samples from FIFO is connected to make RAM write requests
+  * FSM uses stream of samples from FIFO to make write requests to RAM
 2) Computing butterfly iterations:
   * TODO
 3) Unloading outputs:
-  * Reads of FFT output values requested from RAM
-  * Stream of output read response data is connected to output FIFO
+  * FSM requests reads of FFT output values from RAM
+  * Stream of read response FFT output data is connected to FIFO for CPU
 
+TODO this is burst style...
+increase FIFO sizes to hold full inputs and outputs?
 
-* TODO hardware taking I2S samples as input directly 
-* burst style first, works with slow audio
+### Future Work
+TODO
 * use several burst to handle continuous data?
-* future work use derived FSMs instead of hand written?
+* use derived FSMs instead of hand written?
 
 ## Data indirectly to FFT unit via Direct Memory Access?
 * More typical for SoCs?
