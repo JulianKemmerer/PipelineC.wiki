@@ -577,10 +577,8 @@ t data = -513, u data = -513
 In this `#define FFT_USE_FULL_HARDWARE` mode of operation, the `compute_fft_cc` function simple reads `NFFT=1024` elements out of the FFT results FIFO repeatedly:
 ```c
 void compute_fft_cc(fft_in_t* input, fft_out_t* output){
-    uint32_t N = NFFT;
-    #ifdef FFT_USE_FULL_HARDWARE
     // FFT done in hw, just copy results to output
-    for (uint32_t i = 0; i < N; i++)
+    for (uint32_t i = 0; i < NFFT; i++)
     {
         fft_out_READ(&(output[i]));
     }
