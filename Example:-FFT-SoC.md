@@ -435,7 +435,7 @@ GLOBAL_STREAM_FIFO(fft_ram_2x_write_req_t, wr_req_fifo, 16)
 GLOBAL_STREAM_FIFO(fft_out_t, output_fifo, 16)
 ```
 
-For example: the small bit of glue linking the I2S PMOD monitor port into the FFT block samples input FIFO looks like so:
+For example: the little bit of glue linking the I2S PMOD monitor port into the FFT block input FIFO looks like so:
 ```c
 #pragma MAIN i2s_to_fft_connect
 void i2s_to_fft_connect(){
