@@ -408,13 +408,50 @@ The execution of the FFT algorithm is orchestrated by a finite state machine (FS
   * FSM requests reads of FFT output values from RAM
   * Stream of read response FFT output data is connected to FIFO for CPU to consume
 
-The FSM waits until it receives all `NFFT=1024` samples before beginning, and similarly, waits until all output values have been sent to the CPU. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during input state, along with bursts of output data during output state. In this case the audio sample rate is low enough for this continuous function to be acceptable. One potential solution would be to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while inputs and outputs are streaming the next+previous inputs/outputs in/out of the design.
+The FSM waits until it receives all `NFFT=1024` samples before beginning, and similarly, waits until all output values have been sent to the CPU. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during input state, along with bursts of output data during output state. In this case the audio sample rate is low enough for this not-full-rate-continuous function to be acceptable. One potential solution would be to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while inputs and outputs are streaming the next+previous inputs/outputs in/out of the design.
 
 #### Input Stream
-TODO how i2s module connects, stream port from mac code links w macros
+[i2s_axi_loopback.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_axi_loopback.c) has an I2S RX 'MAC' block that already outputs a stream of samples. `I2S_RX_STREAM_MONITOR_PORT` was defined to expose this stream as an external global variable visible by the CPU/FFT blocks as needed.
+```c
+#ifdef I2S_RX_STREAM_MONITOR_PORT
+stream(i2s_samples_t) i2s_rx_samples_monitor_stream;
+#endif
+...
+// External stream port for samples
+#ifdef I2S_RX_STREAM_MONITOR_PORT
+i2s_rx_samples_monitor_stream.data = mac_rx_samples.data;
+i2s_rx_samples_monitor_stream.valid = mac_rx_samples.valid & mac_rx_samples_ready;
+#endif
+```
 
 #### Storage RAM
-TODO mention 2:1 un/packing
+[fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) is where the RAM for the FFT is defined and used. 
+
+First the RAM module is declared using a helper macro `DECL_STREAM_RAM_DP_W_R_1` from [ram.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/ram.h):
+```c
+// Type of RAM for storing FFT output
+// Dual ports: write only + read only, 1 clock latency (block)RAM
+DECL_STREAM_RAM_DP_W_R_1(
+  fft_out_t, fft_ram, NFFT, "(others => (others => (others => '0')))"
+)
+```
+And then the RAM module is instantiated with another helper macro `RAM_DP_W_R_1_STREAM`. 
+```c
+MAIN_MHZ(fft_ram_main, FFT_CLK_2X_MHZ)
+void fft_ram_main(){
+  // Declare instance of fft_ram called 'ram'
+  // declares local variables 'ram_...' w/ valid+ready stream interface
+  RAM_DP_W_R_1_STREAM(fft_out_t, fft_ram, ram)
+  // Declares wires like...
+  ram_wr_data_in
+  ram_wr_addr_in
+  ram_wr_in_valid
+  ram_wr_in_ready
+  ...
+  // FSM logic here...
+}
+```
+Those valid-ready stream wires for connecting to the RAM are used with another small FSM inside `fft_ram_main`. This FSM manages the 2:1 un/packing of requests and responses into/out of the RAMs<->FIFOs.
 
 #### Butterfly Pipeline
 TODO mark omega lut as 1 clock pipeline comb logic becomes auto pipeline
