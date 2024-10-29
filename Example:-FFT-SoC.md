@@ -586,10 +586,13 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output){
 }
 ```
 
-* `? CPU clock cycles` per `compute_fft_cc`
-* at `62.5 MHz` thats ? * 16ns
-  * `~? milliseconds per FFT`
-  * `~? FFT's per sec` 
+CPU clock cycle counter results:
+* FFT Compute Clock = `50MHz`, RAM Clock = `100MHz`
+  * `fft_2pt_w_omega_lut` 1 cycle pipeline (min 1 cycle from BROM omega LUT)
+  * `? CPU clock cycles` per `compute_fft_cc`
+  * at `62.5 MHz` thats ? * 16ns
+    * `~? milliseconds per FFT`
+    * `~? FFT's per sec` 
 
 
 ## Future Work
