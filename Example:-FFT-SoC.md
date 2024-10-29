@@ -424,6 +424,27 @@ i2s_rx_samples_monitor_stream.valid = mac_rx_samples.valid & mac_rx_samples_read
 #endif
 ```
 
+
+#### FIFOs
+This design uses six FIFOs declared as such:
+```c
+// Declare the fifos linking across clock domains
+GLOBAL_STREAM_FIFO(i2s_samples_t, samples_fifo, 16)
+GLOBAL_STREAM_FIFO(fft_ram_2x_read_req_t, rd_req_fifo, 16)
+GLOBAL_STREAM_FIFO(fft_ram_2x_read_resp_t, rd_resp_fifo, 16)
+GLOBAL_STREAM_FIFO(fft_ram_2x_write_req_t, wr_req_fifo, 16)
+GLOBAL_STREAM_FIFO(fft_out_t, output_fifo, 16)
+```
+
+For example: the small bit of glue linking the I2S PMOD monitor port into the FFT block samples input FIFO looks like so:
+```c
+#pragma MAIN i2s_to_fft_connect
+void i2s_to_fft_connect(){
+  samples_fifo_in = i2s_rx_samples_monitor_stream;
+}
+```
+
+
 #### Storage RAM
 [fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) is where the RAM for the FFT is defined and used. 
 
