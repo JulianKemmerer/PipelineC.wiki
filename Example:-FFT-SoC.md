@@ -398,15 +398,16 @@ The execution of the FFT algorithm is orchestrated by a finite state machine (FS
 **Accelerator States**:
 1) Loading inputs:
    * Samples directly from the I2S PMOD are pulled from an input FIFO
-   * FSM uses stream of samples from FIFO to make write requests to RAM
-2) Computing butterfly iterations:
-   * FSM requests reads from RAM using `s,k,j` triple nested loop iterators from the FFT algorithm
-   * FSM directs read response data from RAM into the 2-point butterfly pipeline
-   * FSM directs pipeline outputs into the RAM via write requests
+   * FSM uses this stream of samples pulled from FIFO to make write requests to RAM
+2) Computing butterfly iterations (3 components):
+   1) FSM requests read data from RAM by using `s,k,j` triple nested loop iterators from the FFT algorithm to supply a stream of addresses into the RAM. 
+   2) FSM directs read response data from RAM into the 2-point butterfly pipeline
+   3) FSM directs pipeline outputs into the RAM via write requests
    * ![path traced through fsm to from ram and pipeline](https://github.com/user-attachments/assets/950063bf-1fcc-46e0-a8fc-6e2d43328ae6)
+   * As highlighted by the red arrow above: The above three components, 1) making read requests by providing addresses to RAM, 2) moving read responses of RAM data into pipeline, and 3) finally writing pipeline outputs back into RAM are all occurring simultaneously forming one long dataflow around the design.
 3) Unloading outputs:
    * FSM requests reads of FFT output values from RAM
-   * Stream of read response FFT output data is connected to FIFO for CPU to consume
+   * Stream of read response FFT output data from RAM is connected to FIFO for CPU to consume
 
 The FSM waits until it receives all `NFFT=1024` samples before beginning butterfly iterations, and similarly waits until all output values have been sent to the CPU before restarting. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during the input state and bursts of output data occur during the output state. In this case the audio sample rate is low enough that this not-full-rate-continuous function is acceptable. For fast sample rates, one potential improvement would be to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while next+previous inputs and outputs are streaming in/out of the design.
 
