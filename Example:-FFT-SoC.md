@@ -409,25 +409,26 @@ TODO this is burst style...
 increase FIFO sizes to hold full inputs and outputs?
 
 #### Input Stream
-TODO
+TODO how i2s module connects, stream port from mac
 
 #### Storage RAM
-TODO
+TODO mention 2:1 un/packing
 
 #### Butterfly Pipeline
 TODO
 
 #### Output Stream
-TODO
+TODO how CPU connects, memory map handshake read from fifo
+
 
 ### Simulation
 TODO `--run --cocotb`
 
 ### Results
 * `? CPU clock cycles` per `compute_fft_cc`
-* at `62.5 MHz` thats 680486 * 16ns
-  * `~10.8 milliseconds per FFT`
-  * `~91 FFT's per sec` 
+* at `62.5 MHz` thats ? * 16ns
+  * `~? milliseconds per FFT`
+  * `~? FFT's per sec` 
 
 
 ## Future Work
