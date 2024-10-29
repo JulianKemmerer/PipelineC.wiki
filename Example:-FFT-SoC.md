@@ -5,7 +5,7 @@ WIP
 
 _First off, a big thanks to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI`[(blog)](https://popolog.me/) for helping with all the practical FFT implementation advice and bug fixes to get things going._
 
-TODO image of monitor spectrum and waveform output
+![PXL_20241029_234817379 MP](https://github.com/user-attachments/assets/99396efa-451d-49c6-8c4e-914a64a66b20)
 
 This page describes creating a [RISC-V](https://riscv.org/) based [System on Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC) that is capable of computing an implementation of the [Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT).
 
@@ -21,7 +21,7 @@ Being done in PipelineC it's possible to automatically pipeline both the math of
 
 ![overview diagram](https://imgur.com/URrzDzw.png)
 
-TODO update image?
+_TODO update image?_
 
 
 If you have more questions and comments after reading what's here, feel free to stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) to chat :).
