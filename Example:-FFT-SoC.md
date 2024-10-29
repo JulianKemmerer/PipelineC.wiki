@@ -393,20 +393,20 @@ In this design it was chosen to have a single RAM with just one pair of read and
 
 ![block diagram of 2x and 1x domains with ram fsm and pipeline](https://github.com/user-attachments/assets/8f724ec9-4588-43c5-8d89-ea448aa19c75)
 
-The execution of the FFT algorithm is orchestrated by a finite state machine (FSM) that connects the streams of data moving between the storage RAM and compute pipeline. The `fft_2pt_fsm` control FSM is defined in [fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) and repeated goes through the following states:
+The execution of the FFT algorithm is orchestrated by a finite state machine (FSM) that connects the streams of data moving between the storage RAM and compute pipeline. The `fft_2pt_fsm` control FSM is defined in [fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) and repeatedly goes through the following states:
 
 **Accelerator States**:
 1) Loading inputs:
-  * Samples directly from the I2S PMOD are pulled from an input FIFO
-  * FSM uses stream of samples from FIFO to make write requests to RAM
+   * Samples directly from the I2S PMOD are pulled from an input FIFO
+   * FSM uses stream of samples from FIFO to make write requests to RAM
 2) Computing butterfly iterations:
-  * FSM requests reads from using RAM `s,k,j` triple nested loop iterators from FFT algorithm
-  * FSM directs read response data from RAM into the 2-point butterfly pipeline
-  * FSM directs pipeline outputs into the RAM via write requests
-  * ![path traced through fsm to from ram and pipeline](https://github.com/user-attachments/assets/950063bf-1fcc-46e0-a8fc-6e2d43328ae6)
+   * FSM requests reads from using RAM `s,k,j` triple nested loop iterators from FFT algorithm
+   * FSM directs read response data from RAM into the 2-point butterfly pipeline
+   * FSM directs pipeline outputs into the RAM via write requests
+   * ![path traced through fsm to from ram and pipeline](https://github.com/user-attachments/assets/950063bf-1fcc-46e0-a8fc-6e2d43328ae6)
 3) Unloading outputs:
-  * FSM requests reads of FFT output values from RAM
-  * Stream of read response FFT output data is connected to FIFO for CPU to consume
+   * FSM requests reads of FFT output values from RAM
+   * Stream of read response FFT output data is connected to FIFO for CPU to consume
 
 The FSM waits until it receives all `NFFT=1024` samples before beginning, and similarly, waits until all output values have been sent to the CPU. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during input state, along with bursts of output data during output state. In this case the audio sample rate is low enough for this not-full-rate-continuous function to be acceptable. One potential solution would be to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while inputs and outputs are streaming the next+previous inputs/outputs in/out of the design.
 
