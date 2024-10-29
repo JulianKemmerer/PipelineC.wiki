@@ -385,7 +385,7 @@ Running the PipelineC tool it was determined that, with the new lookup table add
 
 Using the 2-point butterfly unit (with omega lookup table) combinatorial logic from above, the PipelineC tool can create pipelines to meet arbitrary FMAX goals. This section describes building an FFT accelerator around this automatically pipelined butterfly function.
 
-The two inputs into the butterfly unit come from two different locations in memory. Additionally, the outputs from the butterfly unit go back to those two separate memory locations. This implies a memory with two read ports and two write ports simultaneously. Because of this, designs like [Xilinx'x FFT IP](https://www.xilinx.com/support/documents/ip_documentation/xfft/v9_1/pg109-xfft.pdf) will show two RAMs with muxing/switching for moving data in and out of a 2-point unit.
+The two inputs into the butterfly unit come from two different locations in memory. Additionally, the outputs from the butterfly unit go back to those two separate memory locations. This implies a memory with two read ports and two write ports simultaneously. Because of this, designs like [Xilinx'x Radix-2 Burst I/O FFT IP](https://www.xilinx.com/support/documents/ip_documentation/xfft/v9_1/pg109-xfft.pdf) will show two RAMs with muxing/switching for moving data in and out of a 2-point unit.
 
 ![xilinx fft ip butterfly and ram](https://github.com/user-attachments/assets/5a325eeb-07d1-4d06-b873-cd6d3859a5f2)
 
