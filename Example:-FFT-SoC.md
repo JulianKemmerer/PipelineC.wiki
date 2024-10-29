@@ -425,7 +425,7 @@ i2s_rx_samples_monitor_stream.valid = mac_rx_samples.valid & mac_rx_samples_read
 ```
 
 #### FIFOs
-This design uses six FIFOs declared as such:
+This design uses six as small as possible(depth=16 here) FIFOs declared as such:
 ```c
 // Declare the fifos linking across clock domains
 GLOBAL_STREAM_FIFO(i2s_samples_t, samples_fifo, 16)
