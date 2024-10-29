@@ -391,11 +391,11 @@ The two inputs into the butterfly unit come from two different locations in memo
 
 In this design it was chosen to have a single RAM with just one pair of read and write ports. When operated at a 2x clock rate the RAM can expose a two read port and two write port interface in the 1x clock domain. As such the butterfly compute pipeline will be able to operate at full duty cycle taking new inputs and having outputs every cycle.
 
-<TODO BLOCK DIAGRAM>
+![block diagram of 2x and 1x domains with ram fsm and pipeline](https://github.com/user-attachments/assets/8f724ec9-4588-43c5-8d89-ea448aa19c75)
 
-The primary finite state machine (FSM) for orchestrating the execution of the FFT algorithm moves data between the storage RAM and compute pipeline. TODO CODE link.
+The execution of the FFT algorithm is orchestrated by a finite state machine (FSM) that connects the streams of data moving between the storage RAM and compute pipeline. The `fft_2pt_fsm` control FSM is defined in [fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) and repeated goes through the following states:
 
-Accelerator States:
+**Accelerator States**:
 1) Loading inputs:
   * Samples directly from the I2S PMOD are pulled from an input FIFO
   * FSM uses stream of samples from FIFO to make write requests to RAM
@@ -408,11 +408,35 @@ Accelerator States:
 TODO this is burst style...
 increase FIFO sizes to hold full inputs and outputs?
 
-### Future Work
+#### Input Stream
+TODO
+
+#### Storage RAM
+TODO
+
+#### Butterfly Pipeline
+TODO
+
+#### Output Stream
+TODO
+
+### Simulation
+TODO `--run --cocotb`
+
+### Results
+* `? CPU clock cycles` per `compute_fft_cc`
+* at `62.5 MHz` thats 680486 * 16ns
+  * `~10.8 milliseconds per FFT`
+  * `~91 FFT's per sec` 
+
+
+## Future Work
+
+### Continuous streaming
 TODO
 * use several burst to handle continuous data?
 * use derived FSMs instead of hand written?
 
-## Data indirectly to FFT unit via Direct Memory Access?
+### Data indirectly to FFT unit via Direct Memory Access?
 * More typical for SoCs?
 * TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
