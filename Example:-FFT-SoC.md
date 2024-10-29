@@ -424,7 +424,6 @@ i2s_rx_samples_monitor_stream.valid = mac_rx_samples.valid & mac_rx_samples_read
 #endif
 ```
 
-
 #### FIFOs
 This design uses six FIFOs declared as such:
 ```c
@@ -443,7 +442,6 @@ void i2s_to_fft_connect(){
   samples_fifo_in = i2s_rx_samples_monitor_stream;
 }
 ```
-
 
 #### Storage RAM
 [fft_2pt_2x_clk.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fft_2pt_2x_clk.c) is where the RAM for the FFT is defined and used. 
@@ -476,7 +474,7 @@ Those valid-ready stream wires for connecting to the RAM are used with another s
 
 #### Butterfly Pipeline
 Using of the `fft_2pt_w_omega_lut` combinatorial logic function developed above, a global instance of that logic ready to be autopipelined with a streaming valid-ready interface is declared as such:
-```
+```c
 // Global instance of butterfly pipeline with valid ready handshake
 GLOBAL_VALID_READY_PIPELINE_INST(fft_2pt_pipeline, fft_2pt_out_t, fft_2pt_w_omega_lut, fft_2pt_w_omega_lut_in_t, 16)
 // Declare wires like
@@ -486,11 +484,31 @@ fft_2pt_pipeline_in_ready
 ...
 ```
 
-Because of the one cycle latency block ROM that is used for the `omega_lut_rom` lookup table. We need to inform the PipelineC tool about this hand pipelined delay we have included with `#pragma FUNC_LATENCY omega_lut_rom 1`
+Because of the one cycle latency block ROM that is used for the `omega_lut_rom` lookup table. We need to inform the PipelineC tool about this hand pipelined delay we have included with `#pragma FUNC_LATENCY omega_lut_rom 1`.
 
 #### Output Stream
-TODO how CPU connects, memory map handshake read from fifo
+The control FSM eventually begins unloading FFT output results by writing into the declared `output_fifo`. The read-side of this FIFO is connected to the CPU memory map as such in [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c):
+```c
+// Connect the outputs from FFT results FIFO into memory map
+// Start with ~copy of above then make macros for both
+output_fifo_out_ready = ~handshake_valid_reg_value.fft_out;
+if(output_fifo_out_ready & output_fifo_out.valid){
+  handshake_data.fft_out = output_fifo_out.data;
+  handshake_valid.fft_out = 1;
+}
+```
 
+Memory mapped IO valid-ready handshaking registers are used to allow the CPU to read data out of the FIFO like so:
+```c
+void fft_out_READ(fft_out_t* out){
+  // Wait for valid data to show up
+  while(!mm_handshake_valid->fft_out){}
+  // Copy the data to output
+  *out = mm_handshake_data->fft_out;
+  // Signal done with data
+  mm_handshake_valid->fft_out = 0;
+}
+```
 
 ### Simulation
 TODO `--run --cocotb`
