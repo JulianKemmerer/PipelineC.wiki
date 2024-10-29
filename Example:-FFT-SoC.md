@@ -473,7 +473,7 @@ void fft_ram_main(){
 Those valid-ready stream wires for connecting to the RAM are used with another small FSM inside `fft_ram_main`. This FSM manages the 2:1 un/packing of requests and responses into/out of the RAMs<->FIFOs.
 
 #### Butterfly Pipeline
-Using of the `fft_2pt_w_omega_lut` combinatorial logic function developed above, a global instance of that logic ready to be autopipelined with a streaming valid-ready interface is declared as such:
+Using of the `fft_2pt_w_omega_lut` combinatorial logic function developed above, a global instance of that logic called `fft_2pt_pipeline` ready to be autopipelined with a streaming valid-ready interface is declared with the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/global_func_inst.h) as such:
 ```c
 // Global instance of butterfly pipeline with valid ready handshake
 GLOBAL_VALID_READY_PIPELINE_INST(fft_2pt_pipeline, fft_2pt_out_t, fft_2pt_w_omega_lut, fft_2pt_w_omega_lut_in_t, 16)
@@ -572,6 +572,20 @@ t data = -513, u data = -513
 
 
 ### Results
+
+In this `#define FFT_USE_FULL_HARDWARE` mode of operation, the `compute_fft_cc` function simple reads `NFFT=1024` elements out of the FFT results FIFO repeatedly:
+```c
+void compute_fft_cc(fft_in_t* input, fft_out_t* output){
+    uint32_t N = NFFT;
+    #ifdef FFT_USE_FULL_HARDWARE
+    // FFT done in hw, just copy results to output
+    for (uint32_t i = 0; i < N; i++)
+    {
+        fft_out_READ(&(output[i]));
+    }
+}
+```
+
 * `? CPU clock cycles` per `compute_fft_cc`
 * at `62.5 MHz` thats ? * 16ns
   * `~? milliseconds per FFT`
