@@ -474,7 +474,7 @@ void fft_ram_main(){
 Those valid-ready stream wires for connecting to the RAM are used with another small FSM inside `fft_ram_main`. This FSM manages the 2:1 un/packing of requests and responses into/out of the RAMs<->FIFOs.
 
 #### Butterfly Pipeline
-Using the `fft_2pt_w_omega_lut` combinatorial logic developed above, a global instance of that function called `fft_2pt_pipeline` is declared that is ready to be autopipelined and included a streaming valid-ready interface via the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/global_func_inst.h) as such:
+Using the `fft_2pt_w_omega_lut` combinatorial logic developed above, along with helper macro `GLOBAL_VALID_READY_PIPELINE_INST` from [global_func_inst.h](https://github.com/JulianKemmerer/PipelineC/blob/master/pipelinec/include/global_func_inst.h), a globally visible autopipelined instance of that function called `fft_2pt_pipeline` is declared that includes a streaming valid-ready interface:
 ```c
 // Global instance of butterfly pipeline with valid ready handshake
 GLOBAL_VALID_READY_PIPELINE_INST(fft_2pt_pipeline, fft_2pt_out_t, fft_2pt_w_omega_lut, fft_2pt_w_omega_lut_in_t, 16)
