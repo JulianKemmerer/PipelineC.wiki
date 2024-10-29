@@ -475,7 +475,18 @@ void fft_ram_main(){
 Those valid-ready stream wires for connecting to the RAM are used with another small FSM inside `fft_ram_main`. This FSM manages the 2:1 un/packing of requests and responses into/out of the RAMs<->FIFOs.
 
 #### Butterfly Pipeline
-TODO mark omega lut as 1 clock pipeline comb logic becomes auto pipeline
+Using of the `fft_2pt_w_omega_lut` combinatorial logic function developed above, a global instance of that logic ready to be autopipelined with a streaming valid-ready interface is declared as such:
+```
+// Global instance of butterfly pipeline with valid ready handshake
+GLOBAL_VALID_READY_PIPELINE_INST(fft_2pt_pipeline, fft_2pt_out_t, fft_2pt_w_omega_lut, fft_2pt_w_omega_lut_in_t, 16)
+// Declare wires like
+fft_2pt_pipeline_in.data
+fft_2pt_pipeline_in.valid
+fft_2pt_pipeline_in_ready
+...
+```
+
+Because of the one cycle latency block ROM that is used for the `omega_lut_rom` lookup table. We need to inform the PipelineC tool about this hand pipelined delay we have included with `#pragma FUNC_LATENCY omega_lut_rom 1`
 
 #### Output Stream
 TODO how CPU connects, memory map handshake read from fifo
