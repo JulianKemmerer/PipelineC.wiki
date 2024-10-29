@@ -550,9 +550,25 @@ Various `printf`s have been placed throughout the control FSMs. When a simulatio
 `./src/pipelinec examples/risc-v/fft_2pt_2x_clk_tb.c --comb --sim --cocotb --ghdl --run 15000`
 you can see outputs like:
 ```
-TODO
+...
+Clock:  12386
+RAM: Enqueue 2x read resp
+t data = -486,
+u data = -486
+RAM: write request t-side?=0 enabled? 1 (req addr = 503, data = -517)
+RAM: rd req t-side?=1 addr 1023
+FSM: Enqueued pipeline output 2x write request
+t_index = 1017 t data -516,
+u_index = 505 u data -520
+RAM: read response t-side?=0 data = -486
+RAM: Dequeue 2x write req
+t enabled 1, t addr = 1015, t data = -465,
+u enabled 1, u addr = 503, u data = -517
+FSM: Dequeued 2x read response as butterfly pipeline input:
+s = 10, k = 0, j = 509,
+t data = -513, u data = -513
+...
 ```
-
 
 
 ### Results
