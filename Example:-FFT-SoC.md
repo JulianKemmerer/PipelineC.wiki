@@ -490,7 +490,6 @@ Because of the one cycle latency block ROM that is used for the `omega_lut_rom` 
 The control FSM eventually begins unloading FFT output results by writing into the declared `output_fifo`. The read-side of this FIFO is connected to the CPU memory map as such in [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c):
 ```c
 // Connect the outputs from FFT results FIFO into memory map
-// Start with ~copy of above then make macros for both
 output_fifo_out_ready = ~handshake_valid_reg_value.fft_out;
 if(output_fifo_out_ready & output_fifo_out.valid){
   handshake_data.fft_out = output_fifo_out.data;
