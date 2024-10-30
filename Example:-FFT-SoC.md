@@ -1,8 +1,3 @@
-WIP
-
-
-***
-
 _First off, a big thanks to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI`[(blog)](https://popolog.me/) for helping with all the practical FFT implementation advice and bug fixes to get things going._
 
 ![PXL_20241029_234817379 MP](https://github.com/user-attachments/assets/99396efa-451d-49c6-8c4e-914a64a66b20)
@@ -27,7 +22,7 @@ If you have more questions and comments after reading what's here, feel free to 
 
 # CPU Summary
 
-![cpu part of overview digram](https://imgur.com/g2LAHKe.png)
+![cpu part of overview diagram](https://imgur.com/g2LAHKe.png)
 
 The [RISC-V](https://riscv.org/) CPU used in this design is based off of previous work shown [here](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/fsm_risc-v.c). The `main` loop [compiled](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/Makefile) and running on the CPU is found in [i2s_and_fb_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/gcc_test/i2s_and_fb_test.c).
 
@@ -410,7 +405,7 @@ The execution of the FFT algorithm is orchestrated by a finite state machine (FS
    * FSM requests reads of FFT output values from RAM
    * Stream of read response FFT output data from RAM is connected to FIFO for CPU to consume
 
-The FSM waits until it receives all `NFFT=1024` samples before beginning butterfly iterations, and similarly waits until all output values have been sent to the CPU before restarting. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during the input state and bursts of output data occur during the output state. In this case the audio sample rate is low enough that this not-full-rate-continuous function is acceptable. For fast sample rates, one potential improvement would be to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while next+previous inputs and outputs are streaming in/out of the design.
+The FSM waits until it receives all `NFFT=1024` samples before beginning butterfly iterations, and similarly waits until all output values have been sent to the CPU before restarting. This design does not accept a constant stream of samples (i.e. during butterfly iterations, no input samples are accepted). Bursts of input samples are accepted during the input state and bursts of output data occur during the output state. In this case the audio sample rate is low enough that this not-full-rate-continuous function is acceptable.
 
 #### Input Stream
 [i2s_axi_loopback.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/i2s/i2s_axi_loopback.c) has an I2S RX 'MAC' block that already outputs a stream of samples. `I2S_RX_STREAM_MONITOR_PORT` was defined to expose this stream as an external global variable visible by the CPU/FFT blocks as needed.
@@ -597,14 +592,18 @@ Instead a counter was added into the FFT's 1x clock domain to measure just the c
     * `~9.2K FFT's per sec` (ideal not counting samples onload/offload) 
     * `NFFT=1024` means capable of ~`9.2 MSPS` ideal sustained input rate
 
+Quite a way aways from ~1/8th of an FFT per second using the 6.25MHz RV32IM CPU soft floating point version where this started.
 
 ## Future Work
 
 ### Continuous streaming
-TODO
-* use several burst to handle continuous data?
-* use derived FSMs instead of hand written?
+As mentioned above, having the FFT fully in hardware can support several mega samples per second of throughput. In order to actually accommodate continuously receiving a higher sample rate, the design can be modified to size the input and output FIFOs to `NFFT=1024`: doing so would allow for butterfly iterations to be happening while next+previous inputs and outputs are streaming in/out of the design.
+
+If still needing to support higher sample rates, multiple copies of the FFT hardware can be instantiated and work distributed across the instances.
 
 ### Data indirectly to FFT unit via Direct Memory Access?
 * More typical for SoCs?
 * TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
+
+### PipelineC Derived FSMs
+PipelineC has allowed writing the control FSMs in this design like you would in traditional hardware description languages. However, PipelineC also offers a way of [deriving finite machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) from C code that looks much more like traditional software.
