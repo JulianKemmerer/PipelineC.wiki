@@ -602,8 +602,9 @@ As mentioned above, having the FFT fully in hardware can support several mega sa
 If still needing to support higher sample rates, multiple copies of the FFT hardware can be instantiated and work distributed across the instances.
 
 ### Data indirectly to FFT unit via Direct Memory Access?
-* More typical for SoCs?
-* TODO custom hardware managing data movement of I2S samples from DDR memory, doing compute, and putting result back into memory
+Often a custom hardware accelerator is being attached to an existing SoC design, with an existing memory bus architecture. Early iterations of this design stored audio samples in off chip DDR memory, where the CPU then manually copied samples into data memory block RAM before computing.
 
-### PipelineC Derived FSMs
+Instead of making the CPU manage data movement between places like block RAM to-from DDR, a direct memory access (DMA) accelerator for data movement can be incorporated into the design. For example, as opposed to directly connecting samples into the FFT block, the CPU could setup the DMA unit to manage a bulk transfer of samples from DDR into the FFT accelerator block. The CPU can be off doing something else during the FFT computation, and then end by setup another bulk transfer of FFT results back into DDR memory.
+
+### PipelineC Derived FSMs?
 PipelineC has allowed writing the control FSMs in this design like you would in traditional hardware description languages. However, PipelineC also offers a way of [deriving finite machines](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) from C code that looks much more like traditional software.
