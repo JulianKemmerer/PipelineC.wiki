@@ -407,7 +407,7 @@ The execution of the FFT algorithm is orchestrated by a finite state machine (FS
    3) FSM directs pipeline outputs into the RAM via write requests
       * Software equivalent of finishing the 2-point butterfly computation and starting a write back for `output[t_index]` and `output[u_index]`
    * ![path traced through fsm to from ram and pipeline](https://github.com/user-attachments/assets/950063bf-1fcc-46e0-a8fc-6e2d43328ae6)
-   * As highlighted by the red arrow above: The above three components, 1) making read requests by providing addresses to RAM, 2) moving read responses of RAM data into pipeline, and 3) finally writing pipeline outputs back into RAM are all occurring simultaneously forming one long dataflow around the design.
+   * As highlighted by the red arrow above: The above three components, 1) making read requests by providing addresses to RAM, 2) moving read responses of RAM data into pipeline, and 3) finally writing pipeline outputs back into RAM are all occurring simultaneously forming one long dataflow around the design with many butterfly iterations being computed at once.
 3) Unloading outputs:
    * FSM requests reads of FFT output values from RAM
    * Stream of read response FFT output data from RAM is connected to FIFO for CPU to consume
