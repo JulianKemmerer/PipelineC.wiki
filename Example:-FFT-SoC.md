@@ -400,9 +400,12 @@ The execution of the FFT algorithm is orchestrated by a finite state machine (FS
    * Samples directly from the I2S PMOD are pulled from an input FIFO
    * FSM uses this stream of samples pulled from FIFO to make write requests to RAM
 2) Computing butterfly iterations (3 components):
-   1) FSM requests read data from RAM by using `s,k,j` triple nested loop iterators from the FFT algorithm to supply a stream of addresses into the RAM. 
+   1) FSM requests read data from RAM by using `s,k,j` triple nested loop iterators from the FFT algorithm to supply a stream of addresses into the RAM.
+      * Software equivalent of starting the process of indexing into the array for `output[t_index]` and `output[u_index]` to get inputs for the 2-point math
    2) FSM directs read response data from RAM into the 2-point butterfly pipeline
+      * Software equivalent of finishing the array lookups and using those values as inputs to start a 2-point butterfly computation
    3) FSM directs pipeline outputs into the RAM via write requests
+      * Software equivalent of finishing the 2-point butterfly computation and starting a write back for `output[t_index]` and `output[u_index]`
    * ![path traced through fsm to from ram and pipeline](https://github.com/user-attachments/assets/950063bf-1fcc-46e0-a8fc-6e2d43328ae6)
    * As highlighted by the red arrow above: The above three components, 1) making read requests by providing addresses to RAM, 2) moving read responses of RAM data into pipeline, and 3) finally writing pipeline outputs back into RAM are all occurring simultaneously forming one long dataflow around the design.
 3) Unloading outputs:
