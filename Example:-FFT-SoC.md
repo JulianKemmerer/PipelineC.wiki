@@ -593,10 +593,11 @@ Instead a counter was added into the FFT's 1x clock domain to measure just the c
 
 * FFT Compute Clock = `50MHz`, RAM Clock = `100MHz`
   * `fft_2pt_w_omega_lut` 1 cycle pipeline (min 1 cycle from BROM omega LUT)
-  * `? 50MHz clock cycles` for butterfly iterations of FFT
-  * ? * 20ns
-    * `~? milliseconds per FFT`
-    * `~? FFT's per sec` 
+  * `5380 50MHz clock cycles` for butterfly iterations of FFT
+  * 5380 * 20ns
+    * `~107 us per FFT`
+    * `~9.2K FFT's per sec` (ideal not counting samples onload/offload) 
+    * `NFFT=1024` means capable of ~`9.2 MSPS` ideal sustained input rate
 
 
 ## Future Work
