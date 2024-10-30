@@ -19,9 +19,7 @@ The target platform for this design is a [Digilent Arty FPGA dev board](https://
 Being done in PipelineC it's possible to automatically pipeline both the math of some RISC-V instructions as well as the arbitrary pure functions that describe the custom compute pipelines attached to the CPU. This enabled easily exploring a range of compute pipelines, with a range of operating frequencies, on a range of target FPGA devices.
 
 
-![overview diagram](https://imgur.com/URrzDzw.png)
-
-_TODO update image?_
+![overview diagram](https://github.com/user-attachments/assets/5dabe02c-d9bd-45ea-a5bc-463633ba6ebd)
 
 
 If you have more questions and comments after reading what's here, feel free to stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) to chat :).
