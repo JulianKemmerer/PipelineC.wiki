@@ -584,12 +584,14 @@ void compute_fft_cc(fft_in_t* input, fft_out_t* output){
     }
 }
 ```
+Because of that, it no longer makes sense to use the time for one `compute_fft_cc` as the measure of FFT speed. Measuring the speed of unloading FFT outputs via `fft_out_READ` is at best approximating a measure of how fast samples can be loaded into the hardware (1 FFT output for each sample input) ~= 44.1K samples per second.
 
-CPU clock cycle counter results:
+Instead a counter was added into the FFT's 1x clock domain to measure just the computation part of the FFT algorithm executing butterfly iterations (not loading or unloading samples/outputs):
+
 * FFT Compute Clock = `50MHz`, RAM Clock = `100MHz`
   * `fft_2pt_w_omega_lut` 1 cycle pipeline (min 1 cycle from BROM omega LUT)
-  * `? CPU clock cycles` per `compute_fft_cc`
-  * at `62.5 MHz` thats ? * 16ns
+  * `? 50MHz clock cycles` for butterfly iterations of FFT
+  * ? * 20ns
     * `~? milliseconds per FFT`
     * `~? FFT's per sec` 
 
