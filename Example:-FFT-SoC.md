@@ -592,7 +592,7 @@ Instead a counter was added into the FFT's 1x clock domain to measure just the c
     * `~9.2K FFT's per sec` (ideal not counting samples onload/offload) 
     * `NFFT=1024` means capable of ~`9.2 MSPS` ideal sustained input rate
 
-Quite a way aways from ~1/8th of an FFT per second using the 6.25MHz RV32IM CPU soft floating point version where this started.
+Quite a way aways from ~1/8th of an FFT per second using the 6.25MHz RV32IM CPU soft floating point version [where this started](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#floating-point).
 
 ## Future Work
 
