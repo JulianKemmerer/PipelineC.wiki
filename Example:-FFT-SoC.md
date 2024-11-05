@@ -584,12 +584,23 @@ Because of that, it no longer makes sense to use the time for one `compute_fft_c
 Instead a counter was added into the FFT's 1x clock domain to measure just the computation part of the FFT algorithm executing butterfly iterations (not loading or unloading samples/outputs):
 
 * FFT Compute Clock = `50MHz`, RAM Clock = `100MHz`
-  * `fft_2pt_w_omega_lut` 1 cycle pipeline (min 1 cycle from BROM omega LUT)
+  * `fft_2pt_w_omega_lut` 1 cycle pipeline (2 stages)
+    * Min 1 cycle from BROM omega LUT
   * `5380 50MHz clock cycles` for butterfly iterations of FFT
   * 5380 * 20ns
     * `~107 us per FFT`
     * `~9.2K FFT's per sec` (ideal not counting samples onload/offload) 
     * `NFFT=1024` means capable of ~`9.2 MSPS` ideal sustained input rate
+* FFT Compute Clock = `100MHz`, RAM Clock = `200MHz`
+  * `fft_2pt_w_omega_lut` 3 cycle pipeline (4 stages)
+    * 1 cycle for omega_s_j_to_index math to get ROM index from s,j iterators
+    * 1 cycle from BROM omega LUT
+    * 1 cycle for 2pt butterfly (cycle is used for multiply part)
+  * `5400 100MHz clock cycles` for butterfly iterations of FFT
+  * 5400 * 10ns
+    * `54 us per FFT`
+    * `~18.5K FFT's per sec` (ideal not counting samples onload/offload) 
+    * `NFFT=1024` means capable of ~`18.9 MSPS` ideal sustained input rate
 
 Quite a way aways from ~1/8th of an FFT per second using the 6.25MHz RV32IM CPU soft floating point version [where this started](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#floating-point).
 
