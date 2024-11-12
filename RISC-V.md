@@ -59,7 +59,7 @@ uint32_t risc_v()
 
 In verisons preceding what is documented here a few inefficient things were done. Using [basic C arrays](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays) the data memory and register file were implemented as simple arrays of registers/signals + many muxes. This is highly resource inefficient because it lacks the the proper structure for inferring register files or LUT/block RAMs by the synthesis tool. The root of the problem comes from the register file where the write back data is not known until after inputting the addresses for register reads. See more details on this [issue here](https://github.com/JulianKemmerer/PipelineC/issues/121). 
 
-The below code uses helper functions from [reg_file.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.c) and [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
+The below code uses helper functions from [reg_file.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/reg_file.h) and [mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_decl.h). These modules essentially make one RAM module with multiple ports look like one or more separate modules/functions that can be used in different places (working around any feedback/apparent dependency ordering).
 
 The register file is exposed as three helper functions, two read ports `reg_read0` and `reg_read1`, and one write port `reg_write`:
 ```c
@@ -204,7 +204,7 @@ make hex
 
 # How to build PipelineC -> RISC-V CPU hardware
 
-The `gcc_test/mem_init.h` memory initialization header from the software C compile is used when declaring the shared data and instruction memory in [mem.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem.c):
+The `gcc_test/mem_init.h` memory initialization header from the software C compile is used when declaring the shared data and instruction memory in [mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/risc-v/mem_decl.h):
 ```c
 // Combined instruction and data memory initialized from gcc compile
 #define MEM_SIZE_IN_BYTES 2048
