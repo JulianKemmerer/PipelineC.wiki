@@ -1,8 +1,15 @@
 # Setup
 
-**PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) are required for `--verilog` and `--verilator` support. Currently **only Linux based environments are supported**, it is expected that the system has a C preprocessor `cpp` executable installed. Native Windows+Mac support requires work, the best option for Windows users at the moment is use PipelineC, synthesis, and simulation tools through either 1) Linux in a virtual machine or 2) [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
+![image](https://github.com/user-attachments/assets/a6a14baf-c754-44fb-ad11-2717119ff428)
 
-The recommend way of getting started is to begin with the Verilog or VHDL 'blink an LED' example that comes with your development board. Once that is confirmed working in hardware, swap out demo HDL to instead instantiate the PipelineC generated top level module (`--top` is default to `top`).
+The recommended way of getting started is to 
+1) begin with the Verilog or VHDL 'blink an LED' example that comes with your development board. 
+   * You likely will not need to instantiate a PLL and can use a clock source provided by your board. 
+2) Once that entire flow is confirmed working and you have your LED blinking in hardware, swap out the hand written HDL for PipelineC generated code.
+   * PipelineC generates a single top level module. Try `pipelinec examples/blink.c` using [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/blink.c).
+   * The top level module name `--top` is set to `top` by default.
+
+**PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) are required for `--verilog` and `--verilator` support. Currently **only Linux based environments are supported**, it is expected that the system has a C preprocessor `cpp` executable installed. Native Windows+Mac support requires work, the best option for Windows users at the moment is use PipelineC, synthesis, and simulation tools through either 1) Linux in a virtual machine or 2) [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
 
 1. Install one or more synthesis tools:
 
