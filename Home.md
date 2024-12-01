@@ -1,7 +1,7 @@
 # PipelineC
 
 ```
-# Install 'pipelinec' executable
+# Install 'pipelinec' executable on Linux
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
 export PATH=$PATH:$(pwd)/src
