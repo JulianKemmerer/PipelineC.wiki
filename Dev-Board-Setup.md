@@ -22,3 +22,8 @@ https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs
 https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback
 https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
 mmaaaaaybe ethernet (pmod on pico-ice)
+
+build flow
+pinout
+clock name/ports, pll config
+TODO tristate section
