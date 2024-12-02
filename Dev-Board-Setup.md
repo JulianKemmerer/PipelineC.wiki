@@ -30,3 +30,42 @@ TODO tristate section
 
 eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
 not needed since list in all examples page anyway...
+
+# Download Tools
+https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
+Vivado and OSS CAD SUITE
+
+# Gather Dev Board Files
+constraints and pin io
+example makefiles / project files
+pico ice sdk and maybe digilent vivado files
+walk through vivado new project?
+
+# PipelineC Specific
+## top level io
+ * reset?
+ * clocks, const name pll clock
+
+Sections for each or just one with links to other pages?
+
+## Blink
+
+## UART
+
+## VGA
+
+# Simulation
+Show running xsim or looking at ghdl gtkwave output
+
+# Synthesis
+yosys and nextpnr 
+vivado
+
+
+
+# Dev Board Power and Programming
+how to produce bitstream
+USB and or JTAG
+vivado and or dfuutil
+
+
