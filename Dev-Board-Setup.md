@@ -27,3 +27,6 @@ build flow
 pinout
 clock name/ports, pll config
 TODO tristate section
+
+eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
+not needed since list in all examples page anyway...
