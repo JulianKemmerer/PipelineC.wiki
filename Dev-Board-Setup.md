@@ -1,0 +1,24 @@
+**WORK IN PROGRESS**
+
+***
+
+# Setup
+
+![image](https://github.com/user-attachments/assets/a6a14baf-c754-44fb-ad11-2717119ff428)
+
+The recommended way of getting started is to 
+1) begin with the Verilog or VHDL 'blink an LED' example that comes with your development board. 
+   * You likely will not need to instantiate a PLL and can use a clock source provided by your board. 
+2) Once that entire flow is confirmed working and you have your LED blinking in hardware, swap out the hand written HDL for PipelineC generated code.
+   * PipelineC generates a single top level module. Try `pipelinec examples/blink.c` using [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/blink.c).
+   * The top level module name `--top` is set to `top` by default.
+
+The below sections detail getting started on a few common development platforms:
+
+TODO ARTY AND PICO-ICE maybe add a altera board some day...
+
+REFRESH AND LINK TO
+https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs
+https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback
+https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
+mmaaaaaybe ethernet (pmod on pico-ice)
