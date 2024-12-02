@@ -15,6 +15,7 @@ This page is a table of contents for all examples.
   * [VGA Graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics)
   * [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
   * [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V)
+    * Used to compute an [FFT](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC)
 * [Advanced Graphics Demos Repo: PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics/)
 * [Software Defined Radio FM Receiver](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FM-Radio-Demodulation)
 * [Vitis + Alveo](https://github.com/JulianKemmerer/PipelineC/wiki/Vitis) AXIS pipeline full demo flow from [@bartokon](https://github.com/bartokon)!
