@@ -23,6 +23,9 @@ https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback
 https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
 mmaaaaaybe ethernet (pmod on pico-ice)
 
+MAKE NEW page for stream.h and handshake.h docs?
+copy discord convo
+
 build flow
 pinout
 clock name/ports, pll config
@@ -53,12 +56,15 @@ walk through vivado new project?
 
 # Everything not-PipelineC
 Get blinky working from verilog vhdl
+equivalent of seeing ASM and knowing how to work the microcontroller specific compiler
 proves  flow, cables, power, programming etc work
+mention where pin io and off chip clock constraints used
 
 ## PLLs and Generated Clocks
 mention icepll and vivado clock wizard
 
 # PipelineC Specific
+https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 ## top level io
  * reset?
  * clocks, const name pll clock
@@ -73,14 +79,17 @@ Sections for each or just one with links to other pages?
 
 # Simulation
 Show running xsim or looking at ghdl gtkwave output
+blinky example easy
 
 # Synthesis
 yosys and nextpnr 
 vivado
+how to compare resources and timing,  where and how to read logs
 
 
 
 # Dev Board Power and Programming
+arty and pico-ice specifics
 how to produce bitstream
 USB and or JTAG
 vivado and or dfuutil
