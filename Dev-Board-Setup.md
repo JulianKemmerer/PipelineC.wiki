@@ -31,6 +31,14 @@ TODO tristate section
 eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
 not needed since list in all examples page anyway...
 
+"just bought my first FPGA development board"
+
+# Before You Buy
+need pinout
+want schematic
+want blink example or some design that can be loaded to the board and see it works 'from the factory'
+
+
 # Download Tools
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 Vivado and OSS CAD SUITE
