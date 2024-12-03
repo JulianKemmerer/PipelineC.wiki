@@ -67,7 +67,7 @@ mention icepll and vivado clock wizard
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 ## top level io
  * reset?
- * clocks, const name pll clock
+ * clocks, const name pll clock, add section to https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability     and link to
 
 ## Counter Example
 And point to blinky example page
