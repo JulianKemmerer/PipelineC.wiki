@@ -77,8 +77,17 @@ show with and without reg as output
 and point to UART rx tx and VGA timing examples
 Sections for each or just one with links to other pages?
 
+## Pipeline Example
+Simple math
+TODO make intro to pipelines pages
+most of time is global valid ready
+then global with valid 
+aif need more flexibiity after beginner can start using pipelines with les hepler macros more flexible
+
+
 # Simulation
-Show running xsim or looking at ghdl gtkwave output
+Show running xsim (with command line for modelsim too)
+or looking at ghdl gtkwave output
 blinky example easy
 
 # Synthesis
