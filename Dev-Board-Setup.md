@@ -94,7 +94,13 @@ blinky example easy
 yosys and nextpnr 
 vivado
 how to compare resources and timing,  where and how to read logs
+resource types like asm insts, hardware specific advanced
 
+## PipelineC Internal Synthesis Runs
+--no synth could be default
+--comb 
+no args default meet timing, runs synth to check
+will read timing report and report pass fail
 
 
 # Dev Board Power and Programming
