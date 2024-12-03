@@ -34,9 +34,11 @@ not needed since list in all examples page anyway...
 "just bought my first FPGA development board"
 
 # Before You Buy
+tool version modern not old part
 need pinout
 want schematic
 want blink example or some design that can be loaded to the board and see it works 'from the factory'
+likely going to run on linux
 
 
 # Download Tools
@@ -49,18 +51,25 @@ example makefiles / project files
 pico ice sdk and maybe digilent vivado files
 walk through vivado new project?
 
+# Everything not-PipelineC
+Get blinky working from verilog vhdl
+proves  flow, cables, power, programming etc work
+
+## PLLs and Generated Clocks
+mention icepll and vivado clock wizard
+
 # PipelineC Specific
 ## top level io
  * reset?
  * clocks, const name pll clock
 
+## Counter Example
+And point to blinky example page
+show with and without reg as output
+
+## FSM Example
+and point to UART rx tx and VGA timing examples
 Sections for each or just one with links to other pages?
-
-## Blink
-
-## UART
-
-## VGA
 
 # Simulation
 Show running xsim or looking at ghdl gtkwave output
