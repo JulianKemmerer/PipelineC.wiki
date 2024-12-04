@@ -1,19 +1,5 @@
 **WORK IN PROGRESS**
 
-***
-
-# Setup
-
-![image](https://github.com/user-attachments/assets/a6a14baf-c754-44fb-ad11-2717119ff428)
-
-The recommended way of getting started is to 
-1) begin with the Verilog or VHDL 'blink an LED' example that comes with your development board. 
-   * You likely will not need to instantiate a PLL and can use a clock source provided by your board. 
-2) Once that entire flow is confirmed working and you have your LED blinking in hardware, swap out the hand written HDL for PipelineC generated code.
-   * PipelineC generates a single top level module. Try `pipelinec examples/blink.c` using [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/blink.c).
-   * The top level module name `--top` is set to `top` by default.
-
-The below sections detail getting started on a few common development platforms:
 
 TODO ARTY AND PICO-ICE maybe add a altera board some day...
 
@@ -34,7 +20,23 @@ TODO tristate section
 eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
 not needed since list in all examples page anyway...
 
-"just bought my first FPGA development board"
+***
+
+**"Just bought my first FPGA development board"**
+
+# Setup
+
+![image](https://github.com/user-attachments/assets/a6a14baf-c754-44fb-ad11-2717119ff428)
+
+The recommended way of getting started is to 
+1) begin with the Verilog or VHDL 'blink an LED' example that comes with your development board. 
+   * You likely will not need to instantiate a PLL and can use a clock source provided by your board. 
+2) Once that entire flow is confirmed working and you have your LED blinking in hardware, swap out the hand written HDL for PipelineC generated code.
+   * PipelineC generates a single top level module. Try `pipelinec examples/blink.c` using [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/blink.c).
+   * The top level module name `--top` is set to `top` by default.
+
+The below sections detail getting started on a few common development platforms:
+
 
 # Before You Buy
 tool version modern not old part
@@ -65,7 +67,7 @@ mention icepll and vivado clock wizard
 
 # PipelineC Specific
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
-## top level io
+## Top Level Inputs and Outputs
  * reset?
  * clocks, const name pll clock, add section to https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability     and link to
 
@@ -94,6 +96,8 @@ blinky example easy
 yosys and nextpnr 
 vivado
 how to compare resources and timing,  where and how to read logs
+include pipelinec interanl syn info where to find logs etc
+https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 resource types like asm insts, hardware specific advanced
 
 ## PipelineC Internal Synthesis Runs
