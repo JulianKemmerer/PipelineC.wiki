@@ -9,7 +9,8 @@ https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback
 https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
 mmaaaaaybe ethernet (pmod on pico-ice)
 
-MAKE NEW page for stream.h and handshake.h docs?
+NEW page for stream.h and handshake.h docs 
+https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 copy discord convo
 
 build flow
@@ -78,6 +79,7 @@ show with and without reg as output
 ## FSM Example
 and point to UART rx tx and VGA timing examples
 Sections for each or just one with links to other pages?
+uart should point at https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 
 ## Pipeline Example
 Simple math
