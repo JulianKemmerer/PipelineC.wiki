@@ -83,8 +83,9 @@ You want to pay attention to how the HDL source files and pin IO constraints are
 
 ## PLLs and Generated Clocks
 mention icepll and vivado clock wizard
+talk about instantiating pll in hdl
 
-# PipelineC Specific
+# PipelineC Intro
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 ## Top Level Inputs and Outputs
  * reset?
