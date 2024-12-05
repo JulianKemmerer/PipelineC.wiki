@@ -103,14 +103,14 @@ In both cases, the resulting setup uses the on-board always running clock as inp
 One you are confident your VHDL/Verilog blinking/basic board setup is working, it is time to switch over to incorporating PipelineC into your design. Now would be the time to [ensure the PipelineC tool can find your install locations](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
 * The [ice_makefile_pipelinec](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/pico-ice/ice_makefile_pipelinec) example is based on the original `ice_makefile_blinky` example, but has been modified to include PipelineC in the build flow as described in the [README](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/README.md) file.
-  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.h) configured the top level IO to be used (ex. which pin is LED).
+  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.h) configures the top level IO to be used (ex. which pin is LED). This needs to match the `.sv` wrapper and `.pcf` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c) is where the 'main' logic for counting off to blink LEDs lives.
   * [top.sv](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.sv) is the wrapper around PipelineC where things like PLL modules are instantiated.
   * [ice40.pcf](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/ice40.pcf) is the modified version of the pin out for this design.
   * The `Makefile` orchestrates the build and can upload to the board, inside you will see:
     * TODO
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
-  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configured the top level IO to be used (ex. which pin is LED).
+  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configures the top level IO to be used (ex. which pin is LED). This must match the `.vhd` wrapper and `.xdc` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
   * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper around PipelineC used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
   * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
