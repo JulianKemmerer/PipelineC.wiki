@@ -107,13 +107,14 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c) is where the 'main' logic for counting off to blink LEDs lives.
   * [top.sv](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.sv) is the wrapper around PipelineC where things like PLL modules are instantiated.
   * [ice40.pcf](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/ice40.pcf) is the modified version of the pin out for this design.
-  * The `Makefile` orchestrates the build and can upload to the board, inside you will see:
-    * The `pipelinec` tool is run on the input `top.c` file. This produces a list of generated VHDL files `pipelinec_output/vhdl_files.txt`/
+  * The [Makefile](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/Makefile) orchestrates the build and can upload to the board, inside you will see:
+    * The `pipelinec` tool is run on the input `top.c` file. This produces a list of generated VHDL files `pipelinec_output/vhdl_files.txt`
     * `icepll` is run to generate the `pll.v` file instantiated in `top.sv`
-    * `ghdl` and `yosys` are invoked with the VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
+    * `ghdl` and `yosys` are invoked with the list of VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
     * `nextpnr` uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
     * `icepack` is used to convert the `.asc` file to a `.bin` file.
     * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the `pico-ice` board, and then finally upload it to the device and boot the image.
+  * The full build and program can be done like so `export PIPELINEC_REPO=/path/to/PipelineC; export OSS_CAD_SUITE=/path/to/oss-cad-suite; make clean all && make prog`
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
   * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configures the top level IO to be used (ex. which pin is LED). This must match the `.vhd` wrapper and `.xdc` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
@@ -121,6 +122,7 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
   * The board.vhd and .xdc constraints are included inside a Xilinx Project File [arty/_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr). This project file will easily become old/stale and recommended to just make a new project in your Version of Vivado if needed.
   * Uncomment ports in side `board.vhd` and the `.xdc` file. Connect these signals to the the PipelineC top level module called 'top'.
+  * Proceed with standard Vivado build flow, ex. can click Generate Bitstream
 
 ## Top Level Inputs and Outputs
  * reset?
