@@ -105,13 +105,14 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
 * The [ice_makefile_pipelinec](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/pico-ice/ice_makefile_pipelinec) example is based on the original `ice_makefile_blinky` example, but has been modified to include PipelineC in the build flow as described in the [README](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/README.md) file.
   * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.h) configured the top level IO to be used (ex. which pin is LED).
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c) is where the 'main' logic for counting off to blink LEDs lives.
-  * top.sv
-  * `Makefile` ochestrates the build and upload to the board
+  * [top.sv](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.sv) is the wrapper around PipelineC where things like PLL modules are instantiated.
+  * [ice40.pcf](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/ice40.pcf) is the modified version of the pin out for this design.
+  * The `Makefile` orchestrates the build and can upload to the board, inside you will see:
     * TODO
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
-  * top.h TODO
-  * top.c TODO
-  * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
+  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configured the top level IO to be used (ex. which pin is LED).
+  * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
+  * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper around PipelineC used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
   * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
   * The board.vhd and .xdc constraints are included inside a Xilinx Project File [arty/_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr). This project file will easily become old/stale and recommended to just make a new project in your Version of Vivado if needed.
   * Uncomment ports in side `board.vhd` and the `.xdc` file. Connect these signals to the the PipelineC top level module called 'top'.
