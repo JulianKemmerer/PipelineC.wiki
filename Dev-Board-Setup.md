@@ -95,7 +95,7 @@ If other clock rates are needed then a PLL must be configured and instantiated:
 
 * OSS CAD Suite provides the `icepll` tool for producing configured PLL blocks. [This](https://z80.ro/post/using_pll/) write up was helpful in getting started.
   * You must also inform the place and route tool `nextpnr` of this new [clock rate constraint](https://github.com/YosysHQ/nextpnr/blob/master/docs/constraints.md).
-* One mechanism for clock configuration in Vivado is the [Clock Generator IP 'Wizard'](https://www.xilinx.com/products/intellectual-property/clocking_wizard.html).
+* In Vivado one mechanism for clock configuration is the [Clock Generator IP 'Wizard'](https://www.xilinx.com/products/intellectual-property/clocking_wizard.html).
 
 In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clocking from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
 
@@ -108,7 +108,12 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * [top.sv](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.sv) is the wrapper around PipelineC where things like PLL modules are instantiated.
   * [ice40.pcf](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/ice40.pcf) is the modified version of the pin out for this design.
   * The `Makefile` orchestrates the build and can upload to the board, inside you will see:
-    * TODO
+    * The `pipelinec` tool is run on the input `top.c` file. This produces a list of generated VHDL files `pipelinec_output/vhdl_files.txt`/
+    * `icepll` is run to generate the `pll.v` file instantiated in `top.sv`
+    * `ghdl` and `yosys` are invoked with the VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
+    * `nextpnr` uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
+    * `icepack` is used to convert the `.asc` file to a `.bin` file.
+    * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the `pico-ice` board, and then finally upload it to the device and boot the image.
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
   * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configures the top level IO to be used (ex. which pin is LED). This must match the `.vhd` wrapper and `.xdc` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
