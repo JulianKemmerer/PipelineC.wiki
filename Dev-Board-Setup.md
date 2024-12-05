@@ -41,29 +41,37 @@ The below sections detail getting started on a few common development platforms:
 # Before You Buy
 You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of tool download and use some old OS in a VM: not recommended. Instead, double check the FPGA want to buy has a current version of tooling that you can download.
 
-* Xilinx FPGAs: Vivado tool
 * Lattice FPGAs: OSS CAD Suite, or Lattice tooling
+* Xilinx FPGAs: Vivado tool
+
 
 Your FPGA dev board should come with a pinout listing what each FPGA pin is connected to on the board. A nice to have is the actual board schematic itself, but the pinout list is a must.
 
-* Xilinx FPGAs: .xdc files with pin locations
 * Lattice FPGAs: .pcf files with pin locations
+* Xilinx FPGAs: .xdc files with pin locations
 
 Finally, your dev board should come with some kind of 'from the factory' HDL(Verilog or VHDL) demo you can build and upload to the board. Typically this is simply blinking an LED.
 
 # Download Tools
 Download the tools needed:
 
-* Xilinx FPGAs: [Vivado](https://www.xilinx.com/support/download.html) download
 * Lattice FPGAs: [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build), or [Lattice](https://www.latticesemi.com/en/Products/DesignSoftwareAndIP) tooling
+* Xilinx FPGAs: [Vivado](https://www.xilinx.com/support/download.html) download
 
 Then see instructions for [telling PipelineC about your install setup](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
 # Gather Dev Board Files
+Working with an FPGA requires HDL to describe the hardware, and pin constraints to say how the designs maps into the FPGA on your board. Finally, you will want to be familiar with the flow for going from HDL+constraints to final bitstream you intend to upload to the board for test.
+
 constraints and pin io
 example makefiles / project files
 pico ice sdk and maybe digilent vivado files
 walk through vivado new project?
+
+## Pico-Ice Files
+
+## Arty Files
+
 
 # Everything not-PipelineC
 Get blinky working from verilog vhdl
