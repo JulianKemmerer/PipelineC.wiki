@@ -21,6 +21,9 @@ TODO tristate section
 eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
 not needed since list in all examples page anyway...
 
+
+TODO link OSSCADSUITE,ghdl,yosys,nextpnr repos where ever mentioned
+
 ***
 
 **"Just bought my first FPGA development board"**
@@ -39,7 +42,7 @@ The recommended way of getting started is to
 The below sections detail getting started on a few common development platforms:
 
 # Before You Buy
-You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of tool download and use some old OS in a VM: not recommended. Instead, double check the FPGA want to buy has a current version of tooling that you can download.
+You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of tool download and use some old OS in a VM: not recommended. Instead, double check the FPGA want to buy has a current version of tooling that you can download for your modern OS.
 
 * Lattice FPGAs: OSS CAD Suite, or Lattice tooling
 * Xilinx FPGAs: Vivado tool
@@ -104,9 +107,10 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * top.sv
   * TODO
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
-  * board.vhd
-  * arty/_100t.xpr
-  * TODO
+  * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
+  * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
+  * The board.vhd and .xdc constraints are included inside a Xilinx Project File [arty/_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr). This project file will easily become old/stale and recommended to just make a new project in your Version of Vivado if needed.
+  * Uncomment ports in side `board.vhd` and the `.xdc` file. Connect these signals to the the PipelineC top level module called 'top'.
 
 ## Top Level Inputs and Outputs
  * reset?
