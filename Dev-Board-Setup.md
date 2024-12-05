@@ -82,7 +82,7 @@ It is recommended to get your dev board's build flow working completely separate
 You want to pay attention to how the HDL source files and pin IO constraints are handled in the example projects you find.
 
 * For the `pico-ice` make flow: HDL(`.sv`) is processed by `yosys` for synthesis and pin constraints (`.pcf`) are used by `nextpnr` for place and route.
-* For the `Arty` flow with Vivado: HDL(`.sv`) and constraint(`.xdc`) files are added to the project before running synthesis or place and route.
+* For the `Arty` flow with Vivado: HDL(`.vhd`) and constraint(`.xdc`) files are added to the project before running synthesis or place and route.
 
 ## Clocks and PLL Generated Clocks
 
