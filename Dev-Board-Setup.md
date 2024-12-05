@@ -38,13 +38,18 @@ The recommended way of getting started is to
 
 The below sections detail getting started on a few common development platforms:
 
-
 # Before You Buy
-tool version modern not old part
-need pinout
-want schematic
-want blink example or some design that can be loaded to the board and see it works 'from the factory'
-likely going to run on linux
+You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of tool download and use some old OS in a VM: not recommended. Instead, double check the FPGA want to buy has a current version of tooling that you can download.
+
+* Xilinx FPGAs: Vivado tool
+* Lattice FPGAs: OSS CAD Suite, or Lattice tooling
+
+Your FPGA dev board should come with a pinout listing what each FPGA pin is connected to on the board. A nice to have is the actual board schematic itself, but the pinout list is a must.
+
+* Xilinx FPGAs: .xdc files with pin locations
+* Lattice FPGAs: .pcf files with pin locations
+
+Finally, your dev board should come with some kind of 'from the factory' HDL(Verilog or VHDL) demo you can build and upload to the board. Typically this is simply blinking an LED.
 
 
 # Download Tools
