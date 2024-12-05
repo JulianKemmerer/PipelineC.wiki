@@ -51,10 +51,13 @@ Your FPGA dev board should come with a pinout listing what each FPGA pin is conn
 
 Finally, your dev board should come with some kind of 'from the factory' HDL(Verilog or VHDL) demo you can build and upload to the board. Typically this is simply blinking an LED.
 
-
 # Download Tools
-https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
-Vivado and OSS CAD SUITE
+Download the tools needed:
+
+* Xilinx FPGAs: [Vivado](https://www.xilinx.com/support/download.html) download
+* Lattice FPGAs: [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build), or [Lattice](https://www.latticesemi.com/en/Products/DesignSoftwareAndIP) tooling
+
+Then see instructions for [telling PipelineC about your install setup](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
 # Gather Dev Board Files
 constraints and pin io
