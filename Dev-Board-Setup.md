@@ -97,9 +97,17 @@ If other clock rates are needed then a PLL must be configured and instantiated:
 In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clocking from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
 
 # PipelineC Intro
-One you are confident your blinking basic board setup is working, it is time to switch over to incorporating PipelineC into your design.
+One you are confident your VHDL/Verilog blinking/basic board setup is working, it is time to switch over to incorporating PipelineC into your design. Now would be the time to [ensure the PipelineC tool can find your install locations](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
-https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
+* The [ice_makefile_pipelinec](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/pico-ice/ice_makefile_pipelinec) example is based on the original `ice_makefile_blinky` example, but has been modified to include PipelineC in the build flow.
+  * top.h
+  * top.sv
+  * TODO
+* Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
+  * board.vhd
+  * arty/_100t.xpr
+  * TODO
+
 ## Top Level Inputs and Outputs
  * reset?
  * clocks, const name pll clock, add section to https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability     and link to
