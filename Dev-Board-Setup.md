@@ -83,13 +83,17 @@ You want to pay attention to how the HDL source files and pin IO constraints are
 
 ## Clocks and PLL Generated Clocks
 
-Almost all dev board will provide at least one on-board always running clock for your FPGA to use. 
-in pico ice
-in arty
+Almost all dev boards will provide at least one on-board always running clock for your FPGA to use.
 
-but if other clock rates are needed
-mention icepll and vivado clock wizard
-talk about instantiating pll in hdl
+* On the `pico-ice` board this is the `Pin 35` default 12MHz clock provided by the Raspberry Pi as noted in the pin IO `.pcf` file.
+* On Arty boards there is typically a `CLK100MHZ` 100MHz clock defined in the constraints `.xdc` file.
+
+If other clock rates are needed then a PLL must be configured and instantiated:
+
+* OSS CAD Suite provides the `icepll` tool for producing configured PLL blocks. [This](https://z80.ro/post/using_pll/) write up was helpful in getting started.
+* One mechanism for clock configuration in Vivado is the [Clock Generator IP 'Wizard'](https://www.xilinx.com/products/intellectual-property/clocking_wizard.html).
+
+In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clocking from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
 
 # PipelineC Intro
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
