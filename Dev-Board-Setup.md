@@ -63,15 +63,15 @@ Then see instructions for [telling PipelineC about your install setup](https://g
 # Gather Dev Board Files
 Working with an FPGA requires HDL to describe the hardware, and pin constraints to say how the designs maps into the FPGA on your board. Finally, you will want to be familiar with the flow for going from HDL+constraints to final bitstream you intend to upload to the board for test.
 
-constraints and pin io
-example makefiles / project files
-pico ice sdk and maybe digilent vivado files
-walk through vivado new project?
-
 ## Pico-Ice Files
+The [Pico-Ice](https://pico-ice.tinyvision.ai/) board has a Lattice ice40 FPGA. The [ice_makefile_blinky](https://github.com/tinyvision-ai-inc/pico-ice-sdk/tree/main/examples/ice_makefile_blinky) example is a perfect starting point. It provides the FPGA pinout file [ice40.pcf](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/ice40.pcf) and example [Verilog](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/top.sv) for blinking an LED.
+
+Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow. Critically, simply have installed OSS CAD Suite and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
 
 ## Arty Files
+The [Digilent Arty boards](https://digilent.com/reference/programmable-logic/start) have Xilinx 7 Series FPGAs. Their [GitHub](https://github.com/digilent) provides many HDL tutorials+examples and includes the required pin constraint [.xdc](https://github.com/Digilent/Arty-A7-100-GPIO/blob/master/src/constraints/Arty_Master.xdc) files.
 
+For instructions on how to incorporate HDL and constraints into a Vivado project you can build, the [Digilent Vivado tutorial](https://digilent.com/reference/vivado/getting_started_tutorial/start) is recommended.
 
 # Everything not-PipelineC
 Get blinky working from verilog vhdl
