@@ -66,7 +66,7 @@ Working with an FPGA requires HDL to describe the hardware, and pin constraints 
 ## Pico-Ice Files
 The [Pico-Ice](https://pico-ice.tinyvision.ai/) board has a Lattice ice40 FPGA. The [ice_makefile_blinky](https://github.com/tinyvision-ai-inc/pico-ice-sdk/tree/main/examples/ice_makefile_blinky) example is a perfect starting point. It provides the FPGA pinout file [ice40.pcf](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/ice40.pcf) and example [Verilog](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/top.sv) for blinking an LED.
 
-Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow. Critically, simply have installed OSS CAD Suite and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
+Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow described in the [README](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/README.md). Critically, simply have the OSS CAD Suite installed and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
 
 ## Arty Files
 The [Digilent Arty boards](https://digilent.com/reference/programmable-logic/start) have Xilinx 7 Series FPGAs. Their [GitHub](https://github.com/digilent) provides many HDL tutorials+examples and includes the required pin constraint [.xdc](https://github.com/Digilent/Arty-A7-100-GPIO/blob/master/src/constraints/Arty_Master.xdc) files.
@@ -74,10 +74,12 @@ The [Digilent Arty boards](https://digilent.com/reference/programmable-logic/sta
 For instructions on how to incorporate HDL and constraints into a Vivado project you can build, the [Digilent Vivado tutorial](https://digilent.com/reference/vivado/getting_started_tutorial/start) is recommended.
 
 # Everything not-PipelineC
-Get blinky working from verilog vhdl
-equivalent of seeing ASM and knowing how to work the microcontroller specific compiler
-proves  flow, cables, power, programming etc work
-mention where pin io and off chip clock constraints used
+It is recommended to get your dev board's build flow working completely separate from PipelineC before starting. Getting familiar with seeing Verilog or VHDL will hopefully be similar to how you occasionally need to write assembly for your microcontroller. Getting this working proves that the whole flow, your cables, power supply, programming cable, etc all work.
+
+You want to pay attention to how the HDL source files and pin IO constraints are handled in the example projects you find.
+
+* For the `pico-ice` make flow: HDL is processed by `yosys` for synthesis and pin constraints are used by `nextpnr` for place and route.
+* For the `Arty` flow with Vivado: source and constrain files are added to the project before running synthesis or place and route.
 
 ## PLLs and Generated Clocks
 mention icepll and vivado clock wizard
