@@ -102,11 +102,15 @@ In both cases, the resulting setup uses the on-board always running clock as inp
 # PipelineC Intro
 One you are confident your VHDL/Verilog blinking/basic board setup is working, it is time to switch over to incorporating PipelineC into your design. Now would be the time to [ensure the PipelineC tool can find your install locations](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
 
-* The [ice_makefile_pipelinec](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/pico-ice/ice_makefile_pipelinec) example is based on the original `ice_makefile_blinky` example, but has been modified to include PipelineC in the build flow.
-  * top.h
+* The [ice_makefile_pipelinec](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/pico-ice/ice_makefile_pipelinec) example is based on the original `ice_makefile_blinky` example, but has been modified to include PipelineC in the build flow as described in the [README](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/README.md) file.
+  * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.h) configured the top level IO to be used (ex. which pin is LED).
+  * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c) is where the 'main' logic for counting off to blink LEDs lives.
   * top.sv
-  * TODO
+  * `Makefile` ochestrates the build and upload to the board
+    * TODO
 * Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
+  * top.h TODO
+  * top.c TODO
   * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
   * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
   * The board.vhd and .xdc constraints are included inside a Xilinx Project File [arty/_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr). This project file will easily become old/stale and recommended to just make a new project in your Version of Vivado if needed.
@@ -138,10 +142,11 @@ Show running xsim (with command line for modelsim too)
 or looking at ghdl gtkwave output
 blinky example easy
 
-# Synthesis
+# Synthesis and Place and Route
 yosys and nextpnr 
 vivado
 how to compare resources and timing,  where and how to read logs
+did you meet timing?
 include pipelinec interanl syn info where to find logs etc
 https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
 resource types like asm insts, hardware specific advanced
