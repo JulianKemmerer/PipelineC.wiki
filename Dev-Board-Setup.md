@@ -97,7 +97,7 @@ If other clock rates are needed then a PLL must be configured and instantiated:
   * You must also inform the place and route tool `nextpnr` of this new [clock rate constraint](https://github.com/YosysHQ/nextpnr/blob/master/docs/constraints.md).
 * In Vivado one mechanism for clock configuration is the [Clock Generator IP 'Wizard'](https://www.xilinx.com/products/intellectual-property/clocking_wizard.html).
 
-In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clocking from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
+In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clock(s) from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
 
 # PipelineC Intro
 One you are confident your VHDL/Verilog blinking/basic board setup is working, it is time to switch over to incorporating PipelineC into your design. Now would be the time to [ensure the PipelineC tool can find your install locations](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
@@ -125,8 +125,37 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * Proceed with standard Vivado build flow, ex. can click Generate Bitstream
 
 ## Top Level Inputs and Outputs
- * reset?
- * clocks, const name pll clock, add section to https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability     and link to
+The easiest way to declare top level inputs and outputs for your design is to use `DECL_IN/OUTPUT` helper macros from "compiler.h". Otherwise, top level IO is [derived from the `MAIN` functions you write](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability).
+
+```c
+#include "compiler.h"
+DECL_INPUT(uint1_t, my_input)
+DECL_OUTPUT(uint1_t, my_output)
+```
+The above PipelineC generates VHDL like:
+```vhdl 
+my_input_val_input : in unsigned(0 downto 0);
+my_output_return_output : out unsigned(0 downto 0);
+```
+
+By default PipelineC names clock ports with the rate included, ex.
+```vhdl
+clk_12p0 : in std_logic; // A 12MHz clock
+```
+Override this behavior by creating an input with a constant name and telling the tool that input signal is a clock of specific rate:
+```c
+#include "compiler.h"
+DECL_INPUT(uint1_t, pll_clk)
+CLK_MHZ(pll_clk, PLL_CLK_MHZ)
+DECL_INPUT(uint1_t, pll_clk_reset)
+```
+will produce a VHDL port like
+```vhdl
+-- Clock input from PLL
+pll_clk_val_input : in unsigned(0 downto 0);
+-- 'Not locked' signal from PLL generating the clock
+pll_clk_reset_val_input : in unsigned(0 downto 0);
+```
 
 ## Counter Example
 And point to blinky example page
