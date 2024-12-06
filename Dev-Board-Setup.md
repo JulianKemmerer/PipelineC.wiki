@@ -4,8 +4,8 @@
 TODO ARTY AND PICO-ICE maybe add a altera board some day...
 
 REFRESH AND LINK TO
-https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs
-https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback
+
+
 https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
 mmaaaaaybe ethernet (pmod on pico-ice)
 
@@ -162,14 +162,19 @@ write very simple counter with no increment flag
 And point to blinky example page
 show with and without reg as output
 
+A similar example to try next is using a counter to [blink an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
+
 ## FSM Example
 write very simple skeleton fsm
 and point to UART rx tx and VGA timing examples
 Sections for each or just one with links to other pages?
 uart should point at https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 
+A real world example of using FSMs can be found in [receiving and transmitting UART](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback).
+
 ## Pipeline Example
 Simple math, point to pipeline.c example and section on home page
+https://github.com/JulianKemmerer/PipelineC/wiki#quick-start
 TODO make intro to pipelines pages
 most of time is global valid ready
 then global with valid 
@@ -191,7 +196,7 @@ show same output
 
 
 # Synthesis and Place and Route
-Synthesis converts your HDL into a netlist of FPGA elements. Place and route finds positions for and connect the elements together.
+Synthesis converts your HDL into a netlist of FPGA elements. Place and route finds positions for and connects the elements together.
 
 yosys and nextpnr 
 vivado
@@ -222,6 +227,8 @@ Pipelining is one solution for making a large combinatorial function meet timing
 --comb 
 no args default meet timing, runs synth to check
 will read timing report and report pass fail show internal synth failure timing from pipelinec cant pipeline path etc
+update running tool page for where log files tend to be
+what the output dir structure is
 
 
 # Dev Board Power and Programming
