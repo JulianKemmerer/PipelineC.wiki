@@ -140,7 +140,7 @@ my_output_return_output : out unsigned(0 downto 0);
 
 By default PipelineC names clock ports with the rate included, ex.
 ```vhdl
-clk_12p0 : in std_logic; // A 12MHz clock
+clk_12p0 : in std_logic; -- A 12MHz clock
 ```
 Override this behavior by creating an input with a constant name and telling the tool that input signal is a clock of specific rate:
 ```c
@@ -149,7 +149,7 @@ DECL_INPUT(uint1_t, pll_clk)
 CLK_MHZ(pll_clk, PLL_CLK_MHZ)
 DECL_INPUT(uint1_t, pll_clk_reset)
 ```
-will produce a VHDL port like
+will produce VHDL ports like:
 ```vhdl
 -- Clock input from PLL
 pll_clk_val_input : in unsigned(0 downto 0);
