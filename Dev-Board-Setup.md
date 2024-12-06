@@ -23,6 +23,8 @@ not needed since list in all examples page anyway...
 
 TODO link OSSCADSUITE,ghdl,yosys,nextpnr repos where ever mentioned
 
+quote `pico-ice` and `Arty` too everywhere
+
 ***
 
 **"Just bought my first FPGA development board"**
@@ -238,5 +240,9 @@ where to find logs etc
 
 
 # Next Steps, Questions?
-TODO links to examples
+See a bigger [list of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) here.
+
+Have questions? Want to chat? Stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) or start a [discussion](https://github.com/JulianKemmerer/PipelineC/discussions), always happy to help :)
+-Julian
+
 
