@@ -13,9 +13,8 @@ NEW page for stream.h and handshake.h docs
 https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 copy discord convo
 
-build flow
-pinout
-clock name/ports, pll config
+update running tool page for where log files tend to be
+
 TODO tristate section
 
 eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
@@ -227,16 +226,24 @@ TODO set tool to impossible goal show failure path
 
 
 ## PipelineC Internal Synthesis Runs
-Pipelining is one solution for making a large combinatorial function meet timing. 
---no synth could be default
---comb 
-no args default meet timing, runs synth to check
+Pipelining is one solution for making a large state-less combinatorial function meet timing. By default the PipelineC tool will try to pipeline areas of your design that are not [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions).
+
+To disable pipelining and leave combinatorial logic untouched use the `--comb` flag.
+
+To disable internal synthesis runs and just quickly produce output VHDL use `--comb --no_synth`.
+
+When the PipelineC tool is [configured to see installed synthesis tools](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) it will use them internally as part of it's pipelining process. The outputs of these internal synthesis runs are parsed by the PipelineC tool and used to make design changes and iterate attempting to meet the timing requirements.
+
+If the tool fails to meet the timing requirements you will see a print out like so of the troublesome path:
+
+
 will read timing report and report pass fail show internal synth failure timing from pipelinec cant pipeline path etc
-update running tool page for where log files tend to be
+
 what the output dir structure is
-include pipelinec interanl syn info where to find logs etc
-[setup synth](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
+where to find logs etc
 
 
 
+# Next Steps, Questions?
+TODO links to examples
 
