@@ -169,7 +169,7 @@ Sections for each or just one with links to other pages?
 uart should point at https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 
 ## Pipeline Example
-Simple math, point to pipeline.c example
+Simple math, point to pipeline.c example and section on home page
 TODO make intro to pipelines pages
 most of time is global valid ready
 then global with valid 
@@ -217,10 +217,11 @@ TODO set tool to impossible goal show failure path
 
 
 ## PipelineC Internal Synthesis Runs
+Pipelining is one solution for making a large combinatorial function meet timing. 
 --no synth could be default
 --comb 
 no args default meet timing, runs synth to check
-will read timing report and report pass fail
+will read timing report and report pass fail show internal synth failure timing from pipelinec cant pipeline path etc
 
 
 # Dev Board Power and Programming
