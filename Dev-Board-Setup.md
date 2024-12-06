@@ -203,13 +203,6 @@ show same output
 # Synthesis and Place and Route
 Synthesis converts your HDL into a netlist of FPGA elements. Place and route finds positions for and connects the elements together.
 
-yosys and nextpnr 
-vivado
-how to compare resources and timing,  where and how to read logs
-did you meet timing?
-
-resource types like asm insts, hardware specific advanced
-
 ## Resources
 Synthesizing a design will tell you how your HDL has been compiled down into FPGA resources.
 
