@@ -84,6 +84,12 @@ You want to pay attention to how the HDL source files and pin IO constraints are
 * For the `pico-ice` make flow: HDL(`.sv`) is processed by `yosys` for synthesis and pin constraints (`.pcf`) are used by `nextpnr` for place and route.
 * For the `Arty` flow with Vivado: HDL(`.vhd`) and constraint(`.xdc`) files are added to the project before running synthesis or place and route.
 
+## Power and Programming
+Both the pico-ice and Arty boards can be powered and programmed with a single USB cable.
+
+* The `pico-ice` build flow via `make prog` uses `dfu-util` to upload the `gateware.bin` bitstream to the FPGA.
+* Vivado's `Generate Bitstream` button and [Hardware Manager](https://digilent.com/reference/programmable-logic/guides/vivado-hardware-manager) can be used to produce the final bitstream `.bit` file and upload to the FPGA.
+
 ## Clocks and PLL Generated Clocks
 
 Almost all dev boards will provide at least one on-board always running clock for your FPGA to use.
@@ -202,8 +208,7 @@ yosys and nextpnr
 vivado
 how to compare resources and timing,  where and how to read logs
 did you meet timing?
-include pipelinec interanl syn info where to find logs etc
-[setup synth](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
+
 resource types like asm insts, hardware specific advanced
 
 ## Resources
@@ -229,13 +234,9 @@ no args default meet timing, runs synth to check
 will read timing report and report pass fail show internal synth failure timing from pipelinec cant pipeline path etc
 update running tool page for where log files tend to be
 what the output dir structure is
+include pipelinec interanl syn info where to find logs etc
+[setup synth](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool)
 
-
-# Dev Board Power and Programming
-Both the pico-ice and Arty boards can be powered and programmed with a single USB cable.
-
-* The `pico-ice` build flow via `make prog` uses `dfu-util` to upload the `gateware.bin` bitstream to the FPGA.
-* Vivado's `Generate Bitstream` button and [Hardware Manager](https://digilent.com/reference/programmable-logic/guides/vivado-hardware-manager) can be used to produce the final bitstream `.bit` file and upload to the FPGA.
 
 
 
