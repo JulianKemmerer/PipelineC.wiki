@@ -43,7 +43,7 @@ The recommended way of getting started is to
 The below sections detail getting started on a few common development platforms:
 
 # Before You Buy
-You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of tool download and use some old OS in a VM: not recommended. Instead, double check the FPGA want to buy has a current version of tooling that you can download for your modern OS.
+You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of the tool and use some old OS in a VM: not recommended. Instead, double check the FPGA you want to buy has a current version of tooling that you can download and use on your modern OS.
 
 * Lattice FPGAs: OSS CAD Suite, or Lattice tooling
 * Xilinx FPGAs: Vivado tool
