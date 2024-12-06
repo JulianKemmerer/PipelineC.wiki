@@ -232,9 +232,10 @@ what the output dir structure is
 
 
 # Dev Board Power and Programming
-arty and pico-ice specifics
-how to produce bitstream
-USB and or JTAG
-vivado and or dfuutil
+Both the pico-ice and Arty boards can be powered and programmed with a single USB cable.
+
+* The `pico-ice` build flow via `make prog` uses `dfu-util` to upload the `gateware.bin` bitstream to the FPGA.
+* Vivado's `Generate Bitstream` button and [Hardware Manager](https://digilent.com/reference/programmable-logic/guides/vivado-hardware-manager) can be used to produce the final bitstream `.bit` file and upload to the FPGA.
+
 
 
