@@ -261,7 +261,7 @@ For more information see the pipeline section of the [Quick Start](https://githu
 
 Most of the time you will need to describe more than just pipelines. Ex. where do pipeline inputs come from? Where do pipeline outputs go? Because you are often talking to state machines, RAMs, and other part of your design, it is convenient to wrap up a pipeline instance in a way that it can be easily connected to any other area:
 
-Using the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_func_inst.h) you declare a pipeline with [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [Data,Valid,Ready streaming handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) wires.
+Using the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_func_inst.h) you declare a pipeline with [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [data, valid, ready streaming handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) wires.
 ```c
 #define GLOBAL_VALID_READY_PIPELINE_INST(inst_name, out_type, func_name, in_type, MAX_IN_FLIGHT)
 ...
