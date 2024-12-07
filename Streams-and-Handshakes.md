@@ -7,7 +7,7 @@ starting with dump of Discord conversation:
 
 ***
 
-# Streams
+# Streams (Data and Valid Signals)
 
 you had asked about what PipelineC has to offer in terms of a stream abstraction, and working with things like AXI4-Stream 
 
