@@ -185,10 +185,56 @@ The below version instead uses  `the_counter_reg` as the output register directl
 A similar example to try next is using a counter to [blink an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
 
 ## FSM Example
-write very simple skeleton fsm
-and point to UART rx tx and VGA timing examples
-Sections for each or just one with links to other pages?
-uart should point at https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
+[fsm.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/fsm.c) is a simple finite state machine example. It moves from the first state A, to state B, then finally to state C. 
+```c
+#include "uintN_t.h"  // uintN_t types for any N
+
+// Install+configure synthesis tool then specify part here
+#pragma PART "ICE40UP5K-SG48" // ice40 (pico-ice)
+//#pragma PART "xc7a100tcsg324-1" // Artix 7 100T (Arty)
+
+// State enum definition
+typedef enum my_state_t{
+  STATE_A,
+  STATE_B,
+  STATE_C
+}my_state_t;
+
+// 'Called'/'Executing' every 40ns (25MHz)
+#pragma MAIN_MHZ main 25.0
+typedef struct my_fsm_outputs_t{
+  // Module output signals
+  char some_output_signal;
+}my_fsm_outputs_t;
+my_fsm_outputs_t main(
+  // Module input signals
+  uint1_t some_input_signal
+){
+  // static = registers
+  static my_state_t state; // state register
+  // output wires
+  my_fsm_outputs_t outputs;
+  // State machine logic
+  if(state==STATE_A){
+    printf("State A!\n");
+    outputs.some_output_signal = 'A';
+    state = STATE_B;
+  }else if(state==STATE_B){
+    printf("State B!\n");
+    outputs.some_output_signal = 'B';
+    state = STATE_C;
+  }else{// if(state==STATE_C){
+    printf("State C!\n");
+    outputs.some_output_signal = 'C';
+    if(some_input_signal){
+      state = STATE_A;
+    }else{
+      printf("Not starting over yet!\n");
+    }
+  }
+  return outputs;
+}
+```
 
 A real world example of using FSMs can be found in [receiving and transmitting UART](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback). After that, the state machine to [produce a VGA signal](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) is another good example.
 
