@@ -285,6 +285,9 @@ sys_clk_main_outputs_t sys_clk_main(sys_clk_main_inputs_t inputs)
 }
 ```
 
+# Other Versions
+Other versions of UART MAC code make use of [valid-ready stream handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
+
 # PipelineC Tool
 
 ## Throughput Sweep (Uneventful for simple UART...)
