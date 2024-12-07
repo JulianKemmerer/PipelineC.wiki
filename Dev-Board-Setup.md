@@ -1,24 +1,11 @@
 **WORK IN PROGRESS**
 
+* Update blink, uart, and VGA example pages
+* Finish first version of stream handshake does 
+* update running tool page for where log files tend to be
+* remove old wiki/Arty-Board-Examples page
 
-TODO ARTY AND PICO-ICE maybe add a altera board some day...
 
-REFRESH AND LINK TO
-
-
-https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics  (JUST TEST PATTERN)
-mmaaaaaybe ethernet (pmod on pico-ice)
-
-NEW page for stream.h and handshake.h docs 
-https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
-copy discord convo
-
-update running tool page for where log files tend to be
-
-TODO tristate section
-
-eventually remove/rename OLD https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples
-not needed since list in all examples page anyway...
 
 
 TODO link OSSCADSUITE,ghdl,yosys,nextpnr repos where ever mentioned
@@ -164,6 +151,9 @@ pll_clk_val_input : in unsigned(0 downto 0);
 pll_clk_reset_val_input : in unsigned(0 downto 0);
 ```
 
+### Tri-State and Other IO
+Often a specialized network or memory controller IP will want 'direct control' or to be 'directly connected' to the FPGA top level IO signal. This can often be for using specialized IO like DDR or SERDES, as well as for tri-state high impedance signalling. These modules should be instantiated outside of PipelineC in the wrapper HDL where PLLs and such also exist. The interface exposed by those modules can be connected to 'regular' unidirectional PipelineC inputs and outputs.
+
 ## Counter Example
 write very simple counter with no increment flag
 And point to blinky example page
@@ -177,7 +167,7 @@ and point to UART rx tx and VGA timing examples
 Sections for each or just one with links to other pages?
 uart should point at https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
 
-A real world example of using FSMs can be found in [receiving and transmitting UART](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback).
+A real world example of using FSMs can be found in [receiving and transmitting UART](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback). After that, the state machine to [produce a VGA signal](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) is another good example.
 
 ## Pipeline Example
 Simple math, point to pipeline.c example and section on home page
