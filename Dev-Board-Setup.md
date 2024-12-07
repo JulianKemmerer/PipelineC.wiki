@@ -260,16 +260,22 @@ float my_pipeline(float x, float y)
 For more information see the pipeline section of the [Quick Start](https://github.com/JulianKemmerer/PipelineC/wiki#quick-start).
 
 Most of the time you will need to describe more than just pipelines. Ex. where do pipeline inputs come from? Where do pipeline outputs go? Because you are often talking to state machines, RAMs, and other part of your design, it is convenient to wrap up a pipeline instance in a way that it can be easily connected to any other area:
-
-Using the `GLOBAL_PIPELINE_INST_W_VALID_ID` macro from [global_func_inst](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_func_inst.h) you declare a pipeline with globally visible [Data,Valid,Ready streaming handshake interface](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
+GLOBAL_VALID_READY_PIPELINE_INST(inst_name, out_type, func_name, in_type, MAX_IN_FLIGHT)\
+Using the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_func_inst.h) you declare a pipeline with [globally visible](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [Data,Valid,Ready streaming handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) wires.
 ```c
-TODO
-(execute_rv32_mul_pipeline, execute_t, execute_rv32_mul, execute_rv32_m_ext_in_t)
-GLOBAL_PIPELINE_INST_W_VALID_ID(inst_name, out_type, func_name, in_type) \
-from /media/1TB/Dropbox/PipelineC/git/PipelineC/include/global_func_inst.h
-TODO WIRES
+#define GLOBAL_VALID_READY_PIPELINE_INST(inst_name, out_type, func_name, in_type, MAX_IN_FLIGHT)
+...
 
+// Ex. an instance of the function to compute the square root of a number
+// my_sqrt: float sqrt(float) pipeline with 16 max in flight operations at once
+GLOBAL_VALID_READY_PIPELINE_INST(my_sqrt, float, sqrt, float, 16)
 
+// Declares wires to interface with pipeline like
+stream(float) my_sqrt_in; // Pipeline input
+uint1_t my_sqrt_in_ready; // Pipeline output
+stream(float) my_sqrt_out; // Pipeline output
+uint1_t my_sqrt_out_ready; // Pipeline input
+```
 
 
 # Simulation
