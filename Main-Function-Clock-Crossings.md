@@ -18,6 +18,21 @@ Ex. Consider two functions:
 
 In the above image 2 values are streamed in the fast domain, operated on in parallel (ex. squared, single cycle) in the slow domain, and streamed in order back to the fast domain. (see example code at the bottom of this page).
 
+# Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
+
+Data can be moved between arbitrary clock domains at arbitrary rates with async FIFO buffers.
+
+Ex. any clock domain to any other
+```C
+uint32_t async_fifo[FIFO_DEPTH]; // Specify type and depth of fifo, depth rounded as needed to accommodate read and write sizes
+uint32_t[2] data, uint1_t read_valid = async_fifo_READ_2(uint1_t read_enable); // Any? read size is allowed, ex. 2
+uint1_t write_ready = async_fifo_WRITE_4(uint32_t data[4], uint1_t write_enable); // Any? write size is allowed, ex. 4
+```
+
+_At the moment only equal read and write sizes are supported!_
+
+These crossings are not `volatile` since they are valid during each cycle / do not insert zeros into data stream (read and write clock domains are independent).
+
 # Unidirectional crossings / no flow control / minimal buffering
 
 These clock crossings are unidirectional and are described by a global variable, a READ function, and a WRITE function. This example shows sending data both directions from fast to slow and vice versa.
@@ -61,21 +76,6 @@ Above, the global variable representing the clock crossing is defined as `volati
 
 ## Wires / Non-Volatile Clock Crossings
 These shouldn't really be thought of as clock crossings since non volatile here means that the clocks are synchronous (specifically same freq for now, R=1 only). Such 'crossings' can really be thought of as arbitrary direct connection wires between functions. These can be used for exposing connections to/from modules with globally visible ports/wires. **For most use cases using shared [Global Variable Wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) is easier than 'defining a clock crossing that doesnt cross clocks'.**
-
-# Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
-
-Data can be moved between arbitrary clock domains at arbitrary rates with async FIFO buffers.
-
-Ex. any clock domain to any other
-```C
-uint32_t async_fifo[FIFO_DEPTH]; // Specify type and depth of fifo, depth rounded as needed to accommodate read and write sizes
-uint32_t[2] data, uint1_t read_valid = async_fifo_READ_2(uint1_t read_enable); // Any? read size is allowed, ex. 2
-uint1_t write_ready = async_fifo_WRITE_4(uint32_t data[4], uint1_t write_enable); // Any? write size is allowed, ex. 4
-```
-
-_At the moment only equal read and write sizes are supported!_
-
-These crossings are not `volatile` since they are valid during each cycle / do not insert zeros into data stream (read and write clock domains are independent).
 
 # Turning Off Clock Crossing Functionality/Checks
 
