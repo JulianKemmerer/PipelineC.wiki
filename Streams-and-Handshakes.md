@@ -48,6 +48,9 @@ DECL_STREAM_TYPE(my_axis_32_t)
 stream(my_axis_32_t) axis_in;
 // axis_in.data is a my_axis_32_t
 
+
+## Ready Signal
+
 You may have noticed the missing 'ready' signal for flow control
 we did not mix the ready signal into the data and valid stream(my_axis_32_t) because it goes in the opposite direction
 PipelineC doesnt have an equivalent of system verilog modports with in and out inside one variable etc
@@ -90,6 +93,8 @@ port(
 );
 end my_func_0CLK_262c3538;
 
+
+## Ready Feedback Pragma
 
 next will look at the PipelineC to wire together two of those modules
 -> first -> second->  chained dataflow
@@ -155,7 +160,7 @@ the ready input into the first instance is driven by the ready output of the sec
 ^which has a block diagram like so
 ![image](https://github.com/user-attachments/assets/c75dc748-b914-45d2-bc28-ead49b75d67f)
 
-
+## Full Example
 The final two parts of the example
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c
 are 1 ) filling what the my_func block actually does: not super critical, but the demo shows how to make a skid buffer to avoid having ready as a critical path through block
