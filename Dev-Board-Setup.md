@@ -1,7 +1,7 @@
 **WORK IN PROGRESS**
 
-* Update blink, uart, and VGA example pages
-* Finish first version of stream handshake does 
+* Update blink, uart(use discord chat text), and VGA example pages
+* Finish first version of stream handshake does (use discord text)
 * update running tool page for where log files tend to be
 * remove old wiki/Arty-Board-Examples page
 
