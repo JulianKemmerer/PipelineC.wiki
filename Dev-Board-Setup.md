@@ -147,9 +147,40 @@ pll_clk_reset_val_input : in unsigned(0 downto 0);
 Often a specialized network or memory controller IP will want 'direct control' or to be 'directly connected' to the FPGA top level IO signal. This can often be for using specialized IO like DDR or SERDES, as well as for tri-state high impedance signalling. These modules should be instantiated outside of PipelineC in the wrapper HDL where PLLs and such also exist. The interface exposed by those modules can be connected to 'regular' unidirectional PipelineC inputs and outputs.
 
 ## Counter Example
-write very simple counter with no increment flag
-And point to blinky example page
-show with and without reg as output
+[counter.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/counter.c) example:
+```c
+#include "uintN_t.h"  // uintN_t types for any N
+
+// Install+configure synthesis tool then specify part here
+#pragma PART "ICE40UP5K-SG48" // ice40 (pico-ice)
+//#pragma PART "xc7a100tcsg324-1" // Artix 7 100T (Arty)
+
+// 'Called'/'Executing' every 40ns (25MHz)
+#pragma MAIN_MHZ main 25.0
+uint32_t main()
+{
+  // static = registers
+  static uint32_t the_counter_reg;
+  // printf's work in simulation
+  printf("Counter register value: %d\n", the_counter_reg);
+  // an adder
+  the_counter_reg += 1;
+  // connection to output port
+  return the_counter_reg;
+}
+```
+Notice how `the_counter_reg` goes through an adder `+=` before going out the output return port.
+
+The below version instead uses  `the_counter_reg` as the output register directly (no adder in path to output port):
+```c
+  // Version where register connects directly to output
+  static uint32_t the_counter_reg;
+  uint32_t output = the_counter_reg;
+  // an adder
+  the_counter_reg += 1;
+  // connection to output port
+  return output;
+```
 
 A similar example to try next is using a counter to [blink an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs).
 
