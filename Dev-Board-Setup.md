@@ -2,8 +2,6 @@
 
 TODO link OSSCADSUITE,ghdl,yosys,nextpnr repos where ever mentioned
 
-quote `pico-ice` and `Arty` too everywhere
-
 ***
 
 **"Just bought my first FPGA development board"**
@@ -47,7 +45,7 @@ Then see instructions for [telling PipelineC about your install setup](https://g
 Working with an FPGA requires HDL to describe the hardware, and pin constraints to say how the designs maps into the FPGA on your board. Finally, you will want to be familiar with the flow for going from HDL+constraints to final bitstream you intend to upload to the board for test.
 
 ## Pico-Ice Files
-The [Pico-Ice](https://pico-ice.tinyvision.ai/) board has a Lattice ice40 FPGA. The [ice_makefile_blinky](https://github.com/tinyvision-ai-inc/pico-ice-sdk/tree/main/examples/ice_makefile_blinky) example is a perfect starting point. It provides the FPGA pinout file [ice40.pcf](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/ice40.pcf) and example [Verilog](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/top.sv) for blinking an LED.
+The [pico-ice](https://pico-ice.tinyvision.ai/) board has a Lattice ice40 FPGA. The [ice_makefile_blinky](https://github.com/tinyvision-ai-inc/pico-ice-sdk/tree/main/examples/ice_makefile_blinky) example is a perfect starting point. It provides the FPGA pinout file [ice40.pcf](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/ice40.pcf) and example [Verilog](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/top.sv) for blinking an LED.
 
 Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow described in the [README](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/README.md). Critically, simply have the OSS CAD Suite installed and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
 
@@ -61,13 +59,13 @@ It is recommended to get your dev board's build flow working completely separate
 
 You want to pay attention to how the HDL source files and pin IO constraints are handled in the example projects you find.
 
-* For the `pico-ice` make flow: HDL(`.sv`) is processed by `yosys` for synthesis and pin constraints (`.pcf`) are used by `nextpnr` for place and route.
+* For the [pico-ice](https://pico-ice.tinyvision.ai/) make flow: HDL(`.sv`) is processed by `yosys` for synthesis and pin constraints (`.pcf`) are used by `nextpnr` for place and route.
 * For the `Arty` flow with Vivado: HDL(`.vhd`) and constraint(`.xdc`) files are added to the project before running synthesis or place and route.
 
 ## Power and Programming
-Both the pico-ice and Arty boards can be powered and programmed with a single USB cable.
+Both the [pico-ice](https://pico-ice.tinyvision.ai/) and `Arty` boards can be powered and programmed with a single USB cable.
 
-* The `pico-ice` build flow via `make prog` uses `dfu-util` to upload the `gateware.bin` bitstream to the FPGA.
+* The [pico-ice](https://pico-ice.tinyvision.ai/) build flow via `make prog` uses `dfu-util` to upload the `gateware.bin` bitstream to the FPGA.
 * Vivado's `Generate Bitstream` button and [Hardware Manager](https://digilent.com/reference/programmable-logic/guides/vivado-hardware-manager) can be used to produce the final bitstream `.bit` file and upload to the FPGA.
 
 ## Clocks and PLL Generated Clocks
@@ -75,7 +73,7 @@ Both the pico-ice and Arty boards can be powered and programmed with a single US
 Almost all dev boards will provide at least one on-board always running clock for your FPGA to use.
 
 * On the `pico-ice` board this is the `Pin 35` default 12MHz clock provided by the Raspberry Pi as noted in the pin IO `.pcf` file.
-* On Arty boards there is typically a `CLK100MHZ` 100MHz clock defined in the constraints `.xdc` file.
+* On `Arty` boards there is typically a `CLK100MHZ` 100MHz clock defined in the constraints `.xdc` file.
 
 If other clock rates are needed then a PLL must be configured and instantiated:
 
@@ -99,12 +97,12 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
     * `ghdl` and `yosys` are invoked with the list of VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
     * `nextpnr` uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
     * `icepack` is used to convert the `.asc` file to a `.bin` file.
-    * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the `pico-ice` board, and then finally upload it to the device and boot the image.
+    * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the [pico-ice](https://pico-ice.tinyvision.ai/) board, and then finally upload it to the device and boot the image.
   * The full build and program can be done like so `export PIPELINEC_REPO=/path/to/PipelineC; export OSS_CAD_SUITE=/path/to/oss-cad-suite; make clean all && make prog`
-* Arty board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
+* `Arty` board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
   * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configures the top level IO to be used (ex. which pin is LED). This must match the `.vhd` wrapper and `.xdc` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
-  * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper around PipelineC used for many Arty demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
+  * [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) is the top level wrapper around PipelineC used for many `Arty` demos. It includes places where various different IO has been used and since commented out. As well as several clock wizard PLL instances producing various clock rates.
   * [Master.xdc](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/Arty-A7-100-Master.xdc) is a file copied from Digilent and has since had various IO commented in/out.
   * The board.vhd and .xdc constraints are included inside a Xilinx Project File [arty/_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr). This project file will easily become old/stale and recommended to just make a new project in your version of Vivado if needed.
   * Uncomment ports in side `board.vhd` and the `.xdc` file. Connect these signals to the the PipelineC top level module called 'top'.
