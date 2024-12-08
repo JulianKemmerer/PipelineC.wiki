@@ -5,7 +5,7 @@ _I am happy to help setup an example project for any dev board you want to get g
 This page is a table of contents for all examples.
 
 * [Digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics)
-* [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) based examples:
+* [Dev Board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) based examples:
   * [Blink LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs)
   * [UART Loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-UART-Loopback)
   * [DDR3 UART Loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/)
