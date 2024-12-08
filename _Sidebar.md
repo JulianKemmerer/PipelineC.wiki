@@ -1,5 +1,6 @@
 * [Home](Home)
-* [Getting Started](Running-the-Tool)
+* [Getting Started](Dev-Board-Setup)
+* [Running the Tool](Running-the-Tool)
 * [Basic Examples](Digital-Logic-Basics)
 * [All Examples](Examples)
 * [Hardware Description Specific](Automatically-Generated-Functionality)
