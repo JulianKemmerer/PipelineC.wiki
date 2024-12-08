@@ -291,7 +291,7 @@ Future work can take advantage of PipelineC's built in autopipelining functional
 
 This section describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) dev board and free trial of Xilinx's [Tri-Mode Ethernet MAC](https://www.xilinx.com/products/intellectual-property/temac.html) to do basic "real time" inference on MNIST images using the above described NN design.
 
-This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for general instructions on using the Arty board with PipelineC generated files.
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the Arty Board. See that page for general instructions on using the Arty board with PipelineC generated files.
 
 ## Setup
 
@@ -446,7 +446,7 @@ outputs_fifo_write_t output_write = outputs_fifo_WRITE_1(resp, o.output_valid);
 
 ## Running the Demo
 
-Follow general steps for [running the PipelineC tool generating VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool#generate-vhdl) and [getting Arty board bitstreams built](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
+Follow general steps for [running the PipelineC tool generating VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool#generate-vhdl) and [getting Arty board bitstreams built](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
 Build instructions for the C programs can be found at the top of each source file.
 
