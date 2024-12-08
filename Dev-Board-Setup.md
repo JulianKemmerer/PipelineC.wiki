@@ -271,10 +271,10 @@ Using the `GLOBAL_VALID_READY_PIPELINE_INST` macro from [global_func_inst.h](htt
 GLOBAL_VALID_READY_PIPELINE_INST(my_sqrt, float, sqrt, float, 16)
 
 // Declares global wires to interface with pipeline like
-stream(float) my_sqrt_in; // Pipeline input
-uint1_t my_sqrt_in_ready; // Pipeline output
-stream(float) my_sqrt_out; // Pipeline output
-uint1_t my_sqrt_out_ready; // Pipeline input
+stream(float) my_sqrt_in; // input to pipeline, data+valid
+uint1_t my_sqrt_in_ready; // output from pipeline, ready
+stream(float) my_sqrt_out; // output from pipeline, data+valid
+uint1_t my_sqrt_out_ready; // input to pipeline, ready
 ```
 
 # Simulation
