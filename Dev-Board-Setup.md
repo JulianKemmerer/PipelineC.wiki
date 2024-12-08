@@ -391,14 +391,35 @@ Report Cell Usage:
 ## Timing
 Part of solving the place and route problem is making sure the signal propagating between FPGA elements still meet the [timing requirements](https://nandland.com/lesson-12-setup-and-hold-time/) of the circuit imposed by your selected operating frequency `FMAX` target.
 
-Sometimes this problem is not possible to solve. You will have 'failed to meet timing'. 
+Sometimes this problem is not possible to solve. You will have 'failed to meet timing'.
 
-TODO set tool to impossible goal show failure path
+* For example setting `nextpnr` to an impossible timing goal of `400MHz` will show a log file message like:
+`ERROR: Max frequency for clock 'clk_400p0$SB_IO_IN_$glb_clk': XX.XX MHz (FAIL at 400.00 MHz)`
+followed by a report of which path in the design had the worst timing:
+```
+Info: Critical path report for clock 'clk_400p0$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  1.4  1.4  Source main_0clk_23f04728.bin_op_plus_counter_c_l21_c3_55ac.left_SB_DFF_Q_31_DFFLC.O
+Info:  1.8  3.2    Net main_0clk_23f04728.bin_op_plus_counter_c_l21_c3_55ac_left[0] budget -5.007000 ns (12,1) -> (13,1)
+Info:                Sink $nextpnr_ICESTORM_LC_0.I1
+...
+Info:  1.8 17.1    Net main_return_output_SB_DFF_Q_D budget -5.006000 ns (13,4) -> (14,4)
+Info:                Sink main_0clk_23f04728.bin_op_plus_counter_c_l21_c3_55ac.left_SB_DFF_Q_DFFLC.I0
+Info:  1.2 18.4  Setup main_0clk_23f04728.bin_op_plus_counter_c_l21_c3_55ac.left_SB_DFF_Q_DFFLC.I0
+Info: 12.5 ns logic, 5.9 ns routing
+```
 
-TODO show error message / window with red slack value
+* When `Vivado` fails to meet the timing requirements you will see implementation log messages like so
+```
+TODO msg
+```
+and a failed red timing value in window
+TODO image of red slack
 
-also show text timing report of failing path
-
+and again, the tool will provide a report of which path in the design had the worst timing:
+```
+TODO path
+```
 
 ## PipelineC Internal Synthesis Runs
 Pipelining is one solution for making a large state-less combinatorial function meet timing. By default the PipelineC tool will try to pipeline areas of your design that are not [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions).
