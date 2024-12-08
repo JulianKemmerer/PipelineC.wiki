@@ -8,7 +8,7 @@
 
 This page describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
-This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
 
 * [Setup](#setup)
 * [Bouncing Images](#bouncing-images)
