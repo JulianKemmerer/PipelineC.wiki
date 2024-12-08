@@ -7,6 +7,8 @@ starting with dump of Discord conversation:
 
 ***
 
+Adapted from a conversation, this page introduces what PipelineC currently has to offer in terms of 'abstractions', moreso design patterns, for working with streams and handshakes.
+
 # Streams (Data and Valid Signals)
 
 you had asked about what PipelineC has to offer in terms of a stream abstraction, and working with things like AXI4-Stream 
@@ -19,13 +21,14 @@ And I want to walk through some of it here
 
 Starting off we can define a C struct that looks like AXIS
 (you might do something like this with vhdl record or verilog struct)
+```c
 typedef struct my_axis_32_t{
   uint8_t data[4];
   uint1_t keep[4];
   uint1_t last;
   // TODO user field
 }my_axis_32_t;
-
+```
 
 immediately you can see that this is not flexible
 if you need a different width AXIS, or one with or without tuser of a specific size, then you need to define another struct
@@ -33,21 +36,22 @@ if you need a different width AXIS, or one with or without tuser of a specific s
 The closest thing to a stream abstraction in pipelinec is a helper for the 'data and valid' parts of a valid-ready handshake (like that used in AXIS)
 
 imagine a struct like
+```c
 typedef struct my_axis_32_t_stream_t{
   my_axis_32_t data;
   uint1_t valid;
 }my_axis_32_t_stream_t;
-
+```
 
 that is what is handled for you by using the DECL_STREAM_TYPE macro
 along with the helper stream(type) macro for _stream_t
-
+```c
 //ex.
 DECL_STREAM_TYPE(my_axis_32_t)
 ...
 stream(my_axis_32_t) axis_in;
 // axis_in.data is a my_axis_32_t
-
+```
 
 ## Ready Signal
 
@@ -56,7 +60,7 @@ we did not mix the ready signal into the data and valid stream(my_axis_32_t) bec
 PipelineC doesnt have an equivalent of system verilog modports with in and out inside one variable etc
 
 so instead you will see separate inputs and outputs  for data+valid vs ready when writing a module/function:
-
+```c
 typedef struct my_func_out_t{
   // Outputs from module
   //  Output .data and .valid stream
@@ -71,7 +75,7 @@ my_func_out_t my_func(
   //  Input ready for output axis stream
   uint1_t ready_for_axis_out
 );
-
+```
 
 ^A function that takes as inputs 
 data+valid stream incoming AXIS
@@ -83,6 +87,7 @@ and a flag for incoming AXIS ready
 
 
 The generated output VHDL for such a module looks like
+```vhdl
 entity my_func_0CLK_262c3538 is
 port(
  clk : in std_logic;
@@ -92,7 +97,7 @@ port(
  return_output : out my_func_out_t
 );
 end my_func_0CLK_262c3538;
-
+```
 
 ## Ready Feedback Pragma
 
@@ -107,7 +112,7 @@ not the feedback ready signal
 a sketch of
 
 input axis -> first instance -> second instance -> output axis
-
+```c
 my_func_out_t func0 = my_func(
     input_axis,
 );
@@ -117,7 +122,7 @@ my_func_out_t func1 = my_func(
 );
 
 output_axis = func1.axis_out
-
+```
 
 notice output of first instance is input to second
 output of second is connected to final output 
@@ -130,6 +135,7 @@ in practice it looks like variable has no/zero value but is still used, you can 
 
 
 With the ready signals included:
+```c
 // Input stream into first instance  
 uint1_t ready_for_func0_axis_out;
 // Note: FEEDBACK not assigned a value yet
@@ -148,12 +154,12 @@ my_func_out_t func1 = my_func(
 );
 // Note: FEEDBACK assigned here
 ready_for_func0_axis_out = func1.ready_for_axis_in;
-
+```
 
 notice the 
-#pragma FEEDBACK ready_for_func0_axis_out
+`#pragma FEEDBACK ready_for_func0_axis_out`
 and
-ready_for_func0_axis_out = func1.ready_for_axis_in;
+`ready_for_func0_axis_out = func1.ready_for_axis_in;`
 the ready input into the first instance is driven by the ready output of the second instance
 
 
@@ -177,6 +183,7 @@ but thats not particulaly friendly across tools and/or when mixing into a verilo
 
 so instead you can declare top level ports like so
 and will use xilinx axis style names with simple uint types
+```c
 DECL_INPUT(uint32_t, s_axis_tdata)
 DECL_INPUT(uint4_t, s_axis_tkeep)
 DECL_INPUT(uint1_t, s_axis_tlast)
@@ -187,14 +194,16 @@ DECL_OUTPUT(uint4_t, m_axis_tkeep)
 DECL_OUTPUT(uint1_t, m_axis_tlast)
 DECL_OUTPUT(uint1_t, m_axis_tvalid)
 DECL_INPUT(uint1_t, m_axis_tready)
-
+```
 
 After those inputs are declared we can define a space to wire together the multiple instances
+```c
 #pragma PART "xc7a35ticsg324-1l" // Artix 7 35T (Arty)
 #pragma MAIN_MHZ top 100.0
 void top(){
   ... code using s_axis_tdata, m_axis_tdata, etc here
 }
+```
 
 notice that function top has no inputs or outputs 
 (since they were separately declared as global variables)
@@ -202,7 +211,8 @@ notice that function top has no inputs or outputs
 
 
 The final rendered VHDL 
-if run with --top my_two_instances to ends up looking like
+if run with `--top my_two_instances` to ends up looking like
+```vhdl
 entity my_two_instances is
 port(
 clk_100p0 : in std_logic;
@@ -217,7 +227,7 @@ m_axis_tlast_return_output : out unsigned(0 downto 0);
 m_axis_tvalid_return_output : out unsigned(0 downto 0);
 m_axis_tready_val_input : in unsigned(0 downto 0)
 );
-
+```
 
 and you would be free to instantiate that my_two_instances in some external flow
 
@@ -230,6 +240,7 @@ with the connection to the s/m_axis top level global signals
 the two instances of the function
 along with some type massaging from uint to/from arrays
 looks like so
+```c
 void top(){
   // Connect top level input ports to local stream type variables
   //  Input stream data
@@ -269,12 +280,12 @@ void top(){
   //  Input stream ready
   s_axis_tready = ready_for_input_axis;
 }
+```
 
 
+In this case because the `FEEDBACK` in the `top()` function, there isnt room to add autopipelining to this design (ex. if you needed to do a bunch of math on an stream, ex. any crypto)
 
-In this case because the FEEDBACK in the top() function, there isnt room to add autopipelining to this design (ex. if you needed to do a bunch of math on an stream, ex. any crypto)
-
-that requires a little bit different of a design style to connect an auto pipeline into one of these streams with data,valid,ready (can talk about that we we get to it, if curious look at #include "global_func_inst.h" and macro for GLOBAL_VALID_READY_PIPELINE_INST) 
+that requires a little bit different of a design style to connect an auto pipeline into one of these streams with data,valid,ready (can talk about that we we get to it, if curious look at `#include "global_func_inst.h"` and macro for `GLOBAL_VALID_READY_PIPELINE_INST`) 
 
 # Handshakes (Data, Valid, and Ready Signals)
 
