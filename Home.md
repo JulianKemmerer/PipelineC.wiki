@@ -55,7 +55,6 @@ Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 * [Setup your development board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup)
 * Keep reading the [quick start](https://github.com/JulianKemmerer/PipelineC/wiki#quick-start) below...
 * [Set up your tools](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for simulation, synthesis, and bitstream generation.
-* Get an LED blinking on your board based on the [Arty example](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).  
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
 * Happy to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
