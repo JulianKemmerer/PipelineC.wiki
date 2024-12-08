@@ -439,6 +439,11 @@ When the PipelineC tool is [configured to see installed synthesis tools](https:/
 
 If the tool fails to meet the timing requirements you will see a print out like so of the troublesome path from the PipelineC tool:
 ```
+Cannot pipeline path to meet timing:
+START:  main_0CLK_23f04728/the_counter_reg_reg[1] =>
+ ~ 3.053 ns of logic+routing ~
+END: => main_0CLK_23f04728/the_counter_reg_reg[29]
+Giving up...
 ```
 
 For more information see the pipeline section of the [Quick Start](https://github.com/JulianKemmerer/PipelineC/wiki#quick-start).
