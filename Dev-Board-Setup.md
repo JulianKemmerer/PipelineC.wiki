@@ -55,7 +55,7 @@ The [Digilent Arty boards](https://digilent.com/reference/programmable-logic/sta
 For instructions on how to incorporate HDL and constraints into a Vivado project you can build, the [Digilent Vivado tutorial](https://digilent.com/reference/vivado/getting_started_tutorial/start) is recommended.
 
 # Everything not-PipelineC
-It is recommended to get your dev board's build flow working completely separate from PipelineC before starting. Getting familiar with seeing Verilog or VHDL will hopefully be similar to how you occasionally need to write assembly for your microcontroller. Getting this working proves that the whole flow, your cables, power supply, programming cable, etc all work.
+It is recommended to get your dev board's build flow working completely separate from PipelineC before starting. Getting familiar with seeing Verilog or VHDL will hopefully be similar to how you occasionally need to write assembly for your microcontroller. Getting this working proves that the whole flow, power supply, power cable, programming cable, etc all work.
 
 You want to pay attention to how the HDL source files and pin IO constraints are handled in the example projects you find.
 
