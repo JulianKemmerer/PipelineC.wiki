@@ -1,6 +1,6 @@
 This is an in depth break down of a blinking LED example design to show the PipelineC tool flow.
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples).
+This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
 **Here is a little presentation discussing an even simpler blinking example than what is shown below:**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
