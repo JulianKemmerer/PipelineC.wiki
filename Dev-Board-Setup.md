@@ -411,14 +411,21 @@ Info: 12.5 ns logic, 5.9 ns routing
 
 * When `Vivado` fails to meet the timing requirements you will see implementation log messages like so
 ```
-TODO msg
+CRITICAL WARNING: [Timing 38-282] The design failed to meet the timing requirements. Please see the timing summary report for details on the timing violations.
 ```
 and a failed red timing value in window
-TODO image of red slack
+![failed timing gui text](https://github.com/user-attachments/assets/6bfc36fc-9c38-47e9-998b-375ac95f23a0)
 
 and again, the tool will provide a report of which path in the design had the worst timing:
 ```
-TODO path
+Slack (VIOLATED) : -0.553ns  (required time - arrival time)
+Source: main_0CLK_23f04728/the_counter_reg_reg[1]/C
+  (rising edge-triggered cell FDRE clocked by clk_400p0  {rise@0.000ns fall@1.250ns period=2.500ns})
+Destination: main_0CLK_23f04728/the_counter_reg_reg[29]/D
+  (rising edge-triggered cell FDRE clocked by clk_400p0  {rise@0.000ns fall@1.250ns period=2.500ns})
+Requirement:            2.500ns  (clk_400p0 rise@2.500ns - clk_400p0 rise@0.000ns)
+Data Path Delay:        3.045ns  (logic 2.174ns (71.396%)  route 0.871ns (28.604%))
+Logic Levels:           8  (CARRY4=8)
 ```
 
 ## PipelineC Internal Synthesis Runs
