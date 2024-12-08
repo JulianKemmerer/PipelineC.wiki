@@ -1,9 +1,3 @@
-**WORK IN PROGRESS**
-
-TODO link OSSCADSUITE,ghdl,yosys,nextpnr repos where ever mentioned
-
-***
-
 **"Just bought my first FPGA development board"**
 
 # Setup
@@ -22,7 +16,7 @@ The below sections detail getting started on a few common development platforms:
 # Before You Buy
 You may be able to find old FPGA dev boards on eBay and such. Be aware that some FPGAs required paid licenses to use their tools. Also be aware old FPGAs may no longer have current versions of the required tooling. You might need to go search for an archived version of the tool and use some old OS in a VM: not recommended. Instead, double check the FPGA you want to buy has a current version of tooling that you can download and use on your modern OS.
 
-* Lattice FPGAs: OSS CAD Suite, or Lattice tooling
+* Lattice FPGAs: [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build), or Lattice tooling
 * Xilinx FPGAs: Vivado tool
 
 
@@ -47,7 +41,7 @@ Working with an FPGA requires HDL to describe the hardware, and pin constraints 
 ## Pico-Ice Files
 The [pico-ice](https://pico-ice.tinyvision.ai/) board has a Lattice ice40 FPGA. The [ice_makefile_blinky](https://github.com/tinyvision-ai-inc/pico-ice-sdk/tree/main/examples/ice_makefile_blinky) example is a perfect starting point. It provides the FPGA pinout file [ice40.pcf](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/ice40.pcf) and example [Verilog](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/top.sv) for blinking an LED.
 
-Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow described in the [README](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/README.md). Critically, simply have the OSS CAD Suite installed and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
+Building the HDL to bitstream is simple using the provided [Makefile](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/Makefile) based flow described in the [README](https://github.com/tinyvision-ai-inc/pico-ice-sdk/blob/main/examples/ice_makefile_blinky/README.md). Critically, simply have the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) installed and set the `OSS_CAD_SUITE` environment variable. The output of the build is a bitstream file you can upload to the FPGA.
 
 ## Arty Files
 The [Digilent Arty boards](https://digilent.com/reference/programmable-logic/start) have Xilinx 7 Series FPGAs. Their [GitHub](https://github.com/digilent) provides many HDL tutorials+examples and includes the required pin constraint [.xdc](https://github.com/Digilent/Arty-A7-100-GPIO/blob/master/src/constraints/Arty_Master.xdc) files.
@@ -59,7 +53,7 @@ It is recommended to get your dev board's build flow working completely separate
 
 You want to pay attention to how the HDL source files and pin IO constraints are handled in the example projects you find.
 
-* For the [pico-ice](https://pico-ice.tinyvision.ai/) make flow: HDL(`.sv`) is processed by `yosys` for synthesis and pin constraints (`.pcf`) are used by `nextpnr` for place and route.
+* For the [pico-ice](https://pico-ice.tinyvision.ai/) make flow: HDL(`.sv`) is processed by [yosys](https://github.com/YosysHQ/yosys) for synthesis and pin constraints (`.pcf`) are used by [nextpnr](https://github.com/YosysHQ/nextpnr) for place and route.
 * For the `Arty` flow with Vivado: HDL(`.vhd`) and constraint(`.xdc`) files are added to the project before running synthesis or place and route.
 
 ## Power and Programming
@@ -77,8 +71,8 @@ Almost all dev boards will provide at least one on-board always running clock fo
 
 If other clock rates are needed then a PLL must be configured and instantiated:
 
-* OSS CAD Suite provides the `icepll` tool for producing configured PLL blocks. [This](https://z80.ro/post/using_pll/) write up was helpful in getting started.
-  * You must also inform the place and route tool `nextpnr` of this new [clock rate constraint](https://github.com/YosysHQ/nextpnr/blob/master/docs/constraints.md).
+* [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) provides the `icepll` tool for producing configured PLL blocks. [This](https://z80.ro/post/using_pll/) write up was helpful in getting started.
+  * You must also inform the place and route tool [nextpnr](https://github.com/YosysHQ/nextpnr) of this new [clock rate constraint](https://github.com/YosysHQ/nextpnr/blob/master/docs/constraints.md).
 * In Vivado one mechanism for clock configuration is the [Clock Generator IP 'Wizard'](https://www.xilinx.com/products/intellectual-property/clocking_wizard.html).
 
 In both cases, the resulting setup uses the on-board always running clock as input to the PLL. The PLL will be instantiated in the same area of VHDL or Verilog where your original blinking demo was. The output clock(s) from the PLL can be used once the PLL 'lock' signal is asserted. Typically 'not locked' is used as a reset condition, holding the design in reset until the PLL is stable.
@@ -94,8 +88,8 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
   * The [Makefile](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/Makefile) orchestrates the build and can upload to the board, inside you will see:
     * The `pipelinec` tool is run on the input `top.c` file. This produces a list of generated VHDL files `pipelinec_output/vhdl_files.txt`
     * `icepll` is run to generate the `pll.v` file instantiated in `top.sv`
-    * `ghdl` and `yosys` are invoked with the list of VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
-    * `nextpnr` uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
+    * [GHDL](https://github.com/ghdl/ghdl) and [yosys](https://github.com/YosysHQ/yosys) are invoked with the list of VHDL files and `top.sv` wrapper. This produces a `.json` file netlist.
+    * [nextpnr](https://github.com/YosysHQ/nextpnr) uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
     * `icepack` is used to convert the `.asc` file to a `.bin` file.
     * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the [pico-ice](https://pico-ice.tinyvision.ai/) board, and then finally upload it to the device and boot the image.
   * The full build and program can be done like so `export PIPELINEC_REPO=/path/to/PipelineC; export OSS_CAD_SUITE=/path/to/oss-cad-suite; make clean all && make prog`
@@ -286,7 +280,7 @@ The VHDL 2008 generated by PipelineC will work with any VHDL simulator. See more
 ## PipelineC Template Simulations
 To showcase basic simulator support and guide you in creating testbenches, PipelineC is able to create and run simple template simulations [for some tools](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). By default a clock cycle counter, any `DEBUG` connected signals, and printf's show up in the console output.
 
-For example, using OSS CAD Suite to run a `GHDL` simulation via a Python described testbench in `cocotb`:
+For example, using [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) to run a [GHDL](https://github.com/ghdl/ghdl) simulation via a Python described testbench in [cocotb](https://www.cocotb.org/):
 `./src/pipelinec examples/counter.c --comb --sim --ghdl --cocotb`:
 ```
 Clock:  0
@@ -325,7 +319,7 @@ run
 ```
 ![image](https://github.com/user-attachments/assets/ce5a761a-113d-4161-aae1-d868179d4d5b)
 
-Verilator can be run with `--comb --sim --verilator` and internally first uses `GHDL` and `yosys` to convert PipelineC output VHDL to Verilog. In doing so, printf's are lost, and only `DEBUG` connected signals are printed to console:
+Verilator can be run with `--comb --sim --verilator` and internally first uses [GHDL](https://github.com/ghdl/ghdl) and [yosys](https://github.com/YosysHQ/yosys) to convert PipelineC output VHDL to Verilog. In doing so, printf's are lost, and only `DEBUG` connected signals are printed to console:
 ```
 cycle 0: counter_debug: 0 
 cycle 1: counter_debug: 1 
@@ -340,7 +334,7 @@ Synthesis converts your HDL into a netlist of FPGA elements. Place and route fin
 ## Resources
 Synthesizing a design will tell you how your HDL has been compiled down into FPGA resources and you should be familiar with how to read these logs. In this case of synthesizing the counter example, a handful of lookup tables (LUTs) and Flip-Flops(FFs) are used:
 
-* `yosys` output includes resource summary section like so:
+* [yosys](https://github.com/YosysHQ/yosys) output includes resource summary section like so:
 ```
    Number of wires:                 91
    Number of wire bits:            973
@@ -354,7 +348,7 @@ Synthesizing a design will tell you how your HDL has been compiled down into FPG
      SB_DFF                         96
      SB_LUT4                        32
 ```
-and `nextpnr` prints something similar:
+and [nextpnr](https://github.com/YosysHQ/nextpnr) prints something similar:
 ```
 Info: Device utilisation:
 Info: 	         ICESTORM_LC:   131/ 5280     2%
@@ -391,7 +385,7 @@ Part of solving the place and route problem is making sure the signal propagatin
 
 Sometimes this problem is not possible to solve. You will have 'failed to meet timing'.
 
-* For example setting `nextpnr` to an impossible timing goal (Ex. `400MHz` on an ice40) will show a log file message like:
+* For example setting [nextpnr](https://github.com/YosysHQ/nextpnr) to an impossible timing goal (Ex. `400MHz` on an ice40) will show a log file message like:
 `ERROR: Max frequency for clock 'clk_400p0$SB_IO_IN_$glb_clk': XX.XX MHz (FAIL at 400.00 MHz)`
 followed by a report of which path in the design had the worst timing:
 ```
