@@ -11,16 +11,14 @@ Adapted from a conversation, this page introduces what PipelineC currently has t
 
 # Streams (Data and Valid Signals)
 
-you had asked about what PipelineC has to offer in terms of a stream abstraction, and working with things like AXI4-Stream 
+Had asked about what PipelineC has to offer in terms of a stream abstraction, and working with things like [AXI4-Stream](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Stream).
 
-So I wrote up some example code with plenty of comments here
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c
+Wrote up some example code with plenty of comments in [stream_io.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c)
 
-And I want to walk through some of it here 
-
+And want to walk through some of it here:
 
 Starting off we can define a C struct that looks like AXIS
-(you might do something like this with vhdl record or verilog struct)
+(you might do something like this with VHDL record or Verilog struct)
 ```c
 typedef struct my_axis_32_t{
   uint8_t data[4];
@@ -30,12 +28,12 @@ typedef struct my_axis_32_t{
 }my_axis_32_t;
 ```
 
-immediately you can see that this is not flexible
-if you need a different width AXIS, or one with or without tuser of a specific size, then you need to define another struct
+Immediately you can see that this is not flexible.
+If you need a different width AXIS, or one with or without tuser of a specific size, then you need to define another struct.
 
-The closest thing to a stream abstraction in pipelinec is a helper for the 'data and valid' parts of a valid-ready handshake (like that used in AXIS)
+The closest thing to a stream abstraction in PipelineC is a helper for the 'data and valid' parts of a valid-ready handshake (like that used in AXIS).
 
-imagine a struct like
+Imagine a struct like:
 ```c
 typedef struct my_axis_32_t_stream_t{
   my_axis_32_t data;
@@ -43,8 +41,8 @@ typedef struct my_axis_32_t_stream_t{
 }my_axis_32_t_stream_t;
 ```
 
-that is what is handled for you by using the DECL_STREAM_TYPE macro
-along with the helper stream(type) macro for _stream_t
+That is what is handled for you by using the `DECL_STREAM_TYPE` macro
+along with the helper `stream(type)` macro for `_stream_t`
 ```c
 //ex.
 DECL_STREAM_TYPE(my_axis_32_t)
@@ -55,11 +53,11 @@ stream(my_axis_32_t) axis_in;
 
 ## Ready Signal
 
-You may have noticed the missing 'ready' signal for flow control
-we did not mix the ready signal into the data and valid stream(my_axis_32_t) because it goes in the opposite direction
-PipelineC doesnt have an equivalent of system verilog modports with in and out inside one variable etc
+May have noticed the missing 'ready' signal for flow control.
+We did not mix the ready signal into the data and valid `stream(my_axis_32_t)` because it goes in the opposite direction.
+PipelineC doesnt have an equivalent of System Verilog modports with in and out inside one variable etc.
 
-so instead you will see separate inputs and outputs  for data+valid vs ready when writing a module/function:
+So instead you will see separate inputs and outputs for data+valid vs ready when writing a module/function:
 ```c
 typedef struct my_func_out_t{
   // Outputs from module
@@ -76,17 +74,16 @@ my_func_out_t my_func(
   uint1_t ready_for_axis_out
 );
 ```
-
 ^A function that takes as inputs 
-data+valid stream incoming AXIS
-and a flag for outgoing AXIS ready
+* data+valid stream incoming AXIS
+* and a flag for outgoing AXIS ready
 
 and outputs
-data+valid stream of outgoing AXIS
-and a flag for incoming AXIS ready 
+* data+valid stream of outgoing AXIS
+* and a flag for incoming AXIS ready 
 
 
-The generated output VHDL for such a module looks like
+The generated output VHDL for such a module looks like:
 ```vhdl
 entity my_func_0CLK_262c3538 is
 port(
@@ -100,18 +97,14 @@ end my_func_0CLK_262c3538;
 ```
 
 ## Ready Feedback Pragma
+Next will look at the PipelineC to wire together two of those modules.
+`-> first -> second->` chained dataflow.
 
-next will look at the PipelineC to wire together two of those modules
--> first -> second->  chained dataflow
+Lets talk about just the feed forward data part of things.
+That is just the data and valid parts of stream.
+Not the feedback ready signal.
 
-
-Lets talk about just the feed forward data part of things
-that is just the data and valid parts of stream
-not the feedback ready signal
-
-a sketch of
-
-input axis -> first instance -> second instance -> output axis
+A sketch of that `input axis -> first instance -> second instance -> output axis`:
 ```c
 my_func_out_t func0 = my_func(
     input_axis,
@@ -124,15 +117,13 @@ my_func_out_t func1 = my_func(
 output_axis = func1.axis_out
 ```
 
-notice output of first instance is input to second
-output of second is connected to final output 
+Notice output of first instance is input to second.
+Output of second is connected to final output.
 
+Adding in ready signals requires some use of PipelineC specific `#pragma FEEDBACK`.
+Meaning: the first time you read from this wire, the value is from feedback, from the last point where the wire was assigned.
 
-adding in ready signals requires some use of pipelinec specific #pragma FEEDBACK
-meaning: the first time you read from this wire, the value is from feedback, from the last point where the wire was assigned
-
-in practice it looks like variable has no/zero value but is still used, you can just pretend the variable has its correct feedback value when 'running this in your head': 
-
+In practice it looks like variable has no/zero value but is still used, you can just pretend the variable has its correct feedback value when 'running this in your head'.
 
 With the ready signals included:
 ```c
@@ -156,33 +147,30 @@ my_func_out_t func1 = my_func(
 ready_for_func0_axis_out = func1.ready_for_axis_in;
 ```
 
-notice the 
+Notice the 
 `#pragma FEEDBACK ready_for_func0_axis_out`
 and
 `ready_for_func0_axis_out = func1.ready_for_axis_in;`
-the ready input into the first instance is driven by the ready output of the second instance
+the ready input into the first instance is driven by the ready output of the second instance.
 
-
-^which has a block diagram like so
+Which has a block diagram like so:
 ![image](https://github.com/user-attachments/assets/c75dc748-b914-45d2-bc28-ead49b75d67f)
 
 ## Full Example
-The final two parts of the example
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c
-are 1 ) filling what the my_func block actually does: not super critical, but the demo shows how to make a skid buffer to avoid having ready as a critical path through block
-and 2) the final hooks to build / compile this design / make some vhdl to synthesize and use on fpga
+The final two parts of the example from [stream_io.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c) are
+1) filling what the my_func block actually does: not super critical, but the demo shows how to make a skid buffer to avoid having ready as a critical path through block and 
+2) the final hooks to build / compile this design / make some vhdl to synthesize and use on fpga
 
+Notice earlier how the function returning a struct in C
+`my_func_out_t my_func(...`
+turned into a VHDL module outputting a record:
+`return_output : out my_func_out_t`
 
-notice earlier how the function returning a struct in C
-my_func_out_t my_func(...
-turned into a VHDL module outputting a record
-return_output : out my_func_out_t
+Similarly, we could try to use structs as outputs on the top level of the final VHDL
+but that's not particularly friendly across tools and/or when mixing into a Verilog flow.
 
-similarly, we could try to use structs as outputs on the top level of the final vhdl
-but thats not particulaly friendly across tools and/or when mixing into a verilog flow
-
-so instead you can declare top level ports like so
-and will use xilinx axis style names with simple uint types
+So instead you can declare top level ports like so.
+And will use Xilinx AXIS style names with simple uint types:
 ```c
 DECL_INPUT(uint32_t, s_axis_tdata)
 DECL_INPUT(uint4_t, s_axis_tkeep)
@@ -196,7 +184,7 @@ DECL_OUTPUT(uint1_t, m_axis_tvalid)
 DECL_INPUT(uint1_t, m_axis_tready)
 ```
 
-After those inputs are declared we can define a space to wire together the multiple instances
+After those inputs are declared we can define a space to wire together the multiple instances:
 ```c
 #pragma PART "xc7a35ticsg324-1l" // Artix 7 35T (Arty)
 #pragma MAIN_MHZ top 100.0
@@ -205,13 +193,9 @@ void top(){
 }
 ```
 
-notice that function top has no inputs or outputs 
-(since they were separately declared as global variables)
+Notice that function `top` has no inputs or outputs since they were separately declared as global variables.
 
-
-
-The final rendered VHDL 
-if run with `--top my_two_instances` to ends up looking like
+The final rendered VHDL if run with `--top my_two_instances` to ends up looking like:
 ```vhdl
 entity my_two_instances is
 port(
@@ -229,17 +213,13 @@ m_axis_tready_val_input : in unsigned(0 downto 0)
 );
 ```
 
-and you would be free to instantiate that my_two_instances in some external flow
+And you would be free to instantiate that `my_two_instances` in some external flow.
 
-generally can refer to getting started info on how to use output
-https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool
+Generally can refer to [getting started](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) and [setup for running the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for more information.
 
 
-So in full
-with the connection to the s/m_axis top level global signals
-the two instances of the function
-along with some type massaging from uint to/from arrays
-looks like so
+
+So in full with the connection to the s/m_axis top level global signals, the two instances of the function, along with some type massaging from uint to/from arrays, looks like so:
 ```c
 void top(){
   // Connect top level input ports to local stream type variables
@@ -282,10 +262,10 @@ void top(){
 }
 ```
 
+In this case because of the `FEEDBACK` in the `top()` function, there isn't room to add autopipelining to this design (ex. if you needed to do a bunch of math on a stream, ex. any crypto)
 
-In this case because the `FEEDBACK` in the `top()` function, there isnt room to add autopipelining to this design (ex. if you needed to do a bunch of math on an stream, ex. any crypto)
 
-that requires a little bit different of a design style to connect an auto pipeline into one of these streams with data,valid,ready (can talk about that we we get to it, if curious look at `#include "global_func_inst.h"` and macro for `GLOBAL_VALID_READY_PIPELINE_INST`) 
+That requires a little bit different of a design style to connect an auto pipeline into one of these streams: see `GLOBAL_VALID_READY_PIPELINE_INST` from [global_func_inst.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_func_inst.h).
 
 # Handshakes (Data, Valid, and Ready Signals)
 
