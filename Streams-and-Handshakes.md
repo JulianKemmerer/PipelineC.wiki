@@ -289,7 +289,7 @@ that requires a little bit different of a design style to connect an auto pipeli
 
 # Handshakes (Data, Valid, and Ready Signals)
 
-Put together a way of describing things that hides this FEEDBACK separate ready signal that can be confusing sometimes.
+Put together a way of describing things that hides this `FEEDBACK` separate ready signal that can be confusing sometimes.
 
 https://github.com/JulianKemmerer/PipelineC/blob/master/examples/handshake_io.c
 
@@ -297,33 +297,38 @@ to explain whats been done inside that handshake_io.c demo, its easiest to talk 
 
 
 In addition to the old 
-DECL_STREAM_TYPE(my_axis_32_t)
+`DECL_STREAM_TYPE(my_axis_32_t)`
 these were also added
+```c
 DECL_HANDSHAKE_TYPE(my_axis_32_t)
 DECL_HANDSHAKE_INST_TYPE(my_axis_32_t, my_axis_32_t) // out type, in type
 // needed for my_axis_32_t some_func(my_axis_32_t)
+```
 
 declaring types for 'handshakes' that include ready signals
 
 the second 'INST_TYPE' macro is specific to declaring signals for a module that is 
-in type -> module -> out type
+`in type -> module -> out type`
 one input handshake/stream into the module/function and one output handshake/stream output 
 
 
-handshake.h comes with hs_in/out  helper macros to be used like
-
+`handshake.h` comes with `hs_in/out` helper macros to be used like
+```c
 hs_out(my_axis_32_t) my_func(
   hs_in(my_axis_32_t) inputs
 );
-
+```
 
 ex.
+```c
 hs_out(my_axis_32_t) outputs;
 outputs.stream_out = ...;
 outputs.ready_for_stream_in = ...;
+```
 
 and similar for input side
 Finally getting to the top() function where the main dataflow is specified
+```c
 DECL_INPUT(uint32_t, s_axis_tdata)
 DECL_INPUT(uint4_t, s_axis_tkeep)
 DECL_INPUT(uint1_t, s_axis_tlast)
@@ -337,20 +342,22 @@ DECL_INPUT(uint1_t, m_axis_tready)
 void top(){
   ...
 }
+```
 
 The first thing to see is that making an instance of your my_func is now not simply 'use the function in code' 
 instead helper macros like so exist to make instances to be wired up later
+```c
 // func0: my_axis_32_t my_func(my_axis_32_t)
 DECL_HANDSHAKE_INST(func0, my_axis_32_t, my_func, my_axis_32_t)
 // func1: my_axis_32_t my_func(my_axis_32_t)
 DECL_HANDSHAKE_INST(func1, my_axis_32_t, my_func, my_axis_32_t)
-
+```
 
 
 Most importantly is the simplified syntax for connecting the 
-input stream -> func0 -> func1 -> output stream data 
+`input stream -> func0 -> func1 -> output stream data`
 data flow
-
+```c
 // Input stream into first instance
 // func0 input handshake = input_axis, s_axis_tready
 HANDSHAKE_FROM_STREAM(func0, input_axis, s_axis_tready) 
@@ -363,16 +370,16 @@ HANDSHAKE_CONNECT(func1, func0)
 stream(my_axis_32_t) output_axis;
 // output_axis, m_axis_tready = func1 output handshake
 STREAM_FROM_HANDSHAKE(output_axis, m_axis_tready, func1)
-
+```
 
 ![image](https://github.com/user-attachments/assets/90afbc73-4b17-487e-abec-8bc66ed5d675)
 
 So if this interests you, happy to explain more and help guide through using this very new handshake stuff
 
-idea is to easily use HANDSHAKE_CONNECT for wiring up a data flow
+idea is to easily use `HANDSHAKE_CONNECT` for wiring up a data flow
 
 maybe can use it for an ethernet demo refresh
 
 eventually can get into handshakes that are more than
-one input -> func -> one output
+`one input -> func -> one output`
 and get into 'split' and 'join' of multiple streams/handshakes
