@@ -1,13 +1,4 @@
-WORK IN PROGRESS
-
-TODO
-
-starting with dump of Discord conversation:
-
-
-***
-
-Adapted from a conversation, this page introduces what PipelineC currently has to offer in terms of 'abstractions', moreso design patterns, for working with streams and handshakes.
+Adapted from a conversation, this page introduces what PipelineC currently has to offer in terms of 'abstractions', more so design patterns, for working with streams and handshakes.
 
 # Streams (Data and Valid Signals)
 
