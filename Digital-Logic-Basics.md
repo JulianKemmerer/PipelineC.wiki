@@ -178,4 +178,4 @@ C syntax isn't ideal hardware description language. There is a fair amount of [a
 [Write raw HDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) if you must.
 
 # More Examples
-Continue onto [more examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) like [LEDs and UART examples](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples) on a real board.
+Continue onto [more examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) like [LEDs and UART examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) on a real board.
