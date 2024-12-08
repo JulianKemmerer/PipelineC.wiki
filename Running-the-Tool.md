@@ -2,7 +2,11 @@
 
 See [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) for an intro to using PipelineC for the first time.
 
-**PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part/synthesis tool, _however_ there will be no automatic pipelining or timing feedback  provided for you (i.e. only basic VHDL is generated). [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) are required for `--verilog` and `--verilator` support. Currently **only Linux based environments are supported**, it is expected that the system has a C preprocessor `cpp` executable installed. Native Windows+[Mac](https://github.com/JulianKemmerer/PipelineC/issues/286) support requires work, the best option for Windows+Mac users at the moment is use PipelineC, synthesis, and simulation tools through either 1) Linux in a virtual machine or 2) [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
+**PipelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PipelineC without specifying an FPGA part / without installing a synthesis tool, _however_ there will be no automatic pipelining or timing feedback provided for you (i.e. only basic VHDL is generated in this `--comb --no_synth` mode).
+
+[ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) are required for `--verilog` and `--verilator` support.
+
+Currently **only Linux based environments are supported**, it is expected that the system has a C preprocessor `cpp` executable installed. Native Windows+[Mac](https://github.com/JulianKemmerer/PipelineC/issues/286) support requires work, the best option for Windows+Mac users at the moment is use PipelineC, synthesis, and simulation tools through either 1) Linux in a virtual machine or 2) [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/about).
 
 1. Install one or more synthesis tools:
 
@@ -27,7 +31,21 @@ See [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board
     * **PyRTL Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for ~single `MAIN` function/pipeline designs only.
       * Test: `pipelinec ./examples/tool_tests/pyrtl.c`
 
-2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files. [Watch out for stale output directory files...](https://github.com/JulianKemmerer/PipelineC/issues/82)
+2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
+   * The [output directory structure](https://github.com/JulianKemmerer/PipelineC/issues/183) is [subject to change](https://github.com/JulianKemmerer/PipelineC/discussions/214) but currently looks like: 
+     * `<your_file>.parsed`: Ex. `main.c.parsed` would be a cached already-parsed version of `main.c` file.
+     * `vhdl_files.txt` is a plain text list of the VHDL files the tool intends for you to use.
+       * As mentioned below, individual synthesis tools also have some specific output files generated just for them.
+     * `built_in/`: this directory has the VHDL files for all basic built-into-C features (ex. simple operators, muxes)
+     * `top/`: this directory is named based on the `--top` command line argument. By default `top/top.vhd` is the final output top level file produced by PipelineC.
+     * Other directories are based on the file path to where code lives:
+       * Ex. code generated from parsing `examples/arty/top.c` is put in an output directory called `examples/arty/top.c/`
+   * Be aware of some things regarding generated output files:
+     * There can be [stale output directory files](https://github.com/JulianKemmerer/PipelineC/issues/82), recommend starting from a fresh output directory if any odd behavior is encountered.
+       * Stopping the tool after code parsing completes means the code will not be parsed again - delete `<your_file>.parsed` from your output directory if code is modified after parsing.
+       * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
+     * Pipelining iterations produce many VHDL files, some simple setups [like those for sim](https://github.com/JulianKemmerer/PipelineC/issues/75) mistakenly include all VHDL files found in the output directory as opposed to just those listed in `vhdl_files.txt`.
+
 
 3. If you plan to do simulation install one or more simulation tools:
     * **Modelsim**: Install Modelsim. Make sure the `vsim` executable is in your path or edit the `MODELSIM_PATH` constant defined at the top of [MODELSIM.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/MODELSIM.py). Use the `--modelsim` command line option.
@@ -43,9 +61,7 @@ _See `pipelinec -h` for all command line options._
 # Generate VHDL
 1. Write [PipelineC code](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics). Examples can be uncommented and included from [main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/main.c).
 2. Run the tool. `pipelinec your_file.c`. _Defaults to main.c if file not specified._
-3. If the tool is stopped before completion you can rerun the tool specifying the same `--out_dir` to try and pick up where you left off. This is good for large designs / long synthesis sweeps. [But bad for other yet-to-be-resolved reasons](https://github.com/JulianKemmerer/PipelineC/issues/82):
-    * Stopping the tool after code parsing completes means the code will not be parsed again - delete `your_file.c.parsed` from your output directory if code is modified after parsing.
-    * Stopping the tool during synthesis creates a failing synthesis run log - delete that log file (synthesis tool specific) before trying again.
+3. If the tool is stopped before completion you can rerun the tool specifying the same `--out_dir` to try and pick up where you left off. This is good for large designs / long synthesis sweeps.
 4. The output of the tool is generated VHDL in the output directory (see `vhdl_files.txt`):
     * **Xilinx Vivado**: A `read_vhdl.tcl` script is also generated
     * **Intel Quartus**: A `pipelinec_top.qip` Quartus IP file is also generated.
