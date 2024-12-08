@@ -393,7 +393,7 @@ Part of solving the place and route problem is making sure the signal propagatin
 
 Sometimes this problem is not possible to solve. You will have 'failed to meet timing'.
 
-* For example setting `nextpnr` to an impossible timing goal of `400MHz` will show a log file message like:
+* For example setting `nextpnr` to an impossible timing goal (Ex. `400MHz` on an ice40) will show a log file message like:
 `ERROR: Max frequency for clock 'clk_400p0$SB_IO_IN_$glb_clk': XX.XX MHz (FAIL at 400.00 MHz)`
 followed by a report of which path in the design had the worst timing:
 ```
@@ -416,7 +416,7 @@ CRITICAL WARNING: [Timing 38-282] The design failed to meet the timing requireme
 and a failed red timing value in window
 ![failed timing gui text](https://github.com/user-attachments/assets/6bfc36fc-9c38-47e9-998b-375ac95f23a0)
 
-and again, the tool will provide a report of which path in the design had the worst timing:
+and again, the tool can be asked to `report timing` which includes a breakdown of the path in the design had the worst timing:
 ```
 Slack (VIOLATED) : -0.553ns  (required time - arrival time)
 Source: main_0CLK_23f04728/the_counter_reg_reg[1]/C
@@ -437,15 +437,13 @@ To disable internal synthesis runs and just quickly produce output VHDL use `--c
 
 When the PipelineC tool is [configured to see installed synthesis tools](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) it will use them internally as part of it's pipelining process. The outputs of these internal synthesis runs are parsed by the PipelineC tool and used to make design changes and iterate attempting to meet the timing requirements.
 
-If the tool fails to meet the timing requirements you will see a print out like so of the troublesome path:
+If the tool fails to meet the timing requirements you will see a print out like so of the troublesome path from the PipelineC tool:
+```
+```
 
+For more information see the pipeline section of the [Quick Start](https://github.com/JulianKemmerer/PipelineC/wiki#quick-start).
 
-will read timing report and report pass fail show internal synth failure timing from pipelinec cant pipeline path etc
-
-what the output dir structure is
-where to find logs etc
-
-
+For more information on how to configure the tool and where to find output files see the [running the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) page.
 
 # Next Steps, Questions?
 See a bigger [list of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) here.
