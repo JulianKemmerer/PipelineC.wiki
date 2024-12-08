@@ -1,6 +1,6 @@
 This is a break down of an Arty board based example that receives Ethernet frames, does some work on the payload, and sends a response frame back.
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples). See that page for basic instruction for using the Arty board.
+This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). See that page for basic instruction for using the Arty board.
 
 ![somecode](https://i.imgur.com/CV0JMtV.png)
 
