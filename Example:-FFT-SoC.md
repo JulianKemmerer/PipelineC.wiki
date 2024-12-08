@@ -4,7 +4,7 @@ _First off, a big thanks to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra
 
 This page describes creating a [RISC-V](https://riscv.org/) based [System on Chip](https://en.wikipedia.org/wiki/System_on_a_chip) (SoC) that is capable of computing an implementation of the [Fast Fourier Transform](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm) (FFT).
 
-The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Arty-Board-Examples):
+The target platform for this design is a [Digilent Arty FPGA dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup):
 * The input signal is audio from an [I2S PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio).
 * The output is a [VGA PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) based live display of the signal's frequency spectrum and time-domain samples.
 * Compute of the N=1024 point FFT is done primarily by:
