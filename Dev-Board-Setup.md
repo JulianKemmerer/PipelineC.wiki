@@ -298,18 +298,29 @@ Counter register value: 2
 
 ...
 ```
-Standard waveforms `.vcd` files are output into the `pipelinec_output/cocotb` directory and can be viewed with programs like GTKWave or [Surfer](https://surfer-project.org/)
-
+Standard waveforms `.vcd` files are output into the `pipelinec_output/cocotb` directory and can be viewed with programs like:
+[GTKWave](https://gtkwave.github.io/gtkwave/):
 ![GTKWave example](https://github.com/user-attachments/assets/f85221be-cce4-44db-8a2e-4813182cbc8f)
+[Surfer](https://surfer-project.org/):
 ![Surfer example](https://github.com/user-attachments/assets/55f5dcf1-e672-44d0-bc6c-341de0290434)
 
-TODO
+Modelsim can be started with `--comb --sim --modelsim`:
+```
+force -freeze sim:/top/clk_25p0 1 0, 0 {50 ps} -r 100
+add wave -position end  sim:/top/clk_25p0
+add wave -position end  sim:/top/main_0CLK_23f04728/the_counter_reg
+run
+# Counter register value: 0
+run
+# Counter register value: 1
+run
+# Counter register value: 2
+run
+# Counter register value: 3
+```
+![image](https://github.com/user-attachments/assets/ce5a761a-113d-4161-aae1-d868179d4d5b)
 
-Show running xsim (with command line for modelsim too)
-`--sim --modelsim --comb`  comb for no pipeline
-show same output
-
-note `--verilator` uses a similar flow? does it work right now?
+TODO note `--verilator` uses a similar flow? does it work right now?
 
 
 # Synthesis and Place and Route
