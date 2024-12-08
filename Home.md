@@ -57,7 +57,7 @@ Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
 * [Set up your tools](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for simulation, synthesis, and bitstream generation.
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
-* Happy to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
+* Happy to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [BlueSky](https://bsky.app/profile/pipelinec.bsky.social), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
 
 Tools:
 ```
