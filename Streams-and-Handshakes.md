@@ -199,17 +199,17 @@ The final rendered VHDL if run with `--top my_two_instances` to ends up looking 
 ```vhdl
 entity my_two_instances is
 port(
-clk_100p0 : in std_logic;
-s_axis_tdata_val_input : in unsigned(31 downto 0);
-s_axis_tkeep_val_input : in unsigned(3 downto 0);
-s_axis_tlast_val_input : in unsigned(0 downto 0);
-s_axis_tvalid_val_input : in unsigned(0 downto 0);
-s_axis_tready_return_output : out unsigned(0 downto 0);
-m_axis_tdata_return_output : out unsigned(31 downto 0);
-m_axis_tkeep_return_output : out unsigned(3 downto 0);
-m_axis_tlast_return_output : out unsigned(0 downto 0);
-m_axis_tvalid_return_output : out unsigned(0 downto 0);
-m_axis_tready_val_input : in unsigned(0 downto 0)
+  clk_100p0 : in std_logic;
+  s_axis_tdata_val_input : in unsigned(31 downto 0);
+  s_axis_tkeep_val_input : in unsigned(3 downto 0);
+  s_axis_tlast_val_input : in unsigned(0 downto 0);
+  s_axis_tvalid_val_input : in unsigned(0 downto 0);
+  s_axis_tready_return_output : out unsigned(0 downto 0);
+  m_axis_tdata_return_output : out unsigned(31 downto 0);
+  m_axis_tkeep_return_output : out unsigned(3 downto 0);
+  m_axis_tlast_return_output : out unsigned(0 downto 0);
+  m_axis_tvalid_return_output : out unsigned(0 downto 0);
+  m_axis_tready_val_input : in unsigned(0 downto 0)
 );
 ```
 
@@ -269,12 +269,11 @@ That requires a little bit different of a design style to connect an auto pipeli
 
 # Handshakes (Data, Valid, and Ready Signals)
 
-Put together a way of describing things that hides this `FEEDBACK` separate ready signal that can be confusing sometimes.
+Recently there have been experiments describing data,valid,ready handshakes in a way that hides the separate `FEEDBACK` ready signal as discussed above.
 
-https://github.com/JulianKemmerer/PipelineC/blob/master/examples/handshake_io.c
+See example code in [handshake_io.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/handshake_io.c).
 
-to explain whats been done inside that handshake_io.c demo, its easiest to talk about what has changed from the previous stream_io.c 
-
+To explain what's been done inside that [handshake_io.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/handshake_io.c) demo, it's easiest to talk about what has changed from the above [stream_io.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_io.c) example.
 
 In addition to the old 
 `DECL_STREAM_TYPE(my_axis_32_t)`
@@ -284,30 +283,26 @@ DECL_HANDSHAKE_TYPE(my_axis_32_t)
 DECL_HANDSHAKE_INST_TYPE(my_axis_32_t, my_axis_32_t) // out type, in type
 // needed for my_axis_32_t some_func(my_axis_32_t)
 ```
+That declares types for 'handshakes' that include ready signals.
 
-declaring types for 'handshakes' that include ready signals
+The second 'INST_TYPE' macro is specific to declaring signals for a module that is of the form:`in type -> module -> out type`. 
+One input handshake/stream into the module/function and one output handshake/stream output. 
 
-the second 'INST_TYPE' macro is specific to declaring signals for a module that is 
-`in type -> module -> out type`
-one input handshake/stream into the module/function and one output handshake/stream output 
-
-
-`handshake.h` comes with `hs_in/out` helper macros to be used like
+[handshake.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/handshake/handshake.h) comes with `hs_in/out` helper macros to be used like:
 ```c
 hs_out(my_axis_32_t) my_func(
   hs_in(my_axis_32_t) inputs
 );
 ```
-
 ex.
 ```c
 hs_out(my_axis_32_t) outputs;
 outputs.stream_out = ...;
 outputs.ready_for_stream_in = ...;
 ```
+and similar for input side.
 
-and similar for input side
-Finally getting to the top() function where the main dataflow is specified
+Finally getting to the `top()` function where the main dataflow is specified:
 ```c
 DECL_INPUT(uint32_t, s_axis_tdata)
 DECL_INPUT(uint4_t, s_axis_tkeep)
@@ -324,8 +319,8 @@ void top(){
 }
 ```
 
-The first thing to see is that making an instance of your my_func is now not simply 'use the function in code' 
-instead helper macros like so exist to make instances to be wired up later
+The first thing to see is that making an instance of your `my_func` is now not simply 'use the function in code'.
+Instead, helper macros like so exist to make instances to be wired up later:
 ```c
 // func0: my_axis_32_t my_func(my_axis_32_t)
 DECL_HANDSHAKE_INST(func0, my_axis_32_t, my_func, my_axis_32_t)
@@ -333,10 +328,9 @@ DECL_HANDSHAKE_INST(func0, my_axis_32_t, my_func, my_axis_32_t)
 DECL_HANDSHAKE_INST(func1, my_axis_32_t, my_func, my_axis_32_t)
 ```
 
-
 Most importantly is the simplified syntax for connecting the 
-`input stream -> func0 -> func1 -> output stream data`
-data flow
+`input stream -> func0 -> func1 -> output stream data` data flow.
+
 ```c
 // Input stream into first instance
 // func0 input handshake = input_axis, s_axis_tready
@@ -354,12 +348,13 @@ STREAM_FROM_HANDSHAKE(output_axis, m_axis_tready, func1)
 
 ![image](https://github.com/user-attachments/assets/90afbc73-4b17-487e-abec-8bc66ed5d675)
 
-So if this interests you, happy to explain more and help guide through using this very new handshake stuff
+Idea is to easily use `HANDSHAKE_CONNECT` for wiring up a data flow.
 
-idea is to easily use `HANDSHAKE_CONNECT` for wiring up a data flow
 
-maybe can use it for an ethernet demo refresh
-
-eventually can get into handshakes that are more than
+Eventually can get into handshakes that are more than
 `one input -> func -> one output`
-and get into 'split' and 'join' of multiple streams/handshakes
+and get into 'split' and 'join' of multiple streams/handshakes.
+
+# More Information
+Have questions? Want to chat? Stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) or start a [discussion](https://github.com/JulianKemmerer/PipelineC/discussions).
+
