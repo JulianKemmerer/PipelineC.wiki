@@ -91,4 +91,6 @@ _See `pipelinec -h` for all command line options._
     * **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
 
 2. Proceed with normal bitstream generation flow. 
-    * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See the [Xilinx Vivado + Arty Board example project](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty). ...Maybe some day the synthesis tool will take PipelineC description as the top level directly...
+    * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) for more information. 
+
+...Maybe someday synthesis tools will take PipelineC description as the top level directly...
