@@ -1,6 +1,36 @@
-This is a break down of a uart loopback design example to show the PipelineC tool flow.
+UNDER CONSTRUCTION, UPDATES IN PROGRESS
 
-This example is from a series of examples designed for the [Arty Board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
+
+***
+
+The simplest possible UART Loopback is a single wire connecting the receive input side to the transmit output side:
+
+One version of that code looks like:
+```c
+#pragma MAIN main
+uint1_t main(uint1_t uart_rx){
+  return uart_rx;
+}
+```
+
+A similar version where global wires `uart_rx` and `uart_tx` are exposed from inside a `top.h` header:
+```c
+// See top level IO pin config in top.h
+#include "top.h"
+
+#pragma MAIN main
+void main(){
+  uart_tx = uart_rx;
+}
+```
+
+Below is a break down of a UART loopback design example meant for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup):
+
+
+***
+
+
+# Old Example
 
 More concise/hierarchical PipelineC source varieties for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/old/uart_loopback_one_byte.c) and [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_loopback_msg.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_loopback_test.c).
 
