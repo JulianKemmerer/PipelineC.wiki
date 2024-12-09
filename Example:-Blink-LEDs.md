@@ -78,3 +78,4 @@ void blinky_main(){
 
 
 TODO Tool console output
+TODO final top VHDL ports
