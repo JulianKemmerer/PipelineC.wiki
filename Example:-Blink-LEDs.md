@@ -78,4 +78,4 @@ void blinky_main(){
 
 
 TODO Tool console output
-TODO final top VHDL ports
+TODO final top VHDL ports depend on dev board, but internal signal names for code are the same
