@@ -75,8 +75,6 @@ void blinky_main(){
 }
 ```
 
-`top.h` references the board specific header inside [board/](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) directory.
+`top.h` references a board specific header inside of the [board/](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) directory.
 
-
-TODO Tool console output
-TODO final top VHDL ports depend on dev board, but internal signal names for code are the same
+This design pattern of common code in `top.c` with different board specifics configured in `top.h` allows the final generated VHDL to be dev board specific and easy instantiate. While the internal PipelineC code can share a common interface with generic names, common helper libraries, etc.
