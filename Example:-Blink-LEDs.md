@@ -1,8 +1,3 @@
-UNDER CONSTRUCTION, UPDATES IN PROGRESS
-
-
-***
-
 [blink.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/blink.c) is the primary example code for blinking an LED. It looks like so:
 ```c
 #include "uintN_t.h"  // uintN_t types for any N
