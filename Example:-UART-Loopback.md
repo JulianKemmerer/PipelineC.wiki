@@ -69,7 +69,9 @@ For instance inside `top.h` you might configure the UART MAC instance like so:
 ```
 specifying which top level wires to use, and rate constants.
 
+`top.h` also references a board specific header inside of the [board/](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) directory.
 
+This design pattern of common code in `top.c` with different board specifics configured in `top.h` allows the final generated VHDL to be dev board specific and easy instantiate. While the internal PipelineC code can share a common interface with generic names, common helper libraries, etc.
 
 # UART Controller
 
@@ -81,11 +83,11 @@ Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/incl
 UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats. 
 
 What does the IO look like?
-The physical input is single uart rx wire:
+The physical input is single UART RX wire:
 ```c
 uint1_t uart_rx;
 ```
-but the interface to the user is a byte stream, [a data, valid, ready handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
+but the interface to the user is a byte stream, [a data, valid, ready (DVR) handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes):
 ```c
 // RX side
 // Globally visible ports / wires
@@ -99,7 +101,7 @@ The ready in this case is just use to signal overflow=dropped data or not (it do
 
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
 
-Skeleton of just the part that takes the 1 bit physical wire input and output a DVR stream of the single bits being sampled at the right time per uart protocol etc
+A signature for the functionality that takes the 1 bit physical wire input and outputs a DVR stream of the single bits that were sampled at the right time per the UART protocol looks like:
 ```c
 // Logic to receive a UART bit stream
 typedef enum uart_rx_state_t
@@ -121,14 +123,13 @@ uart_rx_1b_t uart_rx_1b(
   static uart_rx_state_t state;
 }
 ```
-outputs a stream of bits
-again, overflow flag is because ready=0 cant actually pause this stream = dropping data
+that code outputs a stream of bits. Again, the overflow flag is because ready=0 cant actually pause this stream, just means data was dropped that cycle.
 
 ### With deserializer
-TODO
-there are two parts to uart rx
-counting, getting the bit off the wire (protocol/sampling)
-and storing the 8 bits to output as a byte (deserialize with handshake)
+There are two parts to UART RX
+The above counting, getting the bit off the wire (protocol/sampling) and and storing the 8 bits to output as a byte (deserialize with handshake):
+
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) TODO
 
 ## Transmit
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
