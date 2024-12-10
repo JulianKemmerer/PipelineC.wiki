@@ -27,7 +27,7 @@ void main(){
 # Testing
 Most dev boards come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
 
-For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can type into the window and see you characters printed to the screen as a test of functionality.
+For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can type into the window and see your characters printed to the screen as a test of functionality.
 
 ```
 $ sudo tio /dev/ttyACM1 -b 115200
@@ -73,10 +73,31 @@ specifying which top level wires to use, and rate constants.
 
 # UART Controller
 
-Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) and [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) you will see reusable implementations of UART receive and transmit.
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) and [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) you will see reusable implementations of UART receive and transmit. 
+
+![uart protocol waveforms](https://github.com/user-attachments/assets/b6a03bf7-08a9-4316-8da4-223ed09990ef)
 
 ## Receive
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
+
+UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats. 
+
+What does the IO look like?
+The physical input is single uart rx wire
+```c
+uint1_t uart_rx;
+```
+but the interface to the user is a byte stream, [a data, valid, ready handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
+```c
+// RX side
+// Globally visible ports / wires
+// Inputs
+uint1_t uart_rx_mac_out_ready;
+// Outputs
+stream(uint8_t) uart_rx_mac_word_out;
+uint1_t uart_rx_mac_overflow;
+```
+The ready in this case is just use to signal overflow=dropped data or not (it doesn't actual push back on UART like CTS/RTS).
 
 ### With deserializer
 TODO
