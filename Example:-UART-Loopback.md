@@ -25,7 +25,9 @@ void main(){
 ```
 
 # Testing
+Most dev boards come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
 
+When your dev board is plugged in.. TODO
 
 # Dev Board Setup
 It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
@@ -45,10 +47,9 @@ void uart_main(){
   uart_rx_mac_out_ready = uart_tx_mac_in_ready;
 }
 ```
-
 Notice the include of `top.h` where top level IO is configured.
 
-For instance you might configure the UART MAC instance like so:
+For instance inside `top.h` you might configure the UART MAC instance like so:
 ```c
 // Configure UART module
 #define UART_TX_OUT_WIRE ice_25
