@@ -125,6 +125,16 @@ uart_rx_1b_t uart_rx_1b(
 ```
 that code outputs a stream of bits. Again, the overflow flag is because ready=0 cant actually pause this stream, just means data was dropped that cycle.
 
+Continuing to fill in the body of the `uart_rx_1b` function, adding in the counters needed:
+```c
+// Static local registers
+static uart_rx_state_t state;
+static uart_clk_count_t clk_counter;
+static uart_bit_count_t bit_counter;
+```
+
+TODO more breakdown
+
 ### With deserializer
 There are two parts to UART RX
 The above counting, getting the bit off the wire (protocol/sampling) and and storing the 8 bits to output as a byte (deserialize with handshake):
