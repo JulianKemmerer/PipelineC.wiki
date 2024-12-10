@@ -13,7 +13,7 @@ uint1_t main(uint1_t uart_rx){
 }
 ```
 
-A similar version where global wires `uart_rx` and `uart_tx` are exposed from inside a `top.h` header:
+A similar version where global wires `uart_rx` and `uart_tx` are exposed from inside a `top.h` header looks like:
 ```c
 // See top level IO pin config in top.h
 #include "top.h"
@@ -24,8 +24,58 @@ void main(){
 }
 ```
 
-Below is a break down of a UART loopback design example meant for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup):
+# Testing
 
+
+# Dev Board Setup
+It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
+
+* [pico-ice](https://pico-ice.tinyvision.ai/) version of [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c)
+* [Arty](https://digilent.com/reference/programmable-logic/start) version of [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c)
+
+The UART loopback section of `top.c` is shown below:
+```c
+// See top level IO pin config in top.h
+#include "top.h"
+
+MAIN_MHZ(uart_main, UART_CLK_MHZ)
+void uart_main(){
+  // Default loopback connect
+  uart_tx_mac_word_in = uart_rx_mac_word_out;
+  uart_rx_mac_out_ready = uart_tx_mac_in_ready;
+}
+```
+
+Notice the include of `top.h` where top level IO is configured.
+
+For instance you might configure the UART MAC instance like so:
+```c
+// Configure UART module
+#define UART_TX_OUT_WIRE ice_25
+#define UART_RX_IN_WIRE ice_27
+#define UART_CLK_MHZ PLL_CLK_MHZ
+#define UART_BAUD 115200
+#include "uart/uart_mac.c"
+```
+specifying which top level wires to use, and rate constants.
+
+
+
+# UART Controller
+
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) and [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) you will see reusable implementations of UART receive and transmit.
+
+## Receive
+[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
+
+### With deserializer
+TODO
+
+## Transmit
+[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
+
+### With serializer
+TODO
 
 ***
 
