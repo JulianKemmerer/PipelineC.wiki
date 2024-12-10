@@ -78,12 +78,10 @@ Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/incl
 ![uart protocol waveforms](https://github.com/user-attachments/assets/b6a03bf7-08a9-4316-8da4-223ed09990ef)
 
 ## Receive
-[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
-
 UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats. 
 
 What does the IO look like?
-The physical input is single uart rx wire
+The physical input is single uart rx wire:
 ```c
 uint1_t uart_rx;
 ```
@@ -99,8 +97,38 @@ uint1_t uart_rx_mac_overflow;
 ```
 The ready in this case is just use to signal overflow=dropped data or not (it doesn't actual push back on UART like CTS/RTS).
 
+[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
+
+Skeleton of just the part that takes the 1 bit physical wire input and output a DVR stream of the single bits being sampled at the right time per uart protocol etc
+```c
+// Logic to receive a UART bit stream
+typedef enum uart_rx_state_t
+{
+  IDLE,
+  WAIT_START,
+  RECEIVE
+}uart_rx_state_t;
+typedef struct uart_rx_1b_t{
+  // Outputs
+  stream(uint1_t) bit_stream;
+  uint1_t overflow;
+}uart_rx_1b_t;
+uart_rx_1b_t uart_rx_1b(
+ // Inputs
+ uint1_t input_wire, 
+ uint1_t ready_for_bit_stream
+){
+  static uart_rx_state_t state;
+}
+```
+outputs a stream of bits
+again, overflow flag is because ready=0 cant actually pause this stream = dropping data
+
 ### With deserializer
 TODO
+there are two parts to uart rx
+counting, getting the bit off the wire (protocol/sampling)
+and storing the 8 bits to output as a byte (deserialize with handshake)
 
 ## Transmit
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
