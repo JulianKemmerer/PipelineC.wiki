@@ -27,7 +27,16 @@ void main(){
 # Testing
 Most dev boards come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
 
-When your dev board is plugged in.. TODO
+For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can type into the window and see you characters printed to the screen as a test of functionality.
+
+```
+$ sudo tio /dev/ttyACM1 -b 115200
+[tio 23:54:17] tio v1.32
+[tio 23:54:17] Press ctrl-t q to quit
+[tio 23:54:17] Connected
+YAY loopback works!
+[tio 23:54:25] Disconnected
+```
 
 # Dev Board Setup
 It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
