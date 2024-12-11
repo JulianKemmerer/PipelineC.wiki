@@ -1,4 +1,4 @@
-Adapted from a conversation, this page introduces what PipelineC currently has to offer in terms of 'abstractions', more so design patterns, for working with streams and handshakes.
+Adapted from a conversation, this page introduces what PipelineC currently has to offer in terms of 'abstractions', more so design patterns, for working with streams and handshakes based on [valid-ready signalling](https://fpgacpu.ca/fpga/handshake.html).
 
 # Streams (Data and Valid Signals)
 
