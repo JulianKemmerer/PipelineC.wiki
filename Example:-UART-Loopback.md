@@ -221,11 +221,48 @@ uart_rx_1b_t uart_rx_1b(
 ```
 The serialized single bit at a time `bit_stream` output from that module needs assembled into an eight bit byte, deserialized.
 
+Using some existing helper macros, the `1:8` deserializer is declared:
+```c
+#include "stream/deserializer.h"
+// Input 1 bit 8 times to get to get 1 byte out
+deserializer(uart_deserializer, uint1_t, UART_WORD_BITS) 
+```
 
+When connected to the the `uart_rx_1b` function a stream of received UART bytes is produced:
+![uart rx dataflow](https://github.com/user-attachments/assets/e634b640-389f-4681-abc9-25458f4fa23f)
 
-Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) 
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) an instance of `uart_rx_1b` is connected to an instance of the `uart_deserializer`. Both of these modules use [valid-ready handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
 
-TODO
+```c
+void uart_rx_mac()
+{
+  // Receive bit stream from input wire
+  // Fake always ready since need to overflow
+  // on per byte level after deserializer
+  uint1_t ready_for_uart_rx_bit_stream = 1;
+  uart_rx_1b_t uart_rx_1b_out = uart_rx_1b(
+    uart_rx, // input physical bit
+    ready_for_uart_rx_bit_stream
+  );
+  // uart_rx_1b_out.overflow unused, never occurs
+  
+  // Input 1 bit 8 times to get to get 1 byte out
+  uint1_t ready_for_uart_rx_byte_stream = 1;
+  uart_deserializer_o_t deser = uart_deserializer(
+    uart_rx_1b_out.bit_stream.data, 
+    uart_rx_1b_out.bit_stream.valid, 
+    ready_for_uart_rx_byte_stream
+  );
+  uart_rx_mac_word_out.data = uart_word_from_bits(deser.out_data);
+  uart_rx_mac_word_out.valid = deser.out_data_valid;
+
+  // Per byte overflow logic based on deser output handshake
+  uart_rx_mac_overflow = 
+    uart_rx_mac_word_out.valid & ~uart_rx_mac_out_ready; 
+}
+```
+See faked always ready hard coded = 1 `ready_for_uart_rx_bit_stream` and `ready_for_uart_rx_byte_stream`. Real ready-ness is checked via the `uart_rx_mac_overflow` flag, if not ready then full UART bytes are dropped.
+
 
 ## Transmit
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
