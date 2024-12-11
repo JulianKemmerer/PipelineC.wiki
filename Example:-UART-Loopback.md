@@ -15,7 +15,7 @@ uint1_t main(uint1_t uart_rx){
 
 A similar version where global wires `uart_rx` and `uart_tx` are exposed from inside a `top.h` header looks like:
 ```c
-// See top level IO pin config in top.h
+// Top level IO pins configured in top.h
 #include "top.h"
 
 #pragma MAIN main
@@ -27,7 +27,7 @@ void main(){
 # Testing
 Most dev boards come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
 
-For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can type into the window and see your characters printed to the screen as a test of functionality.
+For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can test that the FPGA based loopback is working by typing into the window and seeing your characters printed to the screen.
 
 ```
 $ sudo tio /dev/ttyACM1 -b 115200
@@ -101,7 +101,7 @@ The ready in this case is just use to signal overflow=dropped data or not (it do
 
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
 
-A signature for the functionality that takes the 1 bit physical wire input and outputs a DVR stream of the single bits that were sampled at the right time per the UART protocol looks like:
+A signature for the functionality that takes the 1 bit physical wire input and outputs a DVR stream of the single bits that were sampled at the right time (center of UART bit period) looks like:
 ```c
 // Logic to receive a UART bit stream
 typedef enum uart_rx_state_t
@@ -123,9 +123,11 @@ uart_rx_1b_t uart_rx_1b(
   static uart_rx_state_t state;
 }
 ```
-that code outputs a stream of bits. Again, the overflow flag is because ready=0 cant actually pause this stream, just means data was dropped that cycle.
+the above code outputs a stream of bits. Again, the overflow flag is because ready=0 can't actually pause this stream, just means data was dropped that cycle.
 
-Continuing to fill in the body of the `uart_rx_1b` function, adding in the counters needed:
+### Receive State Machine
+
+Continuing to fill in the body of the `uart_rx_1b` function, adding in the counters needed in addition to the state machine state:
 ```c
 // Static local registers
 static uart_rx_state_t state;
