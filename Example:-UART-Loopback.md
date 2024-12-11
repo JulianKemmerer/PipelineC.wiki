@@ -135,7 +135,49 @@ static uart_clk_count_t clk_counter;
 static uart_bit_count_t bit_counter;
 ```
 
-TODO more breakdown
+[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) contains the UART rate constants and types like `uart_clk_count_t` of proper width for counting out the bit period in clock cycles.
+
+So first part of UART RX is idle/doing nothing:
+```c
+// Output wires
+uart_rx_1b_t o;
+// State machine for receiving
+if(state==IDLE)
+{
+  // Wait for line to be high, idle, powered, etc
+  if(input_wire==UART_IDLE)
+  {
+    // Then wait for the start bit
+    state = WAIT_START;
+    clk_counter = 0;
+  }
+}
+```
+outputting zeros `o` during this state just waiting for the HIGH idle on the wire.
+
+A UART frame begins with the START bit. In preparation for sampling data bits in the middle of the bit time, this state waits half way through the start bit before moving on:
+```c
+else if(state==WAIT_START)
+{
+  // Wait for the start bit=0
+  if(input_wire==UART_START)
+  {
+    // Wait half a bit period to align to center of clk period
+    clk_counter += 1;      
+    if(clk_counter >= UART_CLKS_PER_BIT_DIV2)
+    {
+      // Begin loop of sampling each bit
+      state = RECEIVE;
+      clk_counter = 0;
+      bit_counter = 0;
+    }
+  }
+}
+```
+
+
+TODO more receive FSM
+
 
 ### With deserializer
 There are two parts to UART RX
