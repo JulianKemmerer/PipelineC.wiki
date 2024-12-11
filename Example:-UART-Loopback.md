@@ -219,7 +219,7 @@ uart_rx_1b_t uart_rx_1b(
  uint1_t ready_for_bit_stream
 );
 ```
-The single bit at a time `bit_stream` output from that module needs assembled into an eight bit byte.
+The serialized single bit at a time `bit_stream` output from that module needs assembled into an eight bit byte, deserialized.
 
 
 
