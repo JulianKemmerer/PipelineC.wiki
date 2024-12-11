@@ -176,14 +176,56 @@ else if(state==WAIT_START)
 ```
 
 
-TODO more receive FSM
+The receive state waits one UART bit period in order sample the following eight data bits in the center of the bit period. This is a single over sampling point, no fancy averaging or voting to help resolve glitches on the wire etc.
+```c
+else if(state==RECEIVE)
+{
+  // Count a full bit period and then sample
+  clk_counter += 1;
+  if(clk_counter >= UART_CLKS_PER_BIT)
+  {
+    // Reset counter for next bit
+    clk_counter = 0;
+    
+    // Output current data
+    o.bit_stream.data = input_wire;
+    o.bit_stream.valid = 1;
+    bit_counter += 1;
+    
+    // Last bit of word?
+    if(bit_counter==UART_WORD_BITS)
+    {
+      // Back to idle waiting for next word
+      state = IDLE;
+    }
+  }
+}
+```
+Notice the above code goes back to IDLE, which also handles the STOP bit == IDLE level. Could rewrite FSM as having stop state and no idle maybe.
 
 
-### With deserializer
-There are two parts to UART RX
-The above counting, getting the bit off the wire (protocol/sampling) and and storing the 8 bits to output as a byte (deserialize with handshake):
+### Deserializer
 
-Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) TODO
+There are two parts to UART RX: The above counting, getting the bit off the wire (protocol/sampling) and storing the 8 bits to output as a byte (deserialize with handshake):
+
+Recall the signature of the receive function:
+```c
+typedef struct uart_rx_1b_t{
+  stream(uint1_t) bit_stream;
+  uint1_t overflow;
+}uart_rx_1b_t;
+uart_rx_1b_t uart_rx_1b(
+ uint1_t input_wire, 
+ uint1_t ready_for_bit_stream
+);
+```
+The single bit at a time `bit_stream` output from that module needs assembled into an eight bit byte.
+
+
+
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) 
+
+TODO
 
 ## Transmit
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
