@@ -269,6 +269,19 @@ void uart_rx_mac()
 ```
 See faked always ready hard coded = 1 `ready_for_uart_rx_bit_stream` and `ready_for_uart_rx_byte_stream`. Real ready-ness is checked via the `uart_rx_mac_overflow` flag, if not ready then full UART bytes are dropped.
 
+### Global Variables Interface
+It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
+
+For the above instances the following global wires are declared:
+```c
+// RX side
+// Globally visible ports / wires
+// Inputs
+uint1_t uart_rx_mac_out_ready;
+// Outputs
+stream(uint8_t) uart_rx_mac_word_out;
+uint1_t uart_rx_mac_overflow;
+```
 
 ## Transmit
 Notice in the receive section above there were 'faked' `ready` signals, really just an overflow exists. For transmit we cannot do this and need real functional back pressure flow control `ready` signalling for our [valid-ready stream handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes). Expected that transmitting will 'block' and needs to signal 'not ready' for more inputs bytes as it outputs the current UART frame for a given byte onto the wire.
@@ -376,6 +389,7 @@ if(state==TRANSMIT)
   }
 }
 ```
+Notice how `ready_for_bit_stream` is used to signal 'yes ready for the current bit' as the mechanism to prepare the next bit.
 
 ### Serializer
 Recall the signature for the `uart_tx_1b` function:
@@ -431,7 +445,22 @@ void uart_tx_mac()
   ready_for_bit_stream = uart_tx_1b_out.ready_for_bit_stream; 
 }
 ```
-TODO ready and global interface...for RX too!?
+
+#### Ready Feedback
+TODO ready 
+
+### Global Variables Interface
+It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
+
+For the above instances the following global wires are declared:
+```c
+// TX side
+// Globally visible ports / wires
+// Inputs
+stream(uint8_t) uart_tx_mac_word_in;
+// Outputs
+uint1_t uart_tx_mac_in_ready;
+```
 
 
 ***
