@@ -20,7 +20,7 @@ void main(){
 ```
 
 # Testing
-Most dev boards come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
+Most [development boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) come with some integrated USB-UART functionality. If not, any cheap dongle options can be found online.
 
 For ex. when a [pico-ice](https://pico-ice.tinyvision.ai/)  dev board is plugged in by default a `/dev/ttyACM1` TTY device appears on the system. Using a terminal IO program like `tio` you can test that the FPGA based loopback is working by typing into the window and seeing your characters printed to the screen.
 
