@@ -83,9 +83,7 @@ Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/incl
 ## Receive
 UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats.
 
-[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
-
-A signature for the functionality that takes the 1 bit physical wire input and outputs a DVR stream of the single bits that were sampled at the right time (center of UART bit period) looks like:
+A signature for the functionality that takes the 1 bit physical wire input and outputs a DVR stream of the single bits that were sampled at the right time (center of UART bit period) looks like `uart_rx_1b` inside [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h):
 ```c
 // Logic to receive a UART bit stream
 typedef enum uart_rx_state_t
@@ -107,7 +105,7 @@ uart_rx_1b_t uart_rx_1b(
   static uart_rx_state_t state;
 }
 ```
-the above code outputs a stream of bits. Again, the overflow flag is because ready=0 can't actually pause this stream, just means data was dropped that cycle.
+
 
 ### Receive State Machine
 
