@@ -140,7 +140,7 @@ static uart_bit_count_t bit_counter;
 So first part of UART RX is idle/doing nothing:
 ```c
 // Output wires
-uart_rx_1b_t o;
+uart_rx_1b_t o; // Default all zeros
 // State machine for receiving
 if(state==IDLE)
 {
@@ -265,7 +265,55 @@ See faked always ready hard coded = 1 `ready_for_uart_rx_bit_stream` and `ready_
 
 
 ## Transmit
-[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives.
+Notice in the receive section above there were 'faked' `ready` signals, really just an overflow exists. For transmit we cannot do this and need real functional back pressure flow control `ready` signalling for our [valid-ready stream handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes). Expected that transmitting will 'block' and needs to signal 'not ready' for more inputs bytes as it outputs the current UART frame for a given byte onto the wire.
+
+[uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_tx_1b` where the majority of code for UART transmit lives. The signature for this function looks like:
+```c
+typedef enum uart_tx_state_t
+{
+  IDLE,
+  SEND_START,
+  TRANSMIT,
+  SEND_STOP
+}uart_tx_state_t;
+typedef struct uart_tx_1b_t{
+  uint1_t output_wire
+  uint1_t ready_for_bit_stream;
+}uart_tx_1b_t;
+uart_tx_1b_t uart_tx_1b(
+ stream(uint1_t) bit_stream
+){
+  static uart_tx_state_t state;
+  ...
+}
+```
+Idle doing nothing until have bits to send. Send the START bit. Send the eight data bits. Finally send the STOP bit.
+
+The primary input to the `uart_tx_1b` module is a stream of bits `bit_stream` (contents of the byte to transmit). The primary output is the UART output TX wire `output_wire`.
+
+Notice the additional output of `ready_for_bit_stream` which is new to handle for transmit.
+
+### Transmit State Machine
+
+The idle state outputs nothing and just wants for a bit (the first bit to transmit) to show up at the input. All eight bits of the byte are ready as soon as we see the first bit since the entire byte will be buffered a serializer (see next section).
+```c
+uart_tx_1b_t o; // Default all zeros
+if(state==IDLE)
+{
+  // Wait for valid bit(s) from serializer buffer
+  o.output_wire = UART_IDLE;
+  if(bit_stream.valid)
+  {
+    // Start transmitting start bit
+    state = SEND_START;
+    clk_counter = 0;
+  }
+}
+```
+
+TODO more FSM
+
+
 
 ### With serializer
 TODO
