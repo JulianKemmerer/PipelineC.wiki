@@ -1,8 +1,3 @@
-UNDER CONSTRUCTION, UPDATES IN PROGRESS
-
-
-***
-
 The simplest possible UART Loopback is a single wire connecting the receive input side to the transmit output side:
 
 One version of that code looks like:
@@ -480,8 +475,7 @@ it connects the global variables wires for the receive valid-ready handshake to 
 
 ***
 
-
-# Old Example
+# Old Examples
 
 More concise/hierarchical PipelineC source varieties for this design can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/old/uart_loopback_one_byte.c) and [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_loopback_msg.c). A C test program for exercising the loopback can be found [here](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/src/uart/uart_loopback_test.c).
 
@@ -765,123 +759,3 @@ sys_clk_main_outputs_t sys_clk_main(sys_clk_main_inputs_t inputs)
   return outputs;
 }
 ```
-
-# Other Versions
-Other versions of UART MAC code make use of [valid-ready stream handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
-
-# PipelineC Tool
-
-## Throughput Sweep (Uneventful for simple UART...)
-In more advanced examples you will want to use the auto-pipelining features of PipelineC. This [stateful function](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) example cannot be further pipelined, no further latency can be traded off for throughput. Luckily as-written it is expected to run at a maximum of ~140MHz, plenty of margin to meet timing on the 100MHz system clock, no further design changes are needed.
-
-```
-================== Beginning Throughput Sweep ================================
-Function: sys_clk_main Target MHz: 100.0
-Starting with blank sweep state...
-...determining slicing information for each main function...
-sys_clk_main : currently is 0 clocks latency...
-sys_clk_main current slices: []
-Running: /media/1TB/Programs/Linux/Xilinx/Vivado/2019.2/bin/vivado -journal /home/julian/pipelinec_syn_output/top/vivado.jou -log /home/julian/pipelinec_syn_output/top/vivado_d751.log -mode batch -source "/home/julian/pipelinec_syn_output/top/top_d751.tcl"
- Unclear stages from register names...
- Start?: 0 sys_clk_main/uart_rx_mac_uart_loopback_no_fc_c_l259_c24_af40/registers_r_reg[global_regs][uart_rx_clk_counter][4]
-    sys_clk_main/uart_rx_mac[uart_loopback_no_fc_c_l259_c24_af40]
- End?: 0 sys_clk_main/registers_r_reg[global_regs][rx_word_buffer][data][0]
-    sys_clk_main
-Really unclear regs?
-MHz: 147.23203769140164
-Found maximum pipeline latency...
-================== Writing Results of Throughput Sweep ================================
-Done.
-```
-
-
-# VHDL wrapper for Vivado
-```vhdl
--- Top level file connecting to PipelineC generated code
-
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-library UNISIM;
-use UNISIM.VCOMPONENTS.ALL;
-
--- PipelineC packages
-use work.c_structs_pkg.all;
-
-entity board is
-  port (
-    CLK100MHZ : in std_logic;
-    sw : in std_logic_vector(3 downto 0);
-    led : out std_logic_vector(3 downto 0);
-    uart_rxd_out : out std_logic;
-    uart_txd_in : in std_logic 
-  );
-end board;
-
-architecture arch of board is
-  
--- Sync inputs to CLK100MHZ
-signal sw_r, sw_rr : std_logic_vector(3 downto 0);
-signal uart_txd_in_r, uart_txd_in_rr : std_logic;
-  
--- IO type conversion
-signal sys_clk_main_inputs : sys_clk_main_inputs_t;
-signal sys_clk_main_outputs : sys_clk_main_outputs_t;
-  
-begin
-
--- Sync inputs to CLK100MHZ (can also be done in PipelineC code)
-process(CLK100MHZ) begin
-    if rising_edge(CLK100MHZ) then
-        sw_r <= sw;
-        sw_rr <= sw_r;
-        uart_txd_in_r <= uart_txd_in;
-        uart_txd_in_rr <= uart_txd_in_r;
-    end if;
-end process;
-
--- IO type conversion
-process(
-    -- Inputs to module
-    sw_rr,
-    uart_txd_in_rr,
-    -- Outputs from PipelineC
-    sys_clk_main_outputs
-) begin
-    -- Input
-    --sys_clk_main_inputs.sw(0) <= sw_rr(0);
-    --sys_clk_main_inputs.sw(1) <= sw_rr(1);
-    --sys_clk_main_inputs.sw(2) <= sw_rr(2);
-    --sys_clk_main_inputs.sw(3) <= sw_rr(3);
-    sys_clk_main_inputs.uart_txd_in(0) <= uart_txd_in_rr;
-    
-    -- Outputs
-    led(0) <= sys_clk_main_outputs.led(0)(0);
-    led(1) <= sys_clk_main_outputs.led(1)(0);
-    led(2) <= sys_clk_main_outputs.led(2)(0);
-    led(3) <= sys_clk_main_outputs.led(3)(0);
-    uart_rxd_out <= sys_clk_main_outputs.uart_rxd_out(0);
-end process;
-
--- The PipelineC generated entity
-top_inst : entity work.top port map (
-    clk_sys_clk_main => CLK100MHZ,
-    sys_clk_main_inputs => sys_clk_main_inputs,
-    sys_clk_main_return_output => sys_clk_main_outputs
-);
-
-end arch;
-```
-
-# Vivado Results
-
-Function elaboration to combinatorial logic:
-
-Top level containing the two MAC modules and sticky overflow bit.
-
-![schematic](https://imgur.com/JCaFJwj.png)
-
-The RX and TX modules are best viewed by opening the Vivado project and using elaborated RTL schematic viewer as they have quite a few cells.
-
-Resource usage:
-
-![usage](https://imgur.com/7sOVgbp.png)
