@@ -284,6 +284,8 @@ uart_tx_1b_t uart_tx_1b(
  stream(uint1_t) bit_stream
 ){
   static uart_tx_state_t state;
+  static uart_clk_count_t clk_counter;
+  static uart_bit_count_t bit_counter;
   ...
 }
 ```
@@ -297,7 +299,9 @@ Notice the additional output of `ready_for_bit_stream` which is new to handle fo
 
 The idle state outputs nothing and just wants for a bit (the first bit to transmit) to show up at the input. All eight bits of the byte are ready as soon as we see the first bit since the entire byte will be buffered a serializer (see next section).
 ```c
-uart_tx_1b_t o; // Default all zeros
+// Default all zeros output
+// (ex. ready_for_bit_stream=0)
+uart_tx_1b_t o; 
 if(state==IDLE)
 {
   // Wait for valid bit(s) from serializer buffer
@@ -311,12 +315,118 @@ if(state==IDLE)
 }
 ```
 
-TODO more FSM
+The start bit and stop bit sending states are similar and simple
+```c
+if(state==SEND_START)
+{
+  // Output start bit for one bit period
+  o.output_wire = UART_START;
+  clk_counter += 1;
+  if(clk_counter >= UART_CLKS_PER_BIT)
+  {
+    // Then move onto transmitting word bits
+    state = TRANSMIT;
+    clk_counter = 0;
+    bit_counter = 0;
+  }
+}
+```
+```c
+if(state==SEND_STOP)
+{
+  // Output stop bit for one bit period
+  o.output_wire = UART_STOP;
+  clk_counter += 1;
+  if(clk_counter >= UART_CLKS_PER_BIT)
+  {
+    // Then back to idle
+    state = IDLE;
+  }
+}
+```
 
+It's the middle `TRANSMIT` state that actually pulls out eight bits from the serializer. State looks similar to START AND STOP, except the data put onto the output wire is from the serializer bit stream input:
+```c
+if(state==TRANSMIT)
+{
+  // Output bit from serializer for one bit period
+  o.output_wire = bit_stream.data;
+  clk_counter += 1;
+  if(clk_counter >= UART_CLKS_PER_BIT)
+  {
+    // signal ready done with current bit now
+    // (next bit will be available next cycle)
+    o.ready_for_bit_stream = 1;
+    // Reset counter for next bit
+    clk_counter = 0;
+    bit_counter += 1;
+    // Last bit of word?
+    if(bit_counter==UART_WORD_BITS)
+    {
+      // Send the final stop bit
+      state = SEND_STOP;
+      clk_counter = 0;
+    }
+  }
+}
+```
 
+### Serializer
+Recall the signature for the `uart_tx_1b` function:
+```c
+typedef struct uart_tx_1b_t{
+  uint1_t output_wire
+  uint1_t ready_for_bit_stream;
+}uart_tx_1b_t;
+uart_tx_1b_t uart_tx_1b(
+ stream(uint1_t) bit_stream
+);
+```
 
-### With serializer
-TODO
+In order to transmit a byte of eight bits it must be serialized into a single bit at a time `bit_stream` input to the transmitter:
+
+Using some existing helper macros, the `8:1` serializer is declared:
+```c
+#include "stream/serializer.h"
+// Input 8 bits once to get to get 8 bits out 1 at a time
+serializer(uart_serializer, uint1_t, UART_WORD_BITS) 
+```
+
+The output of the serializer is connected to the input of the `uart_tx_1b` function and ultimately drives the output TX UART wire:
+![uart tx dataflow](https://github.com/user-attachments/assets/34544829-90a3-47cf-9cd5-c18d8e985caf)
+
+Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.c) an instance of `uart_tx_1b` is connected to an instance of the `uart_serializer`. Both of these modules use [valid-ready handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
+
+```c
+void uart_tx_mac()
+{
+  // Input one 8b word into serializer buffer and get eight single bits
+  uint1_t word_in[UART_WORD_BITS];
+  UINT_TO_BIT_ARRAY(word_in, UART_WORD_BITS, uart_tx_mac_word_in.data)
+  // Ready is FEEDBACK doesnt get a value until later
+  uint1_t ready_for_bit_stream;
+  #pragma FEEDBACK ready_for_bit_stream
+  uart_serializer_o_t ser = uart_serializer(
+    word_in, 
+    uart_tx_mac_word_in.valid,
+    ready_for_bit_stream
+  );
+  uart_tx_mac_in_ready = ser.in_data_ready;
+  stream(uint1_t) bit_stream;
+  bit_stream.data = ser.out_data;
+  bit_stream.valid = ser.out_data_valid;
+
+  // Transmit bit stream onto output wire
+  uart_tx_1b_t uart_tx_1b_out = uart_tx_1b(
+    bit_stream
+  );
+  uart_tx = uart_tx_1b_out.output_wire;
+  // Finally have FEEDBACK ready for serializer
+  ready_for_bit_stream = uart_tx_1b_out.ready_for_bit_stream; 
+}
+```
+TODO ready and global interface...for RX too!?
+
 
 ***
 
