@@ -51,7 +51,6 @@ The UART loopback section of `top.c` is shown below:
 
 MAIN_MHZ(uart_main, UART_CLK_MHZ)
 void uart_main(){
-  // Default loopback connect
   uart_tx_mac_word_in = uart_rx_mac_word_out;
   uart_rx_mac_out_ready = uart_tx_mac_in_ready;
 }
@@ -72,6 +71,13 @@ specifying which top level wires to use, and rate constants.
 `top.h` also references a board specific header inside of the [board/](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) directory.
 
 This design pattern of common code in `top.c` with different board specifics configured in `top.h` allows the final generated VHDL to be dev board specific and easy instantiate. While the internal PipelineC code can share a common interface with generic names, common helper libraries, etc.
+
+Finally, notice the loopback is no longer a single wire:
+```c
+uart_tx_mac_word_in = uart_rx_mac_word_out;
+uart_rx_mac_out_ready = uart_tx_mac_in_ready;
+```
+Instead it is [a data, valid, ready (DVR) handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) one byte at a time via some 'media access controller' MAC.
 
 # UART Controller
 
