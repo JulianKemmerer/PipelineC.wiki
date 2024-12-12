@@ -81,24 +81,7 @@ Inside [uart_mac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/incl
 ![uart protocol waveforms](https://github.com/user-attachments/assets/b6a03bf7-08a9-4316-8da4-223ed09990ef)
 
 ## Receive
-UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats. 
-
-What does the IO look like?
-The physical input is single UART RX wire:
-```c
-uint1_t uart_rx;
-```
-but the interface to the user is a byte stream, [a data, valid, ready (DVR) handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes):
-```c
-// RX side
-// Globally visible ports / wires
-// Inputs
-uint1_t uart_rx_mac_out_ready;
-// Outputs
-stream(uint8_t) uart_rx_mac_word_out;
-uint1_t uart_rx_mac_overflow;
-```
-The ready in this case is just use to signal overflow=dropped data or not (it doesn't actual push back on UART like CTS/RTS).
+UART RX is a state machine that waits for the START bit, captures the 8 bits of data, followed by the STOP bit, and repeats.
 
 [uart_mac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/uart/uart_mac.h) has a function called `uart_rx_1b` where the majority of code for UART receive lives.
 
@@ -267,7 +250,7 @@ See faked always ready hard coded = 1 `ready_for_uart_rx_bit_stream` and `ready_
 ### Global Variables Interface
 It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
 
-For the above instances the following global wires are declared:
+For the above instances the following global wires of [a data, valid, ready (DVR) handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) are declared:
 ```c
 // RX side
 // Globally visible ports / wires
@@ -277,6 +260,7 @@ uint1_t uart_rx_mac_out_ready;
 stream(uint8_t) uart_rx_mac_word_out;
 uint1_t uart_rx_mac_overflow;
 ```
+The ready in this case is just use to signal overflow=dropped data or not (it doesn't actual push back on UART like CTS/RTS).
 
 ## Transmit
 Notice in the receive section above there were 'faked' `ready` signals, really just an overflow exists. For transmit we cannot do this and need real functional back pressure flow control `ready` signalling for our [valid-ready stream handshaking](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes). Expected that transmitting will 'block' and needs to signal 'not ready' for more inputs bytes as it outputs the current UART frame for a given byte onto the wire.
@@ -454,7 +438,7 @@ In this case `ready_for_bit_stream` is used as an input to `uart_serializer` but
 ### Global Variables Interface
 It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
 
-For the above instances the following global wires are declared:
+For the above instances the following global wires of [a data, valid, ready (DVR) handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) are declared:
 ```c
 // TX side
 // Globally visible ports / wires
