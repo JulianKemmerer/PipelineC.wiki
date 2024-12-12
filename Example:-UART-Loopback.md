@@ -447,7 +447,14 @@ void uart_tx_mac()
 ```
 
 #### Ready Feedback
-TODO ready 
+![tx dataflow with ready signals](https://github.com/user-attachments/assets/29d23710-c57a-4c93-a37a-5d63ac5581eb)
+
+Dealing with the [feedback](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics#feedback--backwards-propagating-signals--flow-control) back pressure 'ready' part of a [valid-ready handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) is likely the most subtle and potentially confusing aspect of the PipelineC code.
+
+Generally, as you write out the C code of some dataflow, if you encounter a signal that you compute later, but need as an input now, you can mark that variable as `FEEDBACK` to the compiler. Behavior is as if the variable has its final later assigned value available earlier in the code even before it was assigned.
+
+In this case `ready_for_bit_stream` is used as an input to `uart_serializer` but its value is not given until later `ready_for_bit_stream = uart_tx_1b_out.ready_for_bit_stream;`.
+ 
 
 ### Global Variables Interface
 It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
