@@ -462,6 +462,14 @@ stream(uint8_t) uart_tx_mac_word_in;
 uint1_t uart_tx_mac_in_ready;
 ```
 
+# MAC Loopback
+Finally, again notice the loopback as described at the start of this page.
+```c
+uart_tx_mac_word_in = uart_rx_mac_word_out;
+uart_rx_mac_out_ready = uart_tx_mac_in_ready;
+```
+it connects the global variables wires for the receive valid-ready handshake to the transmit valid-ready handshake.
+
 
 ***
 
