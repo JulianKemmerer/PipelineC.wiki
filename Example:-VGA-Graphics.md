@@ -43,6 +43,23 @@ The details of how VGA signals are produced is well documented in places like [D
 
 ![project f timings image](https://projectf.io/img/posts/fpga-graphics/display-timings.png)
 
+In PipelineC [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_timing.h) defines a `vga_timing()` function to produce the counter based signals:
+```c
+typedef struct vga_pos_t
+{
+  uint12_t x;
+  uint12_t y;
+}vga_pos_t;
+typedef struct vga_signals_t
+{
+  vga_pos_t pos;
+  uint1_t hsync;
+  uint1_t vsync;
+  uint1_t active;
+}vga_signals_t;
+vga_signals_t vga_timing();
+```
+
 # Dev Board Setup
 It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
