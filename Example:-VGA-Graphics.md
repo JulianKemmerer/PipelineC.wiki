@@ -175,7 +175,7 @@ inline pixel_t get_pixel_color(uint1_t active, vga_pos_t pos, vga_pos_t box_pos)
   //     ... return box color... etc
   // (a pure function)
 }
-
+```
 
 ***
 
