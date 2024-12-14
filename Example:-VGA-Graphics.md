@@ -150,6 +150,32 @@ TODO image of above data flow
 
 TODO explain what moving_box_logic and get_pixel_color does 
 
+```c
+inline vga_pos_t moving_box_logic()
+{  
+  static uint12_t box_x_reg = BOX_X_INIT;
+  static uint1_t box_x_dir = 1;
+  static uint12_t box_y_reg = BOX_Y_INIT;
+  static uint1_t box_y_dir = 1;
+  static uint25_t box_cntr_reg;
+  
+  // ...FSM logic...
+}
+```
+
+```c
+// Logic for coloring pixels
+inline pixel_t get_pixel_color(uint1_t active, vga_pos_t pos, vga_pos_t box_pos)
+{
+  uint8_t vga_red;
+  uint8_t vga_green;
+  uint8_t vga_blue;
+
+  // ... if position is inside box
+  //     ... return box color... etc
+  // (a pure function)
+}
+
 
 ***
 
