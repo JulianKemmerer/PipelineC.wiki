@@ -1,3 +1,7 @@
+UNDER CONSTRUCTION - WORK IN PROGRESS
+
+***
+
 ![pmodarty](https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/551/4384/Pmod_VGA_-_Oblique_-_600__65076.1533154038.png?c=2)
 
 ![bouncingimages](https://imgur.com/4yXnabOl.png)
@@ -6,9 +10,101 @@
 
 ![man](https://imgur.com/7BSRYVR.png)
 
-This page describes using an [Arty](https://reference.digilentinc.com/programmable-logic/arty-a7/reference-manual) and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
+This page describes using an FPGA dev board and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
-This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the Arty Board. See that page for instructions on using the Arty board with PipelineC generated files.
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the development boards.
+
+Some of the most simple VGA designs involve outputting a test pattern to the screen with code like so:
+```c
+// See top level IO pin config in top.h
+#include "top.h"
+
+// VGA pmod part of demo
+#define FRAME_WIDTH 640
+#define FRAME_HEIGHT 480
+#include "vga/vga_timing.h"
+#include "vga/test_pattern.h"
+// vga_timing() and PIXEL_CLK_MHZ from vga_timing.h in top.h
+MAIN_MHZ(vga_pmod_main, PIXEL_CLK_MHZ) 
+void vga_pmod_main(){
+  // VGA timing for fixed resolution
+  vga_signals_t vga_signals = vga_timing();
+  
+  // Test pattern from Digilent of color bars and bouncing box
+  test_pattern_out_t test_pattern_out = test_pattern(vga_signals);
+  
+  // Drive output signals/registers
+  vga_r = test_pattern_out.pixel.r;
+  vga_g = test_pattern_out.pixel.g;
+  vga_b = test_pattern_out.pixel.b;
+  vga_hs = test_pattern_out.vga_signals.hsync;
+  vga_vs = test_pattern_out.vga_signals.vsync;
+}
+```
+
+# VGA Signals and Timing
+Typically inside `top.h` is an include of [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_timing.h) that configures VGA video timing signals.TODO refresh links profject f and digilent vga links point to vga timing
+
+
+# Dev Board Setup
+It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
+
+* [pico-ice](https://pico-ice.tinyvision.ai/) version of [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/top.c)
+* [Arty](https://digilent.com/reference/programmable-logic/start) version of [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c)
+
+Notice the include of `top.h` in the above code. This is where top level IO is configured. For instance you might configure the VGA signals for specific PMOD pins like so:
+```c
+// Configure VGA module to use PMOD0 and PMOD1
+// PMOD0 = VGA PMOD J1
+// PMOD1 = VGA PMOD J2
+// 12b color, 4b per RGB channel
+#define VGA_R0_WIRE pmod_0a_o1
+#define VGA_R1_WIRE pmod_0a_o2
+#define VGA_R2_WIRE pmod_0a_o3
+#define VGA_R3_WIRE pmod_0a_o4
+//
+#define VGA_G0_WIRE pmod_1a_o1
+#define VGA_G1_WIRE pmod_1a_o2
+#define VGA_G2_WIRE pmod_1a_o3
+#define VGA_G3_WIRE pmod_1a_o4
+//
+#define VGA_B0_WIRE pmod_0b_o1
+#define VGA_B1_WIRE pmod_0b_o2
+#define VGA_B2_WIRE pmod_0b_o3
+#define VGA_B3_WIRE pmod_0b_o4
+//
+#define VGA_HS_WIRE pmod_1b_o1
+#define VGA_VS_WIRE pmod_1b_o2
+#include "vga/vga_wires_4b.c"
+```
+
+`top.h` also references a board specific header inside of the [board/](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) directory.
+
+This design pattern of common code in `top.c` with different board specifics configured in `top.h` allows the final generated VHDL to be dev board specific and easy instantiate. While the internal PipelineC code can share a common interface with generic names, common helper libraries, etc.
+
+# Global Variables Interface
+It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
+
+From the above include of [vga_wires_4b.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires_4b.c) and [vga_wires.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires.c) the following global wires of are visible:
+```c
+uint1_t vga_hs;
+uint1_t vga_vs;
+uint8_t vga_r;
+uint8_t vga_g;
+uint8_t vga_b;
+```
+
+
+
+# Test Pattern
+TODO
+Moving box, color bars get pixel TODO
+diagram of MAIN
+and diagram of test_pattern func
+
+***
+
+# Old Example
 
 * [Setup](#setup)
 * [Bouncing Images](#bouncing-images)
