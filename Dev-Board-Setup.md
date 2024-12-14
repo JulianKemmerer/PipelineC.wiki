@@ -442,7 +442,7 @@ For more information see the pipeline section of the [Quick Start](https://githu
 
 For more information on how to configure the tool and where to find output files see the [running the tool](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) page.
 
-# Next Steps, Questions?
+# More Examples, Next Steps, Questions?
 See a bigger [list of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) here.
 
 Have questions? Want to chat? Stop by the [PipelineC Discord](https://discord.gg/Aupm3DDrK2) or start a [discussion](https://github.com/JulianKemmerer/PipelineC/discussions), always happy to help :)
