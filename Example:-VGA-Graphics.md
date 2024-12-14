@@ -109,10 +109,46 @@ uint8_t vga_b;
 ```
 
 # Test Pattern
-TODO
-Moving box, color bars get pixel TODO
-diagram of MAIN
-and diagram of test_pattern func
+```c
+// VGA timing for fixed resolution
+vga_signals_t vga_signals = vga_timing();
+
+// Test pattern from Digilent of color bars and bouncing box
+test_pattern_out_t test_pattern_out = test_pattern(vga_signals);
+
+// Drive output signals/registers
+vga_r = test_pattern_out.pixel.r;
+vga_g = test_pattern_out.pixel.g;
+vga_b = test_pattern_out.pixel.b;
+vga_hs = test_pattern_out.vga_signals.hsync;
+vga_vs = test_pattern_out.vga_signals.vsync;
+```
+
+TODO image of above data flow
+
+Inside [test_pattern.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/test_pattern.h) the copy of [Digilent's test pattern VHDL](https://github.com/Digilent/Arty-Pmod-VGA/blob/master/src/hdl/top.vhd) called `test_pattern()` is declared:
+```c
+typedef struct test_pattern_out_t{
+  vga_signals_t vga_signals;
+  pixel_t pixel;
+}test_pattern_out_t;
+test_pattern_out_t test_pattern(vga_signals_t vga_signals){
+  // Logic to make a box move
+  vga_pos_t box_pos = moving_box_logic();
+  
+  // Color pixel at x,y 
+  pixel_t pixel = get_pixel_color(vga_signals.active, vga_signals.pos, box_pos);
+
+  test_pattern_out_t o;
+  o.vga_signals = vga_signals;
+  o.pixel = pixel;
+  return o;
+}
+```
+
+TODO image of above data flow
+
+TODO explain what moving_box_logic and get_pixel_color does 
 
 
 ***
