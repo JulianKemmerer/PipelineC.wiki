@@ -37,8 +37,11 @@ void vga_pmod_main(){
 ```
 
 # VGA Signals and Timing
-Typically inside `top.h` is an include of [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_timing.h) that configures VGA video timing signals.TODO refresh links profject f and digilent vga links point to vga timing
+Typically inside `top.h` is an include of [vga_timing.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_timing.h) that configures VGA video timing signals.
 
+The details of how VGA signals are produced is well documented in places like [Digilent's tutorial](https://digilent.com/reference/learn/programmable-logic/tutorials/vga-display-congroller/) and the awesome set of [Project F tutorials](https://projectf.io/posts/fpga-graphics/).
+
+![project f timings image](https://projectf.io/img/posts/fpga-graphics/display-timings.png)
 
 # Dev Board Setup
 It is recommended to follow the design patterns shown in a series of examples designed for [dev boards](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
