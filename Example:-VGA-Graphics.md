@@ -4,12 +4,6 @@ UNDER CONSTRUCTION - WORK IN PROGRESS
 
 ![pmodarty](https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/551/4384/Pmod_VGA_-_Oblique_-_600__65076.1533154038.png?c=2)
 
-![bouncingimages](https://imgur.com/4yXnabOl.png)
-
-![pong](https://imgur.com/bH53oVIl.png)
-
-![man](https://imgur.com/7BSRYVR.png)
-
 This page describes using an FPGA development board and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the dev boards.
@@ -94,17 +88,23 @@ uint8_t vga_g;
 uint8_t vga_b;
 ```
 
-
-
 # Test Pattern
 TODO
 Moving box, color bars get pixel TODO
 diagram of MAIN
 and diagram of test_pattern func
 
+
 ***
 
-# Old Example
+# Old Examples
+
+
+![bouncingimages](https://imgur.com/4yXnabOl.png)
+
+![pong](https://imgur.com/bH53oVIl.png)
+
+![man](https://imgur.com/7BSRYVR.png)
 
 * [Setup](#setup)
 * [Bouncing Images](#bouncing-images)
@@ -501,10 +501,3 @@ Autopipelined design critical path meets timing:
 
 ### Demo
 Check out the [demo](https://twitter.com/pipelinec_hdl/status/1488693826524962823?s=20&t=C54_m8W2mhCORMcAwd5w0Q)!
-
-
-# Next Steps
-
-Want to add color? More iterations? Math optimizations? There are so many options for improvement. Reach out to say hello! I want to help :)
-
-
