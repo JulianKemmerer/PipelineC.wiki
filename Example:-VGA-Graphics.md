@@ -92,10 +92,10 @@ Notice the include of `top.h` in the above code. This is where top level IO is c
 
 This design pattern of common code in `top.c` with different board specifics configured in `top.h` allows the final generated VHDL to be dev board specific and easy instantiate. While the internal PipelineC code can share a common interface with generic names, common helper libraries, etc.
 
-# Global Variables Interface
+## Global Variables Interface
 It has [proven convenient to expose globally visible wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports) as one way of composing a design.
 
-From the above include of [vga_wires_4b.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires_4b.c) and [vga_wires.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires.c) the following global wires of are visible:
+From the above include of [vga_wires_4b.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires_4b.c) and [vga_wires.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/vga_wires.c) the following global wires are visible:
 ```c
 uint1_t vga_hs;
 uint1_t vga_vs;
