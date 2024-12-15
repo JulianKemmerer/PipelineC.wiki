@@ -165,7 +165,7 @@ vga_pos_t moving_box_logic()
 }
 ```
 
-`get_pixel_color()` is a pure function with [no state](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and may be auto-pipelined. It takes as input a screen position `pos`, and the current position of the box `box_pos`. Use these x,y position the test pattern is encoded as a series if-else checks for 'if in a certain position, return a certain color'.
+`get_pixel_color()` is a pure function with [no state](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and may be auto-pipelined. It takes as input a screen position `pos`, and the current position of the box `box_pos`. Using these x,y positions the test pattern is encoded as a series if-else checks, i.e. 'if in a certain position, return a certain color'.
 ```c
 // Logic for coloring pixels
 pixel_t get_pixel_color(uint1_t active, vga_pos_t pos, vga_pos_t box_pos)
