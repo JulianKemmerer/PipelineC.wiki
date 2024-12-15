@@ -1,7 +1,3 @@
-UNDER CONSTRUCTION - WORK IN PROGRESS
-
-***
-
 ![pmodarty](https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/551/4384/Pmod_VGA_-_Oblique_-_600__65076.1533154038.png?c=2)
 
 This page describes using an FPGA development board and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
