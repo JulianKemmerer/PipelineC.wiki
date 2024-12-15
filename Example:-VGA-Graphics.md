@@ -122,7 +122,7 @@ vga_vs = test_pattern_out.vga_signals.vsync;
 
 ![main data flow](https://github.com/user-attachments/assets/8adaff65-4114-490d-93fc-7b0635171c14)
 
-Inside [test_pattern.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/test_pattern.h) the copy of [Digilent's test pattern VHDL](https://github.com/Digilent/Arty-Pmod-VGA/blob/master/src/hdl/top.vhd) called `test_pattern()` is declared:
+Inside [test_pattern.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/test_pattern.h) the copy of [Digilent's test pattern VHDL](https://github.com/Digilent/Arty-Pmod-VGA/blob/master/src/hdl/top.vhd) called `test_pattern()` is declared. The `test_pattern()` function does not use [stateful static local variables](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and thus may be auto-pipelined.
 ```c
 typedef struct test_pattern_out_t{
   vga_signals_t vga_signals;
@@ -144,7 +144,7 @@ test_pattern_out_t test_pattern(vga_signals_t vga_signals){
 
 ![test pattern data flow](https://github.com/user-attachments/assets/8562b7ae-e44c-4f78-97f5-97c7a60c07f8)
 
-The `moving_box_logic()` function is what animates the bouncing box part of the test pattern. Every clock cycle it updates its box position and direction registers in a simple finite state machine:
+The `moving_box_logic()` function is what animates the bouncing box part of the test pattern. Every clock cycle it updates its box position and direction registers in a simple finite state machine (it will not be auto-pipelined):
 ```c
 vga_pos_t moving_box_logic()
 {  
