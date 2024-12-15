@@ -124,7 +124,7 @@ vga_hs = test_pattern_out.vga_signals.hsync;
 vga_vs = test_pattern_out.vga_signals.vsync;
 ```
 
-TODO image of above data flow
+![main data flow](https://github.com/user-attachments/assets/8adaff65-4114-490d-93fc-7b0635171c14)
 
 Inside [test_pattern.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/vga/test_pattern.h) the copy of [Digilent's test pattern VHDL](https://github.com/Digilent/Arty-Pmod-VGA/blob/master/src/hdl/top.vhd) called `test_pattern()` is declared:
 ```c
@@ -146,12 +146,11 @@ test_pattern_out_t test_pattern(vga_signals_t vga_signals){
 }
 ```
 
-TODO image of above data flow
+![test pattern data flow](https://github.com/user-attachments/assets/8562b7ae-e44c-4f78-97f5-97c7a60c07f8)
 
-TODO explain what moving_box_logic and get_pixel_color does 
-
+The `moving_box_logic()` function is what animates the bouncing box part of the test pattern. Every clock cycle it updates its box position and direction registers in a simple finite state machine:
 ```c
-inline vga_pos_t moving_box_logic()
+vga_pos_t moving_box_logic()
 {  
   static uint12_t box_x_reg = BOX_X_INIT;
   static uint1_t box_x_dir = 1;
@@ -160,20 +159,23 @@ inline vga_pos_t moving_box_logic()
   static uint25_t box_cntr_reg;
   
   // ...FSM logic...
+  vga_pos_t pos; // .x, .y
+  ...
+  return pos;
 }
 ```
 
+`get_pixel_color()` is a pure function with [no state](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) and may be auto-pipelined. It takes as input a screen position `pos`, and the current position of the box `box_pos`. Use these x,y position the test pattern is encoded as a series if-else checks for 'if in a certain position, return a certain color'.
 ```c
 // Logic for coloring pixels
-inline pixel_t get_pixel_color(uint1_t active, vga_pos_t pos, vga_pos_t box_pos)
+pixel_t get_pixel_color(uint1_t active, vga_pos_t pos, vga_pos_t box_pos)
 {
-  uint8_t vga_red;
-  uint8_t vga_green;
-  uint8_t vga_blue;
+  pixel_t p; // .r,.g,.b
 
   // ... if position is inside box
-  //     ... return box color... etc
+  //     ... p = box color... etc
   // (a pure function)
+  return p;
 }
 ```
 
