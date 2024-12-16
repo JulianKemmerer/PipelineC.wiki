@@ -1,4 +1,4 @@
-**"Just bought my first FPGA development board"**
+**"Buying my first FPGA development board"**
 
 # Setup
 
