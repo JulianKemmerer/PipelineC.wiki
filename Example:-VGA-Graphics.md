@@ -2,7 +2,7 @@
 
 This page describes using an FPGA development board and a [VGA PMOD](https://digilent.com/shop/pmod-vga-video-graphics-array/) to do basic VGA graphics.
 
-This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for the dev boards.
+This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for dev boards.
 
 Some of the most simple VGA designs involve outputting a test pattern to the screen with code like so:
 ```c
