@@ -92,7 +92,7 @@ One you are confident your VHDL/Verilog blinking/basic board setup is working, i
     * [nextpnr](https://github.com/YosysHQ/nextpnr) uses the netlist `.json` file along with pin constraint `.pcf` file to produce an output `.asc` file
     * `icepack` is used to convert the `.asc` file to a `.bin` file.
     * `make prog`: invokes `bin2uf2` and `dfu-util` to first convert the binary file to a format that can be uploaded to the [pico-ice](https://pico-ice.tinyvision.ai/) board, and then finally upload it to the device and boot the image.
-  * The full build and program can be done like so `export PIPELINEC_REPO=/path/to/PipelineC; export OSS_CAD_SUITE=/path/to/oss-cad-suite; make clean all && make prog`
+  * The full build and program can be done like so `make clean all PIPELINEC_REPO=/path/to/PipelineC OSS_CAD_SUITE=/path/to/oss-cad-suite && make prog`
 * `Arty` board example files can be found in the [arty](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/arty) examples dir.
   * [top.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.h) configures the top level IO to be used (ex. which pin is LED). This must match the `.vhd` wrapper and `.xdc` files mentioned below.
   * [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/top.c) is where the 'main' logic for counting off to blink LEDs lives.
