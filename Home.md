@@ -272,15 +272,16 @@ PipelineC can generate a hardware pipeline for almost any operating frequency by
 Any function that follows these rules should work - only the most basic C stuff works for now:
 (as you go down the list this becomes a 'known issues' section rather than permanent rules, also [see issues](https://github.com/JulianKemmerer/PipelineC/issues?q=is%3Aopen+is%3Aissue+label%3Abug))
 1. **Only u/intN_t types, float, char, enums, structs, and arrays are supported.** (I mean any N - ex. uint13_t is OK).
-2. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model. Unless you want to implement [POSIX](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) malloc together :)
-3. Autopipelining only loops that can be unrolled (need to manually code up unbounded/variable runtime finite state machine behavior for now). Loop iterators must be declared before the loop.
-4. [No case statements](https://github.com/JulianKemmerer/PipelineC/issues/76), only IFs. . *Will implement in time
-5. Autopipelining requires only a single return statement (or none) per function.
-6. No increment or decrement (ex. ++) operators. *Use +=1
-7. Only casting to+from float<->integers is supported. *Can implement others if needed?
-8. Modulo(%) only for floating point  *[Trying to implement similar for integers](https://github.com/JulianKemmerer/PipelineC/issues/202)
-9. Unions are not yet supported. *[Will implement in time](https://github.com/JulianKemmerer/PipelineC/issues/162)
-10. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
+2. Typedefs for renaming types is [not supported yet](https://github.com/JulianKemmerer/PipelineC/issues/52).
+3. **No dynamic memory allocation.** *Fundamentally non existent feature - implies a memory model. Unless you want to implement [POSIX](https://github.com/JulianKemmerer/PipelineC/wiki/POSIX-Experiment) malloc together :)
+4. Autopipelining only loops that can be unrolled (need to manually code up unbounded/variable runtime finite state machine behavior for now). Loop iterators must be declared before the loop.
+5. [No case statements](https://github.com/JulianKemmerer/PipelineC/issues/76), only IFs. . *Will implement in time
+6. Autopipelining requires only a single return statement (or none) per function.
+7. No increment or decrement (ex. ++) operators. *Use +=1
+8. Only casting to+from float<->integers is supported. *Can implement others if needed?
+9. Modulo(%) only for floating point  *[Trying to implement similar for integers](https://github.com/JulianKemmerer/PipelineC/issues/202)
+10. Unions are not yet supported. *[Will implement in time](https://github.com/JulianKemmerer/PipelineC/issues/162)
+11. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 
 Additional hardware description specific functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
