@@ -281,7 +281,6 @@ Any function that follows these rules should work - only the most basic C stuff 
 8. Only casting to+from float<->integers is supported. *Can implement others if needed?
 9. Modulo(%) only for floating point  *[Trying to implement similar for integers](https://github.com/JulianKemmerer/PipelineC/issues/202)
 10. Unions are not yet supported. *[Will implement in time](https://github.com/JulianKemmerer/PipelineC/issues/162)
-11. Avoid putting a bunch of stuff on a single line of code. The C parser is a little loose with its accuracy on column numbers when identifying code locations. *Think I have a working fix but dont push your luck
 
 Additional hardware description specific functionality is auto [generated for you.](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality)
 
