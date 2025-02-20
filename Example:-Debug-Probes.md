@@ -17,9 +17,14 @@ my_debug_probe = test_data;
 This lets you write a stand alone 'library module' for capture of [debug probes](https://github.com/JulianKemmerer/PipelineC/tree/master/include/debug_probes). Each probe is exposed as a global point to point wire from the probes module in [uart_probes.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/debug_probes/uart_probes.c) to wherever the user uses it. Here is how to 'use the library':
 
 1. Define a struct data type to use for the probe. Ex. `my_debug_probe_t` in a header file and include it in your PipelineC code.
-2. `#include "debug_probes/uart_probes.c"` in the hardware you want to debug.
-3. Assign to the debug probe signal as desired to capture your intended data.
-4. Include your `my_debug_probe_t` header in the software [debug_probes.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/debug_probes/debug_probes.c) program and recompile.
+2. Include `uart_probes.c` in the hardware you want to debug.
+   ```c
+   // Name and specify probe number
+   #define probe0 my_debug_probe
+   #include "debug_probes/uart_probes.c"
+   ```
+3. Assign to the `my_debug_probe` debug probe signal as desired to capture your intended data.
+4. Include `#define probe0 my_debug_probe` and your `my_debug_probe_t` header in the software [debug_probes.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/debug_probes/debug_probes.c) program and recompile.
 5. Run `debug_probes` and/or `plot_probes.py` programs to view your debug probe values.
 
 So what does this [uart_probes.c](https://github.com/JulianKemmerer/PipelineC/blob/master/include/debug_probes/uart_probes.c) library module do for you? It samples your debug probe and streams out the data to a host pc (over UART for now). Here is a high level diagram of whats going on:
