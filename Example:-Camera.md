@@ -10,6 +10,18 @@ This example is from a [series of examples](https://github.com/JulianKemmerer/Pi
 
 # Camera Module
 
+The camera used in this demo is the [Omnivision OV2640](https://www.uctronics.com/download/cam_module/OV2640DS.pdf).
+
+Using the camera consists of:
+* Clocks + Reset:
+  * Hold the camera in reset
+  * Provide clock to camera for it's PLL
+  * Take the camera out of reset
+* Configure the camera over I2C like Serial Camera Control Bus (SCCB)
+* Receive video stream over Digital Video Port (DVP)
+
+# Clocks
+
 # Reset
 
 # I2C/SCCB
