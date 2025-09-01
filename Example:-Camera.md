@@ -20,7 +20,14 @@ Using the camera consists of:
 * Configure the camera over I2C like Serial Camera Control Bus (SCCB)
 * Receive video stream over Digital Video Port (DVP)
 
+On the Arty [dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) PMOD connectors `C` and `D` are used. `Arty PMOD C = Camera PMOD J2`, `Arty PMOD D = Camera PMOD J3`.
+
 # Clocks
+
+The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`, it is the second data pin of the outer/bottom row of pins (6th data pin overall). This corresponds output signal `Arty PMOD C, row B, I/0 2` aka `.xdc` top level pin `jc(5)`.
+
+
+
 
 # Reset
 
