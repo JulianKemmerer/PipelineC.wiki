@@ -41,6 +41,14 @@ The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploa
 
 Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
 
+Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time. TODO samples using 90deg shifted version of i2c clock?
+
+The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
+
+## Idle
+
+TODO
+
 ## Read
 
 A read transaction occurs over two two-phase transmission cycles (wtf?):
@@ -57,7 +65,7 @@ TODO example Ex. manufacturer id
 
 ## Write
 
-A write transaction requires three phases of 8b values: 
+A write transaction requires three phases of values: 
 * `ID Address`, device id, to select a specific device
 * `Sub-address`, register address, to select specific register
 * `Write Data`, the data to be written to the selected device's register
