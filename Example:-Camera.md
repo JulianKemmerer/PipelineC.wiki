@@ -39,10 +39,9 @@ The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploa
 
 # Serial Camera Control Bus (SCCB)
 
-A write transaction requires three 'phases' of 8b values: 
-* `ID Address`, device id, to select a specific device
-* `Sub-address`, register address, to select specific register
-* `Write Data`, the data to be written to the selected device's register
+Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
+
+## Read
 
 A read transaction occurs over two two-phase transmission cycles (wtf?):
 * `ID Address`, device id, to select a specific device
@@ -54,15 +53,13 @@ Then again the ID (wtf?):
 Then camera drives the bus during final phase:
 * `Read Data`, the data read from the selected device's register
 
-These 8b value 'phases' are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
-
-
-## Read
-
-
-
-Ex. manufacturer id
+TODO example Ex. manufacturer id
 
 ## Write
+
+A write transaction requires three phases of 8b values: 
+* `ID Address`, device id, to select a specific device
+* `Sub-address`, register address, to select specific register
+* `Write Data`, the data to be written to the selected device's register
 
 # Video Stream
