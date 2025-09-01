@@ -31,15 +31,36 @@ TODO ALL PINS little table? or just link
 
 # Clocks
 
-The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`, it is the second data pin of the outer/bottom row of pins (6th data pin overall). 
+The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`.
 
 # Reset
 
 The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) show holding in reset (active low) for at least 3ms. Then SCCB initialization should occur at least 3ms after that.
 
-# I2C/SCCB
+# Serial Camera Control Bus (SCCB)
+
+A write transaction requires three 'phases' of 8b values: 
+* `ID Address`, device id, to select a specific device
+* `Sub-address`, register address, to select specific register
+* `Write Data`, the data to be written to the selected device's register
+
+A read transaction occurs over two two-phase transmission cycles (wtf?):
+* `ID Address`, device id, to select a specific device
+* `Sub-address`, register address, to select specific register
+
+Then again the ID (wtf?):
+* `ID Address`, device id, to select a specific device
+
+Then camera drives the bus during final phase:
+* `Read Data`, the data read from the selected device's register
+
+These 8b value 'phases' are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
+
 
 ## Read
+
+
+
 Ex. manufacturer id
 
 ## Write
