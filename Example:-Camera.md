@@ -45,9 +45,14 @@ Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data i
 
 The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
 
-## Idle
+## Idle, Start, Stop
 
-TODO
+* Idle: 
+  * Clock: 1,high
+  * Data: tri-state, floating, high-z
+* todo 3.1.1 etc, transmission starts when clock driven to 0,low
+
+
 
 ## Read
 
@@ -68,7 +73,7 @@ TODO example Ex. manufacturer id
 
 A write transaction requires three phases of values: 
 * `ID Address`: 7b device id, to select a specific device, and 1b write=0 flag.
-* `Sub-address`, register address, to select specific register
-* `Write Data`, the data to be written to the selected device's register
+* `Sub-address`, 8b register address, to select specific register
+* `Write Data`, 8b data to be written to the selected device's register
 
 # Video Stream
