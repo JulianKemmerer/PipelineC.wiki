@@ -8,11 +8,13 @@ This page describes getting a video stream input into an FPGA development board 
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for dev boards.
 
+TODO link to code.
+
 # Camera Module
 
 The camera used in this demo is the [Omnivision OV2640](https://www.uctronics.com/download/cam_module/OV2640DS.pdf).
 
-Using the camera consists of:
+Using the camera is documented in [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) and consists of:
 * Clocks + Reset:
   * Hold the camera in reset
   * Provide clock to camera for it's PLL
@@ -20,16 +22,20 @@ Using the camera consists of:
 * Configure the camera over I2C like Serial Camera Control Bus (SCCB)
 * Receive video stream over Digital Video Port (DVP)
 
+# Pinout
+
 On the Arty [dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) PMOD connectors `C` and `D` are used. `Arty PMOD C = Camera PMOD J2`, `Arty PMOD D = Camera PMOD J3`.
+
+TODO ALL PINS little table? or just link
+`XK` system clock This corresponds output signal `Arty PMOD C, row B, I/0 2` aka `.xdc` top level pin `jc(5)`.
 
 # Clocks
 
-The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`, it is the second data pin of the outer/bottom row of pins (6th data pin overall). This corresponds output signal `Arty PMOD C, row B, I/0 2` aka `.xdc` top level pin `jc(5)`.
-
-
-
+The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`, it is the second data pin of the outer/bottom row of pins (6th data pin overall). 
 
 # Reset
+
+The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) show holding in reset (active low) for at least 3ms. Then SCCB initialization should occur at least 3ms after that.
 
 # I2C/SCCB
 
