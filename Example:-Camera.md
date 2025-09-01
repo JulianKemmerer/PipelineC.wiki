@@ -52,21 +52,22 @@ TODO
 ## Read
 
 A read transaction occurs over two two-phase transmission cycles (wtf?):
-* `ID Address`, device id, to select a specific device
-* `Sub-address`, register address, to select specific register
 
-Then again the ID (wtf?):
-* `ID Address`, device id, to select a specific device
+Transfer 1: two phase write to specify device and register
+* `ID Address`: 7b device id, to select a specific device, and 1b write=0 flag.
+* `Sub-address`: 8b register address, to select specific register
 
-Then camera drives the bus during final phase:
-* `Read Data`, the data read from the selected device's register
+Transfer 2: two phase read, to specify read from device and receive data
+* `ID Address`: 7b device id, to select a specific device, and 1b read=1 flag.
+* `Read Data`: 8b data read from the selected device's register
+  * Camera drives the bus during this phase
 
 TODO example Ex. manufacturer id
 
 ## Write
 
 A write transaction requires three phases of values: 
-* `ID Address`, device id, to select a specific device
+* `ID Address`: 7b device id, to select a specific device, and 1b write=0 flag.
 * `Sub-address`, register address, to select specific register
 * `Write Data`, the data to be written to the selected device's register
 
