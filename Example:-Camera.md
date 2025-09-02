@@ -50,9 +50,18 @@ The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
 * Idle: 
   * Clock: 1,high
   * Data: tri-state, floating, high-z
-* todo 3.1.1 etc, transmission starts when clock driven to 0,low
 
+Details from the SCCB spec section `1.1 2-Wire SCCB Interface` along with some example projects seem to not rely on being able to maintain the data line in a tri-state mode. And this include using high to or from low transitions as part of signalling start and end of transmission:
 
+* Start:
+  * Clock: high to low
+    * First MSB data bit changes at mid point of clock low time
+  * Data: 1 to 0 during one bit time
+    * Driving of first MSB data bit occurs after 0 time
+* Stop:
+  * Clock: low to high
+  * Data: 0 to 1 during one bit time
+    * mid point of last clock low time is when driving 0 time starts
 
 ## Read
 
