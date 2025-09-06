@@ -51,7 +51,7 @@ The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
   * Clock: 1,high
   * Data: tri-state, floating, high-z
 
-Details from the SCCB spec section `1.1 2-Wire SCCB Interface` along with some example projects seem to not rely on being able to maintain the data line in a tri-state mode. And this include using high to or from low transitions as part of signalling start and end of transmission:
+Details from the SCCB spec section `1.1 2-Wire SCCB Interface` along with some example projects seem to not rely on being able to maintain the data line in a tri-state mode. And thus also include using high to-or-from low transitions as part of signalling start and end of transmission:
 
 * Start:
   * Clock: high to low
