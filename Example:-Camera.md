@@ -37,13 +37,13 @@ The `XVCLK` System clock input pin is the primary clock input for the camera. Th
 
 The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) show holding in reset (active low) for at least 3ms. Then SCCB initialization should occur at least 3ms after that.
 
-The PMOD used in this design does not expose the camera reset signal. The camera comes out of reset at power on and will be initialized after a small delay.
+The PMOD used in this design does not expose the camera reset signal. The camera comes out of reset at power on and will be initialized after the above specified initialization delay.
 
 # Serial Camera Control Bus (SCCB)
 
 Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
 
-Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time. TODO samples using 90deg shifted version of i2c clock?
+Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time.
 
 The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
 
