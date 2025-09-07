@@ -37,6 +37,8 @@ The `XVCLK` System clock input pin is the primary clock input for the camera. Th
 
 The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) show holding in reset (active low) for at least 3ms. Then SCCB initialization should occur at least 3ms after that.
 
+The PMOD used in this design does not expose the camera reset signal. The camera comes out of reset at power on and will be initialized after a small delay.
+
 # Serial Camera Control Bus (SCCB)
 
 Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
@@ -56,16 +58,16 @@ Details from the SCCB spec section `1.1 2-Wire SCCB Interface` along with some e
 * Start:
   * Clock: high to low
     * First MSB data bit changes at mid point of clock low time
-  * Data: 1 to 0 during one bit time
+  * Data: 1 to 0 during clock high time
     * Driving of first MSB data bit occurs after 0 time
 * Stop:
   * Clock: low to high
-  * Data: 0 to 1 during one bit time
+  * Data: 0 to 1 during clock high time
     * mid point of last clock low time is when driving 0 time starts
 
 ## Read
 
-A read transaction occurs over two two-phase transmission cycles (wtf?):
+A read transaction occurs over two two-phase transmission cycles:
 
 Transfer 1: two phase write to specify device and register
 * `ID Address`: 7b device id, to select a specific device, and 1b write=0 flag.
@@ -76,7 +78,7 @@ Transfer 2: two phase read, to specify read from device and receive data
 * `Read Data`: 8b data read from the selected device's register
   * Camera drives the bus during this phase
 
-TODO example Ex. manufacturer id
+TODO example Ex. manufacturer id look up reg address and dev id etc
 
 ## Write
 
@@ -86,3 +88,9 @@ A write transaction requires three phases of values:
 * `Write Data`, 8b data to be written to the selected device's register
 
 # Video Stream
+
+Video stream consists of these signals all sync to the pixel clock:
+* Pixel Clock
+* VSYNC
+* HREF
+* 8bit data
