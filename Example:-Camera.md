@@ -78,7 +78,9 @@ Transfer 2: two phase read, to specify read from device and receive data
 * `Read Data`: 8b data read from the selected device's register
   * Camera drives the bus during this phase
 
-TODO example Ex. manufacturer id look up reg address and dev id etc
+For example: reading the camera's manufacturer id register looks like:
+* `ID=0x60` to select the OV2640 camera
+* `Address=0x0A` to select the `PIDH` product ID number MSBs, expected read data value of `PIDH=0x26`
 
 ## Write
 
