@@ -41,30 +41,42 @@ The PMOD used in this design does not expose the camera reset signal. The camera
 
 # Serial Camera Control Bus (SCCB)
 
-Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit called the `Don't-Care` bit (sigh, wtf?).
+Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2021/jfw225_aei23_dsb298/jfw225_aei23_dsb298/SCCBSpec_AN.pdf): Reads from the camera, and writes to the camera are completed by transferring bytes. Each 8b value is a 'phase'. Phases are padded with a 9th control/status bit (called the 'Don't-Care' bit in SCCB and 'ACK/NACK' for I2C).
 
-Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time.
+## Clock and Data
+
+Both SCCB and I2C have two primary pins: a 'clock' typically driven by the FPGA into the I2C device and a 'data' pin controlled by both sides of the bus at different phases of operation.
 
 The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
+
+The SCCB spec does not specify the need for pull resistors. However, I2C does specify the need for pull-up resistors on the data bus. This demo with the OV2640 camera does not work without them. Enabling FPGA internal pull registers is device specific. 
+
+In VHDL with Xilinx Vivado enabling a pull up resistor on the required PMOD pin looks like so:
+```vhdl
+jc_7_pullup : PULLUP port map( 
+    O => jc(7)
+);
+```
+
+In Xilinx Design Constraint `.xdc` files it looks like so:
+```tcl
+set_property PULLUP true [get_ports {jc[7]}]
+```
+
+Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time.
 
 ## Idle, Start, Stop
 
 * Idle: 
   * Clock: 1,high
-  * Data: tri-state, floating, high-z
-
-Details from the SCCB spec section `1.1 2-Wire SCCB Interface` along with some example projects seem to not rely on being able to maintain the data line in a tri-state mode. And thus also include using high to-or-from low transitions as part of signalling start and end of transmission:
-
+  * Data: tri-state, floating, high-z (pulled high)
 * Start:
-  * Clock: high to low
-    * First MSB data bit changes at mid point of clock low time
   * Data: 1 to 0 during clock high time
-    * Driving of first MSB data bit occurs after 0 time
+  * Clock: high to low
 * Stop:
-  * Clock: low to high
   * Data: 0 to 1 during clock high time
-    * mid point of last clock low time is when driving 0 time starts
-
+  * Clock: low to high
+  
 ## Read
 
 A read transaction occurs over two two-phase transmission cycles:
@@ -78,8 +90,10 @@ Transfer 2: two phase read, to specify read from device and receive data
 * `Read Data`: 8b data read from the selected device's register
   * Camera drives the bus during this phase
 
+The SCCB ID to select the OV2640 camera is `0x30`. Often the 1b write=0 flag is included and documents will show `0x60` instead.
+
 For example: reading the camera's manufacturer id register looks like:
-* `ID=0x60` to select the OV2640 camera
+* `ID=0x30`
 * `Address=0x0A` to select the `PIDH` product ID number MSBs, expected read data value of `PIDH=0x26`
 
 ## Write
