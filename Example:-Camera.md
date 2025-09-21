@@ -29,6 +29,8 @@ On the Arty [dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Boa
 TODO ALL PINS little table? or just link
 `XK` system clock This corresponds output signal `Arty PMOD C, row B, I/0 2` aka `.xdc` top level pin `jc(5)`.
 
+The camera PMOD `D` port only connects the top eight bits of the ten bit `Y` port on the camera.
+
 # Clocks
 
 The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`.
@@ -110,3 +112,10 @@ Video stream consists of these signals all sync to the pixel clock:
 * VSYNC
 * HREF
 * 8bit data
+
+## Output Format
+
+Details of configuring the camera for various output formats are found in the [software application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-software-application-notes.pdf) (and various example projects).
+
+This example uses 16 bit RGB565 output. The 16b pixel is split over two eight bit cycles like so:
+![RGB565 timing diagram](https://github.com/user-attachments/assets/0eeba519-da68-4f52-8c85-b9643875a457)
