@@ -65,6 +65,9 @@ In Xilinx Design Constraint `.xdc` files it looks like so:
 set_property PULLUP true [get_ports {jc[7]}]
 ```
 
+<img width="1003" height="151" alt="i2c timing diagram" src="https://github.com/user-attachments/assets/9a304d77-509e-4588-8ce4-f010036b4c33" />
+
+
 Like [I2C](https://en.wikipedia.org/wiki/I%C2%B2C#Timing_diagram), serial data is to be sampled during (at the middle of) clock=1 time, data changes during (at the middle of) clock=0 time.
 
 ## Idle, Start, Stop
@@ -116,6 +119,11 @@ Video stream consists of these signals all sync to the pixel clock:
 ## Output Format
 
 Details of configuring the camera for various output formats are found in the [software application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-software-application-notes.pdf) (and various example projects).
+
+For example SVGA frame timing looks like so:
+
+<img width="864" height="376" alt="frametiming" src="https://github.com/user-attachments/assets/a1d622c9-824b-41b7-ab97-832aaa55b721" />
+
 
 This example uses 16 bit RGB565 output. The 16b pixel is split over two eight bit cycles like so:
 ![RGB565 timing diagram](https://github.com/user-attachments/assets/0eeba519-da68-4f52-8c85-b9643875a457)
