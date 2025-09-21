@@ -51,7 +51,7 @@ Both SCCB and I2C have two primary pins: a 'clock' typically driven by the FPGA 
 
 The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
 
-The SCCB spec does not specify the need for pull resistors. However, I2C does specify the need for pull-up resistors on the data bus. This demo with the OV2640 camera does not work without them. Enabling FPGA internal pull registers is device specific. 
+The SCCB spec does not specify the need for pull resistors. However, I2C does specify the need for pull-up resistors on the data bus. This demo with the OV2640 camera does not work without them. Enabling FPGA internal pull resistors is device specific. 
 
 In VHDL with Xilinx Vivado enabling a pull up resistor on the required PMOD pin looks like so:
 ```vhdl
