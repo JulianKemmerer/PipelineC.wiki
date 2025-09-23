@@ -49,7 +49,7 @@ Per [the SCCB spec](https://people.ece.cornell.edu/land/courses/ece4760/FinalPro
 
 Both SCCB and I2C have two primary pins: a 'clock' typically driven by the FPGA into the I2C device and a 'data' pin controlled by both sides of the bus at different phases of operation.
 
-The typical clock cycle time from SCCB spec is `10us`, or `100Khz`.
+The typical clock cycle time from SCCB spec is `10us`, or `100KHz`.
 
 The SCCB spec does not specify the need for pull resistors. However, I2C does specify the need for pull-up resistors on the data bus. This demo with the OV2640 camera does not work without them. Enabling FPGA internal pull resistors is device specific. 
 
@@ -115,6 +115,20 @@ Video stream consists of these signals all sync to the pixel clock:
 * VSYNC
 * HREF
 * 8bit data
+
+## Clock Input
+
+Xilinx Vivado needs to be told about the expected pixel clock rate. In this test `25MHz` (40ns period) SVGA timing is used.
+
+Constraining the appropriate PMOD pin looks like so:
+```tcl
+create_clock -period 40.000 -name cam_pixel_clk -waveform {0.000 20.000} [get_ports {jc[1]}]
+```
+
+Additionally, because the PMOD connector does not use a dedicated clock input pin for the input pixel clock signal, Vivado requires this constraint to allow that to happen:
+```tcl
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets jc_IBUF[1]]
+```
 
 ## Output Format
 
