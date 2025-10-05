@@ -12,6 +12,7 @@ This page is a table of contents for all examples.
   * [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V)
     * Used to compute an [FFT](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC)
   * [I2S Audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio)
+  * [Camera](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera)
   * [DDR3 UART Loopback](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/)
   * [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet)
   * [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
