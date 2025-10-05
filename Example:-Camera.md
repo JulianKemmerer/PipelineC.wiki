@@ -8,7 +8,8 @@ This page describes getting a video stream input into an FPGA development board 
 
 This example is from a [series of examples](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) designed for dev boards.
 
-TODO link to code.
+The sections below describe the code found in the demo [examples/camera/ov2640_dvp_test.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/camera/ov2640_dvp_test.c) file.
+
 
 # Camera Module
 
@@ -26,10 +27,13 @@ Using the camera is documented in [hardware application notes](https://hobbylad.
 
 On the Arty [dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) PMOD connectors `C` and `D` are used. `Arty PMOD C = Camera PMOD J2`, `Arty PMOD D = Camera PMOD J3`.
 
-TODO ALL PINS little table? or just link
-`XK` system clock This corresponds output signal `Arty PMOD C, row B, I/0 2` aka `.xdc` top level pin `jc(5)`.
-
 The camera PMOD `D` port only connects the top eight bits of the ten bit `Y` port on the camera.
+
+Building on top of the [arty.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/board/arty.h) header for PMOD pins, the first section of demo file includes the [IO pin mapping](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L10).
+
+Two top level pins are of particular importance:
+* `jc[1]` : the pixel clock input to the design, requiring special tool settings.
+* `j[7]` : the SCCB/I2C bus bidirectional data pin that requires tri-state and pull up logic.
 
 # Clocks
 
