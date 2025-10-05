@@ -1,7 +1,3 @@
-**WORK IN PROGRESS**
-
-***
-
 ![PMOD Camera](https://github.com/user-attachments/assets/48e2f60a-080f-430a-b5e8-69b00fad32d8)
 
 This page describes getting a video stream input into an FPGA development board via a [Camera](https://www.tindie.com/products/mmm999/ov2640-21mm-66120-wide-angle-lens-camera-module/) [PMOD](https://www.tindie.com/products/johnnywu/pmod-camera-expansion-board).
@@ -150,7 +146,7 @@ For example SVGA frame timing looks like so:
 This example uses 16 bit RGB565 output. The 16b pixel is split over two eight bit cycles like so:
 ![RGB565 timing diagram](https://github.com/user-attachments/assets/0eeba519-da68-4f52-8c85-b9643875a457)
 
-The [demo code](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L779) copied the software notes `Section 13.2 RGB 565 Reference Setting` plus additionally turning on the color bars test pattern.
+The [demo code](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L779) copied the software notes `Section 13.2 RGB 565 Reference Setting` and additionally turned on the color bars test pattern.
 
 ```c
 typedef struct dvp_rgb565_decoder_t{
@@ -173,4 +169,6 @@ dvp_rgb565_decoder_t dvp_rgb565_decoder(
 )
 ```
 
-The `dvp_rgb565_decoder` function is used to decode the byte stream from the camera. 
+The [dvp_rgb565_decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/camera/ov2640_dvp_test.c#L1039) function is used to decode the byte stream from the camera and output a stream of RGB565 pixels. Note: the VSYNC polarity shown in the above image is opposite of what the camera outputs, and the `vsync_pol` is set appropriately.
+
+The [top level of the design](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L1180) is marked for debug, meaning its registers can be viewed with FPGA integrated logic analyzers (ILAs). It was using that functionality that the stream of pixels was evaluated and confirmed the camera's color bars test pattern was being correctly received.
