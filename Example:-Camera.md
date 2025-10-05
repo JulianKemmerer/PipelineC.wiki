@@ -29,21 +29,25 @@ On the Arty [dev board](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Boa
 
 The camera PMOD `D` port only connects the top eight bits of the ten bit `Y` port on the camera.
 
-Building on top of the [arty.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/board/arty.h) header for PMOD pins, the first section of demo file includes the [IO pin mapping](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L10).
+Building on top of the [arty.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/board/arty.h) header for PMOD pins, the first section of demo file includes the top level [IO pin mapping](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L10).
 
 Two top level pins are of particular importance:
 * `jc[1]` : the pixel clock input to the design, requiring special tool settings.
-* `j[7]` : the SCCB/I2C bus bidirectional data pin that requires tri-state and pull up logic.
+* `jc[7]` : the SCCB/I2C bus bidirectional data pin that requires tri-state and pull up logic.
 
 # Clocks
 
 The `XVCLK` System clock input pin is the primary clock input for the camera. The camera datasheet and online examples use a typical rate of `24MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `XK`.
+
+The `PCLK` pixel clock output from the camera has typical rate of `25MHz`. On the camera PMOD `J2` connector, the system clock input pin labeled `PK`.
 
 # Reset
 
 The [hardware application notes](https://hobbylad.wordpress.com/wp-content/uploads/2020/02/ov2640-camera-module-harware-application-notes.pdf) show holding in reset (active low) for at least 3ms. Then SCCB initialization should occur at least 3ms after that.
 
 The PMOD used in this design does not expose the camera reset signal. The camera comes out of reset at power on and will be initialized after the above specified initialization delay.
+
+Part of the initialization sequence sent over SCCB is a software reset and delay that replaces the need for a power on reset.
 
 # Serial Camera Control Bus (SCCB)
 
@@ -145,3 +149,28 @@ For example SVGA frame timing looks like so:
 
 This example uses 16 bit RGB565 output. The 16b pixel is split over two eight bit cycles like so:
 ![RGB565 timing diagram](https://github.com/user-attachments/assets/0eeba519-da68-4f52-8c85-b9643875a457)
+
+The [demo code](https://github.com/JulianKemmerer/PipelineC/blob/bee6dcc246b7129e1c733d8ad39e9cad541343eb/examples/camera/ov2640_dvp_test.c#L779) copied the software notes `Section 13.2 RGB 565 Reference Setting` plus additionally turning on the color bars test pattern.
+
+```c
+typedef struct dvp_rgb565_decoder_t{
+  uint5_t r;
+  uint6_t g;
+  uint5_t b;
+  uint16_t x;
+  uint16_t y;
+  uint1_t pixel_valid;
+  uint16_t width;
+  uint16_t height;
+  uint1_t frame_size_valid;
+} dvp_rgb565_decoder_t;
+dvp_rgb565_decoder_t dvp_rgb565_decoder(
+  uint1_t data[8],
+  uint1_t href,
+  uint1_t vsync,
+  uint1_t vsync_pol,
+  uint1_t cam_init_done
+)
+```
+
+The `dvp_rgb565_decoder` function is used to decode the byte stream from the camera. 
