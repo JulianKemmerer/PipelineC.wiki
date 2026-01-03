@@ -3,15 +3,11 @@
 
 ***
 
-https://blog.janestreet.com/advent-of-fpga-challenge-2025/
-
-https://adventofcode.com/
-
+This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
 
 # What is PipelineC? HLS?
 
-Is PipelineC HLS?
-TODO link to separate wiki page
+[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the tool.
 
 # Building
 
