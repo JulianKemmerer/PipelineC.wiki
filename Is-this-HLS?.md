@@ -5,9 +5,9 @@
 
 `Is PipelineC high level synthesis (HLS)?`
 
-It is certainly HLS-like in being able to automatically pipeline combinatorial logic. Outside of pipelining, much of the language behaves like Verilog with a different syntax. People like Verilog because it's C-like right? We'll here ya go...
+It is certainly HLS-like in being able to automatically pipeline combinatorial logic. Outside of HLS-like pipelining, much of the language behaves like Verilog with a different syntax. People like Verilog because it's C-like right? We'll here ya go...
 
-Regarding autopipelining or [retiming](https://en.wikipedia.org/wiki/Retiming) consider this Verilog:
+Regarding the 'high levelness' of autopipelining or [retiming](https://en.wikipedia.org/wiki/Retiming) consider this Verilog:
 ```sv
 always_ff@(posedge clk)begin
   product <= a * b;
