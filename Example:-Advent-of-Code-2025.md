@@ -13,27 +13,31 @@ This page describes a series of examples from the [Advent of Code 2025](https://
 
 Tools used:
 ```
-Vivado (synthesis)
-Yosys+nextpnr (synthesis)
+Xilinx Vivado (synthesis, 2023.2, 7 Series)
+Yosys+nextpnr (synthesis, Lattice ECP5)
 GHDL+cocotb (simulation)
 ```
 
-PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your PATH.
+PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your PATH. Compile [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) files from within the PipelineC repo:
 
 Simulation can be run like so:
 
 ```
-$ TODO
+PipelineC$ ./src/pipelinec examples/aof25/dayN.c --sim --comb --cocotb --ghdl
 ```
 
 Synthesis (for autopipelining) can run like so:
 
 ```
-$ TODO
+PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 ```
 
 # Solution Structures
 
+synthesizable testbench
+
+input process
+one or more fsms/pipelines/rams
 pipeline, ram, fifo etc
 
 ```
