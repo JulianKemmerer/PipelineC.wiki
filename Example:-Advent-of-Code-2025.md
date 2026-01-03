@@ -7,7 +7,7 @@ This page describes a series of examples from the [Advent of Code 2025](https://
 
 # What is PipelineC? HLS?
 
-[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all RTL-like and described directly in PipelineC code, not decided for you by the compiler.
+[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools do already.
 
 # Building
 
