@@ -3,15 +3,34 @@
 
 ***
 
-This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
+This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA 2025](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
 
 # What is PipelineC? HLS?
 
-[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the tool.
+[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all RTL-like and described directly in PipelineC code, not decided for you by the compiler.
 
 # Building
 
-Sim and synth see wiki page etc
+Tools used:
+```
+Vivado (synthesis)
+Yosys+nextpnr (synthesis)
+GHDL+cocotb (simulation)
+```
+
+PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your PATH.
+
+Simulation can be run like so:
+
+```
+$ TODO
+```
+
+Synthesis (for autopipelining) can run like so:
+
+```
+$ TODO
+```
 
 # Solution Structures
 
