@@ -24,3 +24,4 @@ mult retiming
 using functions
 if = mux
 loops are unrolled
+can make use of manufacturer synth retiming but doesnt/cant rely on it for large clouds of comb logic
