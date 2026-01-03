@@ -34,9 +34,18 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 # Solution Structures
 
-synthesizable testbench
 
-input process
+
+synthesizable testbench setup to run the example small version of problem show on advent of code problem page.
+printfs used to output final value for human to read.
+
+pragma set PART selects synth tool
+preprocessor parameters
+set clock rate
+design sizing/throughput constants
+struct types as needed
+comb logic functions
+input 'process'
 one or more fsms/pipelines/rams
 pipeline, ram, fifo etc
 
@@ -45,7 +54,6 @@ Consider exploring:
 Scalability: can your design handle inputs 10× or even 1000× larger?
 Efficiency: push area/performance trade-offs in the hardware.
 Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
-Physical synthesis: try an open-source ASIC flow (e.g., TinyTapeout).
 Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
 ```
 
