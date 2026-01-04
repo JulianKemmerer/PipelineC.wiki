@@ -5,7 +5,7 @@
 
 `Is PipelineC high level synthesis (HLS)?`
 
-It is certainly HLS-like in being able to automatically pipeline combinatorial logic. Outside of HLS-like automatic pipelining, much of the language behaves like Verilog with a different syntax _(people like Verilog because it's C-like right? We'll here ya go...)_.
+It is certainly HLS-like in being able to automatically pipeline combinatorial logic. But outside of HLS-like automatic pipelining, much of the language behaves like Verilog RTL with a different syntax _(people like Verilog because it's C-like right? We'll here ya go...)_.
 
 All the important design decisions: 'what part of the design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the compiler.
 
@@ -13,18 +13,18 @@ The only HLS-like thing is automatic pipelining which behaves alot like [retimin
 
 # RTL Retiming
 
-So regarding the 'high levelness' of autopipelining consider this Verilog and a design flow familiar to digital designers:
+Regarding the 'high levelness' of autopipelining consider this Verilog and a flow familiar to digital designers:
 ```sv
 always_ff@(posedge clk)begin
   product <= a * b;
 end
 ```
 
-Typically you have some maximum operating frequency `FMAX` you want to achieve, say for example `150MHz`.
+Typically you have some maximum operating frequency `FMAX` you want to achieve.
 
 `1. Run synthesis/pnr to find out design current FMAX`
 
-You might find that the design has combinatorial delay that is longer than your allotted FMAX clock period, say reaches just ~`50MHz`.
+You might find that the design has combinatorial delay that is longer than your allotted FMAX clock period.
 
 `2. Add registers around the long combinatorial logic`
 ```sv
@@ -57,7 +57,9 @@ Then enjoy the pain point of:
 
 Now that this multiplier has been determined to require ~2-3 cycles of pipelining to meet the FMAX goal, the rest of the design that uses this multiplier needs to be changed to account for the new delay.
 
-However, this retiming is only meant to work for a handful of pipeline stages and doesn't reliably work for arbitrary combinational logic.
+`5. Deal with unexpected/varying results`
+
+Sometimes synthesis tool retiming doesn't behave as expected (or worse doesn't work/exist at all). Retiming is only meant to work for a handful of pipeline stages and doesn't reliably work for arbitrary combinational logic.
 
 # 'Verilog is C-like'
 
@@ -143,7 +145,7 @@ function [31:0] cubed(int x);
 endfunction
 ```
 
-Wow Verilog really is C-like for functions with blocking assignments etc.
+Wow Verilog really is C-like for functions with blocking assignments, loops, if-else etc.
 
 ```c
 int32_t my_alu(int32_t x, y, uint1_t op){
@@ -161,8 +163,10 @@ It's just too bad retiming doesn't work for arbitrarily deep comb logic and reli
 
 # PipelineC Autopipelining
 
-The PipelineC tool automates the above flow that digital designers are already familiar with: run synthesis/pnr for timing feedback, and repeatedly add more pipeline stages to meet increasing FMAX goals. (Can also be run in reverse, tell me the FMAX for a design with N stages).
+PipelineC is an HDL built around the core feature of taking pure C functions and producing pipelines.
+
+The PipelineC tool works by automating the above flow that digital designers are already familiar with: run synthesis/pnr for timing feedback, and repeatedly add more pipeline stages to meet increasing FMAX goals. (Can also be run in reverse, tell me the FMAX for a design with N stages).
 
 If some section of RTL needs to be hand pipelined by some human to meet timing on different FPGA platforms, then that code is no longer portable for reusable libraries. The answer to how many pipeline stages are needed to meet a timing goal is just a function of the comb logic and physical timing characteristics of the device. Why do we need a human in the loop to produce such a mechanical result?
 
-Automatic pipelining is exposed via functions written in what looks like C.
+HLS is alot more than evaluating `fmax = f(comb logic, pipeline latency)` for pipelining. It's true HLS tools do offer automatic pipelining as a feature. However, autopipelining alone - which is little more than basic synthesis retiming in concept - is not HLS.
