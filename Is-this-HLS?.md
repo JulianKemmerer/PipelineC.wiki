@@ -132,9 +132,9 @@ function [31:0] my_alu(int x, y, logic op);
   return result;
 endfunction
 ```
-The function continues to grow! It now has `if` statements in there!? Muxes after synthesis...
+The function continues to grow! It now has `if` statements in there!? Just muxes after synthesis...
 
-And for loops too!? Loops unrolled for synthesis...
+And `for` loops too!? Just unrollable loops for synthesis...
 ```sv
 function [31:0] cubed(int x);
   logic [31:0] result = x;
@@ -169,4 +169,4 @@ The PipelineC tool works by automating the above flow that digital designers are
 
 If some section of RTL needs to be hand pipelined by some human to meet timing on different FPGA platforms, then that code is no longer portable for reusable libraries. The answer to how many pipeline stages are needed to meet a timing goal is just a function of the comb logic and physical timing characteristics of the device. Why do we need a human in the loop to produce such a mechanical result?
 
-HLS is alot more than evaluating `fmax = f(comb logic, pipeline latency)` for pipelining. It's true HLS tools do offer automatic pipelining as a feature. However, autopipelining alone - which is little more than basic synthesis retiming in concept - is not HLS.
+HLS is alot more than evaluating `fmax = f(comb logic, pipeline latency)` for pipelining. It's true HLS tools do offer automatic pipelining as a feature. However, autopipelining alone - which is little more than an expanded version of basic synthesis retiming - is not HLS.
