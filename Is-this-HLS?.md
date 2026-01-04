@@ -52,6 +52,7 @@ end
 Modern synthesis tools typically have the ability the use the extra pipeline stages added to retime the combinatorial logic of the `*` multiply operator.
 
 Then enjoy the pain point of:
+
 `4. Change surrounding modules to account for pipeline delay`
 
 Now that this multiplier has been determined to require ~2-3 cycles of pipelining to meet the FMAX goal, the rest of the design that uses this multiplier needs to be changed to account for the new delay.
@@ -113,29 +114,54 @@ always_ff@(posedge clk)begin
   result_regN <= ...;
 end
 ```
-This does not work. Ex. adding 32 stages of registers will not get you a 32 stage pipelined divider. (Let me know if your synthesis tool does this!). What results is a handful of retimed stages and empty stages / shift registers.
+This does not work. Ex. adding 32 stages of registers will not get you a 32 stage pipelined divider. (Let me know if your synthesis tool does this!). What results is a handful of retimed stages and empty stages / shift registers for the rest.
 
 Luckily division can be easily pipelined and here enters a human to manually decide how many pipeline stages are needed to break the comb logic of the division into chunks small enough to meet the FMAX.
 
-Oh no again!:
+Uh oh again!:
 ```sv
-function some_type_t my_func(other_type_t x);
-  
+function [31:0] my_alu(int x, y, logic op);
+  logic [31:0] result;
+  if(op)begin
+    result = mul(x,y);
+  end else begin
+    result = div(x,y);
+  end
+  return result;
+endfunction
+```
+The function continues to grow! It now has `if` statements in there!? Muxes after synthesis...
 
-  return x / y;
+And for loops too!? Loops unrolled for synthesis...
+```sv
+function [31:0] cubed(int x);
+  logic [31:0] result = x;
+  for(int i=0; i<2; i+=1)begin
+     result *= x;
+  end
+  return result;
 endfunction
 ```
 
+Wow Verilog really is C-like for functions with blocking assignments etc.
 
+```c
+int32_t my_alu(int32_t x, y, uint1_t op){
+  int32_t result;
+  if(op){
+    result = mul(x,y);
+  }else{
+    result = div(x,y);
+  }
+  return result;
+}
+```
 
-using functions
-if = mux
-loops are unrolled
-
-
-
-
+It's just too bad retiming doesn't work for arbitrarily deep comb logic and reliably across synthesis tools...
 
 # PipelineC Autopipelining
+
+
+
 
 can make use of manufacturer synth retiming but doesnt/cant rely on it for large clouds of comb logic
