@@ -161,4 +161,8 @@ It's just too bad retiming doesn't work for arbitrarily deep comb logic and reli
 
 # PipelineC Autopipelining
 
-The PipelineC tool automates the above flow that digital designers are already familiar with: run synthesis/pnr for timing feedback, and repeatedly make adjustments to pipelining to add more stages to meet some FMAX goal. (Can also be run in reverse, tell me the FMAX for a design with N stages).
+The PipelineC tool automates the above flow that digital designers are already familiar with: run synthesis/pnr for timing feedback, and repeatedly add more pipeline stages to meet increasing FMAX goals. (Can also be run in reverse, tell me the FMAX for a design with N stages).
+
+If some section of RTL needs to be hand pipelined by some human to meet timing on different FPGA platforms, then that code is no longer portable for reusable libraries. The answer to how many pipeline stages are needed to meet a timing goal is just a function of the comb logic and physical timing characteristics of the device. Why do we need a human in the loop to produce such a mechanical result?
+
+Automatic pipelining is exposed via functions written in what looks like C.
