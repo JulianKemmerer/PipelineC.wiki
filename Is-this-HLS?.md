@@ -161,7 +161,4 @@ It's just too bad retiming doesn't work for arbitrarily deep comb logic and reli
 
 # PipelineC Autopipelining
 
-
-
-
-can make use of manufacturer synth retiming but doesnt/cant rely on it for large clouds of comb logic
+The PipelineC tool automates the above flow that digital designers are already familiar with: run synthesis/pnr for timing feedback, and repeatedly make adjustments to pipelining to add more stages to meet some FMAX goal. (Can also be run in reverse, tell me the FMAX for a design with N stages).
