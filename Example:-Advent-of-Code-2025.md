@@ -48,9 +48,9 @@ Each solution's `.c` file is roughly implemented as:
 * Comb. logic `pure pipeline` function definitions
 * FSMs/RAMs/FIFOs via `impure stateful` function definitions
 * Input stimulus `#pragma MAIN` function "processes"
-* One or more `MAIN` functions that instantiate/call/invoke the FSMs/RAMs/FIFOs functions
+* One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSMs/RAMs/FIFOs functions
 
-TODO Valid rready notes Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
+TODO Valid ready notes Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
 
 
 ```
