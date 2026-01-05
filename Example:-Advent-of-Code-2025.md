@@ -7,7 +7,7 @@ This page describes a series of examples from the [Advent of Code 2025](https://
 
 # What is PipelineC? HLS?
 
-[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools do already.
+[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools can do already.
 
 # Building
 
@@ -26,7 +26,7 @@ Simulation can be run like so:
 PipelineC$ ./src/pipelinec examples/aof25/dayN.c --sim --comb --cocotb --ghdl
 ```
 
-Synthesis (for autopipelining) can run like so:
+Synthesis (for autopipelining) can be run like so:
 
 ```
 PipelineC$ ./src/pipelinec examples/aof25/dayN.c
@@ -34,6 +34,14 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 # Solution Structures
 
+Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) can be simulated and synthesized.
+
+Simulation is done via...
+cocotb pass/fail not used
+can remove `--comb` arg to allow autopipeline then sim
+
+
+Synthesis is done via...
 
 
 synthesizable testbench setup to run the example small version of problem show on advent of code problem page.
@@ -59,9 +67,12 @@ Language features: showcase unique features of your favorite HDL language to gen
 
 Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
 
-# Day9
+# Day7
 
-# Day5
+
+
+
+# Day3? Day9?
 
 
 
