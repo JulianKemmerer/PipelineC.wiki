@@ -34,20 +34,24 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 # Solution Structures
 
-Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup run the small example version of the problem shown on the Advent of Code website. Running the full sized problem in this synthesizable testbench setup (ex. testbench stimulus inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA. PipelineC generates VHDL primarily but can also generate Verilog with a final added conversion step.
+Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. Running the full sized problem in this synthesizable testbench setup (ex. testbench stimulus inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA. PipelineC generates VHDL primarily but can also generate Verilog with a final added conversion step.
 
 Simulation is done via [GHDL](https://ghdl.github.io/ghdl/) which is invoked via small [cocotb](https://www.cocotb.org/) Makefile and Python script. These testbenches are very simple 'toggle the clock signal for N cycle and done' simulations. Ex. the cocotb PASS/FAIL reporting is unused/always passing. The testbench is not self checking and simply `printf`s the problem result to screen. It's still just a human looking at the output at the end for correctness. A final note, removing the `--comb` argument will make autopipelining happen first, this takes longer but more accurately simulates timing of the fully pipelined design.
 
-Synthesis is done via the `Xilinx Vivado` and/or `OSS Cad Suite GHDL,yosys,nextpnr` tools. At the top of each `.c` file `#pragma PART` is used to specify the FPGA part, and thus the synthesis flow to use. The designs are all a single clock domain and don't relying on any manufacturer specific IP etc. The files have a `CLOCK_MHZ` constant to define the target clock rate as well as other problem specific preprocessor macros to parameterize the design's area/performance characteristics.
+Synthesis is done via the `Xilinx Vivado` and/or `OSS Cad Suite GHDL,yosys,nextpnr` tools. At the top of each `.c` file `#pragma PART` is used to specify the FPGA part, and thus the synthesis flow to use. The designs are all a single clock domain and don't rely on any manufacturer specific IP etc. The files have a `CLOCK_MHZ` constant to define the target clock rate as well as other problem specific preprocessor macros to parameterize the design's area/performance characteristics.
 
-Each solution is roughly implemented as:
-* 
+Each solution's `.c` file is roughly implemented as:
+* Specify FPGA `PART` with `#pragma`
+* Macros to `#define` problem parameters
+  * Specify target `CLOCK_MHZ`
+* Struct `typedef`s 
+* Comb. logic `pure pipeline` function definitions
+* FSMs/RAMs/FIFOs via `impure stateful` function definitions
+* Input stimulus `#pragma MAIN` function "processes"
+* One or more `MAIN` functions that instantiate/call/invoke the FSMs/RAMs/FIFOs functions
 
-struct types as needed
-comb logic functions
-input 'process'
-one or more fsms/pipelines/rams
-pipeline, ram, fifo etc
+TODO Valid rready notes Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
+
 
 ```
 Consider exploring:
@@ -57,7 +61,6 @@ Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a
 Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
 ```
 
-Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
 
 # Day7
 
