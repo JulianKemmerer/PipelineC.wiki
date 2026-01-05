@@ -36,7 +36,7 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. Running the full sized problem in this synthesizable testbench setup (ex. testbench stimulus inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA. PipelineC generates VHDL primarily but can also generate Verilog with a final added conversion step.
 
-Simulation is done via [GHDL](https://ghdl.github.io/ghdl/) which is invoked via small [cocotb](https://www.cocotb.org/) Makefile and Python script. These testbenches are very simple 'toggle the clock signal for N cycle and done' simulations. Ex. the cocotb PASS/FAIL reporting is unused/always passing. The testbench is not self checking and simply `printf`s the problem result to screen. It's still just a human looking at the output at the end for correctness. A final note, removing the `--comb` argument will make autopipelining happen first, this takes longer but more accurately simulates timing of the fully pipelined design.
+Simulation is done via [GHDL](https://ghdl.github.io/ghdl/) which is invoked via a small [cocotb](https://www.cocotb.org/) Makefile and Python script. These testbenches are very simple 'toggle the clock signal for N cycle and done' simulations. Ex. the cocotb PASS/FAIL reporting is unused/always passing. The testbench is not self checking and simply `printf`s the problem result to screen. It's still just a human looking at the output at the end for correctness. A final note, removing the `--comb` argument will make autopipelining happen first, this takes longer but more accurately simulates timing of the fully pipelined design.
 
 Synthesis is done via the `Xilinx Vivado` and/or `OSS Cad Suite GHDL,yosys,nextpnr` tools. At the top of each `.c` file `#pragma PART` is used to specify the FPGA part, and thus the synthesis flow to use. The designs are all a single clock domain and don't rely on any manufacturer specific IP etc. The files have a `CLOCK_MHZ` constant to define the target clock rate as well as other problem specific preprocessor macros to parameterize the design's area/performance characteristics.
 
@@ -48,9 +48,18 @@ Each solution's `.c` file is roughly implemented as:
 * Comb. logic `pure pipeline` function definitions
 * FSMs/RAMs/FIFOs via `impure stateful` function definitions
 * Input stimulus `#pragma MAIN` function "processes"
-* One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSMs/RAMs/FIFOs functions
+* One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSM/RAM/FIFO functions
 
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs show here could easily be connected to a larger capacity longer latency memory like off chip DDR.
+
+In most of the designs, area/throughput scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. It is easy to scale to large designs that would be limited only by FPGA IO throughput.
+
+
+# Day7
+
+
+
+# Day3? Day9?
 
 ```
 Consider exploring:
@@ -59,10 +68,3 @@ Efficiency: push area/performance trade-offs in the hardware.
 Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
 Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
 ```
-
-
-# Day7
-
-
-
-# Day3? Day9?
