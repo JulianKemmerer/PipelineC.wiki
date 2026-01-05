@@ -50,8 +50,7 @@ Each solution's `.c` file is roughly implemented as:
 * Input stimulus `#pragma MAIN` function "processes"
 * One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSMs/RAMs/FIFOs functions
 
-TODO Valid ready notes Note valid ready latency insensitive for pipelines and RAMs used, could expand to high latency off chip DDR
-
+All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs show here could easily be connected to a larger capacity longer latency memory like off chip DDR.
 
 ```
 Consider exploring:
@@ -66,18 +65,4 @@ Language features: showcase unique features of your favorite HDL language to gen
 
 
 
-
 # Day3? Day9?
-
-
-
-
-
-
-
-# 
-
-
-
-
-
