@@ -9,7 +9,7 @@ It is certainly HLS-like in being able to automatically pipeline combinatorial l
 
 All the important design decisions: 'what part of the design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the compiler.
 
-The only HLS-like thing is automatic pipelining which behaves alot like [retiming](https://en.wikipedia.org/wiki/Retiming).
+The only HLS-like thing in PipelineC is automatic pipelining which behaves a lot like [retiming](https://en.wikipedia.org/wiki/Retiming). In the next few sections we will see how this is done manually but mechanically in traditional HDLs, and how PipelineC can automate it.
 
 # RTL Retiming
 
