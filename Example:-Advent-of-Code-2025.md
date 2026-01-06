@@ -55,16 +55,54 @@ All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpg
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
 
-# Day7
+# Day 7
+```
+inputs_process
+      |
+     \|/
+beam_splitter
+```
+[Day 7](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day7.c) was implemented in one of the simplest ways possible. This makes it a good place to start.
 
-`TODO DIAGRAM...ascii?`
+Data flows from the input stimulus `inputs_process` into the single state machine for solving the problem `beam_splitter`. There are no pipelines, FIFOs, or RAMs in this design.
 
-`Xilinx Artix 7 Vivado Synthesis:`
+`inputs_process` has a shift register (static local array) holding the puzzle input. Each cycle an entire input line of characters in processed.
+```c
+// Example input line
+".^.^.^.^.^...^."
+```
+
+`beam_splitter` is a state machine that maintains a static local variable array of characters `current_line`. This line begins empty.
+
+Each character from the input `input_line` and current line is processed in parallel and computes a flag for if that character is splitting the beam `is_spltting` and the update next value for the current line register `next_line`. A binary tree of adders is used to sum the is splitting flags and increment a total beams split count `split_count`.
+
+```
+input_line  [0]
+               -> is splitting?  ---\
+current_line[0]
+
+                 
+input_line  [1]
+               -> is splitting?  --- + ADDER TREE -> num splits this line
+current_line[1]
+
+...
+
+input_line  [N]
+               -> is splitting?  ---/
+current_line[N]
+```
+
+`Resources` grow with two components, the linear part from each character processed in parallel and the log2 portion from the binary tree of adders.
+
+The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
+
+**Xilinx Artix 7 Vivado Synthesis:**
 
 TODO resources fmax
 
 
-`Lattice ECP5 OSS Cad Suite Synthesis:`
+**Lattice ECP5 OSS Cad Suite Synthesis:**
 
 TODO resources fmax
 
