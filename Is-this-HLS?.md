@@ -1,8 +1,3 @@
-**WORK IN PROGRESS**
-
-
-***
-
 `Is PipelineC high level synthesis (HLS)?`
 
 It is certainly HLS-like in being able to automatically pipeline combinatorial logic. But outside of HLS-like automatic pipelining, much of the language behaves like Verilog RTL with a different syntax _(people like Verilog because it's C-like right? We'll here ya go...)_.
@@ -24,16 +19,19 @@ my_outputs_t my_module(
 ){
   // Static local variables are registers
   static uint32_t my_counter;
+  static state_t my_state;
   // Maintains state cycle to cycle, call to call
-  my_counter += 1; 
-  // Functions are module instantiations
+  my_counter += 1;
+  // FSMs are just functions with stateful static local variables
+  my_state = IDLE;
+  // Using functions is module instantiation
   type_t thing = foo(my_counter);
   // Return drives output ports
   return stuff;
 }
 ```
 
-All the important design decisions: 'what part of the design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the compiler.
+All the important design decisions: 'what part of the design is is comb logic? what is registers? what is an FSM? what is a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Arrays)? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the compiler. It's just calling functions instead of instantiating modules for the most part. Check out some more basic examples [here](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
 
 The only HLS-like thing in PipelineC is automatic pipelining which behaves a lot like [retiming](https://en.wikipedia.org/wiki/Retiming). In the next few sections we will see how this is done manually but mechanically in traditional HDLs, and how PipelineC can automate it.
 
