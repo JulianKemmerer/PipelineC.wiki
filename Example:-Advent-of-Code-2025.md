@@ -13,7 +13,7 @@ This page describes a series of examples from the [Advent of Code 2025](https://
 
 Tools used:
 ```
-Xilinx Vivado (synthesis, 2023.2, 7 Series)
+Xilinx Vivado (synthesis, 2019.2, 7 Series)
 Yosys+nextpnr (synthesis, Lattice ECP5)
 GHDL+cocotb (simulation)
 ```
@@ -55,6 +55,15 @@ All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpg
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
 
+```
+Consider exploring:
+Scalability: can your design handle inputs 10× or even 1000× larger?
+Efficiency: push area/performance trade-offs in the hardware.
+Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
+Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
+```
+
+
 # Day 7
 ```
 inputs_process
@@ -78,18 +87,18 @@ Each character from the input `input_line` and current line is processed in para
 
 ```
 input_line  [0]
-               -> is splitting?  ---\
-current_line[0]
+               -> is splitting? ---\
+current_line[0]                      \
 
                  
 input_line  [1]
-               -> is splitting?  --- + ADDER TREE -> num splits this line
+               -> is splitting? ----- + ADDER TREE -> num splits this line
 current_line[1]
 
 ...
 
-input_line  [N]
-               -> is splitting?  ---/
+input_line  [N]                      /
+               -> is splitting? ---/
 current_line[N]
 ```
 
@@ -107,12 +116,30 @@ TODO resources fmax FOR full size LINE_WIDTH
 TODO resources fmax FOR full size LINE_WIDTH
 
 
-# Day3? Day9?
+# Day 3
 
-```
-Consider exploring:
-Scalability: can your design handle inputs 10× or even 1000× larger?
-Efficiency: push area/performance trade-offs in the hardware.
-Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
-Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
-```
+Two pipelines no ready
+
+# Day 2
+
+Two pipelines w ready
+
+# Day 9
+
+RAM and pipeline
+
+# Day 5
+
+Two input streams, like Day 9 RAM and pipeline
+
+# Day 4
+
+Sliding window, 3 fifos and pipeline, involves FEEDBACK local vars
+
+
+
+
+
+
+
+
