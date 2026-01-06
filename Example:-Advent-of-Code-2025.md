@@ -52,7 +52,7 @@ Each solution's `.c` file is roughly implemented as:
 
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs show here could easily be connected to a larger capacity longer latency memory like off chip DDR.
 
-In most of the designs, area/throughput scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. It is easy to scale to large designs that would be limited only by FPGA IO throughput.
+In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
 
 # Day7
