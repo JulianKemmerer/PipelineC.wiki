@@ -99,12 +99,12 @@ The `FMAX` bottleneck in this design comes from how the binary tree of adders us
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax
+TODO resources fmax FOR full size LINE_WIDTH
 
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax
+TODO resources fmax FOR full size LINE_WIDTH
 
 
 # Day3? Day9?
