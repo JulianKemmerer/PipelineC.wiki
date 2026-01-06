@@ -7,6 +7,32 @@
 
 It is certainly HLS-like in being able to automatically pipeline combinatorial logic. But outside of HLS-like automatic pipelining, much of the language behaves like Verilog RTL with a different syntax _(people like Verilog because it's C-like right? We'll here ya go...)_.
 
+```c
+// Functions = Modules
+// Invocation = Instantiation
+// Pass by value only
+// Multiple outputs requires a struct to return
+typedef struct my_outputs_t{
+  // These are 'out' direction signals
+  uint1_t one_bit;
+  type_t a_struct;
+}my_outputs_t;
+my_outputs_t my_module(
+  // These are 'in' direction signals
+  uint2_t two_bits_unsigned,
+  uint1_t two_bits_array[2]
+){
+  // Static local variables are registers
+  static uint32_t my_counter;
+  // Maintains state cycle to cycle, call to call
+  my_counter += 1; 
+  // Functions are module instantiations
+  type_t thing = foo(my_counter);
+  // Return drives output ports
+  return stuff;
+}
+```
+
 All the important design decisions: 'what part of the design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline? etc' are all described directly in PipelineC code and not decided for you by the compiler.
 
 The only HLS-like thing in PipelineC is automatic pipelining which behaves a lot like [retiming](https://en.wikipedia.org/wiki/Retiming). In the next few sections we will see how this is done manually but mechanically in traditional HDLs, and how PipelineC can automate it.
