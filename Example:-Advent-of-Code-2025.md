@@ -140,21 +140,19 @@ Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` character
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax 
+TODO resources fmax for DIGITS_PER_CYCLE=8
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax
+TODO resources fmax for DIGITS_PER_CYCLE=8
 TODO "~operations per second"
-
-
 
 
 
 # Day 2
 
-Two pipelines w ready
+Two pipelines w ready, does more ASCII processing and little trickier problem specifics than Day 3.
 
 # Day 9
 
