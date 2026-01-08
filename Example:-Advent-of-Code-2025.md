@@ -38,7 +38,7 @@ Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/t
 
 Simulation is done via [GHDL](https://ghdl.github.io/ghdl/) which is invoked via a small [cocotb](https://www.cocotb.org/) Makefile and Python script. These testbenches are very simple 'toggle the clock signal for N cycle and done' simulations. Ex. the cocotb PASS/FAIL reporting is unused/always passing. The testbench is not self checking and simply `printf`s the problem result to screen. It's still just a human looking at the output at the end for correctness. A final note, removing the `--comb` argument will make autopipelining happen first, this takes longer but more accurately simulates timing of the fully pipelined design. T
 
-Synthesis is done via the `Xilinx Vivado` and/or `OSS Cad Suite GHDL,yosys,nextpnr` tools. At the top of each `.c` file `#pragma PART` is used to specify the FPGA part, and thus the synthesis flow to use. The designs are all a single clock domain and don't rely on any manufacturer specific IP etc. The files have a `CLOCK_MHZ` constant to define the target clock rate as well as other problem specific preprocessor macros to parameterize the design's area/performance characteristics. 
+Synthesis is done via the `Xilinx Vivado` and/or `OSS Cad Suite` [GHDL](https://ghdl.github.io/ghdl/),[yosys](https://github.com/YosysHQ/yosys),[nextpnr](https://github.com/YosysHQ/nextpnr) tools. At the top of each `.c` file `#pragma PART` is used to specify the FPGA part, and thus the synthesis flow to use. The designs are all a single clock domain and don't rely on any manufacturer specific IP etc. The files have a `CLOCK_MHZ` constant to define the target clock rate as well as other problem specific preprocessor macros to parameterize the design's area/performance characteristics. 
 
 Each solution's `.c` file is roughly implemented as:
 * Specify FPGA `PART` with `#pragma`
@@ -115,7 +115,42 @@ TODO "~Splitting X million beams per second."
 
 # Day 3
 
-Two pipelines no ready
+```
+inputs_process
+      |
+     \|/
+find_max_2_digits_pipeline
+      |
+     \|/
+accum_max2digits
+      |
+     \|/
+bcd_to_value_pipeline
+      |
+     \|/
+accum_joltage
+```
+[Day 3](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day3.c) combines stateful functions as seen in Day 7, with new pipelined pure functions. This design does not require flow control 'ready' use and contains only the valid portion of handshakes. It does include an [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_digits_of_bank`.
+
+Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` characters of digits into the `find_max_2_digits_pipeline` pipeline. Once all digits of an entire input line bank of characters is seen and the line's max two digits found in `accum_max2digits`, the final digits undergo a conversion from ascii to binary via the `bcd_to_value_pipeline` pipeline. The output of that pipeline accumulates the unsigned total joltage value problem solution in `accum_joltage`.
+
+`Resources` scale linearly with an increasing pipeline width and depth from larger `DIGITS_PER_CYCLE`.
+
+`FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
+
+**Xilinx Artix 7 Vivado Synthesis:**
+
+TODO resources fmax 
+TODO "~operations per second"
+
+**Lattice ECP5 OSS Cad Suite Synthesis:**
+
+TODO resources fmax
+TODO "~operations per second"
+
+
+
+
 
 # Day 2
 
