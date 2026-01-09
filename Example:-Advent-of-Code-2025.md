@@ -186,21 +186,32 @@ TODO "~operations per second"
 # Day 9
 
 ```
-inputs_process
-     /|\
-      |
-     \|/
-n_points_ram
-     /|\
-      |
-     \|/
-  ctrl_fsm
-      |
-     \|/
-area_maximize_pipeline
-      |
-     \|/
- get_max_area
+            inputs_process
+                 /|\
+                  |
+                 \|/
+            n_points_ram
+             /|\     |
+rd_addr_in    |      |  rd_in_ready
+rd_valid_in   |      |    
+              |      |
+wr_addr_in    |      |  wr_in_ready 
+wr_data_in    |      |     
+wr_valid_in   |      |
+              |      |
+rd_out_ready  |      |  rd_data_out
+              |      |  rd_valid_out
+              |      |
+wr_out_ready  |      |  wr_resp_out
+              |      |  wr_valid_out
+              |     \|/
+              ctrl_fsm  <----------->  inputs_process
+                 |
+                \|/
+         area_maximize_pipeline
+                 |
+                \|/
+            get_max_area
 ```
 [Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) 
 
