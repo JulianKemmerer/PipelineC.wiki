@@ -1,5 +1,12 @@
 **WORK IN PROGRESS**
 
+```
+Consider exploring:
+Scalability: can your design handle inputs 10× or even 1000× larger?
+Efficiency: push area/performance trade-offs in the hardware.
+Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
+Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
+```
 
 ***
 
@@ -53,15 +60,6 @@ Each solution's `.c` file is roughly implemented as:
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs shown here could easily be connected to a larger capacity longer latency memory like off chip DDR.
 
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
-
-```
-Consider exploring:
-Scalability: can your design handle inputs 10× or even 1000× larger?
-Efficiency: push area/performance trade-offs in the hardware.
-Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
-Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
-```
-
 
 # Day 7
 ```
