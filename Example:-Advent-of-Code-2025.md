@@ -272,9 +272,11 @@ center_roll_accessible_pipeline
      \|/
 accum_pipeline_output
 ```
-[Day 4](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day4.c) 
+[Day 4](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day4.c) requires checking eight adjacent positions around a central one on a grid. This is a `3x3` sliding window that computes a [kernel](https://en.wikipedia.org/wiki/Kernel_(image_processing)) function that counts neighbors. This design involves FIFOs forming a sliding window buffer and a pipeline for the kernel function. It is the most complicated to read PipelineC code in these examples and had to have a bunch of magic number constants to get the 'sliding' working right (off by one bugs etc): actually needed to run simulation for debug not just to get problem solution.
 
-Sliding window, 3 fifos and pipeline, involves FEEDBACK local vars. fincky some magic number tuning, off by one debug, actually needed to run simulation for debug not just to solve problem, 
+`inputs_process` sends once character per cycle into the `sliding_window`. After buffering enough input in FIFOs (see details in later section) the sliding window produces a `3x3` nine element window of characters. These windows are sent into the `center_roll_accessible_pipeline` which computes the neighbor counting kernel. The single bit 'is accessible' flag out of the pipeline is accumulated by `accum_pipeline_output` to get the problem solution.
+
+TODO params TODO involves FEEDBACK local vars.
 
 `Resources` scale ...
 
