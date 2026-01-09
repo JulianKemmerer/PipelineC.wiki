@@ -134,8 +134,6 @@ accum_joltage
 
 Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` characters of digits into the `find_max_2_digits_pipeline` pipeline. Once all digits of an entire input line bank of characters is seen and the line's max two digits found in `accum_max2digits`, the final digits undergo a conversion from ascii to binary via the `bcd_to_value_pipeline` pipeline. The output of that pipeline accumulates the unsigned total joltage value problem solution in `accum_joltage`.
 
-`Resources` scale linearly with an increasing pipeline width and depth from larger `DIGITS_PER_CYCLE`.
-
 `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
@@ -173,8 +171,6 @@ accum_invalids
 
 Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of digit chunk to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat is sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
 
-`Resources` scale linearly with an increasing pipeline width and depth from larger input string size `MAX_RANGE_STR_SIZE`.
-
 `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
@@ -192,7 +188,21 @@ TODO "~operations per second"
 # Day 9
 
 ```
-DIAGRAM
+inputs_process
+     /|\
+      |
+     \|/
+n_points_ram
+     /|\
+      |
+     \|/
+  ctrl_fsm
+      |
+     \|/
+area_maximize_pipeline
+      |
+     \|/
+ get_max_area
 ```
 [Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) 
 
