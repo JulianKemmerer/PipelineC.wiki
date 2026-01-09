@@ -260,11 +260,21 @@ TODO "~operations per second"
 # Day 4
 
 ```
-DIAGRAM
+inputs_process
+     /|\
+      |
+     \|/
+sliding_window
+      |
+     \|/
+center_roll_accessible_pipeline
+      |
+     \|/
+accum_pipeline_output
 ```
 [Day 4](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day4.c) 
 
-Sliding window, 3 fifos and pipeline, involves FEEDBACK local vars
+Sliding window, 3 fifos and pipeline, involves FEEDBACK local vars. fincky some magic number tuning, off by one debug, actually needed to run simulation for debug not just to solve problem, 
 
 `Resources` scale ...
 
