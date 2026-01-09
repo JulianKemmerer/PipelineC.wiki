@@ -243,11 +243,11 @@ input_ids_process <---> ctrl_fsm <---> input_ranges_process
 
 [Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) is very similar to Day 9, almost a copy paste. As such, all the handshake signals to-from the RAM are not shown, see Day 9 diagram. What is new can be seen in the above diagram: there are two processes that supply inputs to the design.
 
-Two input streams, like Day 9 RAM and pipeline
+The `n_ranges_ram` is a one cycle latency block RAM where each entry holds `N_RANGES_PER_CYCLE` tile range `range_t`s (.x,.y structs). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loading with input ranges, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of ranges read from RAM is paired with all other remaining groups of ranges (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of ranges, two `n_ranges_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N ranges. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
 
-`Resources` scale ...
+TODO Two input streams
 
-`FMAX` scales ...
+`FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
