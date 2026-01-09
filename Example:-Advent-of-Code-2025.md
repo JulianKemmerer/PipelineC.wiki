@@ -53,7 +53,7 @@ Each solution's `.c` file is roughly implemented as:
   * Specify target `CLOCK_MHZ`
 * Struct `typedef`s 
 * Comb. logic `pure pipeline` function definitions
-* FSMs/RAMs/FIFOs via `impure stateful` function definitions
+* FSMs/RAMs/FIFOs via `impure stateful` function definitions with `static` local variables
 * Input stimulus `#pragma MAIN` function "processes"
 * One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSM/RAM/FIFO functions
 
