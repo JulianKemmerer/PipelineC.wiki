@@ -209,7 +209,7 @@ wr_out_ready  |      |  wr_resp_out
                 \|/
             get_max_area
 ```
-[Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) introduces use of a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams). In this case some [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) is used to describe the synthesis-recognized block ram structure.  That VHDL is exposed as a PipelineC function with valid-ready handshaking inputs and outputs. As seen in the diagram, the RAM has signals in both to and from directions and four valid-ready handshakes for read and write address and data.
+[Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) introduces use of a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams). In this case some [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) is used to describe the synthesis-recognized block ram structure.  That VHDL is exposed as a PipelineC function with valid-ready handshaking inputs and outputs. As seen in the diagram, the RAM has signals in both to and from directions forming four valid-ready handshakes for doing reads and writes.
 
 The `n_points_ram` is a one cycle latency block RAM where each entry holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loading with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
 
@@ -228,9 +228,20 @@ TODO "~operations per second"
 # Day 5
 
 ```
-DIAGRAM
+                      n_ranges_ram
+                          /|\
+                           |
+                          \|/
+input_ids_process <---> ctrl_fsm <---> input_ranges_process
+                           |
+                          \|/
+                    is_fresh_pipeline
+                           |
+                          \|/
+                   get_fresh_ids_count
 ```
-[Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) 
+
+[Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) is very similar to Day 9, almost a copy paste. As such, all the handshake signals to-from the RAM are not shown, see Day 9 diagram. What is new can be seen in the above diagram: there are two processes that supply inputs to the design.
 
 Two input streams, like Day 9 RAM and pipeline
 
