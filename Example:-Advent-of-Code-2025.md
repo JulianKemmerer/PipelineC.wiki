@@ -153,7 +153,6 @@ TODO "~operations per second"
 # Day 2
 
 ```
-```
 inputs_process
      /|\
       |
@@ -170,13 +169,13 @@ invalid_check_pipeline
      \|/
 accum_invalids
 ```
-[Day 2](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day2.c) has a similar structure to Day 3, more string manipulation/parsing binary to ascii tricks etc is present in this solution. Note the bidirectional arrows in diagram: intermediate state machines need to assert flow control `ready` (opposite direction of top to bottom feedforward dataflow). The way the design iterates over ranges requires the ability to stall the upstream pipelines.
+[Day 2](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day2.c) has a similar structure to Day 3, more string manipulation/parsing binary to ascii tricks etc is present in this solution. Note the bidirectional arrows in diagram: intermediate state machines need to assert flow control `ready` (opposite direction of top to bottom feedforward dataflow). The way the design iterates over ranges requires the ability to stall the upstream pipeline.
 
-Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of most and least significant digit chunks to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
+Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of digit chunk to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat is sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
 
-`Resources` scale ...
+`Resources` scale linearly with an increasing pipeline width and depth from larger input string size `MAX_RANGE_STR_SIZE`.
 
-`FMAX` scales ...
+`FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
