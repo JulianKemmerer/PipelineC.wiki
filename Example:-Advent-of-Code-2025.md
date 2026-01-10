@@ -25,7 +25,7 @@ Yosys+nextpnr (synthesis, Lattice ECP5)
 GHDL+cocotb (simulation)
 ```
 
-PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, clone the PipelineC repo and have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your PATH. Compile [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) files from within the PipelineC directory:
+PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, clone the PipelineC repo and have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your Linux PATH. Compile [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) files from within the PipelineC directory:
 
 Simulation can be run like so:
 
@@ -274,9 +274,21 @@ accum_pipeline_output
 ```
 [Day 4](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day4.c) requires checking eight adjacent positions around a central one on a grid. This is a `3x3` sliding window that computes a [kernel](https://en.wikipedia.org/wiki/Kernel_(image_processing)) function that counts neighbors. This design involves FIFOs forming a sliding window buffer and a pipeline for the kernel function. It is the most complicated to read PipelineC code in these examples and had to have a bunch of magic number constants to get the 'sliding' working right (off by one bugs etc): actually needed to run simulation for debug not just to get problem solution.
 
-`inputs_process` sends once character per cycle into the `sliding_window`. After buffering enough input in FIFOs (see details in later section) the sliding window produces a `3x3` nine element window of characters. These windows are sent into the `center_roll_accessible_pipeline` which computes the neighbor counting kernel. The single bit 'is accessible' flag out of the pipeline is accumulated by `accum_pipeline_output` to get the problem solution.
+`inputs_process` sends one character per cycle into the `sliding_window` which expects a fixed `LINE_WIDTH` characters per line. After buffering enough input in FIFOs (see details in later section) the sliding window produces a `WINDOW_HEIGHT=3` `WINDOW_WIDTH=3` nine element window of characters. These windows are sent into the `center_roll_accessible_pipeline` which computes the neighbor counting kernel. The single bit 'is accessible' flag out of the pipeline is accumulated by `accum_pipeline_output` to get the problem solution.
 
-TODO params TODO involves FEEDBACK local vars.
+The majority of code for this solution went into crafting the sliding window module `sliding_window` which consists of three FIFOs and a 3x3 shift register:
+```
+                              Sliding Window:
+                              One column per cycle       3x3 shift registers
+Input chars                   by reading from 3 fifo     output per cycle
+
+--------------> LINE FIFO 0 ->| -> window next y[2] -> [x0y2, x1y2, x2y2]
+            |-----------------| 
+            |-> LINE FIFO 1 ->| -> window next y[1] -> [x0y1, x1y1, x2y1]
+            |-----------------|   
+            |-> LINE FIFO 2 --> -> window next y[0] -> [x0y0, x1y0, x2y0]
+```
+The `line_fifo` FIFO is sized to hold an entire `LINE_WIDTH` line of characters. Three instances of that FIFO are chained in series. Characters flow into the first FIFO, then into the second, and finally third. The state machine logic inside `sliding_window` reads from the FIFOs in such a way as to get new columns of data to shift into the 3x3 nine element set of registers. Each cycle the new shifted register contents are output from the window. The flow control `ready` feedback for one FIFOs outputs into another FIFOs inputs requires use of PipelineC specific [#pragma FEEDBACK](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics#feedback--backwards-propagating-signals--flow-control) wires that breaks normal feed forward C-like reasoning about variable values/'execution order'.
 
 `Resources` scale ...
 
