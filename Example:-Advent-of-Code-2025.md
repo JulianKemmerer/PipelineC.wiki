@@ -89,6 +89,8 @@ input_line  [N]                      /
 current_line[N]
 ```
 
+Use `--run 16` to simulate long enough to see the problem solution `Split count 21` printed to console.
+
 `Resources` grow with two components: the linear part from each character processed in parallel and the log2 portion from the binary tree of adders.
 
 The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
@@ -126,6 +128,8 @@ accum_joltage
 
 Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` characters of digits into the `find_max_2_digits_pipeline` pipeline. Once all digits of an entire input line bank of characters is seen and the line's max two digits found in `accum_max2digits`, the final digits undergo a conversion from ascii to binary via the `bcd_to_value_pipeline` pipeline. The output of that pipeline accumulates the unsigned total joltage value problem solution in `accum_joltage`.
 
+Use `--run 13` to simulate long enough to see the problem solution `Total output joltage: 357` printed to console.
+
 Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
@@ -162,6 +166,8 @@ accum_invalids
 [Day 2](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day2.c) has a similar structure to Day 3, more string manipulation/parsing binary to ascii tricks etc is present in this solution. Note the bidirectional arrows in diagram: intermediate state machines need to assert flow control `ready` (opposite direction of top to bottom feedforward dataflow). The way the design iterates over ranges requires the ability to stall the upstream pipeline.
 
 Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of digit chunk to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat is sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
+
+Use `--run 23` to simulate long enough to see the problem solution `Output updated invalids sum + 38593859 = 1227775554` printed to console.
 
 Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. 
 
