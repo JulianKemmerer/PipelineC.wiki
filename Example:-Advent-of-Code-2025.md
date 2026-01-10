@@ -1,13 +1,5 @@
 **WORK IN PROGRESS**
 
-```
-Consider exploring:
-Scalability: can your design handle inputs 10× or even 1000× larger?
-Efficiency: push area/performance trade-offs in the hardware.
-Architecture: exploit FPGA-native parallelism and pipelining you can’t do on a CPU.
-Language features: showcase unique features of your favorite HDL language to generate elegant hardware beyond what you can do in Verilog/VHDL.
-```
-
 ***
 
 This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA 2025](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
@@ -41,7 +33,7 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 # Solution Structures
 
-Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. The small amount of resources used by the testbench is included in the total resource utilization numbers shown below.   Running the full sized problem in this synthesizable testbench setup (ex. inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA hardware. PipelineC generates VHDL for these designs but can also generate Verilog with an extra added conversion step.
+Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. The small amount of resources used by the testbench is included in the total resource utilization numbers shown below. Running the full sized problem in this synthesizable testbench setup (ex. inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA hardware. PipelineC generates VHDL for these designs but can also generate Verilog with an extra added conversion step.
 
 Simulation is done via [GHDL](https://ghdl.github.io/ghdl/) which is invoked via a small [cocotb](https://www.cocotb.org/) Makefile and Python script. These testbenches are very simple 'toggle the clock signal for N cycle and done' simulations. Ex. the cocotb PASS/FAIL reporting is unused/always passing. The testbench is not self checking and simply `printf`s the problem result to screen. It's still just a human looking at the output at the end for correctness. A final note, removing the `--comb` argument will make autopipelining happen first, this takes longer but more accurately simulates timing of the fully pipelined design.
 
@@ -58,6 +50,8 @@ Each solution's `.c` file is roughly implemented as:
 * One or more `MAIN` functions that instantiate/call/invoke the pipeline/FSM/RAM/FIFO functions
 
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs shown here could easily be connected to a larger capacity longer latency memory like off chip DDR.
+
+Pipelines can take new input data every cycle and output data after some fixed number of cycles, free flowing without flow control. In these designs the combinatorial logic of the pure function is also then surrounded by input and output registers for a minimum pipelined latency of 2 cycles (max latency depends on FMAX target for autopipelining). When wrapped with `valid-ready` handshaking a FIFO is included to support stalling/flow control.
 
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
@@ -132,7 +126,7 @@ accum_joltage
 
 Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` characters of digits into the `find_max_2_digits_pipeline` pipeline. Once all digits of an entire input line bank of characters is seen and the line's max two digits found in `accum_max2digits`, the final digits undergo a conversion from ascii to binary via the `bcd_to_value_pipeline` pipeline. The output of that pipeline accumulates the unsigned total joltage value problem solution in `accum_joltage`.
 
-`FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
+`FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine. Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -169,7 +163,7 @@ accum_invalids
 
 Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of digit chunk to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat is sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
 
-`FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine.
+Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. 
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -209,11 +203,11 @@ wr_out_ready  |      |  wr_resp_out
                 \|/
             get_max_area
 ```
-[Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) introduces use of a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams). In this case some [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) is used to describe the synthesis-recognized block ram structure.  That VHDL is exposed as a PipelineC function with valid-ready handshaking inputs and outputs. As seen in the diagram, the RAM has signals in both to and from directions forming four valid-ready handshakes for doing reads and writes.
+[Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) introduces use of a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams). In this case some [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) is used to describe the synthesis-recognized block ram structure. That VHDL is exposed as a PipelineC function with valid-ready handshaking inputs and outputs. As seen in the diagram, the RAM has signals in both to and from directions forming four valid-ready handshakes for doing reads and writes.
 
-The `n_points_ram` is a one cycle latency block RAM where each entry holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loading with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
+The `n_points_ram` is a one cycle latency block RAM where each entry holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs pre-parsed unsigned valued `point_t` data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loading with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
 
-`FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine.
+Scaling to a larger `N_POINTS_PER_CYCLE` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -245,7 +239,7 @@ input_ids_process <---> ctrl_fsm <---> input_ranges_process
 
 The `n_ranges_ram` is a one cycle latency block RAM where each entry holds `N_RANGES_PER_CYCLE` fresh range `range_t`s (.lo,.hi range boundary struct). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `input_ranges_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loading with input ranges, the control FSM uses the `NEXT_IDS_INPUT` state to take an input ID from the `input_ids_process`. Input IDs arrive in groups of `N_IDS_PER_CYCLE`. With a set of input IDs to query for 'is fresh?' the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. Groups of `N_RANGES_PER_CYCLE` fresh ID ranges along with `N_IDS_PER_CYCLE` IDs are sent into the `is_fresh_pipeline` pipeline. Similar to Day 3 there is a [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_ranges` bit used to know when all range have been checked for a given input set of IDs. The pipeline computes an `id_is_fresh` flag for each of the input IDs by comparing against each of the input ranges. As 'is fresh' flags flow out of the pipeline, `get_fresh_ids_count` simply accumulates the total overall number of fresh IDs seen for the problem solution.
 
-`FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine.
+Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -290,9 +284,7 @@ Input chars                   by reading from 3 fifo     output per cycle
 ```
 The `line_fifo` FIFO is sized to hold an entire `LINE_WIDTH` line of characters. Three instances of that FIFO are chained in series. Characters flow into the first FIFO, then into the second, and finally third. The state machine logic inside `sliding_window` reads from the FIFOs in such a way as to get new columns of data to shift into the 3x3 nine element set of registers. Each cycle the new shifted register contents are output from the window. The flow control `ready` feedback for one FIFOs outputs into another FIFOs inputs requires use of PipelineC specific [#pragma FEEDBACK](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics#feedback--backwards-propagating-signals--flow-control) wires that breaks normal feed forward C-like reasoning about variable values/'execution order'.
 
-`Resources` scale ...
-
-`FMAX` scales ...
+Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
