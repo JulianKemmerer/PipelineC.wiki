@@ -68,9 +68,7 @@ beam_splitter
 
 Data flows from the input stimulus `inputs_process` into the single state machine for solving the problem `beam_splitter`. There are no pipelines, FIFOs, or RAMs in this design.
 
-`inputs_process` has a shift register (static local array) holding the puzzle input. Each cycle an entire input line of characters in processed.
-
-`beam_splitter` is a state machine that maintains a static local variable array of characters `current_line`. This line begins empty.
+`inputs_process` has a shift register (static local array) holding the puzzle input. `beam_splitter` is a state machine that maintains a static local variable array of characters `current_line`. This line begins empty. Each cycle an entire input line of characters is processed to update the current line and count beam splits.
 
 Each character from the input `input_line` and current line is processed in parallel and computes a flag for if that character is splitting the beam `is_spltting` and the update next cycle value for the current line register `next_line`. A binary tree of adders is used to sum the is splitting flags and increment a total beams split count `split_count`.
 
