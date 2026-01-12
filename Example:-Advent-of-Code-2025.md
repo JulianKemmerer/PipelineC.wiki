@@ -150,14 +150,34 @@ Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath widt
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax for DIGITS_PER_CYCLE=8
+`DIGITS_PER_CYCLE=8, find_max_2_digits 8 stage pipeline` Resources:
+```
+CARRY4 |    68
+LUT1   |     8
+LUT2   |    67
+LUT3   |   132
+LUT4   |    56
+LUT5   |    43
+LUT6   |    58
+SRL16E |    43
+FDRE   |   415
+FDSE   |    12
+```
+`FMAX: ~ 180 MHz`
+
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax for DIGITS_PER_CYCLE=8
-TODO "~operations per second"
+`DIGITS_PER_CYCLE=8, find_max_2_digits 5 stage pipeline` Resources:
+```
+CCU2C                         126
+LUT4                          206
+TRELLIS_FF                    346
+```
+`FMAX: ~ 100 MHz`
 
+TODO "~operations per second"
 
 
 # Day 2
