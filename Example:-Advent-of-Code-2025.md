@@ -64,11 +64,9 @@ inputs_process
      \|/
 beam_splitter
 ```
-[Day 7](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day7.c) was implemented in one of the simplest ways possible. This makes it a good place to start.
+[Day 7](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day7.c) was implemented in one of the simplest ways possible. Each cycle an entire input line of characters is processed to update the current line and count beam splits. This makes it a good place to start.
 
-Data flows from the input stimulus `inputs_process` into the single state machine for solving the problem `beam_splitter`. There are no pipelines, FIFOs, or RAMs in this design.
-
-`inputs_process` has a shift register (static local array) holding the puzzle input. `beam_splitter` is a state machine that maintains a static local variable array of characters `current_line`. This line begins empty. Each cycle an entire input line of characters is processed to update the current line and count beam splits.
+Data flows from the input stimulus `inputs_process` into the single state machine for solving the problem `beam_splitter`. There are no pipelines, FIFOs, or RAMs in this design. `inputs_process` has a shift register (static local array) holding the puzzle input. `beam_splitter` is a state machine that maintains a static local variable array of characters `current_line`. This line begins empty.
 
 Each character from the input `input_line` and current line is processed in parallel and computes a flag for if that character is splitting the beam `is_spltting` and the update next cycle value for the current line register `next_line`. A binary tree of adders is used to sum the is splitting flags and increment a total beams split count `split_count`.
 
@@ -97,13 +95,31 @@ The `FMAX` bottleneck in this design comes from how the binary tree of adders us
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax FOR full size LINE_WIDTH
-TODO "~Splitting X million beams per second."
+`LINE_WIDTH=142` Resources:
+```
+CARRY4 |    20
+LUT2   |   143
+LUT3   |   127
+LUT4   |   195
+LUT5   |   166
+LUT6   |   365
+SRL16E |    24
+FDRE   |  1031
+```
+`FMAX: ~ 80 MHz`
 
+TODO "~Splitting X million beams per second."
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax FOR full size LINE_WIDTH
+`LINE_WIDTH=142` Resources:
+```
+CCU2C                           8
+LUT4                         2807
+TRELLIS_FF                   2300
+```
+`FMAX: ~ 60 MHz`
+
 TODO "~Splitting X million beams per second."
 
 
