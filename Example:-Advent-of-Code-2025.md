@@ -6,7 +6,7 @@ This page describes a series of examples from the [Advent of Code 2025](https://
 
 # What is PipelineC? HLS?
 
-[Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is comb logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools can do already.
+PipelineC is a C-like [RTL](https://en.wikipedia.org/wiki/Register-transfer_level) language that supports automatically pipelining combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is is combinatorial logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools can do already.
 
 # Building
 
@@ -53,7 +53,7 @@ Each solution's `.c` file is roughly implemented as:
 
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs shown here could easily be connected to a larger capacity longer latency memory like off chip DDR.
 
-Pipelines can take new input data every cycle and output data after some fixed number of cycles, free flowing without flow control. In these designs the combinatorial logic of the pure function is also then surrounded by input and output registers for a minimum pipelined latency of 2 cycles (max latency depends on FMAX target for autopipelining). When wrapped with `valid-ready` handshaking a FIFO is included to support stalling/flow control.
+Pipelines can take new input data every cycle and output data after some fixed number of cycles, free flowing without flow control. In these designs the combinatorial logic of the pure function is also then surrounded by input and output registers for a minimum pipelined latency of 2 cycles (max latency depends on FMAX target for autopipelining). When wrapped with `valid-ready` handshaking a FIFO is included to support stalling/flow control (will see some extra RAM resources used).
 
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
@@ -209,14 +209,34 @@ Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath 
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax for PARAM=?
+`MAX_DIGITS_WIDTH=10, decode_range 15 stage pipeline, invalid_check 6 stage pipeline` Resources:
+```
+CARRY4 |   195
+LUT1   |   198
+LUT2   |   422
+LUT3   |   394
+LUT4   |   403
+LUT5   |   271
+LUT6   |   488
+MUXF7  |    18
+RAM32M |    18
+SRL16E |   343
+FDRE   |  2406
+FDSE   |    29
+```
+`FMAX: ~ 280 MHz`
+
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax for PARAM=?
-TODO "~operations per second"
+`MAX_DIGITS_WIDTH=10, decode_range ? stage pipeline, invalid_check ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
 
+
+TODO "~operations per second"
 
 
 # Day 9
