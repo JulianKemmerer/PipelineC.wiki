@@ -270,7 +270,7 @@ wr_out_ready  |      |  wr_resp_out
 ```
 [Day 9](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day9.c) introduces use of a [RAM](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#rams). In this case some [raw VHDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) is used to describe the synthesis-recognized block ram structure. That VHDL is exposed as a PipelineC function with valid-ready handshaking inputs and outputs. As seen in the diagram, the RAM has signals in both to and from directions forming four valid-ready handshakes for doing reads and writes (easily extendable to five-handshake [AXI](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#Channels)). 
 
-The `n_points_ram` is a one cycle latency block RAM where each entry holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs pre-parsed unsigned valued `point_t` data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
+The `n_points_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH` entries holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs pre-parsed unsigned valued `point_t` data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
 
 Use `--run 10` to simulate long enough to see the problem solution `Maximum area so far: 50` printed to console.
 
@@ -278,12 +278,20 @@ Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than comp
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax for PARAM=?
+`N_POINTS_PER_CYCLE=2, RAM_DEPTH=512, area_maximize ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax for PARAM=?
+`N_POINTS_PER_CYCLE=2, RAM_DEPTH=512, area_maximize ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
 # Day 5
@@ -304,7 +312,7 @@ input_ids_process <---> ctrl_fsm <---> input_ranges_process
 
 [Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) is very similar to Day 9, almost a copy paste. As such, all the handshake signals to-from the RAM are not shown, see Day 9 diagram. What is new can be seen in the above diagram: there are two processes that supply inputs to the design.
 
-The `n_ranges_ram` is a one cycle latency block RAM where each entry holds `N_RANGES_PER_CYCLE` fresh range `range_t`s (.lo,.hi range boundary struct). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `input_ranges_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input ranges, the control FSM uses the `NEXT_IDS_INPUT` state to take an input ID from the `input_ids_process`. Input IDs arrive in groups of `N_IDS_PER_CYCLE`. With a set of input IDs to query for 'is fresh?' the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. Groups of `N_RANGES_PER_CYCLE` fresh ID ranges along with `N_IDS_PER_CYCLE` IDs are sent into the `is_fresh_pipeline` pipeline. Similar to Day 3 there is a [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_ranges` bit used to know when all range have been checked for a given input set of IDs. The pipeline computes an `id_is_fresh` flag for each of the input IDs by comparing against each of the input ranges. As 'is fresh' flags flow out of the pipeline, `get_fresh_ids_count` simply accumulates the total overall number of fresh IDs seen for the problem solution.
+The `n_ranges_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH` entries holds `N_RANGES_PER_CYCLE` fresh range `range_t`s (.lo,.hi range boundary struct). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `input_ranges_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input ranges, the control FSM uses the `NEXT_IDS_INPUT` state to take an input ID from the `input_ids_process`. Input IDs arrive in groups of `N_IDS_PER_CYCLE`. With a set of input IDs to query for 'is fresh?' the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. Groups of `N_RANGES_PER_CYCLE` fresh ID ranges along with `N_IDS_PER_CYCLE` IDs are sent into the `is_fresh_pipeline` pipeline. Similar to Day 3 there is a [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_ranges` bit used to know when all range have been checked for a given input set of IDs. The pipeline computes an `id_is_fresh` flag for each of the input IDs by comparing against each of the input ranges. As 'is fresh' flags flow out of the pipeline, `get_fresh_ids_count` simply accumulates the total overall number of fresh IDs seen for the problem solution.
 
 Use `--run 13` to simulate long enough to see the problem solution `Total fresh IDs: 3` printed to console.
 
@@ -312,12 +320,20 @@ Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more com
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax for PARAM=?
+`N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3, RAM_DEPTH=256, is_fresh ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax for PARAM=?
+`N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3, RAM_DEPTH=256, is_fresh ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
 # Day 4
@@ -359,11 +375,19 @@ Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more co
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-TODO resources fmax for PARAM=?
+`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=10 center_roll_accessible ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-TODO resources fmax for PARAM=?
+`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=10 center_roll_accessible ? stage pipeline` Resources:
+```
+```
+`FMAX: ~ ? MHz`
+
 TODO "~operations per second"
 
