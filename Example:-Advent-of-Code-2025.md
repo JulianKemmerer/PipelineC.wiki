@@ -411,17 +411,29 @@ Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more co
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=10 center_roll_accessible ? stage pipeline` Resources:
+`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=136 center_roll_accessible 1 stage pipeline` Resources:
 ```
+CARRY4   |    30
+LUT1     |     8
+LUT2     |    27
+LUT3     |    68
+LUT4     |    52
+LUT5     |    36
+LUT6     |    73
+RAMB18E1 |     3
+SRL16E   |    27
+FDRE     |   406
+FDSE     |    19
 ```
-`FMAX: ~ ? MHz`
+`FMAX: ~ 170 MHz`
 
 TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=10 center_roll_accessible ? stage pipeline` Resources:
+`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=136 center_roll_accessible ? stage pipeline` Resources:
 ```
+
 ```
 `FMAX: ~ ? MHz`
 
