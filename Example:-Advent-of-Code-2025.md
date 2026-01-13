@@ -431,11 +431,13 @@ TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=136 center_roll_accessible ? stage pipeline` Resources:
+`WINDOW_WIDTH|HEIGHT=3, LINE_WIDTH=136 center_roll_accessible 1 stage pipeline` Resources:
 ```
-
+CCU2C                          90
+DP16KD                          3
+LUT4                          222
+TRELLIS_FF                    457
 ```
-`FMAX: ~ ? MHz`
+`FMAX: ~ 100 MHz`
 
 TODO "~operations per second"
-
