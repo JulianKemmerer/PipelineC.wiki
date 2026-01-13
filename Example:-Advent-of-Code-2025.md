@@ -230,11 +230,14 @@ TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-`MAX_DIGITS_WIDTH=10, decode_range ? stage pipeline, invalid_check ? stage pipeline` Resources:
+`MAX_DIGITS_WIDTH=10, decode_range 17 stage pipeline, invalid_check 4 stage pipeline` Resources:
 ```
+CCU2C                         356
+LUT4                         2669
+TRELLIS_DPR16X4                27
+TRELLIS_FF                   3808
 ```
-`FMAX: ~ ? MHz`
-
+`FMAX: ~ 140 MHz`
 
 TODO "~operations per second"
 
