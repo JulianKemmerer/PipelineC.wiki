@@ -33,7 +33,7 @@ PipelineC$ ./src/pipelinec examples/aof25/dayN.c
 
 # Solution Structures
 
-Solutions do not directly ingest the puzzle input text file. Some ASCII to binary and string manipulation is done in hardware, but much is avoided in favor of structuring the design input to, for ex., take a full several digit unsigned number input per cycle as opposed to one ASCII digit per cycle.
+Solutions do not directly ingest the puzzle input text file. Some ASCII to-from binary and string manipulation is done in hardware, but much is avoided in favor of structuring design inputs to, for ex., take full multi-digit unsigned numbers as input per cycle as opposed to parsing one ASCII digit per cycle. These designs do not attempt to make tradeoffs for using the fewest possible resources (i.e. working at a low throughput spreading computation out over time). Instead, these designs are meant to be very high throughput, consuming as many resources as you are able to allocate.
 
 Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. The small amount of resources used by the testbench is included in the total resource utilization numbers shown below. Running the full sized problem in this synthesizable testbench setup (ex. inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA hardware. PipelineC generates VHDL for these designs but can also generate Verilog with an extra added conversion step.
 
@@ -54,8 +54,6 @@ Each solution's `.c` file is roughly implemented as:
 All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpga/handshake.html) handshaking. FIFOs are configured as first word fall through to have a handshake interface. RAM read vs write, address vs. data are all separate handshakes. This means that for example, the block RAM based designs shown here could easily be connected to a larger capacity longer latency memory like off chip DDR.
 
 Pipelines can take new input data every cycle and output data after some fixed number of cycles, free flowing without flow control. Autopipelining breaks the combinatorial logic of the pure function into multiple smaller comb. logic stages separated by pipeline registers (each adding a cycle of delay). For example, breaking a function in thirds, into three stages, requires 2 sets of pipeline registers and increases the latency to 2 cycles from input to output. In these designs the autopipelined section is also surrounded by input and output registers for a minimum latency of 2 cycles with no autopipelining (max latency depends on FMAX target for autopipelining). `input register -> autopipeline N>=0 cycle latency -> output register`. When wrapped with `valid-ready` handshaking a FIFO is included to support stalling/flow control (will see some extra RAM resources used).
-
-
 
 In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
