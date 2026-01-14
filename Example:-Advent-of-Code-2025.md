@@ -152,7 +152,7 @@ Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath widt
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
-`DIGITS_PER_CYCLE=8, find_max_2_digits 8 stage pipeline` Resources:
+`DIGITS_PER_CYCLE=8, find_max_2_digits 8 stage pipeline, bcd_to_value 1 stage pipeline` Resources:
 ```
 CARRY4 |    68
 LUT1   |     8
@@ -171,7 +171,7 @@ TODO "~operations per second"
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
-`DIGITS_PER_CYCLE=8, find_max_2_digits 5 stage pipeline` Resources:
+`DIGITS_PER_CYCLE=8, find_max_2_digits 5 stage pipeline, bcd_to_value 1 stage pipeline` Resources:
 ```
 CCU2C                         126
 LUT4                          206
