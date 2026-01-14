@@ -22,7 +22,7 @@ PipelineC is used to run synthesis and simulation. Instructions for setting up t
 Simulation can be run like so:
 
 ```
-PipelineC$ ./src/pipelinec examples/aof25/dayN.c --sim --comb --cocotb --ghdl --run CYCLES
+PipelineC$ ./src/pipelinec examples/aof25/day<N>.c --sim --comb --cocotb --ghdl --run <CYCLES>
 ```
 
 Synthesis (for autopipelining) can be run like so:
