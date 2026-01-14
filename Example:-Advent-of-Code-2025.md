@@ -441,3 +441,9 @@ TRELLIS_FF                    457
 `FMAX: ~ 100 MHz`
 
 TODO "~operations per second"
+
+
+# Happy Holidays and Happy New Year!
+
+Doing traditionally software focused programming problems like these Advent of Code puzzles in FPGA was quite the [nerd sniping](https://xkcd.com/356/) over the holiday break. These solutions take alot more effort when implemented in custom hardware than compared to your typical simple software program. Thanks to the folks at Jane Street for the fun idea :nerd_face: and for anyone taking the time to be reading this. -Julian
+
