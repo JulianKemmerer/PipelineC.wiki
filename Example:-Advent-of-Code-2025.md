@@ -407,7 +407,7 @@ The `line_fifo` FIFO is sized to hold an entire `LINE_WIDTH` line of characters.
 
 Use `--run 135` to simulate long enough to see the problem solution `Current total roll locations accessible: 13` printed to console.
 
-Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more complicated kernel functions than `center_roll_accessible`, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s).
+Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more complicated kernel functions than `center_roll_accessible`, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s). The `center_roll_accessible_pipeline` computes the kernel function for `one window per cycle`, with `WINDOW_WIDTH|HEIGHT=3` nine bytes of input, the throughput of the pipeline is `72 bits per cycle`.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
