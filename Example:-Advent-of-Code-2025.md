@@ -22,7 +22,7 @@ PipelineC is used to run synthesis and simulation. Instructions for setting up t
 Simulation can be run like so:
 
 ```
-PipelineC$ ./src/pipelinec examples/aof25/day<N>.c --sim --comb --cocotb --ghdl --run <CYCLES>
+PipelineC$ ./src/pipelinec examples/aof25/day<N>.c --sim --cocotb --ghdl --comb --run <CYCLES>
 ```
 
 Synthesis (for autopipelining) can be run like so:
@@ -87,7 +87,7 @@ input_line  [N]                      /
 current_line[N]
 ```
 
-One line per cycle means the problem `latency` scales linearly as more lines are processed. Use `--run 16` to simulate long enough to see the problem solution `Split count 21` printed to console.
+One line per cycle means the problem `latency` scales linearly as more lines are processed. Use `--comb --run 16` to simulate long enough to see the problem solution `Split count 21` printed to console.
 
 `Resources` grow with two components: the linear part from each character processed in parallel and the log2 portion from the binary tree of adders.
 
@@ -146,7 +146,7 @@ accum_joltage
 
 Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` characters of digits into the `find_max_2_digits_pipeline` pipeline. Once all digits of an entire input line bank of characters is seen and the line's max two digits found in `accum_max2digits`, the final digits undergo a conversion from ascii to binary via the `bcd_to_value_pipeline` pipeline. The output of that pipeline accumulates the unsigned total joltage value problem solution in `accum_joltage`.
 
-The `latency` for the problem grows as more digits of input are added, scales with total bank size divided by `DIGITS_PER_CYCLE`. Use `--run 13` to simulate long enough to see the problem solution `Total output joltage: 357` printed to console.
+The `latency` for the problem grows as more digits of input are added, scales with total bank size divided by `DIGITS_PER_CYCLE`. Use `--comb --run 13` to simulate long enough to see the problem solution `Total output joltage: 357` printed to console.
 
 Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine. `DIGITS_PER_CYCLE=8` means eight bytes `64 bits per cycle` is the throughput of the design.
 
@@ -205,7 +205,7 @@ accum_invalids
 
 Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZE=21` characters long string like `"1188511880-1188511890"` (null/zero padding as needed) into the design. Each number in the range pair can have `MAX_DIGITS_WIDTH=10` digits, plus the single `-` separator character. Then a pipeline decodes the range string, `decode_range_pipeline` computes things like: the position of the `-` for parsing, size of digit chunk to be repeated, and iteration range for forming possible repeating unit invalid IDs. `range_iterator_fsm` iterates over the range of repeating digit units to check. The unit of digits to repeat is sent through the `invalid_check_pipeline`. The full ID created by repeating a set of digits is checked to see if it is within the range as specified. The unsigned value of invalid IDs are accumulated inside `accum_invalids` for the problem solution.
 
-Because this design does some iteration, the `latency` for this problem is input dependent. Use `--run 23` to simulate long enough to see the problem solution `Output updated invalids sum + 38593859 = 1227775554` printed to console.
+Because this design does some iteration, the `latency` for this problem is input dependent. Use `--comb --run 23` to simulate long enough to see the problem solution `Output updated invalids sum + 38593859 = 1227775554` printed to console.
 
 Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. An `entire range string per cycle` with `MAX_DIGITS_WIDTH=10` per number means 21 bytes (two numbers with separator char) `168 bits per cycle` is the peak throughput of the design.
 
@@ -274,7 +274,7 @@ wr_out_ready  |      |  wr_resp_out
 
 The `n_points_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH` entries holds `N_POINTS_PER_CYCLE` tile point `point_t`s (.x,.y structs). Those groups of points are wrapped in a `n_points_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs pre-parsed unsigned valued `point_t` data from the `inputs_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input points, the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. The first group of points read from RAM is paired with all other remaining groups of points (and this repeated to cover all possible rectangles that can be formed). The `area_maximize_pipeline` takes a pair of these groups of points, two `n_points_t`s, and computes the maximum of all NxN rectangle areas formed by pairing the two groups of N points. As max computed areas flow out of the pipeline, `get_max_area` simply accumulates the total overall max seen area value for the problem solution.
 
-The iteration pairing points with all others means the total `latency` for the problem scales approximately like O(1/2 n^2). Use `--run 10` to simulate long enough to see the problem solution `Maximum area so far: 50` printed to console.
+The iteration pairing points with all others means the total `latency` for the problem scales approximately like O(1/2 n^2). Use `--comb --run 10` to simulate long enough to see the problem solution `Maximum area so far: 50` printed to console.
 
 Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than computing areas is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`). `N_POINTS_PER_CYCLE=2` means the `area_maximize_pipeline` is computing `2x2=4 rectangle areas per cycle`. The input to the pipeline is two sets of `N_POINTS_PER_CYCLE`, four points with `17b x,y values` makes the throughput at pipeline input `136 bits per cycle`.
 
@@ -335,7 +335,7 @@ input_ids_process <---> ctrl_fsm <---> input_ranges_process
 
 The `n_ranges_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH` entries holds `N_RANGES_PER_CYCLE` fresh range `range_t`s (.lo,.hi range boundary struct). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `input_ranges_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input ranges, the control FSM uses the `NEXT_IDS_INPUT` state to take an input ID from the `input_ids_process`. Input IDs arrive in groups of `N_IDS_PER_CYCLE`. With a set of input IDs to query for 'is fresh?' the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. Groups of `N_RANGES_PER_CYCLE` fresh ID ranges along with `N_IDS_PER_CYCLE` IDs are sent into the `is_fresh_pipeline` pipeline. Similar to Day 3 there is a [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_ranges` bit used to know when all range have been checked for a given input set of IDs. The pipeline computes an `id_is_fresh` flag for each of the input IDs by comparing against each of the input ranges. As 'is fresh' flags flow out of the pipeline, `get_fresh_ids_count` simply accumulates the total overall number of fresh IDs seen for the problem solution.
 
-The iteration of checking every ID against every range means the total `latency` for the problem scales approximately like O(n_ids * n_ranges). Use `--run 13` to simulate long enough to see the problem solution `Total fresh IDs: 3` printed to console.
+The iteration of checking every ID against every range means the total `latency` for the problem scales approximately like O(n_ids * n_ranges). Use `--comb --run 13` to simulate long enough to see the problem solution `Total fresh IDs: 3` printed to console.
 
 Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more complicated function than `is_fresh` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`). `N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3` means the `is_fresh_pipeline` is computing `2x3=6 'ID in range?' queries per cycle`. IDs are `50 bit values`, a range is two of them. The throughput at the pipeline input is then `7*50=350 bits per cycle`.
 
@@ -405,7 +405,7 @@ Input chars                   by reading from 3 fifo     output per cycle
 ```
 The `line_fifo` FIFO is sized to hold an entire `LINE_WIDTH` line of characters. Three instances of that FIFO are chained in series. Characters flow into the first FIFO, then into the second, and finally third. The state machine logic inside `sliding_window` reads from the FIFOs in such a way as to get new columns of data to shift into the 3x3 nine element set of registers. Each cycle the new shifted register contents are output from the window. The flow control `ready` feedback for one FIFOs outputs into another FIFOs inputs requires use of PipelineC specific [#pragma FEEDBACK](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics#feedback--backwards-propagating-signals--flow-control) wires that breaks normal feedforward C-like reasoning about variable values/'execution order'.
 
-The `latency` for this design increases for larger `LINE_WIDTH` and `WINDOW_HEIGHT` due to sliding window buffering. Use `--run 135` to simulate long enough to see the problem solution `Current total roll locations accessible: 13` printed to console.
+The `latency` for this design increases for larger `LINE_WIDTH` and `WINDOW_HEIGHT` due to sliding window buffering. Use `--comb --run 135` to simulate long enough to see the problem solution `Current total roll locations accessible: 13` printed to console.
 
 Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more complicated kernel functions than `center_roll_accessible`, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s). The `center_roll_accessible_pipeline` computes the kernel function for `one window per cycle`, with `WINDOW_WIDTH|HEIGHT=3` nine bytes of input, the throughput at the pipeline input is `72 bits per cycle`.
 
