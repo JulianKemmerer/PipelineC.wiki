@@ -17,7 +17,7 @@ Yosys+nextpnr (synthesis, Lattice ECP5)
 GHDL+cocotb (simulation)
 ```
 
-PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, clone the PipelineC repo and have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your Linux PATH. Compile [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) files from within the PipelineC directory:
+PipelineC is used to run synthesis and simulation. Instructions for setting up tools to work with PipelineC can be found [here](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). In short, clone the PipelineC repo and have [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) and/or Vivado executables in your Linux PATH. Compile [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) files from within the PipelineC directory, specify the day number `<N>` and how many cycles to simulate `<CYCLES>`:
 
 Simulation can be run like so:
 
