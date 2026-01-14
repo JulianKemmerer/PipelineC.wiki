@@ -2,7 +2,7 @@
 
 ***
 
-This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA 2025](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
+This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/2025) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA 2025](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
 
 # What is PipelineC? HLS?
 
