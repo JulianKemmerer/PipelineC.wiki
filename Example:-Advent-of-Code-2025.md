@@ -361,12 +361,12 @@ TODO "~operations per second"
 
 `N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3, RAM_DEPTH=256, is_fresh 1 stage pipeline` Resources:
 ```
-CCU2C                          96
-LUT4                          275
-TRELLIS_DPR16X4                64
-TRELLIS_FF                    172
+CCU2C                         374
+LUT4                         2496
+TRELLIS_DPR16X4               800
+TRELLIS_FF                    550
 ```
-`FMAX: ~ 80 MHz`
+`FMAX: ~ 90 MHz`
 
 There is some kind of issue causing the ctrl_fsm to synthesize in a way that shows lower FMAX than expected / and lower than when synthesized with rest of design...
 
