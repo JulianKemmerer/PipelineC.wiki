@@ -286,14 +286,14 @@ DSP48E1_3 |     1
 DSP48E1_4 |     1
 LUT1      |   178
 LUT2      |   292
-LUT3      |   384
+LUT3      |   436
 LUT4      |    78
 LUT5      |    87
 LUT6      |    42
 RAMB18E1  |     4
-SRL16E    |     1
-FDRE      |  1136
-FDSE      |     5
+SRL16E    |    61
+FDRE      |  1176
+FDSE      |    60
 ```
 `FMAX: ~ 150 MHz`
 
@@ -304,10 +304,10 @@ TODO "~operations per second"
 `N_POINTS_PER_CYCLE=2, RAM_DEPTH=512, area_maximize 4 stage pipeline` Resources:
 ```
 CCU2C                         359
-LUT4                         1197
+LUT4                         1382
 MULT18X18D                      4
-TRELLIS_DPR16X4               224
-TRELLIS_FF                    804
+TRELLIS_DPR16X4               272
+TRELLIS_FF                    834
 ```
 `FMAX: ~ 80 MHz`
 
