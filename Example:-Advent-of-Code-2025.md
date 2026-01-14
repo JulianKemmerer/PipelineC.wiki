@@ -342,18 +342,18 @@ Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more com
 `N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3, RAM_DEPTH=256, is_fresh 3 stage pipeline` Resources:
 ```
 CARRY4     |   184
-LUT1       |   569
-LUT2       |    66
-LUT3       |     7
-LUT4       |    28
-LUT5       |    15
-LUT6       |    22
+LUT1       |     2
+LUT2       |   635
+LUT3       |    12
+LUT4       |    21
+LUT5       |    20
+LUT6       |    18
 RAMB36E1_1 |     4
 SRL16E     |     2
-FDRE       |   190
-FDSE       |     9
+FDRE       |   782
+FDSE       |   338
 ```
-`FMAX: ~ 235 MHz`
+`FMAX: ~ 220 MHz`
 
 TODO "~operations per second"
 
@@ -367,8 +367,6 @@ TRELLIS_DPR16X4               800
 TRELLIS_FF                    550
 ```
 `FMAX: ~ 90 MHz`
-
-There is some kind of issue causing the ctrl_fsm to synthesize in a way that shows lower FMAX than expected / and lower than when synthesized with rest of design...
 
 TODO "~operations per second"
 
