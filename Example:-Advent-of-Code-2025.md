@@ -28,7 +28,7 @@ PipelineC$ ./src/pipelinec examples/aof25/day<N>.c --sim --comb --cocotb --ghdl 
 Synthesis (for autopipelining) can be run like so:
 
 ```
-PipelineC$ ./src/pipelinec examples/aof25/dayN.c
+PipelineC$ ./src/pipelinec examples/aof25/day<N>.c
 ```
 
 # Solution Structures
