@@ -337,7 +337,7 @@ The `n_ranges_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH
 
 Use `--run 13` to simulate long enough to see the problem solution `Total fresh IDs: 3` printed to console.
 
-Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more complicated function than `is_fresh` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`).
+Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more complicated function than `is_fresh` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`). `N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3` means the `is_fresh_pipeline` is computing `2x3=6 'ID in range?' queries per cycle`. IDs are `50 bit values`, a range is two of them. The throughput of the pipeline is then `7*50=350 bits per cycle`.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
