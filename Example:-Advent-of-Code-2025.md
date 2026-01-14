@@ -93,6 +93,8 @@ Use `--run 16` to simulate long enough to see the problem solution `Split count 
 
 The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
 
+One line per cycle with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design.
+
 **Xilinx Artix 7 Vivado Synthesis:**
 
 `LINE_WIDTH=142` Resources:
@@ -146,7 +148,7 @@ Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` character
 
 Use `--run 13` to simulate long enough to see the problem solution `Total output joltage: 357` printed to console.
 
-Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
+Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine. `DIGITS_PER_CYCLE=8` means eight bytes `64 bits per cycle` is the throughput of the design.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -205,7 +207,7 @@ Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZ
 
 Use `--run 23` to simulate long enough to see the problem solution `Output updated invalids sum + 38593859 = 1227775554` printed to console.
 
-Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. 
+Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. `MAX_DIGITS_WIDTH=10` per number means 21 bytes (two numbers with separator char) `168 bits per cycle` is the peak throughput of the design.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -274,7 +276,7 @@ The `n_points_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH
 
 Use `--run 10` to simulate long enough to see the problem solution `Maximum area so far: 50` printed to console.
 
-Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than computing areas is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`).
+Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than computing areas is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`). `N_POINTS_PER_CYCLE=2` means the `area_maximize_pipeline` is computing `2x2=4 rectangle areas per cycle`. The input to the pipeline is two sets of `N_POINTS_PER_CYCLE`, four points with `17b x,y values` makes the throughput of the pipeline `136 bits per cycle`.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
