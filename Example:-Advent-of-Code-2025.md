@@ -93,7 +93,7 @@ One line per cycle means the problem `latency` scales linearly as more lines are
 
 The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
 
-This entire line in one cycle design was easy to implement, and has a laughably large throughput from operating with such a wide datapath. However, scaling to larger `LINE_WIDTH` manifold diagrams is not easy. Unlike later solutions, this approach does not scale well. `One line per cycle` with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design.
+This entire line in one cycle design was easy to implement, and has a quite large throughput from operating with such a wide datapath. However, scaling to larger `LINE_WIDTH` manifold diagrams is not easy. Unlike later solutions, this approach does not scale well. `One line per cycle` with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -406,9 +406,7 @@ SRL16E   |    27
 FDRE     |   406
 FDSE     |    19
 ```
-`FMAX: ~ 170 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 170 MHz ~ 170 million window kernel functions per second ~ 12.24 Gbit per second pipeline input throughput`
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
@@ -419,9 +417,7 @@ DP16KD                          3
 LUT4                          222
 TRELLIS_FF                    457
 ```
-`FMAX: ~ 100 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 100 MHz ~ 100 million window kernel functions per second ~ 7.2 Gbit per second pipeline input throughput`
 
 
 # Happy Holidays and Happy New Year!
