@@ -1,12 +1,8 @@
-**WORK IN PROGRESS**
-
-***
-
 This page describes a series of examples from the [Advent of Code 2025](https://adventofcode.com/2025) problem set. The solutions were implemented in hardware as part of the [Advent of FPGA 2025](https://blog.janestreet.com/advent-of-fpga-challenge-2025/) challenge.
 
 # What is PipelineC? HLS?
 
-[PipelineC](https://github.com/JulianKemmerer/PipelineC) is a C-like [RTL](https://en.wikipedia.org/wiki/Register-transfer_level) language that supports automatically pipelining combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of design is combinatorial logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools can do already.
+[PipelineC](https://github.com/JulianKemmerer/PipelineC) is a C-like [RTL](https://en.wikipedia.org/wiki/Register-transfer_level) language that supports automatically pipelining combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) No, not yet. All the important design decisions: 'what part of the design is combinatorial logic? what is registers? what is an FSM? what is a RAM? what is a FIFO? what is a pipeline?' etc are all RTL-like and described directly in PipelineC code, not decided for you by the compiler. The automatic pipelining the compiler can do is conceptually similar to retiming that synthesis tools can do already.
 
 # Building
 
