@@ -218,9 +218,7 @@ SRL16E |   343
 FDRE   |  2406
 FDSE   |    29
 ```
-`FMAX: ~ 280 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 280 MHz ~ 280 million input range strings per second ~ 47.04 Gbit per second peak input throughput`
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
@@ -231,9 +229,7 @@ LUT4                         2669
 TRELLIS_DPR16X4                27
 TRELLIS_FF                   3808
 ```
-`FMAX: ~ 140 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 140 MHz ~ 140 million input range strings per second ~ 23.52 Gbit per second peak input throughput`
 
 
 # Day 9
