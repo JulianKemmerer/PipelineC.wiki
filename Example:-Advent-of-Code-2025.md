@@ -93,7 +93,7 @@ One line per cycle means the problem `latency` scales linearly as more lines are
 
 The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
 
-This entire line in one cycle design was easy to implement, and has a quite large throughput from operating with such a wide datapath. However, scaling to larger `LINE_WIDTH` manifold diagrams is not easy. Unlike later solutions, this approach does not scale well. `One line per cycle` with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design.
+`One line per cycle` with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design. This entire line in one cycle design was easy to implement, and has a quite large throughput from operating with such a wide datapath. However, scaling to larger `LINE_WIDTH` manifold diagrams is not easy. Unlike later solutions, this approach does not scale well.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -144,7 +144,7 @@ Each cycle the input process `inputs_process` sends `DIGITS_PER_CYCLE` character
 
 The `latency` for the problem grows as more digits of input are added, scales with total bank size divided by `DIGITS_PER_CYCLE`. Use `--comb --run 13` to simulate long enough to see the problem solution `Total output joltage: 357` printed to console.
 
-Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine. `DIGITS_PER_CYCLE=8` means eight bytes `64 bits per cycle` is the throughput of the design.
+`DIGITS_PER_CYCLE=8` means eight bytes `64 bits per cycle` is the throughput of the design. Scaling to more `DIGITS_PER_CYCLE` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `accum_max2digits` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -199,7 +199,7 @@ Each cycle the input process `inputs_process` sends an entire `MAX_RANGE_STR_SIZ
 
 Because this design does some iteration, the `latency` for this problem is input dependent. Use `--comb --run 23` to simulate long enough to see the problem solution `Output updated invalids sum + 38593859 = 1227775554` printed to console.
 
-Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine. An `entire range string per cycle` with `MAX_DIGITS_WIDTH=10` per number means 21 bytes (two numbers with separator char) `168 bits per cycle` is the peak throughput of the design.
+An `entire range string per cycle` with `MAX_DIGITS_WIDTH=10` per number means 21 bytes (two numbers with separator char) `168 bits per cycle` is the peak throughput of the design. Scaling to a larger `MAX_DIGITS_WIDTH` is easy: the increased pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `range_iterator_fsm` state machine.
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -264,7 +264,7 @@ The `n_points_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH
 
 The iteration pairing points with all others means the total `latency` for the problem scales approximately like O(1/2 n^2). Use `--comb --run 10` to simulate long enough to see the problem solution `Maximum area so far: 50` printed to console.
 
-Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than computing areas is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`). `N_POINTS_PER_CYCLE=2` means the `area_maximize_pipeline` is computing `2x2=4 rectangle areas per cycle`. The input to the pipeline is two sets of `N_POINTS_PER_CYCLE`, four points with `17b x,y values` makes the throughput at pipeline input `136 bits per cycle`.
+`N_POINTS_PER_CYCLE=2` means the `area_maximize_pipeline` is computing `2x2=4 rectangle areas per cycle`. The input to the pipeline is two sets of `N_POINTS_PER_CYCLE`, four points with `17b x,y values` makes the throughput at pipeline input `136 bits per cycle`. Scaling to a larger `N_POINTS_PER_CYCLE`, or more complicated function than computing areas is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_points_ram`).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -321,7 +321,7 @@ The `n_ranges_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH
 
 The iteration of checking every ID against every range means the total `latency` for the problem scales approximately like O(n_ids * n_ranges). Use `--comb --run 13` to simulate long enough to see the problem solution `Total fresh IDs: 3` printed to console.
 
-Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more complicated function than `is_fresh` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`). `N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3` means the `is_fresh_pipeline` is computing `2x3=6 'ID in range?' queries per cycle`. IDs are `50 bit values`, a range is two of them. The throughput at the pipeline input is then `7*50=350 bits per cycle`.
+`N_RANGES_PER_CYCLE=2, N_IDS_PER_CYCLE=3` means the `is_fresh_pipeline` is computing `2x3=6 'ID in range?' queries per cycle`. IDs are `50 bit values`, a range is two of them. The throughput at the pipeline input is then `7*50=350 bits per cycle`. Scaling to larger `N_RANGES_PER_CYCLE` and `N_IDS_PER_CYCLE`, or more a more complicated function than `is_fresh` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `ctrl_fsm` state machine (which includes the `n_ranges_ram`).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
@@ -388,7 +388,7 @@ The `line_fifo` FIFO is sized to hold an entire `LINE_WIDTH` line of characters.
 
 The `latency` for this design increases for larger `LINE_WIDTH` and `WINDOW_HEIGHT` due to sliding window buffering. Use `--comb --run 135` to simulate long enough to see the problem solution `Current total roll locations accessible: 13` printed to console.
 
-Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more complicated kernel functions than `center_roll_accessible`, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s). The `center_roll_accessible_pipeline` computes the kernel function for `one window per cycle`, with `WINDOW_WIDTH|HEIGHT=3` nine bytes of input, the throughput at the pipeline input is `72 bits per cycle`.
+The `center_roll_accessible_pipeline` computes the kernel function for `one window per cycle`, with `WINDOW_WIDTH|HEIGHT=3` nine bytes of input, the throughput at the pipeline input is `72 bits per cycle`. Scaling to a larger `WINDOW_HEIGHT` and `WINDOW_WIDTH` window sizes with more complicated kernel functions than `center_roll_accessible`, and more characters per line `LINE_WIDTH` is easy: the increased RAM and pipeline datapath width is handled as long as your FPGA has enough resources to instantiate in parallel, and the increased combinatorial logic depth is handled by autopipelining. `FMAX` is only limited by things that cannot be autopipelined. In this case, the `sliding_window` state machine (which includes the `line_fifo`s).
 
 **Xilinx Artix 7 Vivado Synthesis:**
 
