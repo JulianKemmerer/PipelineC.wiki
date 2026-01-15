@@ -161,9 +161,7 @@ SRL16E |    43
 FDRE   |   415
 FDSE   |    12
 ```
-`FMAX: ~ 180 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 180 MHz ~ 1.4 billion digits per second, 11.52 Gbit per second of input throughput`
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
@@ -173,9 +171,7 @@ CCU2C                         126
 LUT4                          206
 TRELLIS_FF                    346
 ```
-`FMAX: ~ 100 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 100 MHz ~ 800 million digits per second, 6.4 Gbit per second of input throughput`
 
 
 # Day 2
