@@ -33,7 +33,7 @@ PipelineC$ ./src/pipelinec examples/aof25/day<N>.c
 
 # Solution Structures
 
-Solutions do not directly ingest the puzzle input text file. Some ASCII to-from binary and string manipulation is done in hardware, but much is avoided in favor of structuring design inputs to, for ex., take full multi-digit unsigned numbers as input per cycle as opposed to parsing one ASCII digit per cycle. These designs do not attempt to make tradeoffs for using the fewest possible resources (i.e. working at a low throughput spreading computation out over time). Instead, these designs are meant to be very high throughput, consuming as many resources as you are able to allocate. And of course, the lowest possible latency design would just be combinatorial logic :smirk:
+Solutions do not directly ingest the puzzle input text file. Some ASCII to/from binary and string manipulation is done in hardware, but much is avoided in favor of structuring design inputs to, for ex., take full multi-digit unsigned numbers as input per cycle as opposed to parsing one ASCII digit per cycle. These designs do not attempt to make tradeoffs for using the fewest possible resources (i.e. working at a low throughput spreading computation out over time). Instead, these designs are meant to be very high throughput, consuming as many resources as you are able to allocate. And of course, the lowest possible latency design would just be combinatorial logic :smirk:
 
 Each `.c` file in [examples/aof25](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25) contains a testbench that can be simulated and synthesized. By default the testbench is setup to run the small example version of the problem shown on the Advent of Code website. The small amount of resources used by the testbench is included in the total resource utilization numbers shown below. Running the full sized problem in this synthesizable testbench setup (ex. inputs are stored in shift registers) might be prohibitively large, but the DUT itself is meant to be sized for the full problem, could be tested with real FPGA hardware. PipelineC generates VHDL for these designs but can also generate Verilog with an extra added conversion step.
 
@@ -55,7 +55,7 @@ All designs make use of latency insensitive [valid-ready](https://fpgacpu.ca/fpg
 
 Pipelines can take new input data every cycle and output data after some fixed number of cycles, free flowing without flow control. Autopipelining breaks the combinatorial logic of the pure function into multiple smaller comb. logic stages separated by pipeline registers (each adding a cycle of delay). For example, breaking a function in thirds, into three stages, requires 2 sets of pipeline registers and increases the latency to 2 cycles from input to output. In these designs the autopipelined section is also surrounded by input and output registers for a minimum latency of 2 cycles with no autopipelining (max latency depends on FMAX target for autopipelining). `input register -> autopipeline N>=0 cycle latency -> output register`. When wrapped with `valid-ready` handshaking a FIFO is included to support stalling/flow control (will see some extra RAM resources used).
 
-In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary axis: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
+In most of the designs, area/throughput|scale/efficiency of the hardware is configurable. Designs scale along two primary dimensions: pipeline size and RAM width. That is, how much compute is done per cycle and how much memory can be accessed per cycle. Using automatic pipelining it is easy to quickly scale to deeply pipelined and wide datapath designs that are limited only by chip level FPGA IO throughput.
 
 # Day 7
 ```
@@ -91,7 +91,7 @@ One line per cycle means the problem `latency` scales linearly as more lines are
 
 `Resources` grow with two components: the linear part from each character processed in parallel and the log2 portion from the binary tree of adders.
 
-The `FMAX` bottleneck in this design comes from how the binary tree of adders used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grow like a binary tree log2 etc.
+The `FMAX` bottleneck in this design comes from how the binary tree of adders is used to accumulate the number of splits this cycle. As the number of chars in each line `LINE_WIDTH` grows the path delay through these adders grows like a binary tree log2 etc.
 
 `One line per cycle` with `LINE_WIDTH=142` means 142 bytes `1136 bits per cycle` is the throughput of the design. This entire line in one cycle design was easy to implement, and has a quite large throughput from operating with such a wide datapath. However, scaling to larger `LINE_WIDTH` manifold diagrams is not easy. Unlike later solutions, this approach does not scale well.
 
@@ -315,7 +315,7 @@ input_ids_process <---> ctrl_fsm <---> input_ranges_process
                    get_fresh_ids_count
 ```
 
-[Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) is very similar to Day 9, almost a copy paste. As such, all the handshake signals to-from the RAM are not shown, see Day 9 diagram. What is new can be seen in the above diagram: there are two processes that supply inputs to the design.
+[Day 5](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/aof25/day5.c) is very similar to Day 9, almost a copy-paste. As such, all the handshake signals to/from the RAM are not shown, see Day 9 diagram. What is new can be seen in the above diagram: there are two processes that supply inputs to the design.
 
 The `n_ranges_ram` is a one cycle latency block RAM where each of the `RAM_DEPTH` entries holds `N_RANGES_PER_CYCLE` fresh range `range_t`s (.lo,.hi range boundary struct). Those groups of ranges are wrapped in a `n_ranges_t` struct for convenience. The orchestrating control state machine `ctrl_fsm` first directs data from the `input_ranges_process` into the RAM (`WRITE_INPUTS_INTO_RAM` state). After the RAM has been loaded with input ranges, the control FSM uses the `NEXT_IDS_INPUT` state to take an input ID from the `input_ids_process`. Input IDs arrive in groups of `N_IDS_PER_CYCLE`. With a set of input IDs to query for 'is fresh?' the control FSM begins issuing reads from RAM, the `READ_FROM_RAM_INTO_PIPELINE` state. Groups of `N_RANGES_PER_CYCLE` fresh ID ranges along with `N_IDS_PER_CYCLE` IDs are sent into the `is_fresh_pipeline` pipeline. Similar to Day 3 there is a [AXI-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c) 'tlast-like' `is_last_ranges` bit used to know when all ranges have been checked for a given input set of IDs. The pipeline computes an `id_is_fresh` flag for each of the input IDs by comparing against each of the input ranges. As 'is fresh' flags flow out of the pipeline, `get_fresh_ids_count` simply accumulates the total overall number of fresh IDs seen for the problem solution.
 
@@ -422,5 +422,7 @@ TRELLIS_FF                    457
 
 # Happy Holidays and Happy New Year!
 
-Doing traditionally software focused programming problems like these Advent of Code puzzles in FPGA was quite the [nerd sniping](https://xkcd.com/356/) over the holiday break. These solutions take alot more effort when implemented in custom hardware than your typical simple software program. Thanks to the folks at Jane Street for the fun idea :nerd_face: and for anyone taking the time to be reading this. -Julian
+Doing traditionally software focused programming problems like these Advent of Code puzzles in FPGA was quite the [nerd sniping](https://xkcd.com/356/) over the holiday break. These solutions take alot more effort when implemented in custom hardware than your typical simple software program. Thanks to the folks at Jane Street for the fun challenge :nerd_face: and for anyone taking the time to be reading this. 
+
+-Julian
 
