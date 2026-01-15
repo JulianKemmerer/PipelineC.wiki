@@ -87,7 +87,7 @@ Sometimes synthesis tool retiming doesn't behave as expected (or worse doesn't w
 
 # 'Verilog is C-like'
 
-Above the combinatorial logic discussed was a multiply `*` operator. What about functions?
+Above the combinatorial logic discussed was a multiply `*` operator. But what about functions in general?
 
 ```sv
 function [31:0] mul (int x, y);
