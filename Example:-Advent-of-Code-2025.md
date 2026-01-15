@@ -339,9 +339,7 @@ SRL16E     |     2
 FDRE       |   782
 FDSE       |   338
 ```
-`FMAX: ~ 220 MHz`
-
-TODO "~operations per second"
+`FMAX: ~ 220 MHz ~ 1.3 billion 'ID in range?' computations per second ~ 77 Gbit per second pipeline input throughput`
 
 **Lattice ECP5 OSS Cad Suite Synthesis:**
 
@@ -352,9 +350,8 @@ LUT4                         2496
 TRELLIS_DPR16X4               800
 TRELLIS_FF                    550
 ```
-`FMAX: ~ 90 MHz`
+`FMAX: ~ 90 MHz ~ 540 million 'ID in range?' computations per second ~ 31.5 Gbit per second pipeline input throughput`
 
-TODO "~operations per second"
 
 # Day 4
 
