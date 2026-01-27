@@ -10,11 +10,17 @@ https://en.wikipedia.org/wiki/ChaCha20-Poly1305
 
 ***
 
-This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that were used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation of WireGuard](https://github.com/chili-chips-ba/wireguard-fpga).
+This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation of WireGuard](https://github.com/chili-chips-ba/wireguard-fpga).
 
-TODO thank Nikola and Dutra
+I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI` as well as Nikola and the rest of the Chili.CHIPS team. Really appreciated all your help in making this implementation work and enjoyed working together.
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
+
+# Software Reference
+
+TODO C code start, much of pure math funcs used with little/no modification
+
+needed actual hardware design for state machines connecting pure math
 
 
 # Design
