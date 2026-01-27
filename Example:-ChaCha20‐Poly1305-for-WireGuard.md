@@ -10,9 +10,9 @@ https://en.wikipedia.org/wiki/ChaCha20-Poly1305
 
 ***
 
-This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation of WireGuard](https://github.com/chili-chips-ba/wireguard-fpga).
+This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation](https://github.com/chili-chips-ba/wireguard-fpga) of [WireGuard](https://www.wireguard.com/).
 
-I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI` as well as Nikola and the rest of the Chili.CHIPS team. Really appreciate all your help in making this implementation a success and enjoyed working together.
+I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI` as well as Nikola, Enio, Jasmin and the rest of the Chili.CHIPS team. Really appreciate all your help in making this implementation a success and enjoyed working together.
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
 
@@ -43,9 +43,9 @@ TODO chacha and poly
 <img width="1666" height="456" alt="chacha20 poly1305 key diagram" src="https://github.com/user-attachments/assets/9f7f51b5-69f3-4e45-b63e-008376458bf1" />
 
 
-### Poly1305 MAC
+### Poly1305
 
-<img width="697" height="377" alt="poly1305 accumulation diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
+<img width="697" height="377" alt="poly1305 iteration diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
 
 
 ## Control FSMs
@@ -65,10 +65,15 @@ TODO strip/append auth tag wait verify etc
 
 # Simulation
 
-TODO testbenches
+TODO testbenches, how to run
 
 
 # Evaluation
+
+TODO
+Auto pipeline results how to build
+area results (for shared version too)
+throughput results
 
 ## Poly1305 Throughput Bottleneck
 
