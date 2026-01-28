@@ -62,7 +62,7 @@ Decryption Procedure:
 | 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
 | 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
-Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. 
+Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1).
 
 The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC `chacha20_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
 
