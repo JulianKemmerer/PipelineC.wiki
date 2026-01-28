@@ -18,10 +18,49 @@ I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) use
 
 # Software Reference
 
-top/high level io, how many bytes etc
+At the highest level, the hardware is intended to implement these software C functions found in [sw/app/chacha20poly1305.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/2.sw/app/chacha20poly1305.c).
+
+```c
+int chacha20poly1305_encrypt(
+    uint8_t *ciphertext,
+    uint8_t *auth_tag,
+    const uint8_t *key,
+    const uint8_t *nonce,
+    const uint8_t *plaintext,
+    size_t plaintext_len,
+    const uint8_t *aad,
+    size_t aad_len
+);
+
+int chacha20poly1305_decrypt(
+    uint8_t *plaintext,
+    const uint8_t *key,
+    const uint8_t *nonce,
+    const uint8_t *ciphertext,
+    size_t ciphertext_len,
+    const uint8_t *auth_tag,
+    const uint8_t *aad,
+    size_t aad_len
+)
+```
+
+These functions primarily convert on byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data fields `aad`. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculated the auth tag and compares it against the expected input to verify the contents of the message.
+
+Encryption Steps: TODO use numbering with substeps as needed from software comments
+| Software   | Hardware |
+| ------------- | ------------- |
+| 1. Generate poly1305_key | TODO  |
+| 2. Encrypt plaintext  | TODO  |
+
+Decryption Steps:
+| Software   | Hardware |
+| ------------- | ------------- |
+| 1. Generate poly1305_key | TODO  |
+| 2. Decrypt ciphertext  | TODO  |
+
+
 
 TODO C code start, much of pure math funcs used with little/no modification
-
 needed actual hardware design for state machines connecting pure math
 
 
