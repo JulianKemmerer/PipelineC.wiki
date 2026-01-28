@@ -18,7 +18,7 @@ I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) use
 
 # Software Reference
 
-At the highest level, the hardware is intended to implement these software C functions found in [sw/app/chacha20poly1305.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/2.sw/app/chacha20poly1305.c).
+At the highest level, the [build/pipelinec_build/src](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build/src) hardware is intended to implement these software C functions found in [sw/app/chacha20poly1305.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/2.sw/app/chacha20poly1305.c).
 
 ```c
 int chacha20poly1305_encrypt(
@@ -46,21 +46,26 @@ int chacha20poly1305_decrypt(
 
 These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
 
-Encryption Procedure: TODO use numbering with substeps as needed from software comments
+Encryption Procedure:
 | Step | Software   | Hardware |
 | ---- | ------------- | ------------- |
-| 1. Generate poly1305_key | TODO | TODO  |
-| 2. Encrypt plaintext | TODO  | TODO  |
+| 1. Generate poly1305_key | `poly1305_key_gen` function | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=0 |
+| 2. Encrypt plaintext | `chacha20_encrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
+| 3. Prepare authenticated data | `mempy` into byte arrays  | `prep_auth_data_fsm` FSM |
+| 4. Compute Poly1305 tag | `poly1305_mac` function  | `poly1305_mac_fsm` FSM and `poly1305_mac_loop_body` pipeline |
 
 Decryption Procedure:
 | Step | Software   | Hardware |
 | ---- | ------------- | ------------- |
-| 1. Generate poly1305_key | TODO | TODO  |
-| 2. Decrypt ciphertext | TODO  | TODO  |
+| 1. Generate poly1305_key | `poly1305_key_gen` function | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=0 |
+| 2. Prepare authenticated data | `mempy` into byte arrays  | `prep_auth_data_fsm` FSM |
+| 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
+| 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
 
 
-TODO C code start, much of pure math funcs used with little/no modification
+
+TODO C code start, FSMs and pipelines much of pure math funcs used with little/no modification
 needed actual hardware design for state machines connecting pure math
 
 
