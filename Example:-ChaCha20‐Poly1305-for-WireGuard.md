@@ -79,33 +79,39 @@ TODO diagrams
 TODO pipelines fsms
 TODO main file and data flow file modular to support designs that share encrypt components
 
+## Top Level Dataflow
+
+### Encryptor
+
+![encryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/Encryption.png)
+
+TODO encrypt specific module functionality
+
+### Decryptor
+
+![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
+
+TODO decrypt specific module functionality
+
 ## Pipelines
 
 TODO chacha and poly
 
 ### ChaCha20
 
-<img width="1841" height="249" alt="chacha20 pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
+<img alt="chacha20 pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
 
-<img width="1666" height="456" alt="chacha20 poly1305 key diagram" src="https://github.com/user-attachments/assets/9f7f51b5-69f3-4e45-b63e-008376458bf1" />
+<img alt="chacha20 poly1305 key diagram" src="https://github.com/user-attachments/assets/9f7f51b5-69f3-4e45-b63e-008376458bf1" />
 
 
 ### Poly1305
 
-<img width="697" height="377" alt="poly1305 iteration diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
+<img alt="poly1305 iteration diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
 
 
 ## Control FSMs
 
 TODO strip/append auth tag wait verify etc
-
-## Encryptor
-
-![encryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/Encryption.png)
-
-## Decryptor
-
-![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
 
 ## Shared Encrypt and Decrypt
 
