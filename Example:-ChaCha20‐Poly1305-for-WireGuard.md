@@ -51,27 +51,30 @@ Encryption Procedure:
 | ---- | ------------- | ------------- |
 | 1. Generate poly1305_key | `poly1305_key_gen` function | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=0 |
 | 2. Encrypt plaintext | `chacha20_encrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
-| 3. Prepare authenticated data | `mempy` into byte arrays  | `prep_auth_data_fsm` FSM |
+| 3. Prepare authenticated data | `memcpy` into byte arrays  | `prep_auth_data_fsm` FSM |
 | 4. Compute Poly1305 tag | `poly1305_mac` function  | `poly1305_mac_fsm` FSM and `poly1305_mac_loop_body` pipeline |
 
 Decryption Procedure:
 | Step | Software   | Hardware |
 | ---- | ------------- | ------------- |
 | 1. Generate poly1305_key | `poly1305_key_gen` function | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=0 |
-| 2. Prepare authenticated data | `mempy` into byte arrays  | `prep_auth_data_fsm` FSM |
+| 2. Prepare authenticated data | `memcpy` into byte arrays  | `prep_auth_data_fsm` FSM |
 | 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
 | 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
+Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. 
 
+The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC `chacha20_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
 
-
-TODO C code start, FSMs and pipelines much of pure math funcs used with little/no modification
-needed actual hardware design for state machines connecting pure math
-
+The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. This corresponds to the PipelineC `poly1305_mac_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `poly1305_mac_fsm` finite state machine.
 
 # Design
 
 TODO top level IO streams and CSR inputs corresponding to sw 
+```
+HW VERSION of
+These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
+```
 TODO diagrams
 TODO pipelines fsms
 TODO main file and data flow file modular to support designs that share encrypt components
