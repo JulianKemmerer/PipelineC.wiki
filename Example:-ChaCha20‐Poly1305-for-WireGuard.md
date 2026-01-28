@@ -46,17 +46,17 @@ int chacha20poly1305_decrypt(
 
 These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
 
-Encryption Steps: TODO use numbering with substeps as needed from software comments
-| Software   | Hardware |
-| ------------- | ------------- |
-| 1. Generate poly1305_key | TODO  |
-| 2. Encrypt plaintext  | TODO  |
+Encryption Procedure: TODO use numbering with substeps as needed from software comments
+| Step | Software   | Hardware |
+| ---- | ------------- | ------------- |
+| 1. Generate poly1305_key | TODO | TODO  |
+| 2. Encrypt plaintext | TODO  | TODO  |
 
-Decryption Steps:
-| Software   | Hardware |
-| ------------- | ------------- |
-| 1. Generate poly1305_key | TODO  |
-| 2. Decrypt ciphertext  | TODO  |
+Decryption Procedure:
+| Step | Software   | Hardware |
+| ---- | ------------- | ------------- |
+| 1. Generate poly1305_key | TODO | TODO  |
+| 2. Decrypt ciphertext | TODO  | TODO  |
 
 
 
