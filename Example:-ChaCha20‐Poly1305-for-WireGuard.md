@@ -71,6 +71,36 @@ The top level `.c` files for the encryptor and decryptor blocks are [chacha20pol
 TODO top level IO streams Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse.
 TODO bus width show pipelinec types and some of helper macros for typedefs
 
+PipelineC streams and handshakes https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes
+
+```c
+#define CHACHA20_STATE_NWORDS 16
+#define CHACHA20_KEY_SIZE 32
+#define key_uint_t uint256_t
+#define CHACHA20_NONCE_SIZE 12
+#define nonce_uint_t uint96_t
+#define CHACHA20_BLOCK_SIZE 64
+
+#define POLY1305_BLOCK_SIZE 16
+#define POLY1305_KEY_SIZE 32
+#define poly1305_key_uint_t uint256_t
+#define poly1305_key_uint_from_bytes uint8_array32_le
+#define POLY1305_AUTH_TAG_SIZE 16
+#define poly1305_auth_tag_uint_t uint128_t
+#define poly1305_auth_tag_uint_from_bytes uint8_array16_le
+
+https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axis.h
+
+stream(poly1305_key_uint_t) poly1305_mac_key;
+
+// 16 byte wide AXIS port for data input
+stream(axis128_t) data_in;
+
+// 16-byte authentication tag output as DVR handshake
+stream(poly1305_auth_tag_uint_t) poly1305_mac_auth_tag;
+```
+
+
 ## Top Level Dataflow
 
 ### Encryptor
