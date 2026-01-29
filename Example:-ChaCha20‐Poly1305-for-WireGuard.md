@@ -62,7 +62,7 @@ Decryption Procedure:
 | 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
 | 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
-Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1).
+Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). Preparing authentication data along with some other authentication tag specifics are handled by state machines like `prep_auth_data_fsm` and `append/strip_auth_data` finite state machines.
 
 The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC `chacha20_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
 
@@ -71,6 +71,7 @@ The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, m
 # Design
 
 TODO top level IO streams and CSR inputs corresponding to sw 
+TODO bus width, diagrams only show forward data flow, dont show ready backwards
 ```
 HW VERSION of
 These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
@@ -87,11 +88,15 @@ TODO main file and data flow file modular to support designs that share encrypt 
 
 TODO encrypt specific module functionality
 
+The encryption dataflow shown above was derived from the software `chacha20poly1305_encrypt` function. [encrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/encrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
+
 ### Decryptor
 
 ![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
 
 TODO decrypt specific module functionality
+
+The decryption dataflow shown above was derived from the software `chacha20poly1305_decrypt` function. [decrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/decrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
 
 ## Pipelines
 
