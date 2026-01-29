@@ -1,16 +1,8 @@
 **WORK IN PROGRESS**
 
-
-https://github.com/chili-chips-ba/wireguard-fpga
-
-https://en.wikipedia.org/wiki/WireGuard#Protocol
-
-https://en.wikipedia.org/wiki/ChaCha20-Poly1305
-
-
 ***
 
-This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation](https://github.com/chili-chips-ba/wireguard-fpga) of [WireGuard](https://www.wireguard.com/).
+This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation](https://github.com/chili-chips-ba/wireguard-fpga) of [WireGuard's](https://www.wireguard.com/) [protocol](https://en.wikipedia.org/wiki/WireGuard#Protocol).
 
 I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI` as well as Nikola, Enio, Jasmin and the rest of the Chili.CHIPS team. Really appreciate all your help in making this implementation a success and enjoyed working together.
 
@@ -88,8 +80,6 @@ TODO main file and data flow files modular to support designs that share encrypt
 
 ![encryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/Encryption.png)
 
-TODO encrypt specific module functionality
-
 The encryption dataflow shown above was derived from the software `chacha20poly1305_encrypt` function. [encrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/encrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
 
 Specific to encryption the [append_auth_tag](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/append_auth_tag.c) state machine appends the bytes of the Poly1305 produced authentication tag into the output stream after the ciphertext.
@@ -97,8 +87,6 @@ Specific to encryption the [append_auth_tag](https://github.com/chili-chips-ba/w
 ### Decryptor
 
 ![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
-
-TODO decrypt specific module functionality
 
 The decryption dataflow shown above was derived from the software `chacha20poly1305_decrypt` function. [decrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/decrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
 
@@ -119,10 +107,6 @@ TODO chacha and poly
 
 <img alt="poly1305 iteration diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
 
-
-## Control FSMs
-
-TODO strip/append auth tag wait verify etc
 
 ## Shared Encrypt and Decrypt
 
