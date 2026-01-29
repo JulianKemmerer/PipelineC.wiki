@@ -62,17 +62,15 @@ The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, m
 
 # Design
 
-TODO top level IO streams and CSR inputs corresponding to sw 
-TODO bus width, diagrams only show forward data flow, dont show ready backwards
-show pipelinec types and some of helper macros for typedefs
-multiple main funcs and global variable wires is structure
-```
-HW VERSION of
-These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
-```
-TODO diagrams
-TODO pipelines fsms
-TODO main file and data flow files modular to support designs that share encrypt components
+The encryption and decryption blocks are separate PipelineC top level designs (but also can be combined, see later sections). The highest level of both designs can be thought of as a dataflow network. Each node/block/module of the network is one or more PipelineC [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#top-level-io) functions that are interconnected with each other via [global variable wires](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability#global-wiresports). Control register input fields like the `key`, `nonce`, and `aad` are top level ports that are globally wired to where they are used. These are not shown in the below diagrams.
+
+[Valid-ready handshaking](https://fpgacpu.ca/fpga/handshake.html) is used throughout. Arrows in the below diagrams only reflect the feedforward part of the handshake, the feedback ready signal going in the opposite direction is not shown.
+
+TODO main file for encrypt vs decrypt
+break down and data flow files modular to support designs that share encrypt components
+
+TODO top level IO streams Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse.
+TODO bus width show pipelinec types and some of helper macros for typedefs
 
 ## Top Level Dataflow
 
