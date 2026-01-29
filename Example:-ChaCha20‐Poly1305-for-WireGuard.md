@@ -72,13 +72,15 @@ The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, m
 
 TODO top level IO streams and CSR inputs corresponding to sw 
 TODO bus width, diagrams only show forward data flow, dont show ready backwards
+show pipelinec types and some of helper macros for typedefs
+multiple main funcs and global variable wires is structure
 ```
 HW VERSION of
 These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
 ```
 TODO diagrams
 TODO pipelines fsms
-TODO main file and data flow file modular to support designs that share encrypt components
+TODO main file and data flow files modular to support designs that share encrypt components
 
 ## Top Level Dataflow
 
@@ -90,6 +92,8 @@ TODO encrypt specific module functionality
 
 The encryption dataflow shown above was derived from the software `chacha20poly1305_encrypt` function. [encrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/encrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
 
+Specific to encryption the [append_auth_tag](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/append_auth_tag.c) state machine appends the bytes of the Poly1305 produced authentication tag into the output stream after the ciphertext.
+
 ### Decryptor
 
 ![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
@@ -97,6 +101,8 @@ The encryption dataflow shown above was derived from the software `chacha20poly1
 TODO decrypt specific module functionality
 
 The decryption dataflow shown above was derived from the software `chacha20poly1305_decrypt` function. [decrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/decrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
+
+There are a few components specific to decryption: the [strip_auth_tag](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/strip_auth_tag.c) state machine removes the bytes of the Poly1305 produced authentication tag from the input stream after the ciphertext. The [poly1305_verify](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_verify_decrypt.c) state machine first receives the incoming stripped auth tag, then waits to compare it to the calculated tag that poly1305 produces based on the received ciphertext. Finally the [wait_to_verify](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/wait_to_verify.c) state machine and FIFO buffer output plaintext while waiting for the poly1305_mac computation to complete and plaintext contents to be verified. The output is-verified bit is presented as an [AXIS tuser](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Stream) bit alongside the outgoing plaintext data stream.
 
 ## Pipelines
 
