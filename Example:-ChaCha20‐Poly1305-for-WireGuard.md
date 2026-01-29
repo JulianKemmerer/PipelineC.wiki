@@ -54,11 +54,11 @@ Decryption Procedure:
 | 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
 | 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
-Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). Preparing authentication data along with some other authentication tag specifics are handled by state machines like `prep_auth_data_fsm` and `append/strip_auth_data` finite state machines.
+Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). Preparing authentication data along with some other authentication tag specifics are handled by state machines like `prep_auth_data_fsm` and `append/strip_auth_data`.
 
-The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC `chacha20_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
+The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
 
-The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. This corresponds to the PipelineC `poly1305_mac_loop_body` synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `poly1305_mac_fsm` finite state machine.
+The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. This corresponds to the PipelineC [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `poly1305_mac_fsm` finite state machine.
 
 # Design
 
@@ -66,8 +66,7 @@ The encryption and decryption blocks are separate PipelineC top level designs (b
 
 [Valid-ready handshaking](https://fpgacpu.ca/fpga/handshake.html) is used throughout. Arrows in the below diagrams only reflect the feedforward part of the handshake, the feedback ready signal going in the opposite direction is not shown.
 
-TODO main file for encrypt vs decrypt
-break down and data flow files modular to support designs that share encrypt components
+The top level `.c` files for the encryptor and decryptor blocks are [chacha20poly1305_encrypt.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305_encrypt.c) and [chacha20poly1305_decrypt.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305_decrypt.c). Inside those files is simply more `#include`s of other files. This is done to organize definitions into header `.h` files and instances of hardware into `.c` files. This makes it easier to craft testbenches and have the two designs share resources (both discussed in later sections).
 
 TODO top level IO streams Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse.
 TODO bus width show pipelinec types and some of helper macros for typedefs
