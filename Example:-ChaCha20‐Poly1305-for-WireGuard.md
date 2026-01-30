@@ -125,13 +125,13 @@ There are a few components specific to decryption: the [strip_auth_tag](https://
 
 ## Pipelines
 
-Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Around those pipelines are state machines that implement the logic specific to each use case:
+Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Connected to those pipelines are state machines that implement the logic specific to each use case:
 
 ### ChaCha20
 
-<img alt="chacha20 dwidth pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
-
 The [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) pipeline is used by the [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) which has a few functions:
+
+<img alt="chacha20 dwidth pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
 
 The ChaCha20 block size is `64 bytes | 512bits` wide. This is four times larger than the `stream(axis128_t)` AXIS bus that is used everywhere else in the design. For that reason AXIS data width converting components from [axi/axis.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axis.h) are used at the input and output. Because of this bus width conversion factor of 4, the 512bit wide pipeline only receives input / produces output every four cycles, operating at one fourth its maximum throughput. This is what enables the sharing of resources between encryptor and decryptor blocks discussed in later sections.
 
@@ -141,18 +141,21 @@ The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This i
 
 ### Poly1305
 
+The [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) pipeline is used by the [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) to 'accumulate' as needed:
+
 <img alt="poly1305 iteration diagram" src="https://github.com/user-attachments/assets/8b3c3fa8-b2ea-4073-acc6-469101ac1a48" />
 
+A new block of data can only be processed once the `a` value from the previous block has been computed. For this reason the `poly1305_mac_fsm` does not use the pipeline at full throughput. The state machine sends input into the pipeline and waits for the output some cycles later. For a pipeline of `latency=N cycles` this 'only one in flight' behavior causes overall `throughput of 1/N maximum rate`. 
+
+Because of this reduced throughput use of the compute pipeline it is possible to share resources between encryptor and decryptor blocks. However, this reduced throughput is also the primary bottleneck of the design. Both of these points are addressed in later sections.
 
 ## Shared Encrypt and Decrypt
 
 TODO POLY_EXCLUDES_PIPELINE, CHACHA_EXCLUDES_PIPELINE
 
-
 # Simulation
 
 TODO testbenches, how to run
-
 
 # Evaluation
 
@@ -168,10 +171,3 @@ throughput results
 Shared pipeline could interleave N slower streams
 
 But MCP is lowest latency turn around for faster iterations and higher throughput
-
-
-
-
-
-
-
