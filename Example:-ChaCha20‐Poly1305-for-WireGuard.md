@@ -119,20 +119,25 @@ Specific to encryption the [append_auth_tag](https://github.com/chili-chips-ba/w
 
 ![decryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/chacha20poly1305_decrypt.png)
 
-The decryption dataflow shown above was derived from the software `chacha20poly1305_decrypt` function. [decrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/decrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the decrypt hardware for resource savings (see later evaluation sections).
+The decryption dataflow shown above was derived from the software `chacha20poly1305_decrypt` function. [decrypt_dataflow.c](build/pipelinec_build/src/chacha20poly1305/decrypt_dataflow.c) is the hardware that implements that dataflow wiring. Note that the chacha20 pipeline and poly1305 pipeline are able to (but not required to) be shared with the encrypt hardware for resource savings (see later evaluation sections).
 
 There are a few components specific to decryption: the [strip_auth_tag](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/strip_auth_tag.c) state machine removes the bytes of the Poly1305 produced authentication tag from the input stream after the ciphertext. The [poly1305_verify](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_verify_decrypt.c) state machine first receives the incoming stripped auth tag, then waits to compare it to the calculated tag that poly1305 produces based on the received ciphertext. Finally the [wait_to_verify](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/auth_tag/wait_to_verify.c) state machine and FIFO buffer output plaintext while waiting for the poly1305_mac computation to complete and plaintext contents to be verified. The output is-verified bit is presented as an [AXIS tuser](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Stream) bit alongside the outgoing plaintext data stream.
 
 ## Pipelines
 
-TODO chacha and poly
+Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Around those pipelines are state machines that implement the logic specific to each use case:
 
 ### ChaCha20
 
-<img alt="chacha20 pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
+<img alt="chacha20 dwidth pipeline diagram" src="https://github.com/user-attachments/assets/b2d70a72-95fb-4e6f-a7b5-a638c46235da" />
 
-<img alt="chacha20 poly1305 key diagram" src="https://github.com/user-attachments/assets/9f7f51b5-69f3-4e45-b63e-008376458bf1" />
+The [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) pipeline is used by the [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) which has a few functions:
 
+The ChaCha20 block size is `64 bytes | 512bits` wide. This is four times larger than the `stream(axis128_t)` AXIS bus that is used everywhere else in the design. For that reason AXIS data width converting components from [axi/axis.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axis.h) are used at the input and output. Because of this bus width conversion factor of 4, the 512bit wide pipeline only receives input / produces output every four cycles, operating at one fourth its maximum throughput. This is what enables the sharing of resources between encryptor and decryptor blocks discussed in later sections.
+
+<img alt="chacha20 poly1305 key pipeline diagram" src="https://github.com/user-attachments/assets/9f7f51b5-69f3-4e45-b63e-008376458bf1" />
+
+The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This is accomplished by muxing in zeros into the compute pipeline, and demuxing the output result as the key value. The input side and output side are decoupled and use AXIS tlast flowing through the pipeline to distinguish key data from message data. It is not required to wait for the `poly1305_key` output, the actual input data stream can begin flowing into pipeline after the initial key zeros input word.
 
 ### Poly1305
 
@@ -140,6 +145,8 @@ TODO chacha and poly
 
 
 ## Shared Encrypt and Decrypt
+
+TODO POLY_EXCLUDES_PIPELINE, CHACHA_EXCLUDES_PIPELINE
 
 
 # Simulation
@@ -156,7 +163,7 @@ throughput results
 
 ## Poly1305 Throughput Bottleneck
 
-## Poly1305 Throughput Improvement
+# Poly1305 Throughput Improvement
 
 Shared pipeline could interleave N slower streams
 
