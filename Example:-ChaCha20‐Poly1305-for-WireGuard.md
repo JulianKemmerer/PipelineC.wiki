@@ -107,6 +107,10 @@ stream(axis128_t) data_in;
 
 ## Top Level Dataflow
 
+### Preparing Authentication Data
+
+TODO what does common to all designs `prep_auth_data_fsm` do, what c file
+
 ### Encryptor
 
 ![encryption diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/3.build/pipelinec_build/doc/Encryption.png)
@@ -125,7 +129,7 @@ There are a few components specific to decryption: the [strip_auth_tag](https://
 
 ## Pipelines
 
-Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Connected to those pipelines are state machines that implement the logic specific to each use case:
+Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Connected to those pipelines are state machines that implement iteration logic specific to each use case:
 
 ### ChaCha20
 
