@@ -36,7 +36,7 @@ int chacha20poly1305_decrypt(
 )
 ```
 
-These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and and input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
+These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and an input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
 
 Encryption Procedure:
 | Step | Software   | Hardware |
@@ -155,7 +155,10 @@ Because of this reduced throughput use of the compute pipeline it is possible to
 
 ## Shared Encrypt and Decrypt
 
+As mentioned in above sections, both the ChaCha20 and Poly1305 pipelines are not used at their full throughput, with only some pipeline stages actively doing useful compute at a given time. Because of this, it is possible to interleave the data streams from both the encrypt and decrypt dataflows through a single shared pipeline. This creates a single `encrypt_decrypt_shared` design that can still operate at the same throughput as before for both data streams but uses half the pipeline compute resources.
+
 TODO POLY_EXCLUDES_PIPELINE, CHACHA_EXCLUDES_PIPELINE
+is there diagram for this? check discord
 
 # Simulation
 
