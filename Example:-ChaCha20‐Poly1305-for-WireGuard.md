@@ -159,11 +159,28 @@ As mentioned in above sections, both the ChaCha20 and Poly1305 pipelines are not
 
 The top level file for the shared design is [chacha20poly1305_encrypt_decrypt_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305_encrypt_decrypt_shared.c). A modular set of `#include`'s of other files along with preprocessor macros like `CHACHA_EXCLUDES_PIPELINE` and `POLY_EXCLUDES_PIPELINE` configure the design to not instantiate individual pipelines inside each encrypt|decrypt specific dataflow.
 
-Instead, inside the new files [chacha20_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20_pipeline_shared.c) and [poly1305_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_pipeline_shared.c) a single pipeline is wrapped with 2->1 input muxing, and 1->2 output demuxing. This shared round-robin mux-demux based interleaving is expose via a set of global variable interface wires that is identical to the not shared case.
+Instead, inside the new files [chacha20_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20_pipeline_shared.c) and [poly1305_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_pipeline_shared.c) single pipelines are wrapped with 2->1 input muxing, and 1->2 output demuxing. This shared round-robin mux-demux based interleaving is exposed via a set of global variable interface wires that is identical to the not shared case and is a drop in replacement.
 
 # Simulation
 
-TODO testbenches, how to run
+The [pipelinec_build](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build) directory has `.sh` shell scripts for running simulations. They require the `PIPELINEC` environment variable to be set pointing to your local PipelineC repo [src/pipelinec](https://github.com/JulianKemmerer/PipelineC/blob/master/src/pipelinec) executable path. These simulations are done using PipelineC's `--sim` [support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for launching basic single clock domain simulations of output VHDL using [--cocotb](https://www.cocotb.org/) and [--ghdl](https://ghdl.github.io/ghdl/). Each script specifies an output directory, simulation `--run` duration in cycles, and type of simulation.
+
+Pre-autopipelining combinatorial logic `--comb` simulations:
+* `build_sim_comb.sh` : encryption
+* `build_sim_comb_dec.sh` : decryption
+* `build_sim_comb_shared.sh` : shared encryption+decryption
+
+Post-autopipelining simulations:
+* `build_sim_pipe.sh` : encryption
+* `build_sim_pipe_dec.sh` : decryption
+* `build_sim_pipe_shared.sh` : shared encryption+decryption
+
+Testbenches contain two pairs of `plaintext` and `ciphertext`. The encryption testbench drives plaintext bytes into the design and checks for the expected output ciphertext - decryption does the reverse. The generated cocotb testbench will always report a passing test. To determine if the simulation had any actual errors, look for `ERROR`s printed out at any point prior to the `Test <num> DONE!` messages.
+
+Primary testbench files:
+* Encryption: [encrypt_tb.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305/encrypt_tb.c)
+* Decryption: [decrypt_tb.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305/decrypt_tb.c)
+
 
 # Evaluation
 
@@ -172,10 +189,27 @@ Auto pipeline results how to build
 area results (for shared version too)
 throughput results
 
+
+TODO final vhdl to verilog conversion with ghdl yosys
+
+
 ## Poly1305 Throughput Bottleneck
 
-# Poly1305 Throughput Improvement
+
+
+# Poly1305 Throughput Improvement: Multi Cycle Paths
+
 
 Shared pipeline could interleave N slower streams
 
 But MCP is lowest latency turn around for faster iterations and higher throughput
+
+
+# Future Work
+
+TODO?
+use less resources for chacha by using pipeline more than once?
+can instantiate multiple copies?
+interleave whole packets?
+
+
