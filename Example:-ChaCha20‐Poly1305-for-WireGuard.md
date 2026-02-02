@@ -155,13 +155,11 @@ Because of this reduced throughput use of the compute pipeline it is possible to
 
 ## Shared Encrypt and Decrypt
 
-As mentioned in above sections, both the ChaCha20 and Poly1305 pipelines are not used at their full throughput, with only some pipeline stages actively doing useful compute at a given time. Because of this, it is possible to interleave the data streams from both the encrypt and decrypt dataflows through a single shared pipeline. This creates a single `encrypt_decrypt_shared` design that can still operate at the same throughput as before for both data streams but uses half the pipeline compute resources.
+As mentioned in above sections, both the ChaCha20 and Poly1305 pipelines are not used at their full throughput, with only some pipeline stages actively doing useful compute at a given time. Because of this, it is possible to interleave the data streams from both the encrypt and decrypt dataflows through shared pipelines. This creates a single `encrypt_decrypt_shared` design that can still operate at the same throughput as before for both data streams but uses half the pipelined compute resources.
 
-The top level file for the shared design is [chacha20poly1305_encrypt_decrypt_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305_encrypt_decrypt_shared.c). Again using a modular set of `#include`'s of other files, and setting preprocessor macros like `CHACHA_EXCLUDES_PIPELINE`, `POLY_EXCLUDES_PIPELINE` causes the design to not instantiate the individual pipelines inside each encrypt|decrypt specific dataflow. Instead, 
+The top level file for the shared design is [chacha20poly1305_encrypt_decrypt_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305_encrypt_decrypt_shared.c). A modular set of `#include`'s of other files along with preprocessor macros like `CHACHA_EXCLUDES_PIPELINE` and `POLY_EXCLUDES_PIPELINE` configure the design to not instantiate individual pipelines inside each encrypt|decrypt specific dataflow.
 
-TODO POLY_EXCLUDES_PIPELINE, CHACHA_EXCLUDES_PIPELINE
-
-shared design exposes self like instances of original
+Instead, inside the new files [chacha20_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20_pipeline_shared.c) and [poly1305_pipeline_shared.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_pipeline_shared.c) a single pipeline is wrapped with 2->1 input muxing, and 1->2 output demuxing. This shared round-robin mux-demux based interleaving is expose via a set of global variable interface wires that is identical to the not shared case.
 
 # Simulation
 
