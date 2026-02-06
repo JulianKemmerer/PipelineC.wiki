@@ -7,30 +7,41 @@ This page describes implementing a basic video manipulation pipeline in Pipeline
 
 <img alt="three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
 
+A pixel stream from something like an [OV2640](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) camera digital video port [DVP](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/dvp/hardware) is cropped to a selected area of the image, scaled up by an integer factor, and finally positioned somewhere in the output frame buffer.
+
 # Video Stream
 
-This design uses a `stream(video_t)` type to represent the bus for transferring video data.
+This design uses [valid-ready handshaking](https://fpgacpu.ca/fpga/handshake.html) to transfer individual clock cycles of data. A PipelineC `stream` is used to represent the data bits and valid flag portion of the handshake. A `stream(type_t)` is a struct with `uint1_t .valid` flag and `type_t .data` data field. The [stream/stream.h](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) header provides macros for creating and using these stream types.
 
-A `stream` corresponds to the data bits and valid flag portion of a [valid-ready handshake](https://fpgacpu.ca/fpga/handshake.html). The [stream/stream.h](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) header provides macros for creating and using stream types.
+A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle along with frame boundary flags marking the last pixel in a line (EOL) and last line in a frame (EOF). The [TODO ndarray_stream.h]() header is used to define a `video_t` type. `ndarray(NDIMS, type_t)` is a struct type with `type_t .data` field and `uint1_t .eod[NDIMS];` flags for the end of each dimension. 
 
-TODO 
-Valid-ready handshaking is used for cycle-by-cycle flow controlled transfer of data, but 
+```c
+// Types for streaming a two dimensional frame one pixel at a time
+#include "ndarray_stream.h"
+DECL_NDARRAY_TYPE(2,pixel_t)
+DECL_STREAM_TYPE(ndarray(2,pixel_t))
+#define video_t ndarray(2,pixel_t)
+```
 
-A hardware data stream typically consists of
+In this `stream(video_t)` design with two a two dimensional image: eod[0] is end of line 'last pixel in line', eod[1] is end of frame 'last line of pixels' (a third dimension eod[2] could be end of a group of frames over time, etc).
+
+The blocks described below have typical inputs and outputs like:
+
+```c
+TODO
+```
+
+A just-wires pass through of data from input to output looks like:
+
+```c
+TODO
+```
+
+For more info on reading PipelineC, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
 
 
-A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle. However, this stream has bounds tha
 
-
-
-TODO organize and explain ndarray_stream.h end of line last pixel, end of frame last line
-then stream.h link to valid ready docs and stream handshake pipelinec docs
-link to and update camera example to output video stream
-TODO PipelineC types with valid eod etc
-Show skeleton module of stream in and out with readys
-
-
-## Decoder
+## Frame Decoder
 
 TODO decode module organize into video/decoder.h dont need device dir?
 
@@ -41,6 +52,9 @@ decoder and simple filter based on position, not pipeline but could be
 # Scale
 
 recirculating fifo buffer to repeat pixels and lines of pixels
+
+could make last re-cycle when dropping also enqueue next line
+can add extra fifo to fill and swap to ping pong style
 
 # Position
 
