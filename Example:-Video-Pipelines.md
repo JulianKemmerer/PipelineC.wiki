@@ -13,17 +13,17 @@ A pixel stream from something like an [OV2640](https://github.com/JulianKemmerer
 
 This design uses [valid-ready handshaking](https://fpgacpu.ca/fpga/handshake.html) to transfer individual clock cycles of data. A PipelineC `stream` is used to represent the data bits and valid flag portion of the handshake. A `stream(type_t)` is a struct with `uint1_t .valid` flag and `type_t .data` data field. The [stream/stream.h](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) header provides macros for creating and using these stream types.
 
-A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle along with frame boundary flags marking the last pixel in a line (EOL) and last line in a frame (EOF). The [TODO ndarray_stream.h]() header is used to define a `video_t` type used in this design. `ndarray(NDIMS, type_t)` is a struct type with `type_t .data` field and `uint1_t .eod[NDIMS];` flags for the end of each dimension.
+A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle along with frame boundary flags marking the last pixel in a line (EOL) and last line in a frame (EOF). The [TODO ndarray.h]() header is used to define a `video_t` type used in this design. `ndarray(NDIMS, type_t)` is a struct type with `type_t .data` field and `uint1_t .eod[NDIMS];` flags for the end of each dimension.
 
 ```c
 // Types for streaming a two dimensional frame one pixel at a time
-#include "ndarray_stream.h"
+#include "ndarray.h"
 DECL_NDARRAY_TYPE(2,pixel_t)
 DECL_STREAM_TYPE(ndarray(2,pixel_t))
 #define video_t ndarray(2,pixel_t)
 ```
 
-In this `stream(video_t)` design with two a two dimensional image: eod[0] is the end of line 'last pixel in line' flag, and eod[1] is the end of frame 'last line of pixels' flag (a third dimension eod[2] could be end of a group of frames over time, etc).
+In this `stream(video_t)` design with two a two dimensional image: eod[0] is the end of line `EOL` 'last pixel in line' flag, and eod[1] is the end of frame `EOF` 'last line of pixels' flag (a third dimension eod[2] could be end of a group of frames over time, etc).
 
 The blocks described below typically have inputs and outputs like:
 
@@ -50,6 +50,23 @@ For more info on reading PipelineC code, check out some [digital logic basics](h
 ## Frame Decoder
 
 TODO decode module organize into video/decoder.h dont need device dir?
+
+Using the `stream(video_t)` type with end of line (EOL) and end of frame (EOF) flags available with each incoming pixel it is possible to decode the current frame position for a video stream. As EOL/EOF is asserted it is known that the next pixel begins the next line or next frame.
+
+```c
+typedef struct frame_decoder_t{
+  stream(video_t) video_out;
+  uint16_t dim[2]; // 2d x,y pos
+  uint1_t ready_for_video_in;
+}frame_decoder_t;
+frame_decoder_t frame_decoder(
+  stream(video_t) video_in,
+  uint1_t ready_for_outputs
+)
+```
+
+The frame decoder [TODO link]() takes an input video stream and outputs a copy of that stream once the x,y position in the frame can be locked onto.
+
 
 # Crop
 
