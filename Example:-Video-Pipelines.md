@@ -46,6 +46,45 @@ ready_for_video_in = ready_for_video_out; // feedback flow control ready
 
 For more info on reading PipelineC code, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
 
+## Test Pattern
+
+TODO
+
+```c
+#define TPW 60
+#define TPH 60
+stream(video_t) test_pattern(
+  uint1_t ready_for_video_out
+){
+  static uint16_t x;
+  static uint16_t y;
+  // test square rgb pattern
+  stream(video_t) video_out;
+  uint16_t color_width = TPW / 3;
+  if(x < (1*color_width)){
+    video_out.data.data.r = 255;
+  }else if(x < (2*color_width)){
+    video_out.data.data.g = 255;
+  }else{
+    video_out.data.data.b = 255;
+  }
+  video_out.valid = 1;
+  video_out.data.eod[0] = x==(TPW-1); // last pixel / EOL
+  video_out.data.eod[1] = y==(TPH-1); // last line / EOF
+  if(video_out.valid & ready_for_video_out){
+    x += 1;
+    if(video_out.data.eod[0]){
+      y += 1;
+      x = 0;
+      if(video_out.data.eod[1]){
+        y = 0;
+      }
+    }
+  }
+  return video_out;
+}
+```
+
 
 ## Frame Decoder
 
