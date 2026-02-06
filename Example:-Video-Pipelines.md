@@ -3,13 +3,24 @@
 
 ***
 
-This page describes implementing a basic video manipulation pipeline in PipelineC. This work is used as part of the StreamSoC audio video demo TODO link.
+This page describes implementing a basic video manipulation pipeline in PipelineC. This work is used as part of the [StreamSoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) audio video demo.
 
-TODO add readme point here from stream_soc/video/README.md
-
-TODO image of 3 block chain of modules
+<img alt="three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
 
 # Video Stream
+
+This design uses a `stream(video_t)` type to represent the bus for transferring video data.
+
+A `stream` corresponds to the data bits and valid flag portion of a [valid-ready handshake](https://fpgacpu.ca/fpga/handshake.html). The [stream/stream.h](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) header provides macros for creating and using stream types.
+
+TODO 
+Valid-ready handshaking is used for cycle-by-cycle flow controlled transfer of data, but 
+
+A hardware data stream typically consists of
+
+
+A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle. However, this stream has bounds tha
+
 
 
 TODO organize and explain ndarray_stream.h end of line last pixel, end of frame last line
