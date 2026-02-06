@@ -42,6 +42,7 @@ extendable across dev boards
 
 ## FFT Visualizer and Video Feedback Experiment
 DO WRITEUP FOR VIDEO PIPELINE work alone Example: Video Pipeline
+LINK TO CAMERA demo too
 add full currently stream soc diagram
 is FFT SoC plus camera input added to dataflow
 with ice40 dev board too all pipelinec
