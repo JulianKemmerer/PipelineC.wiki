@@ -13,7 +13,7 @@ A pixel stream from something like an [OV2640](https://github.com/JulianKemmerer
 
 This design uses [valid-ready handshaking](https://fpgacpu.ca/fpga/handshake.html) to transfer individual clock cycles of data. A PipelineC `stream` is used to represent the data bits and valid flag portion of the handshake. A `stream(type_t)` is a struct with `uint1_t .valid` flag and `type_t .data` data field. The [stream/stream.h](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) header provides macros for creating and using these stream types.
 
-A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle along with frame boundary flags marking the last pixel in a line (EOL) and last line in a frame (EOF). The [TODO ndarray_stream.h]() header is used to define a `video_t` type. `ndarray(NDIMS, type_t)` is a struct type with `type_t .data` field and `uint1_t .eod[NDIMS];` flags for the end of each dimension. 
+A hardware video stream typically consists of a bus that can deliver one or more pixels each clock cycle along with frame boundary flags marking the last pixel in a line (EOL) and last line in a frame (EOF). The [TODO ndarray_stream.h]() header is used to define a `video_t` type used in this design. `ndarray(NDIMS, type_t)` is a struct type with `type_t .data` field and `uint1_t .eod[NDIMS];` flags for the end of each dimension.
 
 ```c
 // Types for streaming a two dimensional frame one pixel at a time
@@ -23,22 +23,28 @@ DECL_STREAM_TYPE(ndarray(2,pixel_t))
 #define video_t ndarray(2,pixel_t)
 ```
 
-In this `stream(video_t)` design with two a two dimensional image: eod[0] is end of line 'last pixel in line', eod[1] is end of frame 'last line of pixels' (a third dimension eod[2] could be end of a group of frames over time, etc).
+In this `stream(video_t)` design with two a two dimensional image: eod[0] is the end of line 'last pixel in line' flag, and eod[1] is the end of frame 'last line of pixels' flag (a third dimension eod[2] could be end of a group of frames over time, etc).
 
-The blocks described below have typical inputs and outputs like:
+The blocks described below typically have inputs and outputs like:
 
 ```c
-TODO
+// Input video handshake
+stream(video_t) video_in; // input into module
+uint1_t ready_for_video_in; // output from module
+
+// Output video handshake
+stream(video_t) video_out; // output from module
+uint1_t ready_for_video_out; // input into module
 ```
 
 A just-wires pass through of data from input to output looks like:
 
 ```c
-TODO
+video_out = video_in; // .data and .valid forward dataflow
+ready_for_video_in = ready_for_video_out; // feedback flow control ready 
 ```
 
-For more info on reading PipelineC, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
-
+For more info on reading PipelineC code, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
 
 
 ## Frame Decoder
@@ -48,6 +54,7 @@ TODO decode module organize into video/decoder.h dont need device dir?
 # Crop
 
 decoder and simple filter based on position, not pipeline but could be
+make ascii diagram
 
 # Scale
 
@@ -56,7 +63,11 @@ recirculating fifo buffer to repeat pixels and lines of pixels
 could make last re-cycle when dropping also enqueue next line
 can add extra fifo to fill and swap to ping pong style
 
+make ascii diagram
+
 # Position
 
 decoder and pipeline for mult+add for relative position and frame buffer address
 connects to AXI shared resource bus with helper fsm
+
+make ascii diagram
