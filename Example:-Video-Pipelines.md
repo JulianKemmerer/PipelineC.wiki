@@ -1,9 +1,5 @@
 **WORK IN PROGRESS**
 
-TODO SoC interface global wires?
-how to adjust settings?
-use UART WASD IJKL? 
-
 ***
 
 This page describes implementing a basic video manipulation pipeline in PipelineC. This work is used as part of the [StreamSoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) audio video demo.
@@ -133,7 +129,12 @@ typedef struct crop2d_params_t{
 }crop2d_params_t;
 ```
 
-TODO new EOL/EOF flags
+New frame boundary EOL/EOF flags are calculated using the cropped frame dimensions:
+
+```c
+o.video_out.data.eod[0] = decoded.dim[0] == params.bot_right_x;
+o.video_out.data.eod[1] = decoded.dim[1] == params.bot_right_y;
+```
 
 # Scale
 
@@ -149,22 +150,36 @@ C  D      C C D D
           C C D D
 ```
 
-Outputting the sequence of repeated pixels is accomplished by recirculating data through a FIFO that is large enough to hold and entire input line.
+Outputting the sequence of repeated pixels is accomplished by recirculating data through a FIFO that is large enough to hold an entire input line.
 
 ```
+    parameters --|
+                 |
+                \|/
+          |<-  state  <-|
+          |   machine   |
+         \|/           /|\
 video in --> line_fifo --> video out
-          |             |
-          |    state    |
-          |-< machine <-|
 ```
 
-TODO fsm states
+The state machine has two primary functions: accepting the video input stream and loading a line of pixels into the FIFO, and outputting pixels from the FIFO while they are recirculated back into the FIFO.
 
-recirculating fifo buffer to repeat pixels and lines of pixels
+```c
+typedef enum scale_state_t{
+  LOAD_PIXELS,
+  OUTPUT_PIXELS
+}scale_state_t;
+```
 
-could make last re-cycle when dropping also enqueue next line
-can add extra fifo to fill and swap to ping pong style
-TODO new EOL/EOF flags
+For example from the 2x2 -> 4x4 scaling diagram: the `LOAD_PIXELS` state would load the FIFO with the `A,B` pixels of the first input line. Then the `OUTPUT_PIXELS` state does iterations of the following: each pixel is output from the FIFO N times per line, and the pixels of an entire input line are recirculated back into the FIFO for a total of N repeated output lines. For example, the first line pixel `A` is output from the FIFO twice. The second copy of the `A` pixel is fed back into the write side of the FIFO for the next line. `B` is then also output twice and re-written back into the FIFO once. Then the process repeats again for the entire duplicated second output line (output `A` twice, `B` twice). After the final duplicated line is output, the FSM returns to the `LOAD_PIXELS` state to begin loading the `C,D` next input line.
+
+While the FSM is outputting pixels it is not accepting input pixels. Future work might enable loading the next line of pixels during the final duplicated line output where pixels are not being recirculated back into FIFO (somewhat combining LOAD and OUTPUT states). For this separate LOAD vs OUTPUT states reason it is likely that high data rate video streams would need a ping-ping FIFO setup where one FIFO is being filled while the other is being emptied/repeatedly recirculated.
+
+New frame boundary EOL/EOF flags are calculated using a combination of input frame boundary markers, counters for the width and height of duplicated pixels area, and the size scaling input parameter.
+
+```c
+o.video_out.data.eod[0] = fifo.data_out.eod[0] & (width_counter==(params.scale-1));
+o.video_out.data.eod[1] = is_last_input_line & (height_counter==(params.scale-1));
 
 
 # Position
@@ -176,3 +191,11 @@ decoder and pipeline for mult+add for relative position and frame buffer address
 connects to AXI shared resource bus with helper fsm
 
 make ascii diagram
+
+# StreamSoC Interface
+
+The image processing chain in this design in controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU.
+
+TODO SoC interface global wires?
+how to adjust settings?
+use UART WASD IJKL? 
