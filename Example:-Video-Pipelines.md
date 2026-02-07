@@ -107,6 +107,7 @@ typedef struct frame_decoder_t{
 frame_decoder_t frame_decoder(
   // Input video stream to be decoded
   stream(video_t) video_in,
+  // Input ready signal for output stream
   uint1_t ready_for_outputs
 )
 ```
@@ -241,7 +242,7 @@ The `GLOBAL_VALID_READY_PIPELINE_INST` macro is used to declare the `fb_pos_addr
 GLOBAL_VALID_READY_PIPELINE_INST(fb_pos_addr_pipeline, fb_pos_addr_t, fb_pos_addr, fb_pos_addr_req_t, 16)
 ```
 
-Finally a helper FSM provided by the `axi/axi_shared_bus.h` header is used to connect the stream of pixels and addresses coming out of the `fb_pos_addr_pipeline` into 32bit wide memory bus writes. The design does not wait to confirm each write has completed before issuing the next, writes are made back to back as fast as possible.
+Finally a `axi_shared_bus_t_write_start_logic` helper FSM provided by the `axi/axi_shared_bus.h` header is used to connect the stream of pixels and addresses coming out of the `fb_pos_addr_pipeline` into 32bit wide memory bus writes. The design does not wait to confirm each write has completed before issuing the next, writes are made back to back as fast as possible.
 
 # StreamSoC Interface
 
