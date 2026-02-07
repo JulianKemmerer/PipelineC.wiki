@@ -133,6 +133,8 @@ typedef struct crop2d_params_t{
 }crop2d_params_t;
 ```
 
+TODO new EOL/EOF flags
+
 # Scale
 
 The [scaling module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/scale/hardware/device.c) of this design does simple integer ratio upscaling via pixel duplication. For example, if the input is four pixels in a 2x2 grid, scaling the output by 2 creates a 4x4 output frame where each pixel has been duplicated 2x2=4 times.
@@ -156,15 +158,18 @@ video in --> line_fifo --> video out
           |-< machine <-|
 ```
 
-TODO 
+TODO fsm states
 
 recirculating fifo buffer to repeat pixels and lines of pixels
 
 could make last re-cycle when dropping also enqueue next line
 can add extra fifo to fill and swap to ping pong style
+TODO new EOL/EOF flags
 
 
 # Position
+
+The [frame buffer positioning module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/fb_pos/hardware/device.c) TODO
 
 TODO 
 decoder and pipeline for mult+add for relative position and frame buffer address
