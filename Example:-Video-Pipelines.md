@@ -191,18 +191,57 @@ o.video_out.data.eod[1] = is_last_input_line & (height_counter==(params.scale-1)
 
 # Position
 
-The [frame buffer positioning module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/fb_pos/hardware/device.c) TODO
+The [frame buffer positioning module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/fb_pos/hardware/device.c) takes a video stream as input and draws it in a particular position inside the output display. Placing an image into the frame involves doing writes of pixel data to appropriate places in memory. In this design the StreamSoC [VGA frame buffer](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/vga/hardware/device.c) is accessed via an [AXI-Lite like bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus).
 
 ```
-video in --> TODO make ascii diagram
+                        parameters --|
+                                     |
+                                    \|/
+video in -> frame_decoder -> fb_pos_addr_pipeline -> AXI write FSM -> writes into frame buffer
 ```
 
+First the input video stream pixel x,y position is decoded. Once the input position of the pixel is known, the `fb_pos_addr_pipeline` pipeline is used to compute the destination memory address given the desired frame position parameters. Finally the address and pixel pair are sent into a helper FSM that drives the memory bus to do the write.
 
-TODO 
-decoder and pipeline for mult+add for relative position and frame buffer address
-connects to AXI shared resource bus with helper fsm
+```c
+typedef struct fb_pos_params_t{
+  uint16_t xpos;
+  uint16_t ypos;
+}fb_pos_params_t;
+```
 
+In order to use some helper macros from the `global_func_inst.h` header, the function to be pipelined was formulated as a `output_t func(input_t)` signature with a single input and output of struct types.
 
+```c
+typedef struct fb_pos_addr_req_t{
+  pixel_t p;
+  uint16_t xpos;
+  uint16_t ypos;
+  fb_pos_params_t fb_pos;
+}fb_pos_addr_req_t;
+typedef struct fb_pos_addr_t{
+  pixel_t p;
+  uint32_t addr;
+}fb_pos_addr_t;
+fb_pos_addr_t fb_pos_addr(fb_pos_addr_req_t req){
+  fb_pos_addr_t o;
+  o.p = req.p;
+  o.addr = pos_to_addr(req.fb_pos.xpos + req.xpos, req.fb_pos.ypos + req.ypos);
+  return o;
+}
+```
+
+Being a pure combinatorial logic function, the math of adding the relative pixel position values and `pos_to_addr` address calculation (few multiplies) can be automatically pipelined for any target FPGA or operating frequency. There is no need to manually plan each pipeline stage specific for one target FPGA thus creating code that is not easily portable from device to device (or even just if clock frequencies change on current device).
+
+The `GLOBAL_VALID_READY_PIPELINE_INST` macro is used to declare the `fb_pos_addr_pipeline` pipeline and related valid-ready handshaking signals to connect to the pipeline (ex. `stream(fb_pos_addr_req_t) fb_pos_addr_pipeline_in`).
+
+```c
+#include "global_func_inst.h"
+// fb_pos_addr_pipeline: a pipeline of fb_pos_addr_t fb_pos_addr(fb_pos_addr_req_t) signature
+//   is given buffer space for up to 16 operations in flight
+GLOBAL_VALID_READY_PIPELINE_INST(fb_pos_addr_pipeline, fb_pos_addr_t, fb_pos_addr, fb_pos_addr_req_t, 16)
+```
+
+Finally a helper FSM provided by the `axi/axi_shared_bus.h` header is used to connect the stream of pixels and addresses coming out of the `fb_pos_addr_pipeline` into 32bit wide memory bus writes. The design does not wait to confirm each write has completed before issuing the next, writes are made back to back as fast as possible.
 
 # StreamSoC Interface
 
