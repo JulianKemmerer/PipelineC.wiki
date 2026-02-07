@@ -170,7 +170,7 @@ Outputting the sequence of repeated pixels is accomplished by recirculating data
 video in --> line_fifo --> video out
 ```
 
-The state machine has two primary functions: accepting the video input stream and loading a line of pixels into the FIFO, and outputting pixels from the FIFO while they are recirculated back into the FIFO.
+The state machine has two primary functions: accepting the video input stream loading a line of pixels into the FIFO, and outputting pixels from the FIFO while they are recirculated back into the FIFO.
 
 ```c
 typedef enum scale_state_t{
