@@ -36,14 +36,21 @@ stream(video_t) video_out; // output from module
 uint1_t ready_for_video_out; // input into module
 ```
 
-A just-wires pass through of data from input to output looks like:
+In diagrams below only the `stream` data+valid feed forward wires are shown from the connecting arrow `->` direction, opposite direction [feedback](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics#feedback--backwards-propagating-signals--flow-control) ready is implied:
+
+```
+video_in           -> video_out           // Shown
+ready_for_video_in <- ready_for_video_out // Not shown
+```
+
+For example, the code for a just-wires pass through of data from input to output looks like:
 
 ```c
 video_out = video_in; // .data and .valid forward dataflow
 ready_for_video_in = ready_for_video_out; // feedback flow control ready 
 ```
 
-For more info on reading PipelineC code, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
+For more info on reading PipelineC, check out some [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics).
 
 ## Test Pattern
 
@@ -173,7 +180,7 @@ typedef enum scale_state_t{
 
 For example from the 2x2 -> 4x4 scaling diagram: the `LOAD_PIXELS` state would load the FIFO with the `A,B` pixels of the first input line. Then the `OUTPUT_PIXELS` state does iterations of the following: each pixel is output from the FIFO N times per line, and the pixels of an entire input line are recirculated back into the FIFO for a total of N repeated output lines. For example, the first line pixel `A` is output from the FIFO twice. The second copy of the `A` pixel is fed back into the write side of the FIFO for the next line. `B` is then also output twice and re-written back into the FIFO once. Then the process repeats again for the entire duplicated second output line (output `A` twice, `B` twice). After the final duplicated line is output, the FSM returns to the `LOAD_PIXELS` state to begin loading the `C,D` next input line.
 
-While the FSM is outputting pixels it is not accepting input pixels. Future work might enable loading the next line of pixels during the final duplicated line output where pixels are not being recirculated back into FIFO (somewhat combining LOAD and OUTPUT states). For this separate LOAD vs OUTPUT states reason it is likely that high data rate video streams would need a ping-ping FIFO setup where one FIFO is being filled while the other is being emptied/repeatedly recirculated.
+While the FSM is outputting pixels it is not accepting input pixels. Future work might enable loading the next line of pixels during the final duplicated line output where pixels are not being recirculated back into the FIFO (somewhat combining LOAD and OUTPUT states). For this separate LOAD vs OUTPUT states reason it is likely that high data rate video streams would need a ping-pong dual FIFO setup where one FIFO is being filled while the other is being emptied/repeatedly recirculated.
 
 New frame boundary EOL/EOF flags are calculated using a combination of input frame boundary markers, counters for the width and height of duplicated pixels area, and the size scaling input parameter.
 
