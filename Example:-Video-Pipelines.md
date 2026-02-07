@@ -187,22 +187,27 @@ New frame boundary EOL/EOF flags are calculated using a combination of input fra
 ```c
 o.video_out.data.eod[0] = fifo.data_out.eod[0] & (width_counter==(params.scale-1));
 o.video_out.data.eod[1] = is_last_input_line & (height_counter==(params.scale-1));
-
+```
 
 # Position
 
 The [frame buffer positioning module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/fb_pos/hardware/device.c) TODO
 
+```
+video in --> TODO make ascii diagram
+```
+
+
 TODO 
 decoder and pipeline for mult+add for relative position and frame buffer address
 connects to AXI shared resource bus with helper fsm
 
-make ascii diagram
+
 
 # StreamSoC Interface
 
-The image processing chain in this design in controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU.
+The image processing chain in this design in controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU. Memory mapped control registers are used to supply the parameters for each module.
 
 TODO SoC interface global wires?
-how to adjust settings?
+how to have human adjust settings?
 use UART WASD IJKL? 
