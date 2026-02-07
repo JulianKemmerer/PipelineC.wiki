@@ -1,5 +1,8 @@
 **WORK IN PROGRESS**
 
+TODO SoC interface global wires?
+how to adjust settings?
+use UART WASD IJKL? 
 
 ***
 
@@ -109,8 +112,26 @@ The [frame_decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/exam
 
 # Crop
 
-decoder and simple filter based on position, not pipeline but could be
-make ascii diagram
+The [cropping module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/crop/hardware/device.c) takes a video stream as input and outputs only a selected area of the image in a smaller frame size output stream. 
+
+```
+                               parameters --|
+                                            |
+                                           \|/
+input video stream -> frame_decoder -> pixel filter -> output video stream
+
+```
+
+First the input pixel x,y position is decoded from the video stream. Once the position of the pixel is known, there is a simple set of comparisons made against the cropping parameters to filter out all pixels that are not inside the cropped area. The math of doing the compare is not pipelined, but could be. See later frame buffer position section for a pipeline example.
+
+```c
+typedef struct crop2d_params_t{
+  uint16_t top_left_x;
+  uint16_t top_left_y;
+  uint16_t bot_right_x;
+  uint16_t bot_right_y;
+}crop2d_params_t;
+```
 
 # Scale
 
