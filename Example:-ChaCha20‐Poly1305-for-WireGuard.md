@@ -184,13 +184,28 @@ Primary testbench files:
 
 # Evaluation
 
+To build the final output Verilog, scripts are available:
+
+* `build_verilog.sh` : encryption
+* `build_verilog_decrypt.sh` : decryption
+* `build_verilog_shared.sh` : shared encryption+decryption
+
+These scripts first do PipelineC autopipelining that produces output VHDL. Then a final conversion to Verilog is done via [GHDL+yosys](https://github.com/ghdl/ghdl-yosys-plugin).
+
+## Results
+
 TODO
 Auto pipeline results how to build
 area results (for shared version too)
 throughput results
 
+### Autopipelining
 
-TODO final vhdl to verilog conversion with ghdl yosys
+### Throughput
+
+### Area
+
+
 
 
 ## Poly1305 Throughput Bottleneck
