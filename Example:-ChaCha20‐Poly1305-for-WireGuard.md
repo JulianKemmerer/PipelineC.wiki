@@ -109,7 +109,10 @@ stream(axis128_t) data_in;
 
 ### Preparing Authentication Data
 
-TODO what does common to all designs `prep_auth_data_fsm` do, what c file
+The software memory copies that create the byte array of data to be authenticated by Poly1305 is implemented in hardware as a small FSM. The [prep_auth_data_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/prep_auth_data/prep_auth_data.h) adds leading and trailing bytes around the message stream.
+```
+AAD || padding || message || padding || AAD length || message length
+```
 
 ### Encryptor
 
