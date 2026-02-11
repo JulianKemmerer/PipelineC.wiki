@@ -163,7 +163,7 @@ Instead, inside the new files [chacha20_pipeline_shared.c](https://github.com/ch
 
 # Simulation
 
-The [pipelinec_build](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build) directory has `.sh` shell scripts for running simulations. They require the `PIPELINEC` environment variable to be set pointing to your local PipelineC repo [src/pipelinec](https://github.com/JulianKemmerer/PipelineC/blob/master/src/pipelinec) executable path. These simulations are done using PipelineC's `--sim` [support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for launching basic single clock domain simulations of output VHDL using [--cocotb](https://www.cocotb.org/) and [--ghdl](https://ghdl.github.io/ghdl/). Each script specifies an output directory, simulation `--run` duration in cycles, and type of simulation.
+The [pipelinec_build](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build) directory has `.sh` shell scripts for running simulations. They require the `PIPELINEC` environment variable to be set pointing to your local PipelineC repo [src/pipelinec](https://github.com/JulianKemmerer/PipelineC/blob/master/src/pipelinec) executable path. These simulations are done using PipelineC's `--sim` [support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) for launching basic single clock domain simulations of output VHDL using [--cocotb](https://www.cocotb.org/) and [--ghdl](https://ghdl.github.io/ghdl/). Each script specifies an output directory, simulation `--run` duration in cycles, and type of simulation. Autopipelining requires `vivado` to be installed.
 
 Pre-autopipelining combinatorial logic `--comb` simulations:
 * `build_sim_comb.sh` : encryption
@@ -190,7 +190,7 @@ To build the final output Verilog, scripts are available:
 * `build_verilog_decrypt.sh` : decryption
 * `build_verilog_shared.sh` : shared encryption+decryption
 
-These scripts first do PipelineC autopipelining that produces output VHDL. Then a final conversion to Verilog is done via [GHDL+yosys](https://github.com/ghdl/ghdl-yosys-plugin).
+These scripts first do PipelineC autopipelining that produces output VHDL, this requires `vivado` [to be installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). Then a final conversion to Verilog is done via [GHDL+yosys](https://github.com/ghdl/ghdl-yosys-plugin).
 
 ## Results
 
@@ -201,16 +201,53 @@ throughput results
 
 ### Autopipelining
 
+Autopipelining ensures that the large combinatorial logic pure functions of ChaCha20 and Poly1305 math are pipelined to meet the required `80 MHz FMAX`.
+
+* Decryption: 
+  * ChaCha20 _ stage pipeline
+  * Poly1305 _ stage pipeline
+* Encryption: 
+  * ChaCha20 _ stage pipeline
+  * Poly1305 _ stage pipeline
+* Shared Encryption + Decryption: 
+  * ChaCha20 _ stage pipeline
+  * Poly1305 _ stage pipeline
+
 ### Throughput
+
+TODO chacha bus size vs poly bus size
+
+* Decryption: 
+  * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
+  * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
+  * Bottleneck is Poly1305
+* Encryption: 
+  * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
+  * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
+  * Bottleneck is Poly1305
+* Shared Encryption + Decryption: 
+  * ChaCha20 pipeline used at `1/2 max throughput = _ Gbit per sec` sharing throughput between encrypt and decrypt
+  * Poly1305 pipeline used 'two in flight' sharing throughput between encrypt and decrypt
+  * Bottleneck is still Poly1305, shared design only saves resources, does not improve throughput overall.
 
 ### Area
 
-
-
+* Decryption: 
+```
+TODO
+```
+* Encryption: 
+```
+TODO
+```
+* Shared Encryption + Decryption: 
+```
+TODO
+```
 
 ## Poly1305 Throughput Bottleneck
 
-
+TODO as seen above
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
