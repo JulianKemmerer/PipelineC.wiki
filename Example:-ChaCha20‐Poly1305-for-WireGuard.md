@@ -213,12 +213,14 @@ Autopipelining ensures that the large combinatorial logic pure functions of ChaC
   * ChaCha20 _ stage pipeline
   * Poly1305 _ stage pipeline
 * Shared Encryption + Decryption: 
-  * ChaCha20 _ stage pipeline
-  * Poly1305 _ stage pipeline
+  * ChaCha20 31 stage pipeline
+  * Poly1305 6 stage pipeline
 
 ### Throughput
 
-The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`. The ChaCha20 pipeline operates at a bus width / block size four times that of the rest of the design: `512bit | 64bytes wide`.
+The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`, max throughput TODO. The ChaCha20 pipeline operates at a bus width / block size four times that of the rest of the design: `512bit | 64bytes wide`, max through TODO.
+
+TODO Poly1305 with an extra _ clock cycle for the turn-around cycle of compute output being registered back into input. TODO pipeline has IO regs too.
 
 * Decryption: 
   * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
@@ -230,7 +232,7 @@ The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`. The ChaC
   * Bottleneck is Poly1305
 * Shared Encryption + Decryption: 
   * ChaCha20 pipeline used at `1/2 max throughput = _ Gbit per sec` sharing throughput between encrypt and decrypt
-  * Poly1305 pipeline used 'two in flight' sharing throughput between encrypt and decrypt
+  * Poly1305 pipeline used 'two in flight' sharing throughput between encrypt and decrypt that are both able to have `1/8 max throughput = _ Gbit per sec` each
   * Bottleneck is still Poly1305, shared design only saves resources, does not improve throughput overall.
 
 ### Area
@@ -256,8 +258,9 @@ TODO as seen above
 
 TODO 
 Shared pipeline could interleave N slower streams
-
+What is MCP , some web link
 But MCP is lowest latency turn around for faster iterations and higher throughput
+TODO resources for poly pipeline vs poly MCP
 
 Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput =  _ Gbit per sec`.
 
