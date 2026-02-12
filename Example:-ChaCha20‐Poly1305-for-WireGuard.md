@@ -218,7 +218,7 @@ Autopipelining ensures that the large combinatorial logic pure functions of ChaC
 
 ### Throughput
 
-TODO chacha bus size vs poly bus size
+The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`. The ChaCha20 pipeline operates at a bus width / block size four times that of the rest of the design: `512bit | 64bytes wide`.
 
 * Decryption: 
   * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
@@ -254,10 +254,12 @@ TODO as seen above
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
-
+TODO 
 Shared pipeline could interleave N slower streams
 
 But MCP is lowest latency turn around for faster iterations and higher throughput
+
+Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput =  _ Gbit per sec`.
 
 
 # Future Work
