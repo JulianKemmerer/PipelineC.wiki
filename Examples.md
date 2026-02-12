@@ -17,6 +17,7 @@ This page is a table of contents for all examples.
   * [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet)
   * [Basic Neural Network](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network)
   * [Debug Probes](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Debug-Probes)
+* [Advent of Code 2025 Puzzles](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025)
 * [Advanced Graphics Demos Repo: PipelineC-Graphics](https://github.com/JulianKemmerer/PipelineC-Graphics/)
 * [Software Defined Radio FM Receiver](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FM-Radio-Demodulation)
 * [Vitis + Alveo](https://github.com/JulianKemmerer/PipelineC/wiki/Vitis) AXIS pipeline full demo flow from [@bartokon](https://github.com/bartokon)!
