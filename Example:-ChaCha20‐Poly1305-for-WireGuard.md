@@ -242,32 +242,19 @@ TODO
 ```
 * Shared Encryption + Decryption: 
 ```
-CARRY4     |  4022
-DSP48E1_11 |    10
-DSP48E1_12 |    49
-DSP48E1_13 |     4
-DSP48E1_14 |     6
-DSP48E1_15 |     2
-DSP48E1_16 |     2
-DSP48E1_17 |     5
-DSP48E1_18 |     4
-DSP48E1_19 |     6
-DSP48E1_20 |     1
-DSP48E1_21 |     1
-DSP48E1_3  |     6
-DSP48E1_4  |    45
-DSP48E1_5  |     9
-LUT1       |  1899
-LUT2       |  5115
-LUT3       | 13021
-LUT4       |  4731
-LUT5       |  5358
-LUT6       |  4044
-RAMB18E1   |     2
-RAMB36E1   |    10
-SRL16E     |    39
-SRLC32E    |   963
-FDRE       | 27951
+FDRE     | 27951 |        Flop & Latch |
+LUT3     | 13021 |                 LUT |
+LUT5     |  5358 |                 LUT |
+LUT2     |  5115 |                 LUT |
+LUT4     |  4731 |                 LUT |
+LUT6     |  4044 |                 LUT |
+CARRY4   |  4022 |          CarryLogic |
+LUT1     |  1899 |                 LUT |
+SRLC32E  |   963 |  Distributed Memory |
+DSP48E1  |   150 |    Block Arithmetic |
+SRL16E   |    39 |  Distributed Memory |
+RAMB36E1 |    10 |        Block Memory |
+RAMB18E1 |     2 |        Block Memory |
 ```
 
 ## Poly1305 Throughput Bottleneck
@@ -286,12 +273,27 @@ Through some PipelineC assisted synthesis runs, it was determined that the timin
 
 Not only is the latency through this path less than when pipelined, not needing registers for each pipelined cycle also saves some resources:  TODO summarize savings, check logs for not shared encrypt, from git PR
 
+TEMP encrypt with mcp resources
+|1     |CARRY4   |  3832|
+|2     |DSP48E1  |   150|
+|3     |LUT1     |  1010|
+|4     |LUT2     |  5916|
+|5     |LUT3     | 10261|
+|6     |LUT4     |  3035|
+|7     |LUT5     |  3026|
+|8     |LUT6     |  2013|
+|9     |RAMB18E1 |     1|
+|10    |RAMB36E1 |     8|
+|11    |SRLC32E  |   962|
+|12    |FDRE     | 21208|
+
 
 # Future Work
 
 TODO?
-use less resources for chacha by using pipeline more than once?
-can instantiate multiple copies?
-interleave whole packets?
+use less resources for chacha by using pipeline more than once (pipeline doesnt do full round of iters)
+can instantiate multiple copies of MCP?
+interleave whole packets? packet level parrelism instead of bytes within packet parrelism
+ex. interleave ~8 different packets through poly pipeline
 
 
