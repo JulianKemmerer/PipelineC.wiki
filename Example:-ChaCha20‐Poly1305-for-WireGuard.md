@@ -197,11 +197,6 @@ These scripts first do PipelineC autopipelining that produces output VHDL, this 
 
 ## Results
 
-TODO
-Auto pipeline results how to build
-area results (for shared version too)
-throughput results
-
 ### Autopipelining
 
 Autopipelining ensures that the large combinatorial logic pure functions of ChaCha20 and Poly1305 math are pipelined to meet the required `80 MHz FMAX`.
@@ -252,7 +247,7 @@ TODO
 
 ## Poly1305 Throughput Bottleneck
 
-TODO as seen above
+As seen above, the way the Poly1305 pipeline is used iteratively 'one in flight' ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes, i.e. how deep the compute pipeline is plus latency of IO regs.
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
@@ -263,6 +258,8 @@ But MCP is lowest latency turn around for faster iterations and higher throughpu
 TODO resources for poly pipeline vs poly MCP
 
 Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput =  _ Gbit per sec`.
+
+No only is the latency through this path less than when pipelined, not needing registers for each pipelined cycle also saves some resources:  TODO summarize savings from git PR
 
 
 # Future Work
