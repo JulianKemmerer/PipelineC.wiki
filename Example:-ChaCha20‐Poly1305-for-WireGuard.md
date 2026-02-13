@@ -213,21 +213,21 @@ Autopipelining ensures that the large combinatorial logic pure functions of ChaC
 
 ### Throughput
 
-The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`, max throughput TODO. The ChaCha20 pipeline operates at a bus width / block size four times that of the rest of the design: `512bit | 64bytes wide`, max through TODO.
+The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`, `max throughput 10.24 Gbps`. The ChaCha20 pipeline operates at a bus width / block size four times that of the rest of the design: `512bit | 64bytes wide`, `max throughput 40.96 Gbps`.
 
-TODO Poly1305 with an extra _ clock cycle for the turn-around cycle of compute output being registered back into input. TODO pipeline has IO regs too.
+In addition to auto-pipelining added latency, these pipelines are instantiated with surrounding input and output registers that add a few extra cycles of latency. Finally, Poly1305 iterations require an extra clock cycle for the 'turn-around' cycle of compute output being registered back into input. For those reasons the throughput dividing factor shown below is slightly longer than pipeline latency alone.
 
 * Decryption: 
-  * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
+  * ChaCha20 pipeline used at `1/4 max throughput = 2.56 Gbit per sec`
   * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
   * Bottleneck is Poly1305
 * Encryption: 
-  * ChaCha20 pipeline used at `1/4 max throughput = _ Gbit per sec`
+  * ChaCha20 pipeline used at `1/4 max throughput = 2.56 Gbit per sec`
   * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
   * Bottleneck is Poly1305
 * Shared Encryption + Decryption: 
-  * ChaCha20 pipeline used at `1/2 max throughput = _ Gbit per sec` sharing throughput between encrypt and decrypt
-  * Poly1305 pipeline used 'two in flight' sharing throughput between encrypt and decrypt that are both able to have `1/8 max throughput = _ Gbit per sec` each
+  * ChaCha20 pipeline used at `1/2 max throughput = 5.12 Gbit per sec` sharing throughput between encrypt and decrypt
+  * Poly1305 pipeline used 'two in flight' sharing cycles between encrypt and decrypt that are both able to have `1/8 max throughput = 1.28 Gbit per sec` each
   * Bottleneck is still Poly1305, shared design only saves resources, does not improve throughput overall.
 
 ### Area
@@ -242,12 +242,37 @@ TODO
 ```
 * Shared Encryption + Decryption: 
 ```
-TODO
+CARRY4     |  4022
+DSP48E1_11 |    10
+DSP48E1_12 |    49
+DSP48E1_13 |     4
+DSP48E1_14 |     6
+DSP48E1_15 |     2
+DSP48E1_16 |     2
+DSP48E1_17 |     5
+DSP48E1_18 |     4
+DSP48E1_19 |     6
+DSP48E1_20 |     1
+DSP48E1_21 |     1
+DSP48E1_3  |     6
+DSP48E1_4  |    45
+DSP48E1_5  |     9
+LUT1       |  1899
+LUT2       |  5115
+LUT3       | 13021
+LUT4       |  4731
+LUT5       |  5358
+LUT6       |  4044
+RAMB18E1   |     2
+RAMB36E1   |    10
+SRL16E     |    39
+SRLC32E    |   963
+FDRE       | 27951
 ```
 
 ## Poly1305 Throughput Bottleneck
 
-As seen above, the way the Poly1305 pipeline is used iteratively 'one in flight' ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes, i.e. how deep the compute pipeline is plus latency of IO regs.
+As seen above, the way the Poly1305 pipeline is used iteratively 'one in flight' ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes, i.e. how deep the compute pipeline is (plus latency of IO regs and turn-around).
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
@@ -257,9 +282,9 @@ What is MCP , some web link
 But MCP is lowest latency turn around for faster iterations and higher throughput
 TODO resources for poly pipeline vs poly MCP
 
-Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput =  _ Gbit per sec`.
+Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput = 2.048 Gbit per sec`, nearly doubled.
 
-No only is the latency through this path less than when pipelined, not needing registers for each pipelined cycle also saves some resources:  TODO summarize savings from git PR
+Not only is the latency through this path less than when pipelined, not needing registers for each pipelined cycle also saves some resources:  TODO summarize savings, check logs for not shared encrypt, from git PR
 
 
 # Future Work
