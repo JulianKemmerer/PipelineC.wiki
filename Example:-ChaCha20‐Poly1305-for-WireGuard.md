@@ -258,7 +258,20 @@ RAMB18E1 |     1 |        Block Memory
 ```
 * Decryption: 
 ```
-TODO
+FDRE     | 23795 |        Flop & Latch
+LUT3     | 10665 |                 LUT
+LUT2     |  5671 |                 LUT
+CARRY4   |  3854 |          CarryLogic
+LUT4     |  3209 |                 LUT
+LUT5     |  3064 |                 LUT
+LUT6     |  1942 |                 LUT
+LUT1     |  1328 |                 LUT
+SRLC32E  |   962 |  Distributed Memory
+DSP48E1  |   150 |    Block Arithmetic
+SRL16E   |    38 |  Distributed Memory
+RAMB36E1 |    10 |        Block Memory
+RAMB18E1 |     2 |        Block Memory
+MUXF7    |     1 |               MuxFx
 ```
 * Shared Encryption + Decryption: 
 ```
