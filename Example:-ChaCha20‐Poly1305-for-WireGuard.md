@@ -184,10 +184,9 @@ Primary testbench files:
 * Encryption: [encrypt_tb.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305/encrypt_tb.c)
 * Decryption: [decrypt_tb.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20poly1305/decrypt_tb.c)
 
-
 # Evaluation
 
-To build the final output Verilog, scripts are available:
+To build the final output Verilog, more scripts are available in the [pipelinec_build](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build) directory:
 
 * `build_verilog.sh` : encryption
 * `build_verilog_decrypt.sh` : decryption
@@ -201,10 +200,10 @@ These scripts first do PipelineC autopipelining that produces output VHDL, this 
 
 Autopipelining ensures that the large combinatorial logic pure functions of ChaCha20 and Poly1305 math are pipelined to meet the required `80 MHz FMAX`.
 
-* Decryption: 
-  * ChaCha20 _ stage pipeline
-  * Poly1305 _ stage pipeline
 * Encryption: 
+  * ChaCha20 31 stage pipeline
+  * Poly1305 6 stage pipeline
+* Decryption: 
   * ChaCha20 _ stage pipeline
   * Poly1305 _ stage pipeline
 * Shared Encryption + Decryption: 
@@ -217,11 +216,11 @@ The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`, `max thr
 
 In addition to auto-pipelining added latency, these pipelines are instantiated with surrounding input and output registers that add a few extra cycles of latency. Finally, Poly1305 iterations require an extra clock cycle for the 'turn-around' cycle of compute output being registered back into input. For those reasons the throughput dividing factor shown below is slightly longer than pipeline latency alone.
 
-* Decryption: 
+* Encryption: 
   * ChaCha20 pipeline used at `1/4 max throughput = 2.56 Gbit per sec`
   * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
   * Bottleneck is Poly1305
-* Encryption: 
+* Decryption: 
   * ChaCha20 pipeline used at `1/4 max throughput = 2.56 Gbit per sec`
   * Poly1305 pipeline used 'one in flight' for `1/_ max throughput =  _ Gbit per sec`
   * Bottleneck is Poly1305
@@ -232,11 +231,23 @@ In addition to auto-pipelining added latency, these pipelines are instantiated w
 
 ### Area
 
-* Decryption: 
-```
-TODO
-```
 * Encryption: 
+```
+FDRE     | 23363 |        Flop & Latch
+LUT3     | 10902 |                 LUT
+LUT2     |  5691 |                 LUT
+CARRY4   |  3843 |          CarryLogic
+LUT4     |  3164 |                 LUT
+LUT5     |  2502 |                 LUT
+LUT6     |  1925 |                 LUT
+LUT1     |  1326 |                 LUT
+SRLC32E  |   962 |  Distributed Memory
+DSP48E1  |   150 |    Block Arithmetic
+SRL16E   |    38 |  Distributed Memory
+RAMB36E1 |     8 |        Block Memory
+RAMB18E1 |     1 |        Block Memory
+```
+* Decryption: 
 ```
 TODO
 ```
@@ -259,19 +270,17 @@ RAMB18E1 |     2 |        Block Memory |
 
 ## Poly1305 Throughput Bottleneck
 
-As seen above, the way the Poly1305 pipeline is used iteratively 'one in flight' ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes, i.e. how deep the compute pipeline is (plus latency of IO regs and turn-around).
+As seen above, the way the Poly1305 computation 'accumulates' iteratively ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes.
+
+When pipelined, the `poly1305_mac_loop_body` computation is spread across multiple cycles by inserting register stages to break the long combinatorial path. This adds resources in the form of pipelining flip flops and also a small amount of additional LUTs for the 'uneven' breaking of some logic across stages. However, the pipeline is not fully utilized. As shown above this does allow sharing cycles of one pipeline between encryptor and decryptor dataflows which effectively doubles the throughput of the pipeline at any given time. But this interleaving does not increase the throughput for an individual encryption or decryption stream. Both are still limited to the Poly1305 iterative 'one in flight' throughput at max.
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
-TODO 
-Shared pipeline could interleave N slower streams
-What is MCP , some web link
-But MCP is lowest latency turn around for faster iterations and higher throughput
-TODO resources for poly pipeline vs poly MCP
+Because we are not using the pipeline at full utilization - the opposite actually just 'one in flight', there is no requirement that the computation be implemented as a pipeline. Instead [multi-cycle paths](https://en.wikipedia.org/wiki/Static_timing_analysis#False_Path_Problem) (MCPs) are a better alternative. MCPs instruct the timing analysis tool to allow for multiple cycles of clock time for a signal to propagate from a source to destination flip flop. No additional retiming/pipelining registers are needed. The combinatorial logic does not need to be 'split' at any point. Because of this the total latency for an iteration of Poly1305 should be significantly reduced. The only downside of using MCPs is the lack of uniform tool support. The big two FPGA makers support set multiple cycle path constraints but smaller FPGA companies and open source offerings often do not.
 
 Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput = 2.048 Gbit per sec`, nearly doubled.
 
-Not only is the latency through this path less than when pipelined, not needing registers for each pipelined cycle also saves some resources:  TODO summarize savings, check logs for not shared encrypt, from git PR
+Not only is the latency through this path less than when pipelined, not needing registers for each pipelined stage also saves some resources:  TODO summarize savings, check logs for not shared encrypt, from git PR
 
 TEMP encrypt with mcp resources
 |1     |CARRY4   |  3832|
