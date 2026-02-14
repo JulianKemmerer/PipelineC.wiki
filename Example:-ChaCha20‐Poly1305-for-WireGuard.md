@@ -132,7 +132,16 @@ There are a few components specific to decryption: the [strip_auth_tag](https://
 
 ## Pipelines
 
-Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. Connected to those pipelines are state machines that implement iteration logic specific to each use case:
+Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of combinatorial logic in the form of a C function. The PipelineC `global_func_inst.h` header and `GLOBAL_PIPELINE_INST_W_VALID_ID` macro are used to instantiate pipelines, for ex.:
+
+```c
+#include "global_func_inst.h"
+// poly1305_mac_compute :
+//   global pipeline out of u320_t poly1305_mac_loop_body(poly1305_mac_loop_body_in_t) function
+GLOBAL_PIPELINE_INST_W_VALID_ID(poly1305_mac_compute, u320_t, poly1305_mac_loop_body, poly1305_mac_loop_body_in_t)
+```
+
+Connected to those pipelines are state machines that implement iteration logic specific to each use case:
 
 ### ChaCha20
 
@@ -272,15 +281,24 @@ RAMB18E1 |     2 |        Block Memory |
 
 As seen above, the way the Poly1305 computation 'accumulates' iteratively ultimately limits the throughput of the design. The limiting factor is how many cycles each iteration takes.
 
-When pipelined, the `poly1305_mac_loop_body` computation is spread across multiple cycles by inserting register stages to break the long combinatorial path. This adds resources in the form of pipelining flip flops and also a small amount of additional LUTs for the 'uneven' breaking of some logic across stages. However, the pipeline is not fully utilized. As shown above this does allow sharing cycles of one pipeline between encryptor and decryptor dataflows which effectively doubles the throughput of the pipeline at any given time. But this interleaving does not increase the throughput for an individual encryption or decryption stream. Both are still limited to the Poly1305 iterative 'one in flight' throughput at max.
+When pipelined, the `poly1305_mac_loop_body` combinatorial logic is spread across multiple cycles by inserting register stages to break the long path. This adds resources in the form of pipelining flip flops and also a small amount of additional LUTs for the 'uneven' breaking of some logic across stages. However, the pipeline is not fully utilized. As shown above this does allow sharing cycles of one pipeline between encryptor and decryptor dataflows which effectively doubles the throughput of the pipeline at any given time. But this interleaving does not increase the throughput for an individual encryption or decryption stream. Both are still limited to the Poly1305 iterative 'one in flight' throughput at max.
 
 # Poly1305 Throughput Improvement: Multi Cycle Paths
 
 Because we are not using the pipeline at full utilization - the opposite actually just 'one in flight', there is no requirement that the computation be implemented as a pipeline. Instead [multi-cycle paths](https://en.wikipedia.org/wiki/Static_timing_analysis#False_Path_Problem) (MCPs) are a better alternative. MCPs instruct the timing analysis tool to allow for multiple cycles of clock time for a signal to propagate from a source to destination flip flop. No additional retiming/pipelining registers are needed. The combinatorial logic does not need to be 'split' at any point. Because of this the total latency for an iteration of Poly1305 should be significantly reduced. The only downside of using MCPs is the lack of uniform tool support. The big two FPGA makers support set multiple cycle path constraints but smaller FPGA companies and open source offerings often do not.
 
-Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. This Poly1305 compute MCP is used 'one in flight' still, with an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With the reduced latency per iteration, throughput is now `1/5 max throughput = 2.048 Gbit per sec`, nearly doubled.
+The PipelineC `mcp.h` header and `GLOBAL_VALID_READY_MCP_INST` macro are used to instantiate multi-cycle path compute modules and has the same valid-ready style interface as the `GLOBAL_PIPELINE_INST_W_VALID_ID` pipeline instance macro used before, for ex.:
 
-Not only is the latency through this path less than when pipelined, not needing registers for each pipelined stage also saves some resources:  TODO summarize savings, check logs for not shared encrypt, from git PR
+```c
+#include "mcp.h"
+// poly1305_mac_compute :
+//   global MCP out of u320_t poly1305_mac_loop_body(poly1305_mac_loop_body_in_t) function, 4 cycles
+GLOBAL_VALID_READY_MCP_INST(poly1305_mac_compute, u320_t, poly1305_mac_loop_body, poly1305_mac_loop_body_in_t, 4)
+```
+
+Through some PipelineC assisted synthesis runs, it was determined that the timing requirement for the multi-cycle-path (MCP) is `4 clock cycles`. After the Poly1305 compute four cycle MCP there is still an extra fifth clock cycle for the turn-around cycle of compute output being registered back into input. With this reduced latency per iteration, throughput is now `1/5 max throughput = 2.048 Gbit per sec`, nearly doubled.
+
+Not only is the latency through this path less than when pipelined, not needing registers for each pipelined stage also saves some resources: TODO summarize
 
 TEMP encrypt with mcp resources
 |1     |CARRY4   |  3832|
@@ -295,6 +313,8 @@ TEMP encrypt with mcp resources
 |10    |RAMB36E1 |     8|
 |11    |SRLC32E  |   962|
 |12    |FDRE     | 21208|
+
+
 
 
 # Future Work
