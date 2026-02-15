@@ -66,15 +66,12 @@ pipelinec ./examples/pipeline.c --comb
 ```
 **To produce a pipeline that meets timing at operating frequency `F`**:
 
-First [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.) 
-
-And then [open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to specify the target frequency and FPGA `PART`:
-
-Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
-
-Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
+* First [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
+* And then [open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to specify the target frequency and FPGA `PART`:
+  * Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
+  * Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
  
-Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the function to meet the target operating frequency.
+* Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the function to meet the target operating frequency.
 ```
 pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possible.
 ```
@@ -83,6 +80,10 @@ pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possib
 ```
 pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
 ```
+
+**Pipelines and other things**:
+
+Often pipelines are not the only component of a design. [pipeline_and_fsm.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline_and_fsm.c) shows connecting a pipeline to a state machine that handles inputs and outputs.
 
 ## Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi) right now!
 
@@ -107,6 +108,7 @@ pipelinec ./examples/cocotb/blink.c --comb --sim --cocotb --ghdl
 # Everyone wants to blink LEDs right? (or "more quick examples")
 
 **Check out this very old intro video about blinking leds:**
+
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
 Typical [blinking an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs) code:
