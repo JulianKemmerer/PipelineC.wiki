@@ -1,14 +1,16 @@
 # PipelineC
 
+Try [blinking an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs):
 ```
 # Install 'pipelinec' executable on Linux
 git clone https://github.com/JulianKemmerer/PipelineC.git
 cd PipelineC/
 export PATH=$PATH:$(pwd)/src
-# Run blink example
+
+# Build blink example
 pipelinec ./examples/blink.c
 ```
-Example Output: (final product is VHDL/Verilog files)
+Example console output: (final product is VHDL/Verilog files)
 ```
 ██████╗ ██╗██████╗ ███████╗██╗     ██╗███╗   ██╗███████╗ ██████╗
 ██╔══██╗██║██╔══██╗██╔════╝██║     ██║████╗  ██║██╔════╝██╔════╝
@@ -17,35 +19,11 @@ Example Output: (final product is VHDL/Verilog files)
 ██║     ██║██║     ███████╗███████╗██║██║ ╚████║███████╗╚██████╗
 ╚═╝     ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝
 
-Output directory: /pipelinec_output_blink.c_304105
-================== Parsing C Code to Logical Hierarchy ================================
-Parsing: /PipelineC/examples/blink.c
-Preprocessing file...
-Parsing C syntax...
-Parsing non-function definitions...
-Parsing derived fsm logic functions...
-Doing old-style code generation based on PipelineC supported text patterns...
-Parsing function logic...
-Parsing function: blink
-Elaborating pipeline hierarchies down to raw HDL logic...
-Doing obvious logic trimming/collapsing...
-Writing generated PipelineC code from elaboration to output directories...
-Writing cache of parsed information to file...
-================== Writing Resulting Logic to File ================================
-Building map of combinatorial logic...
-Writing log of integer math module instances: /pipelinec_output_blink.c_304105/integer_module_instances.log
-Writing VHDL files for all functions (as combinatorial logic)...
-Writing func blink ...
-Writing func BIN_OP_EQ_uint25_t_uint25_t ...
-Writing func MUX_uint1_t_uint1_t_uint1_t ...
-Writing func MUX_uint1_t_uint25_t_uint25_t ...
-Writing func UNARY_OP_NOT_uint1_t ...
-Writing func BIN_OP_PLUS_uint25_t_uint1_t ...
-Writing multi main top level files...
-Writing the constant struct+enum definitions as defined from C code...
-Writing clock cross definitions as parsed from C code...
-Writing finalized comb. logic synthesis tool files...
-Output VHDL files: /pipelinec_output_blink.c_304105/vhdl_files.txt
+Output directory: ./pipelinec_output_blink.c_304105
+...
+...
+...
+Output VHDL files: ./pipelinec_output_blink.c_304105/vhdl_files.txt
 ```
 
 **[What is PipelineC in < 10 mins? Overview Presentation:](https://youtu.be/uDYx7VfJ78o) [w/ slides](https://docs.google.com/presentation/d/1J_r2tMaK-HK7qykgFhkN31wlt1xJmuv3B4w5eMQyN_k/edit?usp=sharing) [and paper](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/LATTE23.pdf)!:**
@@ -86,28 +64,25 @@ Simulation:
 ```
 pipelinec ./examples/pipeline.c --comb
 ```
-**To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) first edit the example [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c).
-
-[In code](https://github.com/JulianKemmerer/PipelineC/issues/79) specify your target FPGA `PART` and [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.)
-
-Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
-
-Then run this command:
-```
-pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
-```
-
 **To produce a pipeline that meets timing at operating frequency `F`**:
 
-[Open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to also specify the target frequency:
+First [have tools installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool). (or install free [PyRTL](https://ucsbarchlab.github.io/PyRTL/) Python package for experimental ASIC timing models and provide no `PART` pragma.) 
+
+And then [open and edit](https://github.com/JulianKemmerer/PipelineC/issues/79) [pipeline.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline.c) to specify the target frequency and FPGA `PART`:
 
 Ex. `#pragma MAIN_MHZ my_pipeline F` says the `my_pipeline` function is a single top level `MAIN` function intended to run at `F`MHz.
+
+Ex. `#pragma PART "LFE5UM5G-85F-8BG756C"` for `ghdl+yosys+nextpnr` `ECP5U` flow.
  
 Since `my_pipeline` is a pure function the PipelineC tool will autopipeline the function to meet the target operating frequency.
 ```
 pipelinec ./examples/pipeline.c # Default no-arguments autopipelines when possible.
 ```
 
+**To produced a pipeline of user selected `N` clocks cycles** (N+1 total stages) run this command:
+```
+pipelinec ./examples/pipeline.c --coarse --sweep --start N --stop N
+```
 
 ## Simulate using [EDAPlayground](https://www.edaplayground.com/x/vWLi) right now!
 
@@ -134,6 +109,7 @@ pipelinec ./examples/cocotb/blink.c --comb --sim --cocotb --ghdl
 **Check out this very old intro video about blinking leds:**
 [![blinkvid](http://img.youtube.com/vi/UJYEon7NRSk/0.jpg)](https://youtu.be/UJYEon7NRSk "PipelineC Blink LEDs")
 
+Typical [blinking an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs) code:
 ```c
 // Example foo() blinking LEDs with counter state registers
 #include "uintN_t.h"  // uintN_t types for any N
@@ -162,6 +138,8 @@ uint1_t blink()
 }
 ```
 
+Fancy new experimental [finite state machine style code](https://github.com/JulianKemmerer/PipelineC/wiki/FSM-Style) for blinking an LED:
+
 ```c
 // Example generated state machine for blinking four leds
 uint4_t main()
@@ -177,6 +155,8 @@ uint4_t main()
   }
 }
 ```
+
+More pipeline examples:
 
 ```c
 // Example bar() which is a pure function
