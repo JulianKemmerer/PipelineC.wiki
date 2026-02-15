@@ -68,6 +68,8 @@ void my_main()
 }
 ```
 
+* [Multi-cycle paths](https://en.wikipedia.org/wiki/Static_timing_analysis#False_Path_Problem) (MCPs): Generate MCP constraints using the `MULTI_CYCLE` pragma. The [mcp.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/mcp.h) header provides a `GLOBAL_VALID_READY_MCP_INST` macro to instantiate the function, registers, and pragma as needed. That macro is a replacement for the pipeline macros used in [pipeline_and_fsm.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pipeline_and_fsm.c).
+
 # Variables
 
 * `MARK_DEBUG` : Mark a static local variable (register) with the VHDL `mark_debug` attribute. Ex.
