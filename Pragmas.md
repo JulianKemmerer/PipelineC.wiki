@@ -32,6 +32,8 @@ But - essentially being a custom C compiler - there are some pragmas involved:
   * Primarily used for deferring the synthesis/actual use of module internals until user is doing final implementation runs elsewhere.
   * Great for IP existing elsewhere/in another flow. Ex.
   * `#pragma FUNC_BLACKBOX my_func`
+* `FUNC_LATENCY`: Specify the fixed pipelined latency of a function. No extra auto-pipelining is done, function is used as-is as multi-cycle building block of larger pipelines. See [user_func_latency.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/user_func_latency.c) for more examples.
+  * `#pragma FUNC_LATENCY my_three_cycle_func 3`
 
 # Globally Visible Wires
 
