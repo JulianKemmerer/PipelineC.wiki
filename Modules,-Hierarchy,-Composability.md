@@ -1,6 +1,18 @@
 # Top Level IO
 
-Any function marked as a [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) 'MAIN',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
+For explicitly creating top level ports, macros from [compiler.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/compiler.h) can be used. The declared ports are [global variable wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables).
+
+```c
+#include "compiler.h"
+DECL_INPUT(type_t, name)
+DECL_OUTPUT(type_t, name)
+
+// Register versions have '_REG' appended to top level port names in output HDL
+DECL_INPUT_REG(type_t, name)
+DECL_OUTPUT_REG(type_t, name)
+```
+
+Otherwise any function marked as a [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) 'MAIN',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
 ex.
 
 ```c
@@ -21,9 +33,11 @@ port(
 end top;
 ```
 
+
+
 # Global Wires/Ports
 
-It has also proved useful to use [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports so multiple function instances can use the wires. For example:
+It has also [proved useful](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup#top-level-inputs-and-outputs) to use [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports so multiple function instances can use the wires. For example:
 
 ```c
 #pragma MAIN_MHZ my_main 100.0
@@ -42,11 +56,11 @@ some_input_val = my_global_input;
 my_global_output = some_output_val;
 ```
 
+## Feed forward vs point to point
+
 ![stylediagram](https://i.imgur.com/cJaG0CF.png)
 
-***
-
-# Feed forward nested functions
+## Feed forward nested functions
 ```c
 // sub.c
 output_t sub(input_t input)
@@ -64,7 +78,7 @@ output_t top(input_t input)
 }
 ``` 
 
-# Point to point wires between modules
+## Point to point wires between modules
 
 ```c
 // top.c
