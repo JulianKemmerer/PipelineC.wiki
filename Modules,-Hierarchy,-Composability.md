@@ -1,6 +1,7 @@
 # Top Level IO
 
-For explicitly creating top level ports, macros from [compiler.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/compiler.h) can be used. The declared ports are [global variable wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables).
+
+It has [proved useful](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup#top-level-inputs-and-outputs) to use [shared global variable wires](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) to create globally visible versions of ports so multiple function instances can easily use the port. Helper macros from [compiler.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/compiler.h) can be used to do this:
 
 ```c
 #include "compiler.h"
@@ -12,7 +13,7 @@ DECL_INPUT_REG(type_t, name)
 DECL_OUTPUT_REG(type_t, name)
 ```
 
-Otherwise any function marked as a [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) 'MAIN',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output arguments/value exposed as a port on the top level generated VHDL module.
+Otherwise any function marked as a [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) 'MAIN',  ex. `#pragma MAIN my_main_inst`, will have its inputs and output exposed as ports on the top level generated VHDL module.
 ex.
 
 ```c
@@ -33,28 +34,7 @@ port(
 end top;
 ```
 
-
-
 # Global Wires/Ports
-
-It has also [proved useful](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup#top-level-inputs-and-outputs) to use [shared global variables](https://github.com/JulianKemmerer/PipelineC/wiki/Global-Variables) [clock crossing mechanisms](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) to create globally visible versions of ports so multiple function instances can use the wires. For example:
-
-```c
-#pragma MAIN_MHZ my_main 100.0
-uint8_t my_global_input;
-uint8_t my_global_output;
-uint8_t my_main(uint8_t input_port_name)
-{
-  // Connect top level port to global port
-  my_global_input = input_port_name;
-  // Connect top level port to global port
-  uint8_t output_wire = my_global_output;
-  return output_wire;
-}
-// Later, anywhere in code can connect to the other side of those wires
-some_input_val = my_global_input;
-my_global_output = some_output_val;
-```
 
 ## Feed forward vs point to point
 
