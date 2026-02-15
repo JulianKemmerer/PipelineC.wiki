@@ -10,6 +10,29 @@ See more information on specifying top level [modules+connections](https://githu
 
 PipelineC [stateful functions](https://github.com/JulianKemmerer/PipelineC/wiki/Stateful-Functions) (functions that maintain state w/ static local variables) are just combinatorial logic and registers (can't be autopipelined), so they translate directly to HDL processes.
 
+Consider the following generic Verilog:
+```sv
+// Combinatorial logic with a storage register
+some_type_t the_reg;
+some_type_t the_wire;
+always_comb begin // inputs sync to clk
+  some_type_t input_variable;
+  some_type_t the_reg_variable;
+
+  input_variable = input_wire;
+  the_reg_variable = the_reg;
+
+  // ... Do work with 'input_variable', 'the_reg_variable'
+  // and other variables, functions, etc and it kinda looks like C ...
+
+  the_wire <= the_reg_variable;
+end
+always_ff@(posedge clk) begin
+  the_reg <= the_wire;
+end
+assign out = the_wire;
+```
+
 Consider the following generic VHDL:
 
 ```vhdl
@@ -103,6 +126,9 @@ uint1_t a_gate_example(uint1_t in0, uint1_t in1)
 ```
 
 # Counter
+
+![counter code and schematic](https://camo.githubusercontent.com/5e45447943a896cbd9eb5a84651e11589aa386c2f83ee8b822431f0f5cbcf53b/68747470733a2f2f696d6775722e636f6d2f525868766d4c6d6c2e706e67)
+
 ```c
 uint32_t counter(uint1_t increment)
 {
@@ -172,7 +198,7 @@ Clock crossing/wires traveling out and then back into the same function are iden
 
 # Hardware description specifics
 
-C syntax isn't ideal for all parts of hardware description. So there is a fair amount of syntax sugar, helper functions, and macros [already generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality and available for you to use.
+C syntax isn't ideal for all parts of hardware description. So there is a fair amount of syntax sugar, helper functions, and macros [already generated](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality) and available for you to use.
 
 # Raw HDL Escape Hatch + Existing IP
 [Write raw HDL](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) if you must.
