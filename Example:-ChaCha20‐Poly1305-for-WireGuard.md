@@ -58,11 +58,79 @@ Decryption Procedure:
 | 3. Compute+Verify Poly1305 tag | `poly1305_mac`,`poly1305_verify` function  | `poly1305_mac_fsm` FSM, `poly1305_mac_loop_body` pipeline, `poly1305_verify` and `wait_to_verify` FSMs |
 | 4. Decrypt ciphertext | `chacha20_decrypt` function  | `chacha20_fsm` FSM and `chacha20_loop_body` pipeline with counter=1+ |
 
-Software C components can be mapped to hardware counterparts. The majority of compute is done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions. `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the chacha blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). Preparing authentication data along with some other authentication tag specifics are handled by state machines like `prep_auth_data_fsm` and `append/strip_auth_data`.
+Software C components can be mapped to hardware counterparts. Preparing authentication data along with some other authentication tag specifics are handled by small state machines like `prep_auth_data_fsm` and `append/strip_auth_data`. The majority of hardware resources are for the compute done by the body of the per-data-block loops inside the ChaCha20 and Poly1305 functions:
 
-The `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s. This corresponds to the PipelineC [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `chacha20_fsm` finite state machine.
+## ChaCha20
 
-The `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. This corresponds to the PipelineC [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) synthesizable pure C function to be autopipelined. The logic of using the pipeline to iterate over the incoming block stream is in the `poly1305_mac_fsm` finite state machine.
+The software `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s.
+```c
+while (length > 0)
+{
+    chacha20_init(&state, key, nonce, counter);
+    chacha20_block(&state, &block);
+
+    size_t chunk_size = length > 64 ? 64 : length;
+    for (size_t i = 0; i < chunk_size; i++)
+    {
+        out[i] = in[i] ^ block_bytes[i];
+    }
+
+    counter++;
+    length -= chunk_size;
+    out += chunk_size;
+    in += chunk_size;
+}
+```
+This corresponds to the PipelineC [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) synthesizable pure C function to be autopipelined. Primary inputs and outputs of the pipeline are 512b wide blocks of data transported over AXI-Stream.
+```c
+typedef struct chacha20_loop_body_in_t
+{
+  axis512_t axis_in; // Stream of 64 byte blocks
+  uint8_t key[CHACHA20_KEY_SIZE]; 
+  uint8_t nonce[CHACHA20_NONCE_SIZE];
+  uint32_t counter;
+} chacha20_loop_body_in_t;
+axis512_t chacha20_loop_body(chacha20_loop_body_in_t inputs);
+```
+The logic of using the pipeline to iterate over the incoming block stream is in the [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) finite state machine.
+
+## Poly1305
+
+The software `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. 
+```c
+for (size_t i = 0; i < blocks; i++)
+{
+    uint320_t n;
+    bytes_to_uint320(&n, message + (i * BLOCK_SIZE), BLOCK_SIZE);
+
+    // Set the high bit (2^128)
+    n.limbs[2] |= 0x1;
+
+    // a += n
+    uint320_add(&a, &a, &n);
+
+    // a *= r
+    uint320_t temp = a;
+    uint320_mul(&a, &temp, &r);
+
+    // a %= p
+    uint320_mod_prime(&a);
+}
+```
+This corresponds to the PipelineC [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) synthesizable pure C function to be autopipelined. The pipeline takes a data block and current `r`,`a` values as input and outputs the next `a` value to be used with the next data block.
+```c
+typedef struct poly1305_mac_loop_body_in_t{
+    uint8_t block_bytes[POLY1305_BLOCK_SIZE];
+    u320_t r;
+    u320_t a;
+} poly1305_mac_loop_body_in_t;
+u320_t poly1305_mac_loop_body(poly1305_mac_loop_body_in_t inputs);
+```
+The logic of using the pipeline to iterate over the incoming block stream is in the [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) finite state machine.
+
+### Poly1305 Key Generation
+
+Poly1304 key generation `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the ChaCha20 blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). These two cases are controlled by the `chacha20_fsm`.
 
 # Design
 
