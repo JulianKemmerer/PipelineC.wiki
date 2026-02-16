@@ -223,12 +223,12 @@ The Poly1305 pipeline (like rest of design) is `128bit | 16bytes wide`, `max thr
 In addition to auto-pipelining added latency, these pipelines are instantiated with surrounding input and output registers that add a few extra cycles of latency. Finally, Poly1305 iterations require an extra clock cycle for the 'turn-around' cycle of compute output being registered back into input. For those reasons the throughput dividing factor shown below is slightly longer than pipeline latency alone.
 
 * Separate Encryption + Decryption Designs: 
-  * ChaCha20 pipeline used at `1/4 max throughput = 2.56 Gbit per sec`
+  * ChaCha20 pipeline used at `1/4 max throughput = 10.24 Gbit per sec`
   * Poly1305 pipeline used 'one in flight' through pipeline for `1/7 max throughput = 1.46 Gbit per sec`
   * Bottleneck is Poly1305
 * Shared Encryption + Decryption Pipelines Design: 
-  * ChaCha20 pipeline used at `1/2 max throughput = 5.12 Gbit per sec` sharing that total throughput between encrypt and decrypt
-  * Poly1305 pipeline used 'two in flight' sharing cycles between encrypt and decrypt that are both able to have `1/8 max throughput = 1.28 Gbit per sec` each. Extra latency / throughput reduction is from inefficient toggling round-robin sharing of pipeline inputs. Could improve with better arbitration logic.
+  * ChaCha20 pipeline used at `1/2 max throughput = 20.48 Gbit per sec` sharing that total throughput between encrypt and decrypt
+  * Poly1305 pipeline used 'two in flight' sharing cycles between encrypt and decrypt streams that are both able to have `1/8 max throughput = 1.28 Gbit per sec` each. Extra latency / throughput reduction is from inefficient toggling round-robin sharing of pipeline inputs. Could improve with better arbitration logic.
   * Bottleneck is still Poly1305, shared design only saves resources, does not improve throughput overall.
 
 ### Area
