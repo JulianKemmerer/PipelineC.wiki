@@ -13,30 +13,34 @@ I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) use
 At the highest level, the [build/pipelinec_build/src](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build/src) hardware is intended to implement these software C functions found in [sw/app/chacha20poly1305.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/2.sw/app/chacha20poly1305.c).
 
 ```c
+// Software argument:          // Hardware equivalent
+
 int chacha20poly1305_encrypt(
-    uint8_t *ciphertext,
-    uint8_t *auth_tag,
-    const uint8_t *key,
-    const uint8_t *nonce,
-    const uint8_t *plaintext,
-    size_t plaintext_len,
-    const uint8_t *aad,
-    size_t aad_len
+    uint8_t *ciphertext,       // AXI-Stream output
+    uint8_t *auth_tag,         // Output in ciphertext stream
+    const uint8_t *key,        // Input from control register
+    const uint8_t *nonce,      // Input from control register
+    const uint8_t *plaintext,  // AXI-Stream input
+    size_t plaintext_len,      // Based on AXI-Stream tlast
+    const uint8_t *aad,        // Input from control register
+    size_t aad_len             // Input from control register
 );
 
 int chacha20poly1305_decrypt(
-    uint8_t *plaintext,
-    const uint8_t *key,
-    const uint8_t *nonce,
-    const uint8_t *ciphertext,
-    size_t ciphertext_len,
-    const uint8_t *auth_tag,
-    const uint8_t *aad,
-    size_t aad_len
+    uint8_t *plaintext,        // AXI-Stream output
+    const uint8_t *key,        // Input from control register
+    const uint8_t *nonce,      // Input from control register
+    const uint8_t *ciphertext, // AXI-Stream input
+    size_t ciphertext_len,     // Based on AXI-Stream tlast
+    const uint8_t *auth_tag,   // Input in plaintext stream
+    const uint8_t *aad,        // Input from control register
+    size_t aad_len             // Input from control register
 )
 ```
 
-These functions primarily convert one byte array into another. Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and an input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
+These functions primarily convert one byte array into another. In this application the byte arrays being processed are the payloads of Ethernet/IP/UDP frames, at maximum ~1500 bytes in length. The byte arrays are transported using [AXI-Stream](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Stream) signalling. As necessary, AXI-Stream FIFOs deep enough for an entire packet can be used.
+
+Encryption takes `plaintext` as input and outputs `ciphertext`, decryption the reverse. Both functions require additional inputs: the `key`, `nonce`, and additional authentication data `aad` fields. The authentication tag `auth_tag` is an output from the encryption process and an input for decryption. The decryptor recalculates the auth tag and compares it against the expected input to verify the contents of the message.
 
 Encryption Procedure:
 | Step | Software   | Hardware |
