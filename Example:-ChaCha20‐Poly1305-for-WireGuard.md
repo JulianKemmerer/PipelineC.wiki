@@ -130,7 +130,7 @@ The logic of using the pipeline to iterate over the incoming block stream is in 
 
 ### Poly1305 Key Generation
 
-Poly1304 key generation `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the ChaCha20 blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). These two cases are controlled by the `chacha20_fsm`.
+Poly1305 key generation `poly1305_key_gen` uses `chacha20_encrypt/decrypt` functions with an input block of all zeros and counter of zero. As such there is not a separate hardware block for generating the poly1305_key, the ChaCha20 blocks are reused with different inputs (zeros vs real data, counter=0 vs 1). These two cases are controlled by the `chacha20_fsm`.
 
 # Design
 
