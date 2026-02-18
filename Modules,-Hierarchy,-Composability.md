@@ -34,6 +34,17 @@ port(
 end top;
 ```
 
+## Clocks
+
+By default PipelineC names clock ports with the rate included, ex. `clk_100p0`. This behavior can be overidden by creating an input with a constant name and telling the tool that input signal is a clock of specific rate:
+```c
+// Make top level 'clk' port
+// that maps to the 100MHz clock in the design
+#include "compiler.h"
+DECL_INPUT(uint1_t, clk)
+CLK_MHZ(clk, 100.0)
+```
+
 # Global Wires/Ports
 
 ## Feed forward vs point to point
