@@ -1,3 +1,19 @@
+# Getting Started
+
+On this page you will find a getting started guide for two different development boards:
+
+* [Video](#video): This page summarized in a presentation video
+* [Setup](#setup): General setup tips
+* [Before You Buy](#before-you-buy): Warnings about esoteric hardware
+* [Everything Not-PipelineC](#everything-not-pipelinec): What you should know before starting
+* [Intro to PipelineC](#pipelinec-intro): Short intro to writing PipelineC
+* [Examples](#counter-example): Few basic examples with links to more
+* [Top Level IO](#top-level-inputs-and-outputs): Clocks and IO port names
+* [Simulation](#simulation): Running simulations
+* [Syn+PnR](#synthesis-and-place-and-route): What is synthesis and place and route?
+* [Timing Reports](#timing): What to expect from a timing report
+* [PipelineC Syn+PnR](#pipelinec-internal-synthesis-runs): PipelineC tool feedback for auto-pipelining, etc
+
 # Video
 [![pcoverview](https://img.youtube.com/vi/wWdvuAQXeS0/0.jpg)](https://www.youtube.com/watch?v=wWdvuAQXeS0)
 
