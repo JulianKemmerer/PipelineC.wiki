@@ -8,6 +8,14 @@ I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) use
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
 
+# Software to Hardware Conversion
+
+[High level synthesis](https://en.wikipedia.org/wiki/High-level_synthesis) (HLS) tools offer many ways to turn software into gates. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) Probably not yet when compared to the powerful capabilities that other HLS tools offer, particularly the proprietary manufacturer specific ones. 
+
+PipelineC still requires a human to make the choice of what part of the design is implemented as a state machine vs. what is implemented as a pipeline. In this case, that meant reading through the ChaCha20-Poly1305 algorithm and identifying stateful loop iterations to be made into state machines, and stateless pure math functions that can be automatically pipelined. Often the majority of software code goes into complex domain specific math-y pure functions that require little modification to be accepted as a PipelineC pipeline (ex. ChaCha20 and Poly1305 per-block computation). Because of that, the majority of the hardware design effort and new code that is written goes into mimicking the complex iteration patterns of for-loops with hand written state machines.
+
+PipelineC only supports a subset of actual C: no pointers, require everything passed by value, and 'invocation is instantiation' makes for a near 1 to 1 mapping of function calls to HDL modules. As such PipelineC does not do any time-space trade offs for you. The datapath width as written in the C code (ex. `sizeof()` input argument and return value output structs) and the clock rate specified determine the maximum throughput of a given automatically pipelined function. 
+
 # Software Reference
 
 At the highest level, the [build/pipelinec_build/src](https://github.com/chili-chips-ba/wireguard-fpga/tree/main/3.build/pipelinec_build/src) hardware is intended to implement these software C functions found in [sw/app/chacha20poly1305.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/2.sw/app/chacha20poly1305.c).
@@ -83,7 +91,7 @@ while (length > 0) // Loop iterator becomes hardware FSM
     in += chunk_size;
 }
 ```
-This corresponds to the PipelineC [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) synthesizable pure C function to be autopipelined. Primary inputs and outputs of the pipeline are 512b wide blocks of data transported over AXI-Stream.
+This corresponds to the PipelineC [chacha20_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) synthesizable pure C function to be autopipelined. Notice how each software loop operates on a block of 64 bytes. The hardware copies this and as such, primary inputs and outputs of the pipeline are 512b wide blocks of data transported over AXI-Stream.
 ```c
 typedef struct chacha20_loop_body_in_t
 {
@@ -138,7 +146,7 @@ for (size_t i = 0; i < blocks; i++) // Loop iterator becomes hardware FSM
     uint320_mod_prime(&a);
 }
 ```
-This corresponds to the PipelineC [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) synthesizable pure C function to be autopipelined. The pipeline takes a data block and current `r`,`a` values as input and outputs the next `a` value to be used with the next data block.
+This corresponds to the PipelineC [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) synthesizable pure C function to be autopipelined. Notice how each software loop updates the `a` value. The hardware copies this and as such, primary inputs and outputs of the pipeline are for a single iteration update of `a`. The pipeline takes a data block and current `r`,`a` values as input and outputs the next `a` value to be used with the next data block.
 ```c
 typedef struct poly1305_mac_loop_body_in_t{
     uint8_t block_bytes[POLY1305_BLOCK_SIZE];
