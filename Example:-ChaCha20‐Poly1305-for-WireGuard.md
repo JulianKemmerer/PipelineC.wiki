@@ -74,7 +74,7 @@ The software `chacha20_encrypt/decrypt` functions contain a per-block loop of `c
 ```c
 while (length > 0) // Loop iterator becomes hardware FSM
 {
-    // Function body gets turned into hardware pipeline:
+    // Loop body gets turned into hardware pipeline:
 
     chacha20_init(&state, key, nonce, counter);
     chacha20_block(&state, &block);
@@ -127,7 +127,7 @@ The software `poly1305_mac` function contains a per-block loop of `uint320_t` ad
 ```c
 for (size_t i = 0; i < blocks; i++) // Loop iterator becomes hardware FSM
 {
-    // Function body gets turned into hardware pipeline:
+    // Loop body gets turned into hardware pipeline:
 
     uint320_t n;
     bytes_to_uint320(&n, message + (i * BLOCK_SIZE), BLOCK_SIZE);
