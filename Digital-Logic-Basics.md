@@ -15,7 +15,7 @@ Consider the following generic Verilog:
 // Combinatorial logic with a storage register
 some_type_t the_reg;
 some_type_t the_wire;
-always_comb begin // inputs sync to clk
+always@(input_wire, the_reg) begin // inputs sync to clk
   some_type_t input_variable;
   some_type_t the_reg_variable;
 
@@ -24,13 +24,14 @@ always_comb begin // inputs sync to clk
 
   // ... Do work with 'input_variable', 'the_reg_variable'
   // and other variables, functions, etc and it kinda looks like C ...
+  the_reg_variable = work(input_variable, the_reg_variable);
 
   the_wire <= the_reg_variable;
 end
 always_ff@(posedge clk) begin
   the_reg <= the_wire;
 end
-assign out = the_wire;
+assign output_wire = the_wire;
 ```
 
 Consider the following generic VHDL:
@@ -40,22 +41,23 @@ Consider the following generic VHDL:
 signal the_reg : some_type_t;
 signal the_wire : some_type_t;
 process(input_wire, the_reg) is -- inputs sync to clk
-    variable input_variable: some_type_t;
-    variable the_reg_variable : some_type_t;
+  variable input_variable: some_type_t;
+  variable the_reg_variable : some_type_t;
 begin
-    input_variable := input_wire;
-    the_reg_variable := the_reg;
+  input_variable := input_wire;
+  the_reg_variable := the_reg;
 
-    -- ... Do work with 'input_variable', 'the_reg_variable'
-    -- and other variables, functions, etc and it kinda looks like C ...
+  -- ... Do work with 'input_variable', 'the_reg_variable'
+  -- and other variables, functions, etc and it kinda looks like C ...
+  the_reg_variable := work(input_variable, the_reg_variable);
 
-    the_wire <= the_reg_variable;
+  the_wire <= the_reg_variable;
 end process;
 the_reg <= the_wire when rising_edge(clk);
-
--- Connects output port
-output <= the_wire;
+output_wire <= the_wire;
 ```
+
+<img alt="schematic of generic hdl" src="https://github.com/user-attachments/assets/e68811e2-591f-462d-88e7-22723233f33b" />
 
 The equivalent PipelineC is
 
@@ -63,10 +65,11 @@ The equivalent PipelineC is
 some_type_t some_func_name(some_type_t input) 
 {
     static some_type_t the_reg;
+
     //... Do work with 'input', 'the_reg'
     //... and other variables, functions, etc...
+    the_reg = work(the_reg, input);
 
-    // Return connects output port
     return the_reg;
 }
 ```
