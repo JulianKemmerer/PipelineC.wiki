@@ -435,9 +435,15 @@ Not only is the latency through this path less than when pipelined, not needing 
 # Future Work
 
 TODO?
+
+improve hardware design of pure comb logic functions of poly1305 loop body  (and chacha less so)
+try other block sizes for different pipeline datatpath widths and throughputs
+
 use less resources for chacha by using pipeline more than once (pipeline doesnt do full round of iters)
+
 can instantiate multiple copies of MCP?
-interleave whole packets? packet level parrelism instead of bytes within packet parrelism
-ex. interleave ~8 different packets through poly pipeline
-improve hardware design of pure comb logic function of poly1305 loop body
+
+interleave whole packets? packet level parallelism instead of bytes within packet parallelism. dont need to mux multiple eth ports packets into one stream. ex. interleave ~8 different packets through poly pipeline
+
+
 
