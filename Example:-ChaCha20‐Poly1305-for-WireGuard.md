@@ -64,8 +64,10 @@ Software C components can be mapped to hardware counterparts. Preparing authenti
 
 The software `chacha20_encrypt/decrypt` functions contain a per-block loop of `chacha20_init`, `chacha20_block` and some `XOR`s.
 ```c
-while (length > 0)
+while (length > 0) // Loop iterator becomes hardware FSM
 {
+    // Function body gets turned into hardware pipeline:
+
     chacha20_init(&state, key, nonce, counter);
     chacha20_block(&state, &block);
 
@@ -90,7 +92,24 @@ typedef struct chacha20_loop_body_in_t
   uint8_t nonce[CHACHA20_NONCE_SIZE];
   uint32_t counter;
 } chacha20_loop_body_in_t;
-axis512_t chacha20_loop_body(chacha20_loop_body_in_t inputs);
+axis512_t chacha20_loop_body(chacha20_loop_body_in_t inputs)
+{
+  // Pure function does one iteration of software loop
+  ...
+
+  chacha20_state state = chacha20_init(key, nonce, counter);
+  chacha20_state block = chacha20_block(state);
+
+  ...
+
+  uint8_t out_data[CHACHA20_BLOCK_SIZE];
+  for(uint32_t i = 0; i < CHACHA20_BLOCK_SIZE; i+=1)
+  {
+    out_data[i] = in_data[i] ^ block_bytes[i];
+  }
+
+  ...
+}
 ```
 The logic of using the pipeline to iterate over the incoming block stream is in the [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) finite state machine.
 
@@ -98,8 +117,10 @@ The logic of using the pipeline to iterate over the incoming block stream is in 
 
 The software `poly1305_mac` function contains a per-block loop of `uint320_t` addition, multiplication, and modulo prime operations. 
 ```c
-for (size_t i = 0; i < blocks; i++)
+for (size_t i = 0; i < blocks; i++) // Loop iterator becomes hardware FSM
 {
+    // Function body gets turned into hardware pipeline:
+
     uint320_t n;
     bytes_to_uint320(&n, message + (i * BLOCK_SIZE), BLOCK_SIZE);
 
@@ -124,7 +145,32 @@ typedef struct poly1305_mac_loop_body_in_t{
     u320_t r;
     u320_t a;
 } poly1305_mac_loop_body_in_t;
-u320_t poly1305_mac_loop_body(poly1305_mac_loop_body_in_t inputs);
+u320_t poly1305_mac_loop_body(poly1305_mac_loop_body_in_t inputs)
+{
+    // Pure function does one iteration of software loop
+    ...
+
+    uint8_t n_bytes[sizeof(u320_t)] = {0};
+    for(uint32_t i = 0; i < POLY1305_BLOCK_SIZE; i+=1){
+        n_bytes[i] = block_bytes[i];
+    }
+    u320_t n = bytes_to_uint320(n_bytes);
+
+    // Set the high bit (2^128)
+    n.limbs[2] |= 0x1;
+
+    // a += n
+    a = uint320_add(a, n);
+
+    // a *= r
+    u320_t temp = a;
+    a = uint320_mul(temp, r);
+
+    // a %= p
+    a = uint320_mod_prime(a);
+
+    return a;
+}
 ```
 The logic of using the pipeline to iterate over the incoming block stream is in the [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) finite state machine.
 
