@@ -288,6 +288,11 @@ The ChaCha20 block size is `64 bytes | 512bits` wide. This is four times larger 
 The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This is accomplished by muxing in zeros into the compute pipeline, and demuxing the output result as the key value. The input side and output side are decoupled and use AXIS tlast flowing through the pipeline to distinguish key data from message data. It is not required to wait for the `poly1305_key` output, the actual input data stream can begin flowing into pipeline after the initial key zeros input word.
 
 #### FSM
+
+TODO 
+IO info [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) 
+connected to pipeline what other io
+
 ```c
 typedef struct chacha20_fsm_t{
   // Outputs
@@ -309,8 +314,7 @@ chacha20_fsm_t chacha20_fsm(
 )
 ```
 
-TODO chacha20_fsm info 
-[chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h)
+TODO chacha20_fsm states implementation info 
 two separate FSMs pipeline in vs out sides
 contains axis dwidth conv
 manages poly key gen vs message data
@@ -328,6 +332,11 @@ A new block of data can only be processed once the `a` value from the previous b
 Because of this reduced throughput use of the compute pipeline it is possible to share resources between encryptor and decryptor blocks. However, this reduced throughput is also the primary bottleneck of the design. Both of these points are addressed in later sections.
 
 #### FSM
+
+TODO IO info [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h)
+connected to pipeline
+what other io
+
 ```c
 typedef struct poly1305_mac_fsm_t{
     uint1_t ready_for_key;
@@ -347,10 +356,7 @@ poly1305_mac_fsm_t poly1305_mac_fsm(
     uint1_t ready_for_to_compute
 )
 ```
-
-TODO poly1305_mac_fsm info
-[poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h)
-connected to pipeline
+TODO poly1305_mac_fsm implementaiton states info
 manages iterative use of pipeline one in flight
 final a plus s
 and output of auth tag
