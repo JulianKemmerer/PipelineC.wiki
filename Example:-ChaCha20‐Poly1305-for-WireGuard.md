@@ -8,6 +8,8 @@ I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) use
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
 
+TODO TABLE OF CONTENTS
+
 # Software to Hardware Conversion
 
 [High level synthesis](https://en.wikipedia.org/wiki/High-level_synthesis) (HLS) tools offer many ways to turn software into gates. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F) Probably not yet when compared to the powerful capabilities that other HLS tools offer, particularly the proprietary manufacturer specific ones. 
@@ -290,9 +292,9 @@ The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This i
 #### FSM
 
 The [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) has primary inputs and outputs like:
-* `stream(axis128_t)` type input and output AXIS data streams
-* `stream(axis512_t)` 4x wider type input and output data streams for `to_pipeline`/`from_pipeline`
-* `stream(poly1305_key_uint_t)` type output for the `poly_key` that the ChaCha20 pipeline can also generate
+* `stream(axis128_t)`: type input and output AXIS data streams
+* `stream(axis512_t)`: 4x wider type input and output data streams for `to_pipeline`/`from_pipeline`
+* `stream(poly1305_key_uint_t)`: type output for the `poly_key` that the ChaCha20 pipeline can also generate
 
 ```c
 typedef struct chacha20_fsm_t{
@@ -342,9 +344,12 @@ Because of this reduced throughput use of the compute pipeline it is possible to
 
 #### FSM
 
-TODO IO info [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h)
-connected to pipeline
-what other io
+The [poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) has primary inputs and outputs like:
+* `stream(axis128_t)`: type input data stream
+* `poly1305_mac_loop_body_in_t`: type connection to compute pipeline input
+* `u320_t`: type connection from compute pipeline output
+* `stream(poly1305_key_uint_t)`: type input for the `key` that the ChaCha20 pipeline generates
+* `stream(poly1305_auth_tag_uint_t)`: type output of the final computed authentication tag
 
 ```c
 typedef struct poly1305_mac_fsm_t{
@@ -353,7 +358,7 @@ typedef struct poly1305_mac_fsm_t{
     stream(poly1305_auth_tag_uint_t) auth_tag;
     poly1305_mac_loop_body_in_t to_compute;
     uint1_t to_compute_valid;
-    //uint1_t ready_for_from_compute;
+    uint1_t ready_for_from_compute;
 }poly1305_mac_fsm_t;
 poly1305_mac_fsm_t poly1305_mac_fsm(
     // Inputs
@@ -365,10 +370,20 @@ poly1305_mac_fsm_t poly1305_mac_fsm(
     uint1_t ready_for_to_compute
 )
 ```
-TODO poly1305_mac_fsm implementaiton states info
-manages iterative use of pipeline one in flight
-final a plus s
-and output of auth tag
+
+As shown in above diagrams, the Poly1305 state machine manages the accumulation of `a` by sending one iteration at a time through the pipeline. This is reflected in the `START_ITER` and `FINISH_ITER` states.
+
+```c
+typedef enum poly1305_state_t{
+    IDLE,
+    START_ITER,
+    FINISH_ITER,
+    A_PLUS_S,
+    OUTPUT_AUTH_TAG
+} poly1305_state_t;
+```
+
+The `IDLE` state first waits for the input `key` from ChaCha20. Then with `r`, `s`, and `a` variables initialized, it begins the loop of `START_ITER` and `FINISH_ITER`. `START_ITER` puts data into the compute pipeline. `FINISH_ITER` waits for output from the pipeline, then either repeating `START_ITER` for the next block, or doing last `A_PLUS_S` next. After all data blocks have been processed the last step to produce the authentication tag is a `uint320_t` addition `a += s` done in the `A_PLUS_S` state. Finally the `OUTPUT_AUTH_TAG` state is used for outputting the resulting tag.
 
 ## Shared Encrypt and Decrypt
 
