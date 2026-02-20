@@ -271,9 +271,7 @@ Both the ChaCha20 and Poly1305 components make use of an auto-pipelined chunk of
 GLOBAL_PIPELINE_INST_W_VALID_ID(poly1305_mac_compute, u320_t, poly1305_mac_loop_body, poly1305_mac_loop_body_in_t)
 ```
 
-Connected to those pipelines are state machines that implement iteration logic specific to each use case.
-
-TODO common FSM info  fsm instantiated along side pipeline and connected in MAIN func...
+Connected to those pipelines are state machines that implement iteration logic specific to each use case. The ChaCha20 `chacha20_loop_body` pipeline and `chacha20_fsm` state machine are instantiated and connected in [chacha20.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.c). The Poly1305 `poly1305_mac_loop_body` pipeline and `poly1305_mac_fsm` state machine are instantiated and connected in [poly1305_mac.c](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305_mac.c).
 
 ### ChaCha20
 
@@ -312,6 +310,7 @@ chacha20_fsm_t chacha20_fsm(
 ```
 
 TODO chacha20_fsm info 
+[chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h)
 two separate FSMs pipeline in vs out sides
 contains axis dwidth conv
 manages poly key gen vs message data
@@ -350,6 +349,7 @@ poly1305_mac_fsm_t poly1305_mac_fsm(
 ```
 
 TODO poly1305_mac_fsm info
+[poly1305_mac_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h)
 connected to pipeline
 manages iterative use of pipeline one in flight
 final a plus s
