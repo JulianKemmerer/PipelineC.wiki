@@ -289,9 +289,10 @@ The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This i
 
 #### FSM
 
-TODO 
-IO info [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) 
-connected to pipeline what other io
+The [chacha20_fsm](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/chacha20/chacha20.h) has primary inputs and outputs like:
+* `stream(axis128_t)` type input and output AXIS data streams
+* `stream(axis512_t)` 4x wider type input and output data streams for `to_pipeline`/`from_pipeline`
+* `stream(poly1305_key_uint_t)` type output for the `poly_key` that the ChaCha20 pipeline can also generate
 
 ```c
 typedef struct chacha20_fsm_t{
@@ -314,10 +315,18 @@ chacha20_fsm_t chacha20_fsm(
 )
 ```
 
-TODO chacha20_fsm states implementation info 
-two separate FSMs pipeline in vs out sides
-contains axis dwidth conv
-manages poly key gen vs message data
+As shown in above diagrams, the ChaCha20 pipeline has surrounding FSM logic on the input and output sides of the pipeline for toggling between Poly1305 key generation and normal handling of message data. This is reflected as the two states `POLY_KEY` and `PLAINTEXT`.
+
+```c
+typedef enum chacha20_state_t{
+  POLY_KEY,
+  PLAINTEXT
+} chacha20_state_t;
+```
+
+Since the input and output sides of the ChaCha20 pipeline do not need to be connected (there is no recirculating/iterating/accumulation like Poly1305 requires) there is actually two independent FSMs inside of the single `chacha20_fsm` module, ex. has two separate `chacha20_state_t` registers `input_side_state` and `output_side_state`. The only link between the two FSMs is the pipeline itself. The AXIS `tlast` end of data flag flowing through the pipeline is used to know when message data has ended and following will be the next packet Poly1305 key.
+
+Additionally, this implementation uses 4-to/from-1 data width conversion modules on both the input and output sides of the pipeline. These blocks are also contained within the `chacha20_fsm` module. The state machines tracking packet start and end bounds has special logic for handling the small extra buffering that these data width conversion modules insert.
 
 ### Poly1305
 
