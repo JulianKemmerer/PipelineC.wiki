@@ -273,7 +273,7 @@ GLOBAL_PIPELINE_INST_W_VALID_ID(poly1305_mac_compute, u320_t, poly1305_mac_loop_
 
 Connected to those pipelines are state machines that implement iteration logic specific to each use case.
 
-TODO common FSM info
+TODO common FSM info  fsm instantiated along side pipeline and connected in MAIN func...
 
 ### ChaCha20
 
@@ -290,8 +290,31 @@ The ChaCha20 block size is `64 bytes | 512bits` wide. This is four times larger 
 The ChaCha20 compute pipeline is also used to produce the `poly1305_key`. This is accomplished by muxing in zeros into the compute pipeline, and demuxing the output result as the key value. The input side and output side are decoupled and use AXIS tlast flowing through the pipeline to distinguish key data from message data. It is not required to wait for the `poly1305_key` output, the actual input data stream can begin flowing into pipeline after the initial key zeros input word.
 
 #### FSM
+```c
+typedef struct chacha20_fsm_t{
+  // Outputs
+  uint1_t ready_for_axis_in;
+  stream(poly1305_key_uint_t) poly_key;
+  stream(axis128_t) axis;
+  stream(chacha20_loop_body_in_t) to_pipeline;
+  uint1_t ready_for_from_pipeline;
+}chacha20_fsm_t;
+chacha20_fsm_t chacha20_fsm(
+  // Inputs
+  uint8_t key[CHACHA20_KEY_SIZE],
+  uint8_t nonce[CHACHA20_NONCE_SIZE],
+  stream(axis128_t) axis_in,
+  uint1_t ready_for_poly_key_out,
+  uint1_t ready_for_axis_out,
+  uint1_t to_pipeline_ready,
+  stream(axis512_t) from_pipeline
+)
+```
 
-TODO chacha20_fsm info
+TODO chacha20_fsm info 
+two separate FSMs pipeline in vs out sides
+contains axis dwidth conv
+manages poly key gen vs message data
 
 ### Poly1305
 
@@ -306,8 +329,31 @@ A new block of data can only be processed once the `a` value from the previous b
 Because of this reduced throughput use of the compute pipeline it is possible to share resources between encryptor and decryptor blocks. However, this reduced throughput is also the primary bottleneck of the design. Both of these points are addressed in later sections.
 
 #### FSM
+```c
+typedef struct poly1305_mac_fsm_t{
+    uint1_t ready_for_key;
+    uint1_t ready_for_data_in;
+    stream(poly1305_auth_tag_uint_t) auth_tag;
+    poly1305_mac_loop_body_in_t to_compute;
+    uint1_t to_compute_valid;
+    //uint1_t ready_for_from_compute;
+}poly1305_mac_fsm_t;
+poly1305_mac_fsm_t poly1305_mac_fsm(
+    // Inputs
+    stream(poly1305_key_uint_t) key,
+    stream(axis128_t) data_in,
+    uint1_t ready_for_auth_tag_out,
+    u320_t from_compute,
+    uint1_t from_compute_valid,
+    uint1_t ready_for_to_compute
+)
+```
 
 TODO poly1305_mac_fsm info
+connected to pipeline
+manages iterative use of pipeline one in flight
+final a plus s
+and output of auth tag
 
 ## Shared Encrypt and Decrypt
 
@@ -448,7 +494,7 @@ Not only is the latency through this path less than when pipelined, not needing 
 
 # Future Work
 
-TODO?
+TODO
 
 improve hardware design of pure comb logic functions of poly1305 loop body  (and chacha less so)
 try other block sizes for different pipeline datatpath widths and throughputs
