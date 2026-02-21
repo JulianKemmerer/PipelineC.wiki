@@ -6,6 +6,8 @@ If moving data between functions of the same clock domain (not a clock crossing)
 
 ![clockcrossdiagram](https://imgur.com/EEhE88N.png)
 
+Helper macros from [global_fifo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_fifo.h) are the preferred way of creating the most common form of clock crossing async FIFOs.
+
 ***
 
 When moving data between two different clock domains, the ratio between the two domains must be taken into account.
