@@ -5,6 +5,7 @@
 * [All Examples](Examples)
 * [Hardware Description Specific](Automatically-Generated-Functionality)
 * [Modules and other Composability](Modules,-Hierarchy,-Composability)
+* [Streams and Handshakes](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes)
 * [Global Variables](Global-Variables)
 * [Clock Crossings](Main-Function-Clock-Crossings)
 * [Finite State Machine Style Code](FSM-Style)
