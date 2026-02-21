@@ -33,6 +33,31 @@ The `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragm
 
 # All Clock Domain Crossing Variants
 
+The below clock crossing methods use special `<name>_READ_#` `<name>_WRITE_#` functions that include the number of elements to read or write and are prepended with the name of the FIFO's global variable. These are the lowest level of clock crossing functionality built into PipelineC. The `GLOBAL_FIFO` and `GLOBAL_FIFO_WIDTH_DEPTH` macros from  [global_fifo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_fifo.h) are the preferred way of accessing the required `READ` and `WRITE` functions:
+
+```c
+#include "global_fifo.h"
+// GLOBAL_FIFO is one element wide typical version
+// #define GLOBAL_FIFO(data_t, name, DEPTH) GLOBAL_FIFO_WIDTH_DEPTH(data_t, name, 1, DEPTH)
+
+// Ex. 
+GLOBAL_FIFO_WIDTH_DEPTH(uint8_t, my_fifo, 2, 16)
+// Defines the following functions
+
+typedef struct my_fifo_write_t
+{
+  uint1_t ready;
+}my_fifo_write_t;
+my_fifo_write_t my_fifo_WRITE_2(uint8_t write_data[2], uint1_t write_enable);
+
+typedef struct my_fifo_read_t
+{
+  uint8_t data[2];
+  uint1_t valid;
+}my_fifo_read_t;
+my_fifo_read_t my_fifo_READ_2(uint1_t read_enable);
+```
+
 # Flow Controlled Clock Crossings / I.e. ASYNC FIFOs
 
 Data can be moved between arbitrary clock domains at arbitrary rates with async FIFO buffers.
