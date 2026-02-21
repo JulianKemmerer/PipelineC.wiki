@@ -3,7 +3,9 @@ Global variables that are not shared (used by a single function instance) are id
 
 Otherwise global variables are the indicator of shared data between functions.
 
-If the functions sharing the global variable exist in multiple clock domains, then the global variable is not used directly in code and instead requires use of READ and WRITE wrapper [clock domain crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) mechanisms.
+If the functions sharing the global variable exist in multiple clock domains, then the global variable is not used directly in code and instead requires use of wrapper [clock domain crossing](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) mechanisms.
+
+![global wires diagram](https://camo.githubusercontent.com/c0fb655489c3c11308bfe3fe94f5e8e218cfbcfd03902931872b3a6095222f49/68747470733a2f2f696d6775722e636f6d2f4545684538384e2e706e67)
 
 # Shared Global Variables (Same Clock Domain)
 
