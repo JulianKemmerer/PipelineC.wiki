@@ -1,6 +1,6 @@
 The goal of this feature is to approximate the functionality of [gcc's](https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html#Extended-Asm) `__asm__()` function.
 
-`__asm__()` is used to directly describe cpu architecture specific assembler instructions (as opposed to being compiled from higher level C language). Similarly `__vhdl__()` allows arbitrary VHDL to be used as PipelineC functions/modules.
+`__asm__()` is used to directly describe CPU architecture specific assembler instructions (as opposed to being compiled from higher level C language). Similarly `__vhdl__()` allows arbitrary VHDL to be used as PipelineC functions/modules. Only one `__vhdl__()` can be  used inside a function and it must be the only thing inside the function body - i.e. a wrapper C function signature is required.
 
 ```c
 uint64_t main(uint64_t x, uint64_t y) 
@@ -95,4 +95,6 @@ axis32_to_axis8_t axis32_to_axis8(axis32_t axis_in, uint1_t axis_out_ready)
 The above function uses a generated `axis_dwidth_converter_4_to_1` component. This IP is user/project specific and is not known by the PipelineC tool during automated synthesis runs (yet). For this reason the function is marked as a `FUNC_BLACKBOX` whose implementation is ignored/not synthesized by the PipelineC tool (only synthesized during user bitstream generation).
 
 
+# Clocks
 
+Often IPs can consume or produce multiple clock domains ex. a PLL. To allow for this, the `ASYNC_WIRE` [pragma](https://github.com/JulianKemmerer/PipelineC/wiki/Pragmas) can be used to turn off [clock domain crossing checks/inferred buffers](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) for wires that appear to the PipelineC tool to be used across multiple domains.
