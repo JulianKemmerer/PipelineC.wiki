@@ -129,8 +129,8 @@ DECL_OUTPUT(uint1_t, my_output)
 ```
 The above PipelineC generates VHDL like:
 ```vhdl 
-my_input_val_input : in unsigned(0 downto 0);
-my_output_return_output : out unsigned(0 downto 0);
+my_input : in unsigned(0 downto 0);
+my_output : out unsigned(0 downto 0);
 ```
 
 By default PipelineC names clock ports with the rate included, ex.
@@ -147,9 +147,9 @@ DECL_INPUT(uint1_t, pll_clk_reset)
 will produce VHDL ports like:
 ```vhdl
 -- Clock input from PLL
-pll_clk_val_input : in unsigned(0 downto 0);
+pll_clk : in unsigned(0 downto 0);
 -- 'Not locked' signal from PLL generating the clock
-pll_clk_reset_val_input : in unsigned(0 downto 0);
+pll_clk_reset : in unsigned(0 downto 0);
 ```
 
 ### Tri-State and Other IO
