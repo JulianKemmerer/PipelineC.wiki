@@ -32,7 +32,7 @@ typedef struct my_axis_32_t_stream_t{
 }my_axis_32_t_stream_t;
 ```
 
-That is what is handled for you by using the `DECL_STREAM_TYPE` macro
+That is what [include/stream/stream.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/stream/stream.h) provided for you by using the `DECL_STREAM_TYPE` macro
 along with the helper `stream(type)` macro for `_stream_t`
 ```c
 //ex.
