@@ -138,8 +138,56 @@ The `wait_test()` function does not need a `__clk()` in it's loop body since use
 
 ![sim1](https://imgur.com/BoTyVHV.png)
 
+# Multiple IO Functions / Yield
 
-# Multiple Threads
+In addition to the fundamental `__clk()` function/operator, FSM style comes with three more functions:
+```c
+void __in();
+void __out(<return type> return_value);
+void __io(<return type> return_value);
+```
+
+When `__in()` is invoked the function can receive new inputs: the top level 'calling' `_FSM` instantiation's input valid+ready handshake is repeated. This function takes one or more cycles to return (is waiting to redo handshake), once complete the input argument variables have been updated with new input values (overrides user values) and execution continues.
+
+Similarly `__out()` takes an argument that is the same as the `return` type of the function. When invoked, the top level 'calling' `_FSM` instantiation's output valid+ready handshake is repeated. A value is 'returned' except function execution continues instead of ending. Again, this takes one or more cycles to complete depending on if ready for output in the handshake.
+
+Finally `__io()` does both `__out()` then `__in()` functionality in one or more clock cycles. (Calling `__out()` then `__in()` would take two or more clock cycles).
+
+These functions explicitly invoke the built in handshaking signals for function calls in ways that are not captured by regular C function call syntax (ex. no concept of yielding values from functions). It often makes the most sense to use these IO functions directly in the same top level calling function context of the instantiated the generated `_FSM()` wrapper.
+
+For example, blinking an LED can be done with a while loop outputting the LED value with `__out()` each clock cycle:
+```c
+// Output 4b wired to LEDs
+// Derived FSM style
+uint4_t main()
+{
+  // a 28 bits unsigned integer register
+  uint28_t counter = 0;
+  while (1) {
+    // LEDs updated every clock
+    // with the 4 most significant bits
+    uint4_t led = uint28_27_24(counter);
+    counter = counter + 1;
+    __out(led);
+  }
+}
+// Including this header auto generates a derived
+// finite state machine (in PipelineC) from main
+#include "main_FSM.h"
+// The top level 'main' wrapper instantiation
+// IO port types from generated code
+#pragma MAIN_MHZ main_wrapper 100.0
+uint4_t main_wrapper()
+{
+  main_INPUT_t i;
+  i.input_valid = 1;
+  i.output_ready = 1;
+  main_OUTPUT_t o = main_FSM(i);
+  return o.return_output;
+}
+```
+
+# Multiple Threads - Experimental / ~Old
 
 ## General Arbitration
 When having multiple simultaneous instances of a derived state machine 'thread' running there are a few ways to deal with sharing resources.
@@ -225,55 +273,6 @@ As expected, only a single calling FSM 'thread' at a time is able to have access
 
 Sharing a single FSM among N calling threads can at worst be `1/N times slower` than having a not-shared duplicate copied of the FSM nearby to invoke whenever the calling threads needs. Additionally, there is a cost to arbitrating between the N calling threads: `1-to-N and N-to-1 muxes` for both the input arguments and output return value of the function (ex. if the function takes alot of inputs or outputs then sharing becomes costly quickly). Finally if trying to round-robin/pipeline/time-share single instance FSMs among N calling threads, it is best to have N or more other single instance resources/'steps of the computation' in sequence before returning to the same shared resource again. Ex. having a thread that just repeatedly in a tight loop invoked a shared resource is not efficient. Instead invoke single instance functions and move on to do some work elsewhere, giving other threads the chance to access the resource with less competition. 
 
-
-# Multiple IO Functions / Yield
-
-In addition to the fundamental `__clk()` function/operator, FSM style comes with three more functions:
-```c
-void __in();
-void __out(<return type> return_value);
-void __io(<return type> return_value);
-```
-
-When `__in()` is invoked the function can receive new inputs: the input valid+ready handshake is repeated. This function takes one or more cycles to return (is waiting to redo handshake), once complete the input argument variables have been updated with new input values (overrides user values) and execution continues.
-
-Similarly `__out()` takes an argument that is the same as the `return` type of the function. When invoked the output valid+ready handshake is repeated, a value is 'returned' except function execution continues instead of ending. Again, this takes one or more cycles to complete depending on if ready for output in the handshake.
-
-Finally `__io()` does both `__in()` and `__out()` functionality in one or more clock cycles. (Calling `__in()` then `__out()` would take two or more clock cycles).
-
-These functions explicitly invoke the built in handshaking signals for function calls in ways that are not captured by regular C function call syntax (ex. no concept of yielding values from functions). Instead it only makes sense to use these IO functions when instantiating the generated `_FSM()` wrapper function, i.e. when manually wiring/controlling handshaking signals for multiple inputs and outputs over time.
-
-For example, blinking an LED can be done with a while loop outputting the LED value with `__out()` each clock cycle:
-```c
-// Output 4b wired to LEDs
-// Derived FSM style
-uint4_t main()
-{
-  // a 28 bits unsigned integer register
-  uint28_t counter = 0;
-  while (1) {
-    // LEDs updated every clock
-    // with the 4 most significant bits
-    uint4_t led = uint28_27_24(counter);
-    counter = counter + 1;
-    __out(led);
-  }
-}
-// Including this header auto generates a derived
-// finite state machine (in PipelineC) from main
-#include "main_FSM.h"
-// The top level 'main' wrapper instantiation
-// IO port types from generated code
-#pragma MAIN_MHZ main_wrapper 100.0
-uint4_t main_wrapper()
-{
-  main_INPUT_t i;
-  i.input_valid = 1;
-  i.output_ready = 1;
-  main_OUTPUT_t o = main_FSM(i);
-  return o.return_output;
-}
-```
 
 # More Examples
 
