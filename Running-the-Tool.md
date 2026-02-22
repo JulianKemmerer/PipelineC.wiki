@@ -23,7 +23,7 @@ Currently **only Linux based environments are supported**, it is expected that t
         * `Yosys` will fail to load the `ghdl` shared library if the `ghdl-yosys-plugin` is not installed.
       * Test: `pipelinec ./examples/tool_tests/open_tools.c`
     * **Gowin EDA**: Defaults to `gw_sh` executable in user path. Otherwise edit the `GOWIN_PATH` constant at the top of [GOWIN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/GOWIN.py)
-      * Test: `pipelinec ./examples/tool_tests/gowin.c`
+      * Test: `pipelinec ./examples/tool_tests/gowin_pipeline.c`
     * **Efinix Efinity**: Defaults to `efx_run.py` executable in user path. Otherwise edit the `EFINITY_PATH` path at the top of [EFINITY.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/EFINITY.py)
       * Test: `pipelinec ./examples/tool_tests/efinity.c`
     * **Cologne Chip Toolchain**: Defaults to `p_r` executable in user path. Otherwise edit the `CC_TOOLS_PATH` path at the top of [CC_TOOLS.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/CC_TOOLS.py). In both cases it is expected that the [most recent build](https://www.colognechip.com/programmable-logic/gatemate/gatemate-download) of `cc-toolchain` directory has been extracted.
@@ -98,5 +98,5 @@ The most simple and flexible way of using PipelineC is to consume only the outpu
 
 However, for some FPGA tools PipelineC also supports running the full build through to the final bitstream generation step.
 
-* **Gowin EDA**: Supply a `.cst` constraints file with pin mapping information using the `--pins` command line argument. By default the flow produces a `top.?` bitstream file in the output directory.
+* **Gowin EDA**: Supply a `.cst` constraints file with pin mapping information using the `--pins` command line argument. By default the flow produces a `top.fs` bitstream file in an output directory like `pipelinec_output/top/impl/pnr/`.
   * Test: `pipelinec ./examples/tool_tests/gowin_bitstream.c --pins ./examples/gowin/blink.cst`
