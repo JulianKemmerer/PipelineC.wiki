@@ -73,24 +73,28 @@ _See `pipelinec -h` for all command line options._
     * **PyRTL Models**: Refer to generated 'top' module build script `.sh` in the output directory.
 
 # Generate Bitstream
-1. Include the generated PipelineC VHDL files in your project. 
 
-    * **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
+## Existing Projects:
 
-      ```tcl
-      remove_files /home/user/pipelinec_output/*;
-      source /home/user/pipelinec_output/read_vhdl.tcl;
-      ```
+The most simple and flexible way of using PipelineC is to consume only the output VHDL files into an existing bitstream generation build flow (see above section and [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) for more information).
 
-    * **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
-    * **Lattice Diamond**: Refer to generated `vhdl_files.txt` and 'top' module project file in the output directory.
-    * **GHDL+Yosys+NextPNR**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
-    * **Gowin EDA**: Refer to generated `vhdl_files.txt` and 'top' module files in the output directory.
-    * **Efinix Efinity**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` and project `.xml` in the output directory.
-    * **Cologne Chip Toolchain**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
-    * **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
+* **Xilinx Vivado**: Can be done with Vivado Tcl command line like so that removes all old PipelineC files and sources all the newly generated VHDL.
 
-2. Proceed with normal bitstream generation flow. 
-    * PipelineC does not provide clock generation modules or timing constraints for the user. I.e. manufacturer generated clocking modules create constraints, user should make minimal wrapper VHDL module instantiating clock generators and the final connection to board IOs. See [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) for more information. 
+  ```tcl
+  remove_files /home/user/pipelinec_output/*;
+  source /home/user/pipelinec_output/read_vhdl.tcl;
+  ```
 
-...Maybe someday synthesis tools will take PipelineC description as the top level directly...
+* **Intel Quartus**: Refer to generated `pipelinec_top.qip` Quartus IP file in the output directory.
+* **Lattice Diamond**: Refer to generated `vhdl_files.txt` and 'top' module project file in the output directory.
+* **GHDL+Yosys+NextPNR**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
+* **Gowin EDA**: Refer to generated `vhdl_files.txt` and 'top' module files in the output directory.
+* **Efinix Efinity**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` and project `.xml` in the output directory.
+* **Cologne Chip Toolchain**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
+* **PyRTL Models**: Refer to generated `vhdl_files.txt` and 'top' module build script `.sh` in the output directory.
+
+## Full Build
+
+However, for some FPGA tools PipelineC also supports running the full build through to the final bitstream generation step.
+
+* **Gowin EDA**: Supply a `.cst` constraints file with pin mapping information using the `--pins` command line argument. By default the flow produces a `top.?` bitstream file in the output directory.
