@@ -31,6 +31,8 @@ Currently **only Linux based environments are supported**, it is expected that t
     * **PyRTL Models**: Have the python3 packages `pyrtl` and its dependency `pyparsing` installed. Do not specify an FPGA `PART` pragma and these models will be used by default. Experimental for ~single `MAIN` function/pipeline designs only.
       * Test: `pipelinec ./examples/tool_tests/pyrtl.c`
 
+    **WARNING: The default tool for Lattice ECP5U parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
+
 2. Optionally supply the `--out_dir` command line argument, otherwise a new `pipelinec_output` directory inside the current one is created for output files.
    * The [output directory structure](https://github.com/JulianKemmerer/PipelineC/issues/183) is [subject to change](https://github.com/JulianKemmerer/PipelineC/discussions/214) but currently looks like: 
      * `<your_file>.parsed`: Ex. `main.c.parsed` would be a cached already-parsed version of `main.c` file.
@@ -53,8 +55,7 @@ Currently **only Linux based environments are supported**, it is expected that t
    * **[cocotb](https://github.com/JulianKemmerer/PipelineC/issues/101)**: See [cocotb install instructions](https://docs.cocotb.org/). Currently only `ghdl` is supported as the simulator. `ghdl` must be in the user path. Use: `--cocotb --ghdl`.
     
     _Use `--sim` or `--sim --comb` for starting simulations._
-    **WARNING: The default tool for Lattice ECP5U parts is set to the GHDL+Yosys+NextPNR flow. See [SYN.py](https://github.com/JulianKemmerer/PipelineC/blob/master/src/SYN.py) to change**.
-
+  
 
 _See `pipelinec -h` for all command line options._ 
 
