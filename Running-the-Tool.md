@@ -99,3 +99,4 @@ The most simple and flexible way of using PipelineC is to consume only the outpu
 However, for some FPGA tools PipelineC also supports running the full build through to the final bitstream generation step.
 
 * **Gowin EDA**: Supply a `.cst` constraints file with pin mapping information using the `--pins` command line argument. By default the flow produces a `top.?` bitstream file in the output directory.
+  * Test: `pipelinec ./examples/tool_tests/gowin_bitstream.c --pins ./examples/gowin/blink.cst`
