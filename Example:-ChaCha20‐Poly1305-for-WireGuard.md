@@ -524,16 +524,43 @@ Not only is the latency through this path less than when pipelined, not needing 
 
 # Future Work
 
-TODO
+TODO intro.
 
+## Combine Resource Sharing and Multi-Cycle Paths
+
+TODO 
+try to combine shared design and MCP, can do if duplicate poly mcp
+instantiate multiple copies of MCP
+make note that shared and mcp arent combined right now
+want more throughput and saved resources
+
+## Poly1305 Combinatorial Logic Optimization
+
+TODO 
 improve hardware design of pure comb logic functions of poly1305 loop body  (and chacha less so)
-try other block sizes for different pipeline datatpath widths and throughputs
+for throughput improvement
 
+
+## Alternative Loop Structures
+
+TODO not hls no pragmas yet etc
+
+### Block Sizes / Datapath Width
+
+TODO try other block sizes for different pipeline datatpath widths and throughputs
+
+### Number of Iterations / Datapath Depth
+
+TODO chacha20_block_step eight quarter_round steps do less,
+furling it length/depth-wise, not width-wise.
 use less resources for chacha by using pipeline more than once (pipeline doesnt do full round of iters)
 
-can instantiate multiple copies of MCP?
+## Packet Level Parallelism / More Streams
 
-interleave whole packets? packet level parallelism instead of bytes within packet parallelism. dont need to mux multiple eth ports packets into one stream. ex. interleave ~8 different packets through poly pipeline
+interleave whole packets? packet level parallelism instead of bytes within packet parallelism. dont need to mux multiple eth ports packets into one stream. ex. interleave ~8 different packets through poly pipeline 
 
+## Organizational
 
+### Combine Poly1305 FSMs
 
+TODO make poly wait to verify and verify one fsm ?
