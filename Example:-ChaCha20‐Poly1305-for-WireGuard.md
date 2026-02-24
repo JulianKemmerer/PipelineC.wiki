@@ -541,13 +541,15 @@ n.limbs[2] |= 0x1;
 ```
 Instead of potentially using LUTs to do ANDs/ORs, there are built in [bit manipulation functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmanip) specific to PipelineC.
 
-The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely several different optimizations, trying to get the combinatorial depth of the function decreased by 12.5ns or more.
+The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely several different optimizations, trying to get the `combinatorial depth of the function decreased by ~25%`, ~12.5ns or more.
 
 Similar optimizations might be able to decrease the depth of the ChaCha20 function as well, but are less important since those don't result in a throughput increase due to how the ChaCha20 pipeline is used.
 
 ## Alternative Loop Structures
 
-PipelineC is not yet capable of doing time-space trade offs (ex. with fancier pragmas familiar to other HLS tools). The width and depth of datapaths are described directly by the C code. As such, changing the implementation of the functions will result in different hardware:
+PipelineC is not yet capable of doing time-space trade offs (ex. with fancier pragmas familiar to other HLS tools). The width and depth of datapaths are described directly by the C code. As such, changing the implementation of the functions will result in different hardware.
+
+ChaCha20 is what is primarily discussed below, but points made can also apply to Poly1305 computation restructuring too.
 
 ### Block Sizes / Datapath Width
 
