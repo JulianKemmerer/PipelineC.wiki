@@ -561,7 +561,12 @@ The ChaCha20 `chacha20_loop_body` function consists of a repeated sequence of `c
 
 ## Packet Level Parallelism / More Streams
 
+Primary performance gap is in regard to throughput, and the limit imposed by the Poly1305 accumulation.
+See that at 80MHz need 4 cycle MCP, makes for ~2Gbit throughput max for a single stream of packets.
+Working from poly as building block need ~5 poly packet streams in parrallel 
+How to handle theoretical 1 stream of packets input at big ex. 100G?
 interleave whole packets? packet level parallelism instead of bytes within packet parallelism. dont need to mux multiple eth ports packets into one stream. ex. interleave ~8 different packets through poly pipeline 
+need key nonce aad for each stream
 
 ## Organizational
 
