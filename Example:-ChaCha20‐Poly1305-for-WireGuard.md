@@ -547,17 +547,15 @@ Similar optimizations might be able to decrease the depth of the ChaCha20 functi
 
 ## Alternative Loop Structures
 
-TODO not hls no pragmas yet etc
+PipelineC is not yet capable of doing time-space trade offs (ex. with fancier pragmas familiar to other HLS tools). The width and depth of datapaths are described directly by the C code. As such, changing the implementation of the functions will result in different hardware:
 
 ### Block Sizes / Datapath Width
 
-TODO try other block sizes for different pipeline datatpath widths and throughputs
+The ChaCha20 `chacha20_loop_body` function, like the software implementation, operates on `64 byte blocks`. If it is possible for ChaCha20 to work with a smaller block size, and/or the software to be written to operate on smaller size chunks iteratively then the datapath width of the pipeline can be reduced. Currently the 64 byte block per cycle size results in a throughput that is four times larger than is needed (2x too large for shared design).
 
 ### Number of Iterations / Datapath Depth
 
-TODO chacha20_block_step eight quarter_round steps do less,
-furling it length/depth-wise, not width-wise.
-use less resources for chacha by using pipeline more than once (pipeline doesnt do full round of iters)
+The ChaCha20 `chacha20_loop_body` function consists of a repeated sequence of `chacha20_block_step` steps which themselves consists of repeated `quarter_round` rounds. Concatenating all of the block steps in one combinatorial `chacha20_loop_body` function makes for a deep datapath to be pipelined. Because there is a throughput excess as discussed above, the ChaCha20 pipeline could be reduced in depth, doing only some of the repetition steps required. Data blocks could be sent through a reduced-depth pipeline multiple times instead of requiring one trip through a long pipeline, saving resources.
 
 ## Packet Level Parallelism / More Streams
 
