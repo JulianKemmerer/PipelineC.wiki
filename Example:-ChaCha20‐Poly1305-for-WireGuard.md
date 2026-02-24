@@ -563,6 +563,8 @@ interleave whole packets? packet level parallelism instead of bytes within packe
 
 ## Organizational
 
-### Combine Poly1305 FSMs
+These changes are purely organizational to make the code more maintainable and reusable:
 
-TODO make poly wait to verify and verify one fsm ?
+### Combine Decryption Poly1305 FSMs
+
+The decryptor specific `poly1305_verify` and `wait_to_verify` FIFO+FSM can be combined into one block/module. It is unlikely either module would ever be used alone. Comparing the auth tag and waiting for that comparison to complete are simple and related enough they don't need separate modules.
