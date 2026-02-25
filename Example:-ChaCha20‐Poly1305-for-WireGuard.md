@@ -578,3 +578,7 @@ These changes are purely organizational to make the code more maintainable and r
 ### Combine Decryption Poly1305 FSMs
 
 The decryptor specific `poly1305_verify` and `wait_to_verify` FIFO+FSM can be combined into one block/module. It is unlikely either module would ever be used alone. Comparing the auth tag and waiting for that comparison to complete are simple and related enough they don't need separate modules.
+
+### Fewer Files
+
+Shared `de|encrypt_shared.c` and original `chacha20poly1305_de|encrypt.c` files can likely be combined to reduce duplicated code.
