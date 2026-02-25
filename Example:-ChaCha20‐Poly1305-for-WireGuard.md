@@ -561,12 +561,15 @@ The ChaCha20 `chacha20_loop_body` function consists of a repeated sequence of `c
 
 ## Packet Level Parallelism / More Streams
 
-Primary performance gap is in regard to throughput, and the limit imposed by the Poly1305 accumulation.
-See that at 80MHz need 4 cycle MCP, makes for ~2Gbit throughput max for a single stream of packets.
-Working from poly as building block need ~5 poly packet streams in parrallel 
-How to handle theoretical 1 stream of packets input at big ex. 100G?
-interleave whole packets? packet level parallelism instead of bytes within packet parallelism. dont need to mux multiple eth ports packets into one stream. ex. interleave ~8 different packets through poly pipeline 
-need key nonce aad for each stream
+TODO
+
+The primary performance gap for this project is in regard to throughput, and the limit imposed by the Poly1305 MAC accumulation. The design is currently limited to processing a single packet at ~2Gbit per sec. Meaning that to reach the original 10Gbit per second goal of the project ~5 instances of the Poly1305 compute must be processing in parallel. One way of achieving this in the current design is take the main 10Gbit per sec 128bit 80MHz wide datapath and split that 1->5 demuxed round robin by packet into five FIFOs/streams. The streams can then be processed in parallel and by-packet reassembled 5->1 muxed into a single stream. The parallel compute can be accomplished by multiple instances of the MCP or by interleaving multiple streams through a single pipeline.
+
+Wanting to scale the design beyond the 10Gbit per second goal of this project, for ex. to 100G, we are then limited by the ChaCha20 pipeline operating at 40Gbit per second 512bit wide 80MHz.
+
+TODO generic big -> many small -> big fanout for parrallel processing streams
+
+TODO Note never handled how need key nonce aad change per packet? per stream?
 
 ## Organizational
 
