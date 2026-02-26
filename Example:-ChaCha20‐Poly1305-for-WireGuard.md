@@ -526,7 +526,7 @@ Note: multi-cycle paths do not allow the same kind of pipelined interleaving of 
 
 # Shared Resources and Multi-Cycle Paths
 
-The original version of the shared resources design treated the Poly1305 compute like the ChaCha20 one. It saved half of the resources by having just one instance of the pipeline that interleaves both encrypt and decrypt data streams. However, the Poly1305 per-stream throughput is notably lower when done via a long latency deep pipeline. The multi-cycle path version is the preferred choice for throughput. Luckily the Poly1305 compute is not the majority use of FPGA resources (ChaCha20 is) and it's a small cost (most in DSPs, not LUTs) to require two separate instances.
+The original version of the shared resources design treated the Poly1305 compute like the ChaCha20 one. It saved half of the resources by having just one instance of the pipeline that interleaves both encrypt and decrypt data streams. However, the Poly1305 per-stream throughput is notably lower when done via a long latency deep pipeline. The multi-cycle path version is the preferred choice for throughput. Luckily the Poly1305 compute is not the majority use of FPGA resources (ChaCha20 is) and it's a small cost (most in DSPs, not LUTs) to require two separate instances. Perhaps when scaling the design further it will become critical to save DSP resources and a single interleaved Poly1305 pipeline will be required, see later sections.
 
 The latest version of the shared design now only shares resources in regards to the ChaCh20 pipeline. There are two independent Poly1305 MCPs in the design, one for encrypt, the other for decrypt.
 
@@ -589,15 +589,13 @@ The ChaCha20 `chacha20_loop_body` function consists of a repeated sequence of `c
 
 ## Packet Level Parallelism / More Streams
 
-TODO
+The primary performance gap for this project is in regard to single packet throughput, and the limit imposed by the Poly1305 MAC accumulation feedback loop. The design is currently limited to processing a single packet at ~2Gbit per sec. Meaning that to reach the original 10Gbit per second goal of the project ~5 instances of the Poly1305 compute must be processing in parallel. One way of achieving this in the current design is to take the primary 10Gbit per sec 128bit 80MHz wide datapath and split that 1->5 demuxed round robin by packet into five FIFOs/streams. The streams can then be processed in parallel and by-packet reassembled 5->1 muxed into a single stream. The parallel compute can be accomplished by multiple instances of the MCP or by interleaving multiple streams through a single pipeline.
 
-The primary performance gap for this project is in regard to throughput, and the limit imposed by the Poly1305 MAC accumulation. The design is currently limited to processing a single packet at ~2Gbit per sec. Meaning that to reach the original 10Gbit per second goal of the project ~5 instances of the Poly1305 compute must be processing in parallel. One way of achieving this in the current design is take the main 10Gbit per sec 128bit 80MHz wide datapath and split that 1->5 demuxed round robin by packet into five FIFOs/streams. The streams can then be processed in parallel and by-packet reassembled 5->1 muxed into a single stream. The parallel compute can be accomplished by multiple instances of the MCP or by interleaving multiple streams through a single pipeline.
+Wanting to scale the design beyond the 10Gbit per second goal of this project, for ex. to 100G, we are then limited by the ChaCha20 pipeline operating at 40Gbit per second 512bit wide 80MHz. Similar to above, multiple compute units can be instantiated and packets spread round robin across them in parallel. Because the ChaCha20 pipeline currently has a 4x throughput excess, each ChaCha20 pipeline can act like four individual 10G stream units. For example, to reach 100G three of the original 40G ChaCha20 units are required. Four streams per ChaCha20 pipeline means 3*4=`12 parallel 10G streams` could be processed in this way.
 
-Wanting to scale the design beyond the 10Gbit per second goal of this project, for ex. to 100G, we are then limited by the ChaCha20 pipeline operating at 40Gbit per second 512bit wide 80MHz.
+## Control Register Values
 
-TODO generic big -> many small -> big fanout for parrallel processing streams
-
-TODO Note never handled how need key nonce aad change per packet? per stream?
+Note that the additional control register based input fields required for encryption and decryption: `key`, `nonce`, and `aad` have not been specified in terms of how often / when they change in relation to the packets in the data stream. Ex. If every packet requires new values for those fields then a more complex way of queueing and handling multiple packets in flight and their CSR parameters must be implemented.
 
 ## Organizational
 
