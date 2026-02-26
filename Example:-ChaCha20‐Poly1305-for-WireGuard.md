@@ -526,7 +526,7 @@ Note: multi-cycle paths do not allow the same kind of pipelined interleaving of 
 
 # Shared Resources and Multi-Cycle Paths
 
-The original version of the shared resources design treated the Poly1305 compute like the ChaCha20 one. It saved half of the resources by having just one instance of the pipeline that interleaves both encrypt and decrypt data streams. However, the Poly1305 per-stream throughput is notably lower when done via a long latency deep pipeline. The multi-cycle path version is the preferred choice for throughput. Luckily the Poly1305 compute is not the majority use of FPGA resources (ChaCha20 is) and it's a small cost to require two separate instances.
+The original version of the shared resources design treated the Poly1305 compute like the ChaCha20 one. It saved half of the resources by having just one instance of the pipeline that interleaves both encrypt and decrypt data streams. However, the Poly1305 per-stream throughput is notably lower when done via a long latency deep pipeline. The multi-cycle path version is the preferred choice for throughput. Luckily the Poly1305 compute is not the majority use of FPGA resources (ChaCha20 is) and it's a small cost (most in DSPs, not LUTs) to require two separate instances.
 
 The latest version of the shared design now only shares resources in regards to the ChaCh20 pipeline. There are two independent Poly1305 MCPs in the design, one for encrypt, the other for decrypt.
 
