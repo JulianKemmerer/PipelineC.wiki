@@ -522,15 +522,43 @@ Through some PipelineC assisted synthesis runs, it was determined that the timin
 
 Not only is the latency through this path less than when pipelined, not needing registers for each pipelined stage also saves some resources: thousands of flip-flops (including dozens of shift-register primitives) and a few hundred LUTs are no longer present in the MCP version of the design.
 
-Note: multi-cycle paths do not allow the same kind of pipelined interleaving of data for resource sharing. As such, using MCPs is separate from the shared encryptor/decryptor design discussed above, MCPs are not used in the shared design currently. Combining the two techniques is discussed in later sections.
+Note: multi-cycle paths do not allow the same kind of pipelined interleaving of data for resource sharing. [(Unless you are riding the wave.)](https://www.youtube.com/watch?v=R2ak8KVo0F0) As such, using MCPs is separate from the shared encryptor/decryptor design discussed above, MCPs were not originally used in the shared design. Combining the two techniques is discussed in the next section.
+
+# Shared Resources and Multi-Cycle Paths
+
+The original version of the shared resources design treated the Poly1305 compute like the ChaCha20 one. It saved half of the resources by having just one instance of the pipeline that interleaves both encrypt and decrypt data streams. However, the Poly1305 per-stream throughput is notably lower when done via a long latency deep pipeline. The multi-cycle path version is the preferred choice for throughput. Luckily the Poly1305 compute is not the majority use of FPGA resources (ChaCha20 is) and it's a small cost to require two separate instances.
+
+The latest version of the shared design now only shares resources in regards to the ChaCh20 pipeline. There are two independent Poly1305 MCPs in the design, one for encrypt, the other for decrypt.
+
+Autopipelining results (unchanged):
+* ChaCha20: `31 stage pipeline`
+* Poly1305: `4 cycle MCP`
+
+Throughput results (Poly1305 bottleneck, MCP limited):
+* ChaCha20: `1/4 max throughput = 10.24 Gbit per sec` for both encryption and decryption streams
+* Poly1305: `1/5 max throughput = 2.048 Gbit per sec` for both encryption and decryption streams
+
+Area results (sharing big ChaCha20 pipeline):
+```
+FDRE     | 26239 |        Flop & Latch
+LUT3     | 12464 |                 LUT
+LUT2     |  7267 |                 LUT
+LUT5     |  6243 |                 LUT
+CARRY4   |  4979 |          CarryLogic
+LUT4     |  4912 |                 LUT
+LUT6     |  4076 |                 LUT
+LUT1     |  2280 |                 LUT
+SRLC32E  |   963 |  Distributed Memory
+DSP48E1  |   300 |    Block Arithmetic
+MUXF7    |    30 |               MuxFx
+RAMB36E1 |    10 |        Block Memory
+RAMB18E1 |     2 |        Block Memory
+```
+
 
 # Future Work
 
 Opportunities exists to improve the overall ChaCha20-Poly1305 encryptor and decryptor designs. Some changes will improve throughput, others resource usage - and some both:
-
-## Combine Resource Sharing and Multi-Cycle Paths
-
-Currently the pipeline resource sharing variant and MCP using variant of the design are separate configurations. However, ideally the resource savings from sharing the large ChaCha20 pipeline can be combined with the throughput increase from not-shared Poly1305 MCP based computations. This should simply require instantiating two copies of the Poly1305 MCP in the shared design instead of one shared pipeline (mimicking original individual design, where encrypt and decrypt don't share resources).
 
 ## Poly1305 Combinatorial Logic Optimization
 
