@@ -1,14 +1,31 @@
-**WORK IN PROGRESS**
-
-***
-
 This page describes using PipelineC to implement the [ChaCha20‐Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) encryption and decryption blocks that are used as part of the [Chili.CHIPS](https://www.chili-chips.xyz/) [open-source, FPGA-based implementation](https://github.com/chili-chips-ba/wireguard-fpga) of [WireGuard's](https://www.wireguard.com/) [protocol](https://en.wikipedia.org/wiki/WireGuard#Protocol).
 
 I want to extend a big thank you to [Discord](https://discord.gg/9sWgH8gARY) user `Dutra_CGI` as well as Nikola, Enio, Jasmin and the rest of the Chili.CHIPS team. Really appreciate all your help in making this implementation a success and enjoyed working together.
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
 
-TODO TABLE OF CONTENTS
+**Table of Contents**
+
+- [Software to Hardware Conversion](#software-to-hardware-conversion)
+- [Software Reference](#software-reference)
+  - [ChaCha20](#chacha20)
+  - [Poly1305](#poly1305)
+- [Design](#design)
+  - [Top Level Dataflow](#top-level-dataflow)
+    - [Preparing Authentication Data](#preparing-authentication-data)
+    - [Encryptor](#encryptor)
+    - [Decryptor](#decryptor)
+  - [Pipelines and FSMs](#pipelines-and-fsms)
+    - [ChaCha20](#chacha20-1)
+    - [Poly1305](#poly1305-1)
+  - [Shared Encrypt and Decrypt](#shared-encrypt-and-decrypt)
+- [Simulation](#simulation)
+- [Evaluation](#evaluation)
+  - [Results](#results)
+  - [Poly1305 Throughput Bottleneck](#poly1305-throughput-bottleneck)
+  - [Poly1305 Throughput Improvement: Multi Cycle Paths](#poly1305-throughput-improvement-multi-cycle-paths)
+  - [Shared Resources and Multi-Cycle Paths](#shared-resources-and-multi-cycle-paths)
+- [Future Work](#future-work)
 
 # Software to Hardware Conversion
 
