@@ -1,4 +1,8 @@
-This page describes PipelineC based solutions for the hardware challenge problems on [Latchup](https://www.latchup.app). I want to extend a huge thank you to the author of that site for the strong work of integrating PipelineC. [PyRTL](https://pyrtl.readthedocs.io/en/latest/) timing models are used to quickly estimate RTL timing characteristics and allows auto-pipelining to be available. Setting the `#define CLK_RATE_MHZ` macro to higher frequencies will cause additional pipeline stages to be added where possible.
+This page describes PipelineC based solutions for the digital design hardware challenge problems on [Latchup](https://www.latchup.app). I want to extend a huge thank you to the author of that site for the strong work of integrating PipelineC.
+
+[PyRTL](https://pyrtl.readthedocs.io/en/latest/) timing models are used to quickly estimate RTL timing characteristics and allows auto-pipelining to be available. Setting the `#define CLK_RATE_MHZ` macro to higher frequencies will cause additional pipeline stages to be added where possible. It is an ongoing exercise to tune PipelineC implementations + the PyRTL timing model parameters to match the final Sky130 synthesis results seen on from Latchup.
+
+The solution code for these Latchup submissions can also be found publicly visible on the site leaderboards (typically when sorted by throughput).
 
 # Multiplier
 
