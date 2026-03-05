@@ -294,7 +294,7 @@ uint32_t BIN_OP_MULT_uint16_t_uint16_t(uint16_t left, uint16_t right)
 
 # Divider
 
-[The divider problem](https://www.latchup.app/problems/21) requires outputting both the quoteint and remainder portions of division. There is no single C operator that does this so the built in `/` division will not work. Additionally there are some divide by zero special case outputs that must be handled specific to Latchup.
+[The divider problem](https://www.latchup.app/problems/21) requires outputting both the quotient and remainder portions of division. There is no single C operator that does this so the built in `/` division will not work. Additionally there are some divide by zero special case outputs that must be handled specific to Latchup.
 
 For those reasons, the [PipelineC internally generated](https://github.com/JulianKemmerer/PipelineC/blob/06950a7652bf95296a3ea912a03cf5b7fdeb2cb7/src/SW_LIB.py#L8179) [long division](https://en.wikipedia.org/wiki/Division_algorithm#Integer_division_(unsigned)_with_remainder) based divider has been modified for this use case:
 
