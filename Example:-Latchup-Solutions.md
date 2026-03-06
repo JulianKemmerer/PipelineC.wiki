@@ -662,3 +662,15 @@ uint16_t f(uint32_t x){
 }
 The function should not use pointers and should only have one return statement. If loops are used they must be compile time constant in bounds (for unrolling).
 ```
+
+# Median Filter 
+
+[The median filter problem](https://www.latchup.app/problems/23/leaderboard?sort_by=throughput) was also implemented by [asking Claude](https://claude.ai/share/88f4941c-a05f-420c-93db-ca67c8db8c75) for some boring C code that sorts the array and selects the middle element (the median).
+```
+Design a C function that computes the median value of each 5-element window.
+Example: For input [3, 1, 4, 1, 5], the output should be [3] (median of [3, 1, 4, 1, 5]).
+uint8_t f(uint8_t window[5]){
+}
+The function should not use pointers and should only have one return statement. If loops are used they must be compile time constant in bounds (for unrolling). Use u/intN_t types that include bit widths. Use intermediate variables when doing signed and unsigned conversions.
+Suggested solution is to do a loop of compares and swaps to make a sorted version of array then select the middle element.
+```
