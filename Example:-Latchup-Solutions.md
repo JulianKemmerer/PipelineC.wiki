@@ -2,6 +2,8 @@ This page describes PipelineC based solutions for the digital design hardware ch
 
 [PyRTL](https://pyrtl.readthedocs.io/en/latest/) timing models are used to quickly estimate RTL timing characteristics and allows auto-pipelining to be available. Setting the `#define CLK_RATE_MHZ` macro to higher frequencies will cause additional pipeline stages to be added where possible. It is an ongoing exercise to tune PipelineC implementations + the PyRTL timing model parameters to match the final Sky130 synthesis results seen on from Latchup.
 
+`pipelinec Solution.c --mult fabric --top solution --out_dir pipelinec_output` is the command to mimic the Latchup run locally. Just make sure to have your PyRTL (`pip install pyrtl`) [tooling installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
+
 The solution code for these Latchup submissions can also be found publicly visible on the site leaderboards (typically when sorted by throughput). Some of the more difficult problems can likely begin by modifying existing PipelineC [Advent of FPGA 2025](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025) solutions.
 
 # Multiplier
