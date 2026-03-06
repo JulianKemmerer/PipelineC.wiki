@@ -665,7 +665,7 @@ The function should not use pointers and should only have one return statement. 
 
 # Median Filter 
 
-[The median filter problem](https://www.latchup.app/problems/23/leaderboard?sort_by=throughput) was also implemented by [asking Claude](https://claude.ai/share/88f4941c-a05f-420c-93db-ca67c8db8c75) for some boring C code that sorts the array and selects the middle element (the median).
+[The median filter problem](https://www.latchup.app/problems/23/leaderboard?sort_by=throughput) was also implemented with [asking Claude](https://claude.ai/share/88f4941c-a05f-420c-93db-ca67c8db8c75) for some boring C code that sorts the array and selects the middle element (the median).
 ```
 Design a C function that computes the median value of each 5-element window.
 Example: For input [3, 1, 4, 1, 5], the output should be [3] (median of [3, 1, 4, 1, 5]).
@@ -674,3 +674,38 @@ uint8_t f(uint8_t window[5]){
 The function should not use pointers and should only have one return statement. If loops are used they must be compile time constant in bounds (for unrolling). Use u/intN_t types that include bit widths. Use intermediate variables when doing signed and unsigned conversions.
 Suggested solution is to do a loop of compares and swaps to make a sorted version of array then select the middle element.
 ```
+
+That was combined with a sliding window with counter specific to Latchup problem specs:
+```c
+typedef struct window_t{
+  uint8_t data[5];
+  uint1_t valid;
+  uint1_t last;
+}window_t;
+window_t sliding_window(uint8_t data_in, uint1_t valid, uint1_t last){
+  static uint8_t data[5];
+  static uint5_t saw_five_elements_one_hot_counter = 1;
+  uint1_t saw_five_elements = saw_five_elements_one_hot_counter(4);
+  window_t rv;
+  rv.data = data;
+  rv.last = last;
+  if(valid){
+    ARRAY_1SHIFT_INTO_TOP(data, 5, data_in)
+    rv.data = data; // TODO dont want muxing on rv.data
+    if(~saw_five_elements) saw_five_elements_one_hot_counter <<= 1;
+    rv.valid = saw_five_elements;
+    if(last) saw_five_elements_one_hot_counter = 1;
+  }
+  return rv;
+}
+
+void solution()
+{
+  window_t w = sliding_window(input.data.stream_fragment, input.valid, input.data.stream_last);
+  output.data.fragment = claude_median(w.data);
+  output.data.last = w.last;
+  output.valid = w.valid;
+  input_ready = 1;
+}
+```
+
