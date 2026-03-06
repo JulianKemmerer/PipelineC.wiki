@@ -647,3 +647,18 @@ void solution()
   input_ready = 1;
 }
 ```
+
+# Square Root
+
+[The square root problem](https://www.latchup.app/problems/22/leaderboard?sort_by=throughput) was done with some LLM flair - how timely! What is more interesting than the generic C code generated were [the prompts given](https://claude.ai/share/5285da31-2b33-4150-9e4c-656e317e8e14), starting with:
+
+```
+Design a C function that computes the integer square root of an unsigned integer. The result should be the largest integer whose square is less than or equal to the input.
+Example: For input x=10, the output should be 3 (since 3²=9 ≤ 10 and 4²=16 > 10).
+uint16_t f(uint32_t x){
+  uint16_t result;
+  // Code Here
+  return result;
+}
+The function should not use pointers and should only have one return statement. If loops are used they must be compile time constant in bounds (for unrolling).
+```
