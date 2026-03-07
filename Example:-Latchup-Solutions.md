@@ -711,3 +711,59 @@ void solution()
 }
 ```
 
+# Number of Inversions in Sliding Window
+
+[The number of inversions in sliding window problem](https://www.latchup.app/problems/3/leaderboard?sort_by=throughput) is very similar to the previous median filter sliding window problem from above. Each window is sent through a inversion count pipeline instead. The number of elements in the window `k` is variable at runtime up to the maximum size `15`. Overkill [used Claude](https://claude.ai/share/b90219ce-8e8e-4708-a834-82d0d199a8d7) for the simple inversion count function too.
+```
+Please design a C function that processes an array of integers of runtime size k (max=WINDOW_MAX_SIZE).
+
+For each array, count the number of inversions where an inversion is a pair of indices (i, j)
+ such that i < j but nums[i] > nums[j] within the array.
+Example: For k=3
+ [3, 1, 2] with 2 inversions
+ [1, 2, 4] with 0 inversions.
+```
+
+Got Claude to the point of computing a loop of all the possible inversions inside `claude_inversion_count` function, then manually intervened to sum up the total inversion count using the [PipelineC specific built in binary tree sum of bits](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmath) function `uint1_array_sum105`.
+
+```c
+#include "arrays.h"
+typedef struct window_t{
+  uint32_t data[WINDOW_MAX_SIZE];
+  uint4_t elements_counter;
+  uint1_t valid;
+  uint1_t last;
+}window_t;
+window_t sliding_window(uint32_t data_in, uint1_t valid, uint1_t last, uint4_t k){
+  static uint32_t data[WINDOW_MAX_SIZE];
+  static uint4_t elements_counter = 1;
+  uint1_t have_all_elements = elements_counter==k;
+  window_t rv;
+  rv.elements_counter = elements_counter;
+  rv.data = data;
+  rv.last = last;
+  if(valid){
+    ARRAY_1SHIFT_INTO_BOTTOM(data, WINDOW_MAX_SIZE, data_in)
+    rv.data = data; // TODO dont want muxing on rv.data
+    if(~have_all_elements) elements_counter += 1;
+    rv.valid = have_all_elements;
+    if(last) elements_counter = 1;
+  }
+  return rv;
+}
+
+void solution()
+{
+  window_t w = sliding_window(input.data.nums_fragment, input.valid, input.data.nums_last, input.data.k);
+  output.data.fragment = claude_inversion_count(w.data, input.data.k);
+  output.data.last = w.last;
+  output.valid = w.valid;
+  input_ready = 1;
+}
+```
+
+
+# Bunker Network
+
+TODO?
+
