@@ -765,5 +765,4 @@ void solution()
 
 # Bunker Network
 
-TODO?
-
+[The bunker network problem](https://www.latchup.app/problems/33/leaderboard?sort_by=throughput) was nearly identical to the [Advent of FPGA 2025 Day 4](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025#day-4) problem. As such the solution is ~90% a direct copy of that old code. The final few percent difference comes from the Latchup problem not having a fixed known compile time size for the grid. Latchup grid sizes vary up to 128x128 in size. Needed to make use of end of line and end of frame flags from the problem input to count the line width and number of lines during runtime, making sure to reset between frames.
