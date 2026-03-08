@@ -6,6 +6,13 @@ This page describes PipelineC based solutions for the digital design hardware ch
 
 The solution code for these Latchup submissions can also be found publicly visible on the site leaderboards (typically when sorted by throughput). Some of the more difficult problems can likely begin by modifying existing PipelineC [Advent of FPGA 2025](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025) solutions.
 
+- [Multiplier](#multiplier)
+- [Divider](#divider)
+- [Square Root](#square-root)
+- [Median Filter](#median-filter)
+- [Number of Inversions in Sliding Window](#number-of-inversions-in-sliding-window)
+- [Bunker Network](#bunker-network)
+
 # Multiplier
 
 [The multiplier problem](https://www.latchup.app/problems/20/leaderboard?sort_by=throughput) can be solved with just a few lines of PipelineC:
