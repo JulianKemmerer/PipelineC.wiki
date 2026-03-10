@@ -6,6 +6,8 @@ This page describes PipelineC based solutions for the digital design hardware ch
 
 The solution code for these Latchup submissions can also be found publicly visible on the site leaderboards (typically when sorted by throughput). Some of the more difficult problems can likely begin by modifying existing PipelineC [Advent of FPGA 2025](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025) solutions.
 
+For more information come chat on the PipelineC [Discord](https://discord.gg/9sWgH8gARY).
+
 - [Multiplier](#multiplier)
 - [Divider](#divider)
 - [Square Root](#square-root)
