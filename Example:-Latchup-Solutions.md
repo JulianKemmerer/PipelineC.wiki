@@ -57,97 +57,7 @@ uint32_t BIN_OP_MULT_uint16_t_uint16_t(uint16_t left, uint16_t right)
   // Dup
   uint16_t  left1_x16;
   left1_x16 = uint1_16(left1_x1);
- // BIT2 REPEATED
-  // Select bit
-  uint1_t left2_x1;
-  left2_x1 = uint16_2_2(left_resized);
-  // Dup
-  uint16_t  left2_x16;
-  left2_x16 = uint1_16(left2_x1);
- // BIT3 REPEATED
-  // Select bit
-  uint1_t left3_x1;
-  left3_x1 = uint16_3_3(left_resized);
-  // Dup
-  uint16_t  left3_x16;
-  left3_x16 = uint1_16(left3_x1);
- // BIT4 REPEATED
-  // Select bit
-  uint1_t left4_x1;
-  left4_x1 = uint16_4_4(left_resized);
-  // Dup
-  uint16_t  left4_x16;
-  left4_x16 = uint1_16(left4_x1);
- // BIT5 REPEATED
-  // Select bit
-  uint1_t left5_x1;
-  left5_x1 = uint16_5_5(left_resized);
-  // Dup
-  uint16_t  left5_x16;
-  left5_x16 = uint1_16(left5_x1);
- // BIT6 REPEATED
-  // Select bit
-  uint1_t left6_x1;
-  left6_x1 = uint16_6_6(left_resized);
-  // Dup
-  uint16_t  left6_x16;
-  left6_x16 = uint1_16(left6_x1);
- // BIT7 REPEATED
-  // Select bit
-  uint1_t left7_x1;
-  left7_x1 = uint16_7_7(left_resized);
-  // Dup
-  uint16_t  left7_x16;
-  left7_x16 = uint1_16(left7_x1);
- // BIT8 REPEATED
-  // Select bit
-  uint1_t left8_x1;
-  left8_x1 = uint16_8_8(left_resized);
-  // Dup
-  uint16_t  left8_x16;
-  left8_x16 = uint1_16(left8_x1);
- // BIT9 REPEATED
-  // Select bit
-  uint1_t left9_x1;
-  left9_x1 = uint16_9_9(left_resized);
-  // Dup
-  uint16_t  left9_x16;
-  left9_x16 = uint1_16(left9_x1);
- // BIT10 REPEATED
-  // Select bit
-  uint1_t left10_x1;
-  left10_x1 = uint16_10_10(left_resized);
-  // Dup
-  uint16_t  left10_x16;
-  left10_x16 = uint1_16(left10_x1);
- // BIT11 REPEATED
-  // Select bit
-  uint1_t left11_x1;
-  left11_x1 = uint16_11_11(left_resized);
-  // Dup
-  uint16_t  left11_x16;
-  left11_x16 = uint1_16(left11_x1);
- // BIT12 REPEATED
-  // Select bit
-  uint1_t left12_x1;
-  left12_x1 = uint16_12_12(left_resized);
-  // Dup
-  uint16_t  left12_x16;
-  left12_x16 = uint1_16(left12_x1);
- // BIT13 REPEATED
-  // Select bit
-  uint1_t left13_x1;
-  left13_x1 = uint16_13_13(left_resized);
-  // Dup
-  uint16_t  left13_x16;
-  left13_x16 = uint1_16(left13_x1);
- // BIT14 REPEATED
-  // Select bit
-  uint1_t left14_x1;
-  left14_x1 = uint16_14_14(left_resized);
-  // Dup
-  uint16_t  left14_x16;
-  left14_x16 = uint1_16(left14_x1);
+ ...
  // BIT15 REPEATED
   // Select bit
   uint1_t left15_x1;
@@ -161,32 +71,7 @@ uint32_t BIN_OP_MULT_uint16_t_uint16_t(uint16_t left, uint16_t right)
   p0 = left0_x16 & right_resized;
  uint16_t p1;
   p1 = left1_x16 & right_resized;
- uint16_t p2;
-  p2 = left2_x16 & right_resized;
- uint16_t p3;
-  p3 = left3_x16 & right_resized;
- uint16_t p4;
-  p4 = left4_x16 & right_resized;
- uint16_t p5;
-  p5 = left5_x16 & right_resized;
- uint16_t p6;
-  p6 = left6_x16 & right_resized;
- uint16_t p7;
-  p7 = left7_x16 & right_resized;
- uint16_t p8;
-  p8 = left8_x16 & right_resized;
- uint16_t p9;
-  p9 = left9_x16 & right_resized;
- uint16_t p10;
-  p10 = left10_x16 & right_resized;
- uint16_t p11;
-  p11 = left11_x16 & right_resized;
- uint16_t p12;
-  p12 = left12_x16 & right_resized;
- uint16_t p13;
-  p13 = left13_x16 & right_resized;
- uint16_t p14;
-  p14 = left14_x16 & right_resized;
+ ...
  uint16_t p15;
   p15 = left15_x16 & right_resized;
 
@@ -197,58 +82,7 @@ uint32_t BIN_OP_MULT_uint16_t_uint16_t(uint16_t left, uint16_t right)
   zero_x1 = 0;
   uint17_t p1_shifted;
   p1_shifted = uint16_uint1(p1 ,zero_x1);
- uint2_t zero_x2;
-  zero_x2 = 0;
-  uint18_t p2_shifted;
-  p2_shifted = uint16_uint2(p2 ,zero_x2);
- uint3_t zero_x3;
-  zero_x3 = 0;
-  uint19_t p3_shifted;
-  p3_shifted = uint16_uint3(p3 ,zero_x3);
- uint4_t zero_x4;
-  zero_x4 = 0;
-  uint20_t p4_shifted;
-  p4_shifted = uint16_uint4(p4 ,zero_x4);
- uint5_t zero_x5;
-  zero_x5 = 0;
-  uint21_t p5_shifted;
-  p5_shifted = uint16_uint5(p5 ,zero_x5);
- uint6_t zero_x6;
-  zero_x6 = 0;
-  uint22_t p6_shifted;
-  p6_shifted = uint16_uint6(p6 ,zero_x6);
- uint7_t zero_x7;
-  zero_x7 = 0;
-  uint23_t p7_shifted;
-  p7_shifted = uint16_uint7(p7 ,zero_x7);
- uint8_t zero_x8;
-  zero_x8 = 0;
-  uint24_t p8_shifted;
-  p8_shifted = uint16_uint8(p8 ,zero_x8);
- uint9_t zero_x9;
-  zero_x9 = 0;
-  uint25_t p9_shifted;
-  p9_shifted = uint16_uint9(p9 ,zero_x9);
- uint10_t zero_x10;
-  zero_x10 = 0;
-  uint26_t p10_shifted;
-  p10_shifted = uint16_uint10(p10 ,zero_x10);
- uint11_t zero_x11;
-  zero_x11 = 0;
-  uint27_t p11_shifted;
-  p11_shifted = uint16_uint11(p11 ,zero_x11);
- uint12_t zero_x12;
-  zero_x12 = 0;
-  uint28_t p12_shifted;
-  p12_shifted = uint16_uint12(p12 ,zero_x12);
- uint13_t zero_x13;
-  zero_x13 = 0;
-  uint29_t p13_shifted;
-  p13_shifted = uint16_uint13(p13 ,zero_x13);
- uint14_t zero_x14;
-  zero_x14 = 0;
-  uint30_t p14_shifted;
-  p14_shifted = uint16_uint14(p14 ,zero_x14);
+ ...
  uint15_t zero_x15;
   zero_x15 = 0;
   uint31_t p15_shifted;
@@ -301,6 +135,9 @@ uint32_t BIN_OP_MULT_uint16_t_uint16_t(uint16_t left, uint16_t right)
 }
 ```
 
+This long multiplication based solution does not seem to pipeline well, likely since the post synthesis optimized gates netlist dataflow no longer is well represented by the HDL level dataflow seen in the C code used to produce pipelines (see all the zeros in shifted fields that will optimize away some adder logic etc). Future work should try to generate a [Karatsuba multiplier](https://en.wikipedia.org/wiki/Karatsuba_algorithm).
+
+
 # Divider
 
 [The divider problem](https://www.latchup.app/problems/21/leaderboard?sort_by=throughput) requires outputting both the quotient and remainder portions of division. There is no single C operator that does this so the built in `/` division will not work. Additionally there are some divide by zero special case outputs that must be handled specific to Latchup.
@@ -329,23 +166,6 @@ latchup_div_t latchup_div(uint32_t left, uint32_t right)
   remainder = 0;
   uint1_t new_remainder0; 
   
-
-  /*
-  UNROLL THIS
-  remainder := 0
-  -- Where n is number of bits in left           
-  for i := n - 1 .. 0 do     
-    -- Left-shift remainder by 1 bit     
-    remainder := remainder << 1
-    -- Set the least-significant bit of remainder
-    -- equal to bit i of the numerator
-    remainder(0) := left(i)       
-    if remainder >= right then
-      remainder := remainder - right
-      output(i) := 1
-    end
-  end 
-  */
   
   // Bit 31
   new_remainder0 = uint32_31_31(left);
@@ -365,258 +185,7 @@ latchup_div_t latchup_div(uint32_t left, uint32_t right)
     // Set output(i)=1
     output = uint32_uint1_30(output, 1);
   }
-  // Bit 29
-  new_remainder0 = uint32_29_29(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_29(output, 1);
-  }
-  // Bit 28
-  new_remainder0 = uint32_28_28(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_28(output, 1);
-  }
-  // Bit 27
-  new_remainder0 = uint32_27_27(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_27(output, 1);
-  }
-  // Bit 26
-  new_remainder0 = uint32_26_26(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_26(output, 1);
-  }
-  // Bit 25
-  new_remainder0 = uint32_25_25(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_25(output, 1);
-  }
-  // Bit 24
-  new_remainder0 = uint32_24_24(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_24(output, 1);
-  }
-  // Bit 23
-  new_remainder0 = uint32_23_23(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_23(output, 1);
-  }
-  // Bit 22
-  new_remainder0 = uint32_22_22(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_22(output, 1);
-  }
-  // Bit 21
-  new_remainder0 = uint32_21_21(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_21(output, 1);
-  }
-  // Bit 20
-  new_remainder0 = uint32_20_20(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_20(output, 1);
-  }
-  // Bit 19
-  new_remainder0 = uint32_19_19(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_19(output, 1);
-  }
-  // Bit 18
-  new_remainder0 = uint32_18_18(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_18(output, 1);
-  }
-  // Bit 17
-  new_remainder0 = uint32_17_17(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_17(output, 1);
-  }
-  // Bit 16
-  new_remainder0 = uint32_16_16(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_16(output, 1);
-  }
-  // Bit 15
-  new_remainder0 = uint32_15_15(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_15(output, 1);
-  }
-  // Bit 14
-  new_remainder0 = uint32_14_14(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_14(output, 1);
-  }
-  // Bit 13
-  new_remainder0 = uint32_13_13(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_13(output, 1);
-  }
-  // Bit 12
-  new_remainder0 = uint32_12_12(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_12(output, 1);
-  }
-  // Bit 11
-  new_remainder0 = uint32_11_11(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_11(output, 1);
-  }
-  // Bit 10
-  new_remainder0 = uint32_10_10(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_10(output, 1);
-  }
-  // Bit 9
-  new_remainder0 = uint32_9_9(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_9(output, 1);
-  }
-  // Bit 8
-  new_remainder0 = uint32_8_8(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_8(output, 1);
-  }
-  // Bit 7
-  new_remainder0 = uint32_7_7(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_7(output, 1);
-  }
-  // Bit 6
-  new_remainder0 = uint32_6_6(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_6(output, 1);
-  }
-  // Bit 5
-  new_remainder0 = uint32_5_5(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_5(output, 1);
-  }
-  // Bit 4
-  new_remainder0 = uint32_4_4(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_4(output, 1);
-  }
-  // Bit 3
-  new_remainder0 = uint32_3_3(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_3(output, 1);
-  }
-  // Bit 2
-  new_remainder0 = uint32_2_2(left);
-  remainder = uint32_uint1(remainder, new_remainder0);       
-  if(remainder >= right)
-  {
-    remainder = remainder - right;
-    // Set output(i)=1
-    output = uint32_uint1_2(output, 1);
-  }
+  ...
   // Bit 1
   new_remainder0 = uint32_1_1(left);
   remainder = uint32_uint1(remainder, new_remainder0);       
@@ -672,6 +241,9 @@ uint16_t f(uint32_t x){
 The function should not use pointers and should only have one return statement. If loops are used they must be compile time constant in bounds (for unrolling).
 ```
 
+The current design does a 16b fraction fixed point bit-by-bit version of the square root algorithm, and has not been fully optimized for hardware. Ex. Additions of a value with a single bit set should be able to be done directly as setting the result bit without addition.
+
+
 # Median Filter 
 
 [The median filter problem](https://www.latchup.app/problems/23/leaderboard?sort_by=throughput) was also implemented with [asking Claude](https://claude.ai/share/88f4941c-a05f-420c-93db-ca67c8db8c75) for some boring C code that sorts the array and selects the middle element (the median).
@@ -718,6 +290,9 @@ void solution()
 }
 ```
 
+This generic structure of a sliding window into a pipelined pure function is overkill for this problem. However, as seen below, it is easily reusable since the kernel function on the window is automatically pipelined.
+
+
 # Number of Inversions in Sliding Window
 
 [The number of inversions in sliding window problem](https://www.latchup.app/problems/3/leaderboard?sort_by=throughput) is very similar to the previous median filter sliding window problem from above. Each window is sent through a inversion count pipeline instead. The number of elements in the window `k` is variable at runtime up to the maximum size `15`. Overkill [used Claude](https://claude.ai/share/b90219ce-8e8e-4708-a834-82d0d199a8d7) for the simple inversion count function too.
@@ -737,23 +312,24 @@ Got Claude to the point of computing a loop of all the possible inversions insid
 #include "arrays.h"
 typedef struct window_t{
   uint32_t data[WINDOW_MAX_SIZE];
-  uint4_t elements_counter;
   uint1_t valid;
   uint1_t last;
+  uint4_t k;
 }window_t;
+#pragma FUNC_WIRES sliding_window
 window_t sliding_window(uint32_t data_in, uint1_t valid, uint1_t last, uint4_t k){
-  static uint32_t data[WINDOW_MAX_SIZE];
+  static window_t out_reg;
   static uint4_t elements_counter = 1;
   uint1_t have_all_elements = elements_counter==k;
-  window_t rv;
-  rv.elements_counter = elements_counter;
-  rv.data = data;
-  rv.last = last;
+  window_t rv = out_reg;
+  out_reg.valid = 0;
+  out_reg.last = 0;
   if(valid){
-    ARRAY_1SHIFT_INTO_BOTTOM(data, WINDOW_MAX_SIZE, data_in)
-    rv.data = data; // TODO dont want muxing on rv.data
+    ARRAY_1SHIFT_INTO_BOTTOM(out_reg.data, WINDOW_MAX_SIZE, data_in)
+    out_reg.valid = have_all_elements;
+    out_reg.last = last;
+    out_reg.k = k;
     if(~have_all_elements) elements_counter += 1;
-    rv.valid = have_all_elements;
     if(last) elements_counter = 1;
   }
   return rv;
@@ -769,7 +345,50 @@ void solution()
 }
 ```
 
+Again, this generic structure of a sliding window into a pipelined pure function is overkill for this problem. However, again as seen below, it is easily reusable since the kernel function on the window is automatically pipelined.
+
 
 # Bunker Network
 
-[The bunker network problem](https://www.latchup.app/problems/33/leaderboard?sort_by=throughput) was nearly identical to the [Advent of FPGA 2025 Day 4](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025#day-4) problem. As such the solution is ~90% a direct copy of that old code. The final few percent difference comes from the Latchup problem not having a fixed known compile time size for the grid. Latchup grid sizes vary up to 128x128 in size. Needed to make use of end of line and end of frame flags from the problem input to count the line width and number of lines during runtime, making sure to reset between frames.
+[The bunker network problem](https://www.latchup.app/problems/33/leaderboard?sort_by=throughput) is a 3x3 sliding window problem that is nearly identical to the [Advent of FPGA 2025 Day 4](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Advent-of-Code-2025#day-4) problem. As such the solution started as ~90% a direct copy of that old code. The final few percent difference originally came from the Latchup problem not having a fixed known compile time size for the grid. Latchup grid sizes vary up to 128x128 in size. Needed to make use of end of line and end of frame flags from the problem input to count the line width and number of lines during runtime, making sure to reset between frames.
+
+```c
+// Pure function pipeline counting neighbors around the center location
+uint1_t center_bunker_vulnerable(window_t window){
+  uint4_t neighbor_count;
+  input_t center;
+  for (uint32_t i = 0; i < WINDOW_WIDTH; i+=1)
+  {
+    for (uint32_t j = 0; j < WINDOW_HEIGHT; j+=1)
+    {
+      if((i==WINDOW_CENTER_X)&(j==WINDOW_CENTER_Y)){
+        center = window.data[i][j];
+      }else{
+        neighbor_count += (window.data[i][j]==BUNKER);
+      }
+    }
+  }
+  return (center==BUNKER) & (neighbor_count < 4);
+}
+```
+
+However, the introduction of runtime variable grid sizes introduced many new critical paths in the design. For that reason the sliding window state machine `sliding_window` needed heavy hacky modification for extra registering of various magic number sorta computations to achieve a high FMAX. The critical path was never even in the to-be-pipelined pure function `center_bunker_vulnerable`.
+
+```c
+typedef struct sliding_window_t{
+  window_t window;
+  line_w_t window_x_pos;
+  line_h_t window_y_pos;
+  uint1_t window_valid;
+  uint1_t ready_for_data_in;
+}sliding_window_t;
+sliding_window_t sliding_window(
+  input_t data,
+  uint1_t grid_fragment_last,
+  uint1_t grid_last,
+  uint1_t data_valid
+)
+```
+
+It turns out that because of the way the Latchup throughput score is computed, it was a pretty big oversight to simply let the sliding window FIFOs drain between inputs. This causes hundreds of extra waiting/draining cycles between inputs that unnecessarily lowers the throughput score. Future work should add reset signals to the FIFOs and use that instead for immediate reset between inputs.
+
