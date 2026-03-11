@@ -610,6 +610,14 @@ The primary performance gap for this project is in regard to single packet throu
 
 Wanting to scale the design beyond the 10Gbit per second goal of this project, for ex. to 100G, we are then limited by the ChaCha20 pipeline operating at 40Gbit per second 512bit wide 80MHz. Similar to above, multiple compute units can be instantiated and packets spread round robin across them in parallel. Because the ChaCha20 pipeline currently has a 4x throughput excess, each ChaCha20 pipeline can act like four individual 10G stream units. For example, to reach 100G three of the original 40G ChaCha20 units are required. Four streams per ChaCha20 pipeline means 3*4=`12 parallel 10G streams` could be processed in this way.
 
+## Clock Rate Changes
+
+The current design uses a single 80MHz clock. In addition to changing datapath width and depth characteristics as discussed above, different portions of the datapath could be run at different clock rates. PipelineC makes this particularly easy to do: 1) automatic pipelining means the only real limit to design FMAX comes from not-autopipelined things like state machines and MCPs, 2) clock domain crossings are checked and FIFOs are ready to use with drop-in valid-ready handshaking signals.
+
+Running the pipelines at lower clock rates could simplify the design: a lower rate would mean fewer cycles for the Poly1305 MCP, potentially not requiring an MCP at ~20MHz or less. Running the ChaCha20 pipeline slower could be used to match the throughput of the 4x wider per block pipeline to the reset of the design operating with a smaller datapath width (and then wouldn't need to do any interleaving to fully utilize pipeline). These situations using a slower clock might save some power consumption and aren't particularly interesting in regarding to throughput performance.
+
+Increasing clock rates is where more throughput increasing design possibilities are present. The Xilinx Artix 7 platform has an absolute device FMAX (~1 LUT path depth) of above 300MHz. It should be possible to double or even triple the current 80MHz clock rate being used.
+
 ## Control Register Values
 
 Note that the additional control register based input fields required for encryption and decryption: `key`, `nonce`, and `aad` have not been specified in terms of how often / when they change in relation to the packets in the data stream. Ex. If every packet requires new values for those fields then a more complex way of queueing and handling multiple packets in flight and their CSR parameters must be implemented.
