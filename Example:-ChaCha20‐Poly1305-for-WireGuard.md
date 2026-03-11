@@ -584,9 +584,9 @@ The `poly1305_mac_loop_body` function was mostly directly copied from the softwa
 // Set the high bit (2^128)
 n.limbs[2] |= 0x1;
 ```
-Instead of potentially using LUTs to do ANDs/ORs, there are built in [bit manipulation functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmanip) specific to PipelineC.
+The PipelineC tool does not currently optimize away these bit manipulations and renders output HDL that does ANDs/ORs with some constant inputs. Some synthesis tools do not seem optimize away these operations and as such the current design may be using LUTs unnecessarily. Instead there are built in [bit manipulation functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmanip) specific to PipelineC that should be used. However, it is unlikely that these small ~single LUT optimizations alone would be enough for the logic depth reduction required:
 
-The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely several different optimizations, trying to get the `combinatorial depth of the function decreased by ~25%`, ~12.5ns or more.
+The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely a series of several different optimizations, trying to get the `combinatorial depth of the function decreased by ~25%`, ~12.5ns or more.
 
 Similar optimizations might be able to decrease the depth of the ChaCha20 function as well, but are less important since those don't result in a throughput increase due to how the ChaCha20 pipeline is used.
 
