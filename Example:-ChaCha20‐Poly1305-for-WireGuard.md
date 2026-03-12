@@ -579,14 +579,16 @@ Opportunities exists to improve the overall ChaCha20-Poly1305 encryptor and decr
 
 ## Poly1305 Combinatorial Logic Optimization
 
-The `poly1305_mac_loop_body` function was mostly directly copied from the software C implementation. For example, software style bit manipulation is present in the hardware too:
+The [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) function was mostly directly copied from the software C implementation. For example, software style bit manipulation is present in the hardware too:
 ```
 // Set the high bit (2^128)
 n.limbs[2] |= 0x1;
 ```
-The PipelineC tool does not currently optimize away these bit manipulations and renders output HDL that does ANDs/ORs with some constant inputs. Some synthesis tools do not seem optimize away these operations and as such the current design may be using LUTs unnecessarily. Instead there are built in [bit manipulation functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmanip) specific to PipelineC that should be used. However, it is unlikely that these small ~single LUT optimizations alone would be enough for the logic depth reduction required:
+The PipelineC tool does not currently optimize away these bit manipulations and renders output HDL that does ANDs/ORs with some constant inputs. Some synthesis tools do not seem optimize away these operations and as such the current design may be using LUTs unnecessarily. Instead there are built in [bit manipulation functions](https://github.com/JulianKemmerer/PipelineC/wiki/Automatically-Generated-Functionality#bitmanip) specific to PipelineC that should be used. 
 
-The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely a series of several different optimizations, trying to get the `combinatorial depth of the function decreased by ~25%`, ~12.5ns or more.
+The [poly1305_mac_loop_body](https://github.com/chili-chips-ba/wireguard-fpga/blob/main/3.build/pipelinec_build/src/poly1305/poly1305.h) function makes use of a few arithmetic operations. For example `320bit unsigned add and multiply` functions: `uint320_add` and `uint320_mul`. Currently `uint320_add` uses the PipelineC built in `+` operator on two 320b arguments. This is in contrast to the `uint320_mul` implementation which is more directly copied from software: working on 64b limb chunks of the 320b value to implement a 'schoolbook multiplication algorithm' that can likely be further optimized.
+
+However, it is unlikely that these small optimizations alone would be enough for the logic depth reduction required: The goal would be to decrease the multi-cycle path length from `4 cycles` down to `3 or less cycles`. With a clock rate of 80MHz that is `12.5ns per clock`. That is, through likely a series of several different optimizations, trying to get the `combinatorial depth of the function decreased by ~25%`, ~12.5ns or more.
 
 Similar optimizations might be able to decrease the depth of the ChaCha20 function as well, but are less important since those don't result in a throughput increase due to how the ChaCha20 pipeline is used.
 
