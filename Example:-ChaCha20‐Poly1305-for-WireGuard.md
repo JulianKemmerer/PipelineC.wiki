@@ -618,7 +618,7 @@ The current design uses a single 80MHz clock. In addition to changing datapath w
 
 Running the pipelines at lower clock rates could simplify the design: a lower rate would mean fewer cycles for the Poly1305 MCP, potentially not requiring an MCP at ~20MHz or less. Running the ChaCha20 pipeline slower could be used to match the throughput of the 4x wider per block pipeline to the reset of the design operating with a smaller datapath width (and then wouldn't need to do any interleaving to fully utilize pipeline). These situations using a slower clock might save some power consumption and aren't particularly interesting in regards to throughput performance.
 
-Increasing clock rates is where more throughput increasing design possibilities are present. The Xilinx Artix 7 platform has an absolute device FMAX (~1 LUT path depth) of above 300MHz. It should be possible to double or even triple the current 80MHz clock rate being used.
+Raising clock rates is where more throughput increasing design possibilities are present. The Xilinx Artix 7 platform has an absolute device FMAX (~1 LUT path depth) of above 300MHz. It should be possible to double or even triple the current 80MHz clock rate being used.
 
 ## Control Register Values
 
