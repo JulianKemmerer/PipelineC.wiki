@@ -8,12 +8,12 @@ The solution code for these Latchup submissions can also be found publicly visib
 
 For more information come chat on the PipelineC [Discord](https://discord.gg/9sWgH8gARY).
 
-- [Multiplier](#multiplier)
-- [Divider](#divider)
-- [Square Root](#square-root)
-- [Median Filter](#median-filter)
-- [Number of Inversions in Sliding Window](#number-of-inversions-in-sliding-window)
-- [Bunker Network](#bunker-network)
+- [Multiplier (pipeline)](#multiplier)
+- [Divider (pipeline)](#divider)
+- [Square Root (pipeline)](#square-root)
+- [Median Filter (sliding window + pipeline)](#median-filter)
+- [Number of Inversions in Sliding Window (sliding window + pipeline)](#number-of-inversions-in-sliding-window)
+- [Bunker Network (sliding window + pipeline)](#bunker-network)
 
 # Multiplier
 
