@@ -10,6 +10,7 @@ For more information come chat on the PipelineC [Discord](https://discord.gg/9sW
 
 - [Multiplier (pipeline)](#multiplier)
 - [Divider (pipeline)](#divider)
+- [Barrel Shifter (pipeline)](#barrel-shifter)
 - [Square Root (pipeline)](#square-root)
 - [Median Filter (sliding window + pipeline)](#median-filter)
 - [Number of Inversions in Sliding Window (sliding window + pipeline)](#number-of-inversions-in-sliding-window)
@@ -227,6 +228,10 @@ void solution()
   input_ready = 1;
 }
 ```
+
+# Barrel Shifter
+
+[The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function that seems to pipeline fine enough for now.
 
 # Square Root
 
