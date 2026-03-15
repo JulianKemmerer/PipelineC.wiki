@@ -231,7 +231,31 @@ void solution()
 
 # Barrel Shifter
 
-[The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function using multiple `<<` and `>>` operators, that seems to pipeline fine enough for now. What is more interesting is the [PipelineC verbosely internally generated](https://github.com/JulianKemmerer/PipelineC/blob/06950a7652bf95296a3ea912a03cf5b7fdeb2cb7/src/SW_LIB.py#L7022) muxes based implementation of the shifting operators.
+[The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function using multiple `<<` and `>>` operators, that seems to pipeline fine enough for now. What is more interesting is the [PipelineC verbosely internally generated](https://github.com/JulianKemmerer/PipelineC/blob/06950a7652bf95296a3ea912a03cf5b7fdeb2cb7/src/SW_LIB.py#L7022) muxes based implementation of the shifting operators that can look like:
+
+```c
+uint32_t BIN_OP_SL_uint32_t_uint16_t(uint32_t left, uint16_t right)
+{
+  uint5_t resized_shift_amount;
+  resized_shift_amount = right;
+  uint32_t rv;
+  if(right > 31)
+  {
+    rv = 0;
+  }
+  else
+  {
+    uint32_t v0 = left;
+    uint32_t v1 = uint32_0_0(resized_shift_amount) ? (v0 << 1) : v0;
+    uint32_t v2 = uint32_1_1(resized_shift_amount) ? (v1 << 2) : v1;
+    uint32_t v3 = uint32_2_2(resized_shift_amount) ? (v2 << 4) : v2;
+    uint32_t v4 = uint32_3_3(resized_shift_amount) ? (v3 << 8) : v3;
+    uint32_t v5 = uint32_4_4(resized_shift_amount) ? (v4 << 16) : v4;
+    rv = v5;
+  }
+  return rv;
+}
+```
 
 # Square Root
 
