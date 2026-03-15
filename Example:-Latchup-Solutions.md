@@ -231,7 +231,7 @@ void solution()
 
 # Barrel Shifter
 
-[The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function that seems to pipeline fine enough for now.
+[The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function using multiple `<<` and `>>` operators, that seems to pipeline fine enough for now. What is more interesting is the [PipelineC verbosely internally generated](https://github.com/JulianKemmerer/PipelineC/blob/06950a7652bf95296a3ea912a03cf5b7fdeb2cb7/src/SW_LIB.py#L7022) muxes based implementation of the shifting operators.
 
 # Square Root
 
