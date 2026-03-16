@@ -12,7 +12,7 @@ For more information come chat on the PipelineC [Discord](https://discord.gg/9sW
 - [Divider (pipeline)](#divider)
 - [Barrel Shifter (pipeline)](#barrel-shifter)
 - [Square Root (pipeline)](#square-root)
-- [Parallel Prefix Sum / Accumulator (pipeline)](TODO)
+- [Parallel Prefix Sum / Accumulator (pipeline)](#parallel-prefix-sum--accumulator)
 - [Median Filter (sliding window + pipeline)](#median-filter)
 - [Number of Inversions in Sliding Window (sliding window + pipeline)](#number-of-inversions-in-sliding-window)
 - [Bunker Network (sliding window + pipeline)](#bunker-network)
