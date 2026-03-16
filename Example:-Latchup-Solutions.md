@@ -13,9 +13,10 @@ For more information come chat on the PipelineC [Discord](https://discord.gg/9sW
 - [Barrel Shifter (pipeline)](#barrel-shifter)
 - [Square Root (pipeline)](#square-root)
 - [Parallel Prefix Sum / Accumulator (pipeline)](#parallel-prefix-sum--accumulator)
-- [Median Filter (sliding window + pipeline)](#median-filter)
-- [Number of Inversions in Sliding Window (sliding window + pipeline)](#number-of-inversions-in-sliding-window)
-- [Bunker Network (sliding window + pipeline)](#bunker-network)
+- [Median Filter (1D sliding window + pipeline)](#median-filter)
+- [Number of Inversions in Sliding Window (1D sliding window + pipeline)](#number-of-inversions-in-sliding-window)
+- [Moving Average (1D sliding window + pipeline)[#moving-average]
+- [Bunker Network (2D sliding window + pipeline)](#bunker-network)
 
 
 # Multiplier
@@ -386,6 +387,10 @@ void solution()
 ```
 
 Again, this generic structure of a sliding window into a pipelined pure function is overkill for this problem. However, again as seen below, it is easily reusable since the kernel function on the window is automatically pipelined.
+
+# Moving Average
+
+[The moving average problem](https://www.latchup.app/problems/28/leaderboard?sort_by=throughput) was nearly a copy-paste of the above inversions in sliding window problem. Again again again the sliding window + pipeline style of solution can work here - but overkill for sure.
 
 
 # Bunker Network
