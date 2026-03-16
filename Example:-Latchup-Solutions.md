@@ -15,7 +15,7 @@ For more information come chat on the PipelineC [Discord](https://discord.gg/9sW
 - [Parallel Prefix Sum / Accumulator (pipeline)](#parallel-prefix-sum--accumulator)
 - [Median Filter (1D sliding window + pipeline)](#median-filter)
 - [Number of Inversions in Sliding Window (1D sliding window + pipeline)](#number-of-inversions-in-sliding-window)
-- [Moving Average (1D sliding window + pipeline)[#moving-average]
+- [Moving Average (1D sliding window + pipeline)](#moving-average)
 - [Bunker Network (2D sliding window + pipeline)](#bunker-network)
 
 
