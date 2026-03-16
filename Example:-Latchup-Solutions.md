@@ -12,9 +12,11 @@ For more information come chat on the PipelineC [Discord](https://discord.gg/9sW
 - [Divider (pipeline)](#divider)
 - [Barrel Shifter (pipeline)](#barrel-shifter)
 - [Square Root (pipeline)](#square-root)
+- [Parallel Prefix Sum / Accumulator (pipeline)](TODO)
 - [Median Filter (sliding window + pipeline)](#median-filter)
 - [Number of Inversions in Sliding Window (sliding window + pipeline)](#number-of-inversions-in-sliding-window)
 - [Bunker Network (sliding window + pipeline)](#bunker-network)
+
 
 # Multiplier
 
@@ -229,6 +231,7 @@ void solution()
 }
 ```
 
+
 # Barrel Shifter
 
 [The barrel shifting problem](https://www.latchup.app/problems/25/leaderboard?sort_by=throughput) was again just a single pipeline based solution. C doesn't have a single operator that can rotate or shift in either direction so wrote a quick inefficient function using multiple `<<` and `>>` operators, that seems to pipeline fine enough for now. What is more interesting is the [PipelineC verbosely internally generated](https://github.com/JulianKemmerer/PipelineC/blob/06950a7652bf95296a3ea912a03cf5b7fdeb2cb7/src/SW_LIB.py#L7022) muxes based implementation of the shifting operators that can look like:
@@ -257,6 +260,7 @@ uint32_t BIN_OP_SL_uint32_t_uint16_t(uint32_t left, uint16_t right)
 }
 ```
 
+
 # Square Root
 
 [The square root problem](https://www.latchup.app/problems/22/leaderboard?sort_by=throughput) was done with some LLM flair - how timely! What is more interesting than the generic C code generated were [the prompts given](https://claude.ai/share/5285da31-2b33-4150-9e4c-656e317e8e14), starting with:
@@ -273,6 +277,11 @@ The function should not use pointers and should only have one return statement. 
 ```
 
 The current design does a 16b fraction fixed point bit-by-bit version of the square root algorithm, and has not been fully optimized for hardware. Ex. Additions of a value with a single bit set should be able to be done directly as setting the result bit without addition.
+
+
+# Parallel Prefix Sum / Accumulator
+
+Many years ago fellow HDL nerd (on Latchup leaderboards as `piasa-dev`) showed me how to pipeline an accumulator. Since then PipelineC supports that style via a special `accum` function that [verbosely internally generates raw VHDL](https://github.com/JulianKemmerer/PipelineC/blob/4c1ccbe49fba182b84b9b98858020333ee080ba1/src/RAW_VHDL.py#L2495) accumulator pipelines.
 
 
 # Median Filter 
