@@ -267,6 +267,17 @@ fb_pos_params = mm_regs.fb_pos_params;
 mm_regs->scale_params.scale += 1;
 ```
 
+Instantiating the chain of blocks is done by including their `device.c` files into the SoC's devices and dataflow area [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c):
+```c
+#include "../../video/crop/hardware/device.c"
+#include "../../video/scale/hardware/device.c"
+#include "../../video/fb_pos/hardware/device.c"
+```
+
+Connecting the control registers into the SoC adds `#include`s for the `video/` device registers defined above:
+* [cpu/software/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/devices_mm_regs.h) includes the device `mm_regs.h`
+* [cpu/hardware/devices_mm_regs.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices_mm_regs.c) includes the device `mm_regs.c`
+
 Control software uses dev board switches and buttons to adjust register values:
 ```c
 // Four switches control button function (one-hot)
