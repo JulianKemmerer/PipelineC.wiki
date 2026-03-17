@@ -248,6 +248,30 @@ Finally a `axi_shared_bus_t_write_start_logic` helper FSM provided by the `axi/a
 
 The image processing chain in this design in controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU. Memory mapped control registers are used to supply the parameters for each module.
 
-TODO SoC interface global wires?
-how to have human adjust settings?
-use UART WASD IJKL? 
+[video/software/mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/mm_regs.h) is used to specify what data is to be memory mapped:
+```c
+crop2d_params_t crop_params;
+scale2d_params_t scale_params;
+fb_pos_params_t fb_pos_params;
+```
+
+[video/hardware/mm_regs.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/hardware/mm_regs.c) is where the hardware memory mapped registers `mm_regs.` is connected to a global variable wire in the design. In this case the global wire has the same name as the register:
+```c
+crop_params = mm_regs.crop_params;
+scale_params = mm_regs.scale_params;
+fb_pos_params = mm_regs.fb_pos_params;
+```
+
+[video/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/device.h) is the device control software that uses the C global variable pointer `mm_regs` to access the hardware registers, for ex. incrementing the scale control register:
+```c
+mm_regs->scale_params.scale += 1;
+```
+
+Control software uses dev board switches and buttons to adjust register values:
+
+```
+TODO one hot switches and buttons means
+```
+
+TODO make changing params not cause crazy video output
+
