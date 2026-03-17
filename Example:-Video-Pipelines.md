@@ -272,6 +272,21 @@ Instantiating the chain of blocks is done by including their `device.c` files in
 #include "../../video/crop/hardware/device.c"
 #include "../../video/scale/hardware/device.c"
 #include "../../video/fb_pos/hardware/device.c"
+
+#pragma MAIN video_dataflow
+void video_dataflow(){
+  // Camera video into crop
+  crop_video_in = cam_input_video_fifo_out;
+  cam_input_video_fifo_out_ready = crop_video_in_ready;
+
+  // Crop output into scale input
+  scale_video_in = crop_video_out;
+  crop_video_out_ready = scale_video_in_ready;
+
+  // Scale output into position input
+  fb_pos_video_in = scale_video_out;
+  scale_video_out_ready = fb_pos_video_in_ready;
+}
 ```
 
 Connecting the control registers into the SoC adds `#include`s for the `video/` device registers defined above:
