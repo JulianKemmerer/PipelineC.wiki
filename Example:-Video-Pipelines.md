@@ -268,10 +268,19 @@ mm_regs->scale_params.scale += 1;
 ```
 
 Control software uses dev board switches and buttons to adjust register values:
+```c
+// Four switches control button function (one-hot)
+switches[3:0]:
+  0b0001 : crop size
+  0b0010 : crop position
+  0b0100 : scale factor
+  0b1000 : frame buffer position
 
-```
-TODO one hot switches and buttons means
+// Four buttons are mapped to up,down,left,right
+buttons[3:0] = R,L,D,U
 ```
 
-TODO make changing params not cause crazy video output
+## Changing Video Stream Parameters Consequences
+
+Changing parameters of the video stream (like the size of frame being transmitted) during operation can cause downstream blocks to behave in unexpected ways. To address this, TODO make changing params not cause crazy video output.
 
