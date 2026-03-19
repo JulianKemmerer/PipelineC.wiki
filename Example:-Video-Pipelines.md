@@ -1,7 +1,3 @@
-**WORK IN PROGRESS**
-
-***
-
 This page describes implementing a basic video manipulation pipeline in PipelineC. This work is used as part of the [StreamSoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) audio video demo.
 
 <img alt="three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
@@ -144,6 +140,8 @@ o.video_out.data.eod[0] = decoded.dim[0] == params.bot_right_x;
 o.video_out.data.eod[1] = decoded.dim[1] == params.bot_right_y;
 ```
 
+The parameters for cropping determine the output frame size. If these control register values are changed mid-frame then awkward partially malformed frames of different line lengths can be output from the module. For this reason new control register values are only accepted in between frames to ensure full complete frames are always output.
+
 # Scale
 
 The [scaling module](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/scale/hardware/device.c) of this design does simple integer ratio upscaling via pixel duplication. For example, if the input is four pixels in a 2x2 grid, scaling the output by 2 creates a 4x4 output frame where each pixel has been duplicated 2x2=4 times.
@@ -189,6 +187,8 @@ New frame boundary EOL/EOF flags are calculated using a combination of input fra
 o.video_out.data.eod[0] = fifo.data_out.eod[0] & (width_counter==(params.scale-1));
 o.video_out.data.eod[1] = is_last_input_line & (height_counter==(params.scale-1));
 ```
+
+The parameters for scaling determine the output frame size. If these control register values are changed mid-frame then awkward partially malformed frames of different line lengths can be output from the module. For this reason new control register values are only accepted in between frames to ensure full complete frames are always output.
 
 # Position
 
@@ -244,9 +244,11 @@ GLOBAL_VALID_READY_PIPELINE_INST(fb_pos_addr_pipeline, fb_pos_addr_t, fb_pos_add
 
 Finally a `axi_shared_bus_t_write_start_logic` helper FSM provided by the `axi/axi_shared_bus.h` header is used to connect the stream of pixels and addresses coming out of the `fb_pos_addr_pipeline` into 32bit wide memory bus writes. The design does not wait to confirm each write has completed before issuing the next, writes are made back to back as fast as possible.
 
+An intentional overflow point was added in this 'end of the chain' final module. It handles the case of pixel overflow when writes are not completing fast enough. It allows pixels to be dropped without losing frame sync and causing large visual artifacts.
+
 # StreamSoC Interface
 
-The image processing chain in this design in controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU. Memory mapped control registers are used to supply the parameters for each module.
+The image processing chain in this design is controlled by the [StreamSoC's](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-StreamSoC) RISC-V management CPU. Memory mapped control registers are used to supply the parameters for each module.
 
 [video/software/mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/mm_regs.h) is used to specify what data is to be memory mapped:
 ```c
@@ -305,8 +307,3 @@ switches[3:0]:
 // Four buttons are mapped to up,down,left,right
 buttons[3:0] = R,L,D,U
 ```
-
-## Changing Video Stream Parameters Consequences
-
-Changing parameters of the video stream (like the size of frame being transmitted) during operation can cause downstream blocks to behave in unexpected ways. To address this, TODO make changing params not cause crazy video output.
-
