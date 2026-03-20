@@ -295,7 +295,7 @@ Connecting the control registers into the SoC adds `#include`s for the `video/` 
 * [cpu/software/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/devices_mm_regs.h) includes the device `mm_regs.h`
 * [cpu/hardware/devices_mm_regs.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices_mm_regs.c) includes the device `mm_regs.c`
 
-Control software uses dev board switches and buttons to adjust register values:
+The [device.h control software](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/device.h) uses dev board switches and buttons to adjust register values:
 ```c
 // Four switches control button function (one-hot)
 switches[3:0]:
@@ -307,3 +307,5 @@ switches[3:0]:
 // Four buttons are mapped to up,down,left,right
 buttons[3:0] = R,L,D,U
 ```
+
+These buttons and switches were [presented to Claude](https://claude.ai/share/a604cfdd-afe1-4c74-b37f-f1741b4431ff) and asked to produce the simple code for handling parameter changes. The code handles two things: incrementing/decrementing the parameter while clamping to frame size boundaries, and ensuring old pixels left over from previous parameter settings are erased from screen.
