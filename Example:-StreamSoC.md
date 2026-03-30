@@ -18,14 +18,14 @@ Why PipelineC? because am author of pipelinec AND...software C -> hardware easie
 Goal started with doing RTL design easier, and RTL design rarely sits alone without a companion CPU anymore
 who what when where why
 add note to pipelinec section about why C specifically? could be any other software lang is fine, C is simple start
-
+is about pipelines, state machines, clock domain crossings, system buses AXI etc
 
 RISCV CPU with custom dataflow accelerator hardware all created with PipelineC
 with demo of audio and video stream processing
 
 intro link to core CPU riscv example, FFT soc example, then video pipelines
 
-add empty stream soc diagram
+add empty stream soc diagram without dataflow modules
 
 ## StreamSoc
 RISCV cpu and network of dataflow elements mean to process streaming data
@@ -33,10 +33,20 @@ basic cpu summary, stages, memory map CSRs, shared resource bus DDR3, point to f
 
 list types of possible dataflow nodes, ex. CPU could be one, memory access, DSP, use demo as Examples. DVP input is also node
 
+show 
+
 TODO how was simulation done?
 
-## PipelineC
-pipelines, state machines, clock domain crossings, system buses AXI etc, 
+TODO structure of stream_soc/ dir  w hardware/software device directory style
+      include cmds how to build software and hardware
+      mention how top level io is done, board.h files 
+    
+Mention ex. how to memory map LED
+ use as example throughout?
+    
+section on using raw hdl/ip
+   also good to mention output is vhdl
+
 
 
 # Software Prototype
