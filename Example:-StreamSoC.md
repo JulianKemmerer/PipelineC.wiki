@@ -78,6 +78,8 @@ TODO show resource utilization in artix 7?breakdown by module?
 # Other Applications
 Mention wireguard project crypto dataflow
 
+https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard
+
 
 # Future work
 
