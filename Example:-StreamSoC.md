@@ -326,6 +326,8 @@ That design demonstrates that the same SoC structure works equally well for netw
 TODO runtime load CPU program imem dmem
 allow imem/dmem to be in larger ddr3 off chip
 
+add bursting support to axi SRB
+
 CPU improvements: The current management CPU's memory-mapped IO address decode logic is on the critical timing path. 
 higher latency decode continue to use more ready valid
 Improving the MMIO decode would directly raise FMAX and reduce execution time for software routines that remain on the CPU.
