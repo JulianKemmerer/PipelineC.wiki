@@ -69,6 +69,8 @@ TODO make sure mention multi cycle cpu design basic info from fft soc design cpu
 
 TODO link to mention include/risc-v dir
 
+mention how simulation is done
+
 
 ## Dataflow Node Types
 
@@ -222,7 +224,7 @@ currently baked into fpga bitstream
 ## Building Hardware
 
 TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target and for the pico-ice (iCE40) target,
-mention final vivado step for xilinx ip compile, final vhdl synthesis, bit gen
+mention final vivado step for xilinx ip compile, artty .xpr project and board.vhd final vhdl synthesis, bit gen
 
 
 # Software Prototype
@@ -247,16 +249,6 @@ StreamSoC suggests following a workflow that is hopefully already familiar to ma
 
 # Hardware Accelerator
 
-take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
-
-TODO should be accelerator independent not just about pipelines 
-
-mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
-
-[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
-
-[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
-
 comb logic between regs
 
 cpu+acclerator sharing memory (bram, ddr)
@@ -268,10 +260,21 @@ accelrator direct memory access
 dataflow network of multiple blocks
  just hdl more wiring between modules
 
+mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
+
+[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+
+[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
+
+
+goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
+autopipelining helps create high throughput datapaths
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
 TODO diagram for pico ice eth path somewhere on discord?
+
+how was simulated? 
 
 
 A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
