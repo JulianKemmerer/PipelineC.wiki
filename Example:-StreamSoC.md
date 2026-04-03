@@ -1,99 +1,349 @@
-**WORK IN PROGRESS**
 
+**WORK IN PROGRESS**
 
 ***
 
-This page describes a RISCV SoC that extends the FFT SoC design TODO link. is first attempt at SoC in pipelinec.
+MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
-TODO bullet point list / table of contents links
+===
 
-TODO discord link at top + link to getting started
-                              
-add links from FFT soc page (and riscv page), and camera page to new StreamSoC page
-top of writeup is hardware image with pmods and dev boards and monitor
+TODO ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-# Intro
+This page describes StreamSoC - a RISC-V based System on Chip (SoC) built using the PipelineC hardware description language.
+It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with audio streaming between two dev boards, and basic video signal processing using a camera as input.
+It serves as both a fun audio/video demo and a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
-Why PipelineC? because am author of pipelinec AND...software C -> hardware easier.
-Goal started with doing RTL design easier, and RTL design rarely sits alone without a companion CPU anymore
-who what when where why
-add note to pipelinec section about why C specifically? could be any other software lang is fine, C is simple start
-is about pipelines, state machines, clock domain crossings, system buses AXI etc
+TODO regenerate TOC and end...
+Contents:
+- [Intro: Why PipelineC?](#intro-why-pipelinec)
+- [StreamSoC Overview](#streamsoc-overview)
+  - [Dataflow Node Types](#dataflow-node-types)
+  - [Directory Structure](#directory-structure)
+  - [Building Software](#building-software)
+  - [Building Hardware](#building-hardware)
+  - [Board Files and Top-Level IO](#board-files-and-top-level-io)
+  - [Memory Mapped Peripherals](#memory-mapped-peripherals)
+  - [Using Raw HDL / IP](#using-raw-hdl--ip)
+- [Software Prototype](#software-prototype)
+- [Hardware Dataflow](#hardware-dataflow)
+- [Applications](#applications)
+  - [FFT Visualizer and Video Feedback Experiment](#fft-visualizer-and-video-feedback-experiment)
+- [Other Applications](#other-applications)
+- [Future Work](#future-work)
 
-RISCV CPU with custom dataflow accelerator hardware all created with PipelineC
-with demo of audio and video stream processing
+TODO check discord link
+Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat. New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
-intro link to core CPU riscv example, FFT soc example, then video pipelines
+---
 
-add empty stream soc diagram without dataflow modules
+# Intro: Why PipelineC?
 
-## StreamSoc
-RISCV cpu and network of dataflow elements mean to process streaming data
-basic cpu summary, stages, memory map CSRs, shared resource bus DDR3, point to fft soc
+PipelineC is a C-like hardware description language that adds some HLS-like features. Namely automatic pipelining of combinatorial logic. TODO link to Is This HLS? wiki page.
+Pipelining is not the sole reason for choosing to use PipelineC: To start, I am the PipelineC tool author so there is purely a fun aspect to using the tool for this.
+But from an outside perspective these capabilities were very helpful, and will be expanded on later:
 
-list types of possible dataflow nodes, ex. CPU could be one, memory access, DSP, use demo as Examples. DVP input is also node
+* Software protyping of hardware: shared datatypes and functions between software and hardware
+* Easy memory mapping of registers, just adding a field to a shared struct
+* Global point to point wires make composing the system on chip top level convenient
+* Support for creating AXI-like system memory bus topologies for sharing devices (ex. the off chip DDR3 memory in this design)
+* Multiple clock domain aware/checked, built in async FIFOs are typical CDC
+* Automatic pipelining for helpful for math-y datapath design, DSP etc.
 
-show 
+RTL designs rarely sit alone without a companion CPU anymore so its a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
+It's not about C, it is the initial target because it is simple and familiar to both software and hardware folks (PipelineC++, PYpeline next? TODO link to pipelinec++ page/discussion.), but the core idea applies to any software-style language.
+Pure functions dataflow graphs are combinatorial logic, stateful 'static' local variables are registers, invoking a function is instantiating a module.
+The benefit is being able to share code between a software prototype running on an embedded CPU and the hardware accelerators that eventually replace it.
 
-TODO how was simulation done?
 
-TODO structure of stream_soc/ dir  w hardware/software device directory style
-      include cmds how to build software and hardware
-      mention how top level io is done, board.h files 
-    
-Mention ex. how to memory map LED
- use as example throughout?
-    
-section on using raw hdl/ip
-   also good to mention output is vhdl
+# StreamSoC Overview
 
+StreamSoC is a RISC-V CPU surrounded by a network of hardware dataflow nodes designed to process streaming data. 
+The CPU acts as a management core orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
+
+TODO make empty streamsoc diagram, maybe multiple DDR like things, multiple mgmt like things?
+
+
+## The Management CPU
+
+TODO make sure mention multi cycle cpu design basic info from fft soc design cpu section
+
+TODO link to mention include/risc-v dir
+
+
+## Dataflow Node Types
+
+A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
+
+- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over the AXI-lite like shared resource bus.
+- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
+- DSP pipeline nodes - purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
+- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
+- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
+
+Currently the flow data between these nodes is fully configurable: is just more PipelineC HDL connecting wires between modules.
+A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
+
+
+
+## Directory Structure
+
+
+
+TODO - describe the layout of the `stream_soc/` directory, separating `hardware/` and `software/device/` subdirectories by convention.
+dev / hw/sw  .c for hw instance, .h for just definitons
+
+TODO link to stream soc example dir
+
+TODO describe each element below:
+```
+stream_soc/
+├── cpu
+│   ├── hardware
+│   │   ├── devices.c
+│   │   ├── devices_mm_regs.c
+│   │   ├── fsm_riscv.c
+│   │   ├── mem_map.c
+│   │   ├── top.c
+│   │   └── top.h
+│   └── software
+│       ├── bin2vhdl.py
+│       ├── bootstrap.S
+│       ├── devices_mem_map.h
+│       ├── devices_mm_addrs.h
+│       ├── devices_mm_regs.h
+│       ├── link.ld
+│       ├── main.c
+│       ├── Makefile
+│       └── mem_map.h
+├── <device name>
+│   ├── hardware
+│   │   ├── board_config.h  
+│   │   ├── device.c
+│   │   ├── io.c    TODO combine with device.c?
+│   │   └── mm_regs.c
+│   ├── software
+│   │   ├── device.h
+│   │   ├── mm_regs.h
+│   │   ├── mm_addrs.h
+│   │   └── mem_map.h
+|   └── types.h
+```
+
+
+## Board Files and Top-Level IO
+
+TODO link to dev board setup
+
+TODO link to board/ dir
+
+ex. switching pmods on different boards easier 
+
+see example vga and dvp devices with board config .h and io.c
+
+Each supported dev board has a `board.h` header that maps top-level IO - clock pins, PMOD pin assignments, 
+constant internal signal names across different dev board top level connnections
+
+ To retarget the design to a different board, the main steps would be related to top level IO via a `board.h` and 
+IP cores for DDR or Ethernet are swapped appropriately
+, and adjust clock frequencies in any `MAIN_MHZ` pragma annotations.
+
+
+## Memory Mapped Peripherals
+
+TODO sketch of func signature for mm module
+
+### Registers
+
+TODO simple pseudo code of mem map addr compare then mention macrod for use with include/risc-v dir, link to mention include/risc-v dir
+
+TODO point to files in tree, 
+
+[RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#blinking-leds-demo) blinking LEDs demo:
+
+```c
+// In mem_map.h:
+#define LEDS_ADDR 0x10000004
+static volatile uint32_t* LEDS = (uint32_t*)LEDS_ADDR;
+
+// In mem_map.c mem_map_module():
+if(addr==LEDS_ADDR){
+  o.addr_is_mapped = 1;
+  o.rd_data = leds;
+  if(wr_en){ leds = wr_data; }
+}
+```
+
+From C software, you then simply write `*LEDS = value;`. 
+
+The `mem_map_module()` function inside the CPU's `mem_map.c` file is the central switchboard connecting software load/store instructions to hardware registers and accelerator modules. 
+Each new dataflow node you add to the design will need one or more entries in this module. 
+The `mem_map.h` header provides a collection of helper macros to reduce the boilerplate - see the [RISC-V integration summary](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#risc-v--pipelinec-integration-summary) for the full pattern.
+
+TODO show current macros for how LEDs are mapped?
+
+
+### Block RAM
+
+TODO currently unused but similar to register
+
+
+
+### Shared Resource Busses (AXI)
+
+TODO how cpu connects to bus in mem map
+
+how devices attached to to from host dev wires 
+
+
+## Dataflow Devices
+
+TODO how to add dataflow device like gpu/video pipeline like info
+Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
+
+Extendable across dev boards, ETH networking 
+
+
+## Using Raw HDL / IP
+
+PipelineC primarily supports using VHDL for including existing IP. More experimental VHDL->Verilog based conversions exist as well.
+See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
+In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper.
+PipelineC does not support internal tri-state signals (only unidirectional I,O,T tristate buffer signals can be used if required).
+For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper.
+
+---
+
+## Building Software
+
+TODO - include commands for compiling the embedded C software with the RISC-V GCC toolchain (similar to the `make hex` flow shown in 
+the [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) page) and how the resulting `mem_init.h` is linked into the hardware build.
+currently baked into fpga bitstream
+
+## Building Hardware
+
+TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target and for the pico-ice (iCE40) target,
+mention final vivado step for xilinx ip compile, final vhdl synthesis, bit gen
 
 
 # Software Prototype
-Direct stream of data into memory (typically shared DDR3, could be local BRAM too)
-Proove out algorithm slowly in Desktop software, then into embedded CPU, then
-can incrementally move parts into hardware
-all c
 
-# Hardware Dataflow
-take advantage of FPGA for what intended, low latnecy high throughput data streams
-PipelineC autopipeling 
-extendable across dev boards
+StreamSoC suggests following a workflow that is hopefully already familiar to many:
 
 
+1. Desktop prototype: 
+   Write and validate the algorithm in any software language. C is an easy choice given eventually moving to PipelineC, but Python is also popular.
+   Generate test inputs, run software prototypes, debug results, etc before touching any hardware.
 
-# Applications
+2. Embedded C:
+   Create a 'plain C' version of the algorithm that can be compiled for the baremetal management CPU.
+   The StreamSoC CPU with its memory mapped connection to shared DDR3 memory (or registers, BRAMs, etc) makes a good staging area for preparing data to move to/from hardware accelerated dataflow nodes.
+   At this point the algorithm is expected to be working correctly on device, just far too slowly.
 
-## FFT Visualizer and Video Feedback Experiment
-link to VIDEO PIPELINE work Example: Video Pipeline
-LINK TO CAMERA demo too
-is FFT SoC plus camera input added to dataflow
-with pico-ice ice40 dev board too just for fun all in pipelinec
+3. Incremental hardware acceleration:
+   Using types and functions shared with the embedded C software version, portions of the algorithm can easily be moved piece by piece into hardware described in PipelineC.
+   It is typical to make a bit accurate software model of that hardware that can be 'simulated' by just running a C program.
+   Can verify and test incrementally, adjusting to finding new bottlenecks in the implementation.
+   
 
-This is hobby, fun audio visualizer and trying for video feedback visuals
-love comp arch, want to help other people achieve their designs, learn new algorithms and hardware realizations
+# Hardware Accelerator
 
-TODO show resource utilization in artix 7?breakdown by module?
+take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
+
+TODO should be accelerator independent not just about pipelines 
+
+mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
+
+[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+
+[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
+
+comb logic between regs
+
+cpu+acclerator sharing memory (bram, ddr)
+
+accelrator direct memory access 
+  incldues own local memories
+  SRB handles handles arbitration between managers
+
+dataflow network of multiple blocks
+ just hdl more wiring between modules
+
+
+# Application Example: FFT Visualizer and Video Feedback Experiment
+
+TODO diagram for pico ice eth path somewhere on discord?
+
+
+A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
+Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
+
+
+The block diagram below summarizes the full audio/video demo configuration (see image at the top of this page for the hardware photo):
+
+- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
+- The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples, passes those into the FFT hardware pipeline, and computes the power spectrum.
+- A Camera PMOD (OV2640 DVP) feeds a pixel stream through a crop -> scale -> position pipeline into a DDR3 frame buffer.
+- A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
+- A VGA PMOD continuously reads the frame buffer and outputs the display.
+- The RV32I Management CPU ties it all together: it receives power spectrum results, controls the GPU, and handles any housekeeping logic not yet pushed into hardware.
+
+This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
+
+The full design is the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) extended with a camera video pipeline and a second FPGA board for audio capture:
+
+Audio path (pico-ice -> Arty):
+- A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
+- On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
+- The FFT hardware accelerator (N=1024 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page) reads samples from DDR3 and streams out FFT results.
+- A `Power Spectrum` node computes `sqrt(P²+Q²)` for each frequency bin and writes the result to DDR3.
+
+Video path (Camera PMOD -> frame buffer -> VGA PMOD):
+- An OV2640 DVP camera PMOD streams pixels into a three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page. The output is a positioned, scaled camera image written directly into the DDR3 VGA frame buffer.
+- The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
+- A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
+
+The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
+
+For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
+
+TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+
+---
 
 # Other Applications
-Mention wireguard project crypto dataflow
 
-https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard
+TODO link to Sphery vs shapes? (didnt need CPU?)
 
+The StreamSoC dataflow architecture is general enough to host a variety of accelerators beyond audio/video.
+As one example, the [ChaCha20-Poly1305 for WireGuard](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) page
+documents a crypto dataflow pipeline that follows the same design patterns - pure C functions auto-pipelined by the tool, connected to the CPU via memory-mapped registers, and integrated into the shared resource bus. 
+That design demonstrates that the same SoC structure works equally well for network security workloads as for DSP.
 
-# Future work
+---
 
-improved core cpu design: better mmio logic addr decode etc, is critical path for cpu
+# Future Work
 
-improve any components
-        better 2d gpu?
-        more video blocks
-        better FFT or sqrt
+TODO runtime load CPU program imem dmem
+allow imem/dmem to be in larger ddr3 off chip
 
-make mgmt run linux? work with litex?
+CPU improvements: The current management CPU's memory-mapped IO address decode logic is on the critical timing path. 
+higher latency decode continue to use more ready valid
+Improving the MMIO decode would directly raise FMAX and reduce execution time for software routines that remain on the CPU.
 
+improve pipelinec compile time / strategy for larger designs
 
-best way to scale to large programmable dataflow network to large flexible networks is via on chip network (NoC)
+Component improvements:
+- Better 2D GPU with more drawing primitives and hardware-accelerated compositing.
+- More reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
+- Higher-quality FFT implementation or a drop-in `sqrt` hardware unit to replace the fake power approximation `abs(re) + abs(im)`.
+
+Linux on the management CPU: Investigating running a lightweight Linux on the management CPU (potentially in cooperation with [LiteX](https://github.com/enjoy-digital/litex))
+would open up higher-level software stacks for configuration and data logging while keeping the low-latency dataflow hardware unchanged.
+
+Network-on-Chip (NoC): The best path to scaling StreamSoC to larger and more flexible dataflow networks is replacing the current point-to-point shared bus topology with an on-chip network (NoC). 
+A NoC allows any node to communicate with any other node without adding dedicated wires, 
+making it practical to instantiate many more dataflow nodes and distribute them across a larger FPGA or multiple FPGAs without a combinatorial explosion in routing complexity.
+
 
 
 
