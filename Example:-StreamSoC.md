@@ -121,20 +121,13 @@ stream_soc/                    | top level directory for project
 
 ## Board Files and Top-Level IO
 
-TODO link to dev board setup
+PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
 
-TODO link to board/ dir
+TODO see example vga and dvp devices with board config .h and io.c
 
-ex. switching pmods on different boards easier 
+### Dev Board Migration
 
-see example vga and dvp devices with board config .h and io.c
-
-Each supported dev board has a `board.h` header that maps top-level IO - clock pins, PMOD pin assignments, 
-constant internal signal names across different dev board top level connnections
-
- To retarget the design to a different board, the main steps would be related to top level IO via a `board.h` and 
-IP cores for DDR or Ethernet are swapped appropriately
-, and adjust clock frequencies in any `MAIN_MHZ` pragma annotations.
+When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
 
 
 ## Memory Mapped Peripherals
