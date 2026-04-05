@@ -50,33 +50,6 @@ The CPU acts as a management core orchestrating data movement, issuing control s
 TODO make empty/generic version of audio/video demo streamsoc diagram,
 maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
 
-
-## The Management CPU
-
-TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary
-
-mention multi cycle cpu design basic info from fft soc design cpu section.
-how is simulation done?
-
-TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
-
-
-
-## Dataflow Node Types
-
-A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
-
-- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
-- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
-- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
-- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
-- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
-
-Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
-A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
-
-
-
 ## Directory Structure
 
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
@@ -117,6 +90,30 @@ stream_soc/                    | top level directory for project
 │   │   └── mem_map.h          | constants and types for the device TODO rename/same as types.h?
 |   └── types.h                | more shared constants and types for the device
 ```
+
+## The Management CPU
+
+TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary
+
+mention multi cycle cpu design basic info from fft soc design cpu section.
+how is simulation done?
+
+TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
+
+
+
+## Dataflow Node Types
+
+A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
+
+- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
+- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
+- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
+- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
+- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
+
+Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
+A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
 
 
 ## Board Files and Top-Level IO
@@ -193,7 +190,7 @@ In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core i
 PipelineC does not support internal tri-state signals (only unidirectional I,O,T tristate buffer signals can be used if required).
 For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper.
 
----
+# Build Flow
 
 ## Building Software
 
@@ -207,7 +204,7 @@ TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target an
 mention final vivado step for xilinx ip compile, artty .xpr project and board.vhd final vhdl synthesis, bit gen
 
 
-# Software Prototype
+# Software Prototyping
 
 StreamSoC suggests following a workflow that is hopefully already familiar to many:
 
@@ -227,7 +224,7 @@ StreamSoC suggests following a workflow that is hopefully already familiar to ma
    Can verify and test incrementally, adjusting to finding new bottlenecks in the implementation.
    
 
-# Hardware Accelerator
+# Hardware Acceleration
 
 comb logic between regs
 
