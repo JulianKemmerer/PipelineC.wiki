@@ -84,7 +84,7 @@ The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/example
 TODO describe each element below:
 ```
 FILES                          | DESCRIPTION
-                               |
+                               
 stream_soc/                    | top level directory for project
 ├── cpu                        | special management CPU device files
 │   ├── hardware               | hardware portion of CPU
@@ -104,18 +104,18 @@ stream_soc/                    | top level directory for project
 │       ├── main.c             | top level entry point for CPU software
 │       ├── Makefile           | for running gcc and bin2vhdl.py
 │       └── mem_map.h          | entire software memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
-├── <device name>
-│   ├── hardware
-│   │   ├── board_config.h  
-│   │   ├── device.c
-│   │   ├── io.c    TODO combine with device.c?
-│   │   └── mm_regs.c
-│   ├── software
-│   │   ├── device.h
-│   │   ├── mm_regs.h
-│   │   ├── mm_addrs.h
-│   │   └── mem_map.h  TODO rename/same as types.h?
-|   └── types.h
+├── <device name>              | device specific files
+│   ├── hardware               | hardware portion of device
+│   │   ├── board_config.h     | top level IO config, dev board info, specific to this device
+│   │   ├── device.c           | instance of the device hardware
+│   │   ├── io.c               | top level IO wires, specific to this device TODO combine with device.c?
+│   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
+│   ├── software               | software portion of the device
+│   │   ├── device.h           | software functions for using the device via memory mappings
+│   │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
+│   │   ├── mm_addrs.h         | memory map address constants for the device
+│   │   └── mem_map.h          | constants and types for the device TODO rename/same as types.h?
+|   └── types.h                | more shared constants and types for the device
 ```
 
 
