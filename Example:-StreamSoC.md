@@ -9,9 +9,9 @@ MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
 TODO ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-This page describes StreamSoC - a RISC-V based System on Chip (SoC) built using the PipelineC hardware description language.
-It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with audio streaming between two dev boards, and basic video signal processing using a camera as input.
-It serves as both a fun audio/video demo and a reference architecture for building your own streaming dataflow SoC in PipelineC.
+This page describes StreamSoC - RISC-V based System on Chip (SoC) built using the PipelineC hardware description language that focuses on streaming data processing.
+It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of audio streamed between two dev boards, and basic video signal processing using a camera as input.
+The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
 TODO regenerate TOC and end...
 Contents:
@@ -38,22 +38,21 @@ Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gA
 
 # Intro: Why PipelineC?
 
-PipelineC is a C-like hardware description language that adds some HLS-like features. Namely automatic pipelining of combinatorial logic. TODO link to Is This HLS? wiki page.
-Pipelining is not the sole reason for choosing to use PipelineC: To start, I am the PipelineC tool author so there is purely a fun aspect to using the tool for this.
-But from an outside perspective these capabilities were very helpful, and will be expanded on later:
+PipelineC is a C-like hardware description language that adds some HLS-like features. Namely automatic pipelining of combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F)
+Pipelining is not the only reason for choosing to use PipelineC: To start, I am the PipelineC tool author so there is purely a fun aspect to using the tool for this.
+But from an outside perspective these features were very helpful:
 
-* Software protyping of hardware: shared datatypes and functions between software and hardware
+* Software prototyping of hardware: shared data types and functions between software and hardware
 * Easy memory mapping of registers, just adding a field to a shared struct
 * Global point to point wires make composing the system on chip top level convenient
-* Support for creating AXI-like system memory bus topologies for sharing devices (ex. the off chip DDR3 memory in this design)
+* Support for creating AXI-like system memory bus topologies for sharing devices
 * Multiple clock domain aware/checked, built in async FIFOs are typical CDC
-* Automatic pipelining for helpful for math-y datapath design, DSP etc.
+* Automatic pipelining that is helpful for math-y datapath design, DSP etc.
 
-RTL designs rarely sit alone without a companion CPU anymore so its a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
-It's not about C, it is the initial target because it is simple and familiar to both software and hardware folks (PipelineC++, PYpeline next? TODO link to pipelinec++ page/discussion.), but the core idea applies to any software-style language.
-Pure functions dataflow graphs are combinatorial logic, stateful 'static' local variables are registers, invoking a function is instantiating a module.
-The benefit is being able to share code between a software prototype running on an embedded CPU and the hardware accelerators that eventually replace it.
-
+RTL designs rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
+It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
+([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?, but the core idea applies to any software-style language:
+Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module.
 
 # StreamSoC Overview
 
