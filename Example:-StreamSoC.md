@@ -16,7 +16,7 @@ The design serves as both a fun demo and as a reference architecture for buildin
 TODO regenerate TOC at end...
 
 Contents:
-- [Intro: Why PipelineC?](#intro-why-pipelinec)
+- [Why PipelineC?](#intro-why-pipelinec)
 ...
 
 
@@ -24,7 +24,7 @@ Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gA
 
 ---
 
-# Intro: Why PipelineC?
+# Why PipelineC?
 
 PipelineC is a C-like hardware description language that adds some HLS-like features. Namely automatic pipelining of combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F)
 Pipelining is not the only reason for choosing to use PipelineC: To start, I am the PipelineC tool author so there is purely a fun aspect to using the tool for this.
@@ -40,12 +40,12 @@ But from an outside perspective these features were very helpful:
 RTL designs rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
 ([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?, but the core idea applies to any software-style language:
-Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module.
+Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
 
 # StreamSoC Overview
 
 StreamSoC is a RISC-V CPU surrounded by hardware dataflow nodes designed to process streaming data. 
-The CPU acts as a management core orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
+The CPU acts as management orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
 TODO make empty/generic version of audio/video demo streamsoc diagram,
 maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
@@ -96,6 +96,7 @@ stream_soc/                    | top level directory for project
 TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary
 
 mention multi cycle cpu design basic info from fft soc design cpu section.
+
 how is simulation done?
 
 TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
@@ -206,8 +207,7 @@ mention final vivado step for xilinx ip compile, artty .xpr project and board.vh
 
 # Software Prototyping
 
-StreamSoC suggests following a workflow that is hopefully already familiar to many:
-
+StreamSoC designs benefit from following a workflow that is hopefully already familiar to many:
 
 1. Desktop prototype: 
    Write and validate the algorithm in any software language. C is an easy choice given eventually moving to PipelineC, but Python is also popular.
@@ -226,9 +226,12 @@ StreamSoC suggests following a workflow that is hopefully already familiar to ma
 
 # Hardware Acceleration
 
+TODO overview of types of hw accleration that can added
+
 comb logic between regs
 
-cpu+acclerator sharing memory (bram, ddr)
+cpu+acclerator sharing memory (regs, bram, ddr)
+   ex. regs could be writing stream elements into fifo, reading from fifo
 
 accelrator direct memory access 
   incldues own local memories
@@ -252,7 +255,6 @@ autopipelining helps create high throughput datapaths
 TODO diagram for pico ice eth path somewhere on discord?
 
 how was simulated? 
-
 
 A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
 Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
