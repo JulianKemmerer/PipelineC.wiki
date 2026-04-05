@@ -66,7 +66,7 @@ TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/mast
 
 A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
 
-- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over the AXI-lite like shared resource bus.
+- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
 - Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
 - DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
 - Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
