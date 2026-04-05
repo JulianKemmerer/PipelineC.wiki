@@ -13,25 +13,13 @@ This page describes StreamSoC - RISC-V based System on Chip (SoC) built using th
 It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of audio streamed between two dev boards, and basic video signal processing using a camera as input.
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
-TODO regenerate TOC and end...
+TODO regenerate TOC at end...
+
 Contents:
 - [Intro: Why PipelineC?](#intro-why-pipelinec)
-- [StreamSoC Overview](#streamsoc-overview)
-  - [Dataflow Node Types](#dataflow-node-types)
-  - [Directory Structure](#directory-structure)
-  - [Building Software](#building-software)
-  - [Building Hardware](#building-hardware)
-  - [Board Files and Top-Level IO](#board-files-and-top-level-io)
-  - [Memory Mapped Peripherals](#memory-mapped-peripherals)
-  - [Using Raw HDL / IP](#using-raw-hdl--ip)
-- [Software Prototype](#software-prototype)
-- [Hardware Dataflow](#hardware-dataflow)
-- [Applications](#applications)
-  - [FFT Visualizer and Video Feedback Experiment](#fft-visualizer-and-video-feedback-experiment)
-- [Other Applications](#other-applications)
-- [Future Work](#future-work)
+...
 
-TODO check discord link
+
 Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat. New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
 ---
@@ -59,16 +47,19 @@ Pure functions describe combinatorial logic dataflow graphs, stateful 'static' l
 StreamSoC is a RISC-V CPU surrounded by a network of hardware dataflow nodes designed to process streaming data. 
 The CPU acts as a management core orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
-TODO make empty streamsoc diagram, maybe multiple DDR like things, multiple mgmt like things?
+TODO make empty/generic verison of audio/video demo streamsoc diagram,
+maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
 
 
 ## The Management CPU
 
-TODO make sure mention multi cycle cpu design basic info from fft soc design cpu section
+TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary
 
-TODO link to mention include/risc-v dir
+mention multi cycle cpu design basic info from fft soc design cpu section.
+how is simulation done?
 
-mention how simulation is done
+TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
+
 
 
 ## Dataflow Node Types
@@ -77,7 +68,7 @@ A StreamSoC dataflow network is made up of nodes that each consume and/or produc
 
 - CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over the AXI-lite like shared resource bus.
 - Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
-- DSP pipeline nodes - purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
+- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
 - Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
 - I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
 
@@ -88,12 +79,7 @@ A new algorithm can be prototyped in software on the CPU first, then incremental
 
 ## Directory Structure
 
-
-
-TODO - describe the layout of the `stream_soc/` directory, separating `hardware/` and `software/device/` subdirectories by convention.
-dev / hw/sw  .c for hw instance, .h for just definitons
-
-TODO link to stream soc example dir
+The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
 
 TODO describe each element below:
 ```
