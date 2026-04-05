@@ -294,6 +294,8 @@ The combination of a live camera feed with an FFT spectrum overlay produces a re
 
 For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
 
+TODO include specs on ex. FFT samples per sec, eth link rates, audio sample rate, video rate, etc
+
 TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
 
 ---
