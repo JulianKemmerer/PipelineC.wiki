@@ -9,7 +9,7 @@ MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
 TODO ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-This page describes StreamSoC - RISC-V based System on Chip (SoC) built using the PipelineC hardware description language that focuses on streaming data processing.
+This page describes StreamSoC - a RISC-V based System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
 It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of audio streamed between two dev boards, and basic video signal processing using a camera as input.
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
@@ -44,10 +44,10 @@ Pure functions describe combinatorial logic dataflow graphs, stateful 'static' l
 
 # StreamSoC Overview
 
-StreamSoC is a RISC-V CPU surrounded by a network of hardware dataflow nodes designed to process streaming data. 
+StreamSoC is a RISC-V CPU surrounded by hardware dataflow nodes designed to process streaming data. 
 The CPU acts as a management core orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
-TODO make empty/generic verison of audio/video demo streamsoc diagram,
+TODO make empty/generic version of audio/video demo streamsoc diagram,
 maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
 
 
@@ -72,7 +72,7 @@ A StreamSoC dataflow network is made up of nodes that each consume and/or produc
 - Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
 - I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
 
-Currently the flow data between these nodes is fully configurable: is just more PipelineC HDL connecting wires between modules.
+Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
 A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
 
 
@@ -83,25 +83,27 @@ The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/example
 
 TODO describe each element below:
 ```
-stream_soc/
-├── cpu
-│   ├── hardware
-│   │   ├── devices.c
-│   │   ├── devices_mm_regs.c
-│   │   ├── fsm_riscv.c
-│   │   ├── mem_map.c
-│   │   ├── top.c
-│   │   └── top.h
-│   └── software
-│       ├── bin2vhdl.py
-│       ├── bootstrap.S
-│       ├── devices_mem_map.h
-│       ├── devices_mm_addrs.h
-│       ├── devices_mm_regs.h
-│       ├── link.ld
-│       ├── main.c
-│       ├── Makefile
-│       └── mem_map.h
+FILES                          | DESCRIPTION
+                               |
+stream_soc/                    | top level directory for project
+├── cpu                        | special management CPU device files
+│   ├── hardware               | hardware portion of CPU
+│   │   ├── devices.c          | includes of device instantiation `.c` files, and wiring of dataflow network
+│   │   ├── devices_mm_regs.c  | includes of device specific mm_regs.c files
+│   │   ├── fsm_riscv.c        | definition of the multi-cycle RV32I CPU
+│   │   ├── mem_map.c          | definition of the CPU's logic for doing mem map operations (R/W regs,BRAM,AXI, etc)
+│   │   ├── top.c              | top level PipelineC file for entire SoC, instance of RV32I CPU with memory map
+│   │   └── top.h              | top level hardware config, mostly dev board IO etc
+│   └── software               | software portion of CPU
+│       ├── bin2vhdl.py        | script for converting gcc `.bin` files to PipelineC VHDL strings to init IMEM and DMEM
+│       ├── bootstrap.S        | bootstrap assembly for setting stack pointer and jumping to main
+│       ├── devices_mem_map.h  | TODO rename devices_types.h? includes of device specific mem map types
+│       ├── devices_mm_addrs.h | includes of device specific mm_addrs.h files
+│       ├── devices_mm_regs.h  | includes of device specific mm_regs.h files
+│       ├── link.ld            | linker script describing IMEM and DMEM location
+│       ├── main.c             | top level entry point for CPU software
+│       ├── Makefile           | for running gcc and bin2vhdl.py
+│       └── mem_map.h          | entire software memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
 ├── <device name>
 │   ├── hardware
 │   │   ├── board_config.h  
@@ -112,7 +114,7 @@ stream_soc/
 │   │   ├── device.h
 │   │   ├── mm_regs.h
 │   │   ├── mm_addrs.h
-│   │   └── mem_map.h
+│   │   └── mem_map.h  TODO rename/same as types.h?
 |   └── types.h
 ```
 
