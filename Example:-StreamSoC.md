@@ -35,6 +35,7 @@ But from an outside perspective these features were very helpful:
 * Global point to point wires make composing the system on chip top level convenient
 * Support for creating AXI-like system memory bus topologies for sharing devices
 * Multiple clock domain aware/checked, built in async FIFOs are typical CDC
+* Support for launching simulations, can use printf for debugging even
 * Automatic pipelining that is helpful for math-y datapath design, DSP etc.
 
 RTL designs rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
@@ -94,6 +95,8 @@ stream_soc/                    | top level directory for project
 
 ![cpu part of overview diagram](https://imgur.com/g2LAHKe.png)
 
+### Design
+
 The MGMT CPU in this design is the same one from the [previous FFT SoC design](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c).
 
 As seen in the diagram above, the CPU has the following states:
@@ -114,10 +117,23 @@ NEXT_PC / WRITE_BACK
 * Data Memory RAM block ram access takes an extra clock cycle.
 * Data Memory RAM AXI access takes variable amounts of time.
 
-TODO how is simulation done?
+Having a few iterations of the core CPU design has resulted in a small 'library' of helper macros, types, and functions for creating RISC-V cores: [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v). If changes to the CPU are required, chances are that a helper of some kind exists to make that easier, see later sections on memory mapping etc.
 
-TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
 
+### Simulation
+
+The core CPU design was simulated and tested independent of this final SoC setup with all peripheral devices etc. The RISC-V CPU example page discusses how [simulations](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#simulation) can be run. Simulations done using [built in GHDL and cocotb support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) will show `printf`'s in the simulation console, for ex.:
+```
+Clock: 348
+PC = 0x000001B8
+Next PC: Default = 0x000001BC...
+Instruction: 0x00E7A023
+SW: addr = r15 + 0, mem[addr] <- r14 
+Read RegFile[15] = 268435456
+Read RegFile[14] = 5
+SW: addr = 268435456 + 0 = 268435456, mem[0x10000000] <- 5 
+Write Mem[0x10000000] = 5
+```
 
 
 ## Dataflow Node Types
