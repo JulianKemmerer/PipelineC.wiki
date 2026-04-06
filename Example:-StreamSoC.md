@@ -7,7 +7,7 @@ MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
 ===
 
-TODO ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
+TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
 This page describes StreamSoC - a RISC-V based System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
 It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of audio streamed between two dev boards, and basic video signal processing using a camera as input.
@@ -39,7 +39,7 @@ But from an outside perspective these features were very helpful:
 
 RTL designs rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
-([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?, but the core idea applies to any software-style language:
+([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?). The core idea applies to any software-style language:
 Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
 
 # StreamSoC Overview
@@ -54,7 +54,6 @@ maybe multiple DDR like things, multiple mgmt like things? generic dataflow node
 
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
 
-TODO describe each element below:
 ```
 FILES                          | DESCRIPTION
                                
@@ -93,11 +92,29 @@ stream_soc/                    | top level directory for project
 
 ## The Management CPU
 
-TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary
+![cpu part of overview diagram](https://imgur.com/g2LAHKe.png)
 
-mention multi cycle cpu design basic info from fft soc design cpu section.
+The MGMT CPU in this design is the same one from the [previous FFT SoC design](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c).
 
-how is simulation done?
+As seen in the diagram above, the CPU has the following states:
+```
+FETCH_START
+FETCH_END / DECODE / REG_READ_START
+REG_READ_END / EXECUTE_START
+EXECUTE_END
+MEMORY_START
+MEMORY_END
+NEXT_PC / WRITE_BACK
+```
+
+* `rv32i` Multi Cycle Design: ~3-N clocks per instruction
+* All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK states.  
+* Can pass through multiple FSM states in a single cycle.
+  * Red lines in diagram represent single cycle register delays.
+* Data Memory RAM block ram access takes an extra clock cycle.
+* Data Memory RAM AXI access takes variable amounts of time.
+
+TODO how is simulation done?
 
 TODO summarize and link to https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v  library include/risc-v dir of helper macros functions etc
 
@@ -249,6 +266,7 @@ mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource
 
 goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
 autopipelining helps create high throughput datapaths
+
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
