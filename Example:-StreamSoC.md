@@ -20,7 +20,9 @@ Contents:
 ...
 
 
-Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat. New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
+Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat.
+
+New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
 ---
 
@@ -207,6 +209,11 @@ TODO how cpu connects to bus in mem map
 
 how devices attached to to from host dev wires 
 
+TODO make easier
+
+TODO how to add AXI mux, maybe show demo of uart
+
+
 
 ## Dataflow Devices
 
@@ -345,6 +352,8 @@ TODO runtime load CPU program imem dmem
 allow imem/dmem to be in larger ddr3 off chip
 
 add bursting support to axi SRB
+
+add waterfall to FFT display
 
 CPU improvements: The current management CPU's memory-mapped IO address decode logic is on the critical timing path. 
 higher latency decode continue to use more ready valid
