@@ -28,7 +28,7 @@ New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.
 
 # Why PipelineC?
 
-PipelineC is a C-like hardware description language that adds some HLS-like features. Namely automatic pipelining of combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F)
+PipelineC is a C-like hardware description language that adds some high level synthesis (HLS)-like features. Namely automatic pipelining of combinatorial logic. [Is PipelineC HLS?](https://github.com/JulianKemmerer/PipelineC/wiki/Is-this-HLS%3F)
 Pipelining is not the only reason for choosing to use PipelineC: To start, I am the PipelineC tool author so there is purely a fun aspect to using the tool for this.
 But from an outside perspective these features were very helpful:
 
