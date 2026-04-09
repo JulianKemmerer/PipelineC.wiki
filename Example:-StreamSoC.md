@@ -3,10 +3,6 @@
 
 ***
 
-MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
-
-===
-
 TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
 This page describes StreamSoC - a RISC-V based System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
@@ -89,16 +85,37 @@ StreamSoC designs benefit from following a workflow that is hopefully already fa
 
 ## Hardware Acceleration
 
-TODO overview of types of hw accleration that can added
+TODO overview of types of hw acceleration that can added
 
-comb logic between regs
+Depends on data movement/throughput latency requirements
+
+goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
+autopipelining helps create high throughput datapaths
+
+### CPU Memory Mapped Registers
+
+comb logic between regs, pipeline w/flow control between regs
+
+### CPU Shared RAMs
+
+CPU writes some data, waits reads some data out
 
 cpu+acclerator sharing memory (regs, bram, ddr)
    ex. regs could be writing stream elements into fifo, reading from fifo
 
-accelrator direct memory access 
+[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
+
+### Accelerator Direct Memory Access
+
+accelrator direct memory access
   incldues own local memories
   SRB handles handles arbitration between managers
+
+one accel can send data to another through shared memory
+
+### Chaining Accelerator Dataflow Blocks
+
+data direct from IO instead of through RAMs
 
 dataflow network of multiple blocks
  just hdl more wiring between modules
@@ -106,12 +123,6 @@ dataflow network of multiple blocks
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
 
 [asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
-
-[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
-
-
-goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
-autopipelining helps create high throughput datapaths
 
 
 # StreamSoC: Implementation Details
@@ -374,6 +385,8 @@ When moving a StreamSoC design from one dev board to another a few things need t
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
+
+MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
 TODO diagram for pico ice eth path somewhere on discord?
 
