@@ -154,15 +154,6 @@ A new algorithm can be prototyped in software on the CPU first, then incremental
 
 # StreamSoC: Implementation Details
 
-## Memory Space
-
-TODO memory map layout with mmio in upper addr range, mmio gets dispatched to user provided memory mapping module/function
-
-fsm_riscv.c declares fsm_riscv_dmem and fsm_riscv_imem via helper header #include "risc-v/mem_decl.h"
-
-IMEM is loaded with text section, DMEM with data seciton in linker script
-
-
 ## Memory Mapped Peripherals
 
 Mapping something hardware to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device/peripheral. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
@@ -172,12 +163,12 @@ Mapping something hardware to memory means that software writes and read to/from
 //   Inputs from outside world into CPU
 typedef struct my_mem_map_inputs_t
 {
-   uint4_t buttons;
+   uint32_t buttons;
 }my_mem_map_inputs_t;
 //   Outputs from CPU to external world
 typedef struct my_mem_map_outputs_t
 {
-   uint4_t leds;
+   uint32_t leds;
 }my_mem_map_inputs_t;
 
 // Outputs from the memory map module
@@ -218,7 +209,7 @@ riscv_mem_map_mod_out_t my_memory_map_module(
 In the above code notice the following:
 * Primary inputs are memory write signals: write data, byte enables, and address
 * Primary outputs are memory read signals: the read data
-* Address is compared to constants to select an output read data or enable writin
+* Address is compared to constants to select an output read data or enable writing
 * User specific signals can be put into structs like `my_mem_map_inputs_t`, `my_mem_map_outputs_t`
   * Or directly wired via the global namespace, avoids routing signals through hierarchy levels
 * Has input and output valid-ready handshaking: used to support variable delay memory operations
@@ -269,7 +260,6 @@ TODO show current macros for how LEDs are mapped?
 TODO currently unused but similar to register and axi
 
 
-
 ### Shared Resource Busses (AXI)
 
 TODO how cpu connects to bus in mem map
@@ -280,6 +270,18 @@ TODO make easier
 
 TODO how to add AXI mux, maybe show demo of uart
 
+
+## Memory Space
+
+TODO memory map layout with mmio in upper addr range, mmio gets dispatched to user provided memory mapping module/function
+
+cpu software mem_map.h
+
+fsm_riscv.c declares fsm_riscv_dmem and fsm_riscv_imem via helper header #include "risc-v/mem_decl.h"
+
+the data memory module includes instantiating the users custom memory mapping module 
+
+IMEM is loaded with text section, DMEM with data seciton in linker script
 
 
 ## Dataflow Devices
