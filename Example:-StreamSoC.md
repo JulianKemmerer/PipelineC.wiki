@@ -156,7 +156,7 @@ A new algorithm can be prototyped in software on the CPU first, then incremental
 
 ## Memory Mapped Peripherals
 
-Mapping something hardware to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device/peripheral. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
+Mapping some peripheral to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
 
 ```c
 // User signals to be memory mapped
