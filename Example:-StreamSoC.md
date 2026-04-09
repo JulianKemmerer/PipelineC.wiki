@@ -53,6 +53,69 @@ The CPU acts as management orchestrating data movement, issuing control signals,
 TODO make empty/generic version of audio/video demo streamsoc diagram,
 maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
 
+
+## Dataflow Nodes
+
+A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
+
+- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
+- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
+- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
+- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
+- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
+
+Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
+A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
+
+
+## Software Prototyping
+
+StreamSoC designs benefit from following a workflow that is hopefully already familiar to many:
+
+1. Desktop prototype: 
+   Write and validate the algorithm in any software language. C is an easy choice given eventually moving to PipelineC, but Python is also popular.
+   Generate test inputs, run software prototypes, debug results, etc before touching any hardware.
+
+2. Embedded C:
+   Create a 'plain C' version of the algorithm that can be compiled for the baremetal management CPU.
+   The StreamSoC CPU with its memory mapped connection to shared DDR3 memory (or registers, BRAMs, etc) makes a good staging area for preparing data to move to/from hardware accelerated dataflow nodes.
+   At this point the algorithm is expected to be working correctly on device, just far too slowly.
+
+3. Incremental hardware acceleration:
+   Using types and functions shared with the embedded C software version, portions of the algorithm can easily be moved piece by piece into hardware described in PipelineC.
+   It is typical to make a bit accurate software model of that hardware that can be 'simulated' by just running a C program.
+   Can verify and test incrementally, adjusting to finding new bottlenecks in the implementation.
+   
+
+## Hardware Acceleration
+
+TODO overview of types of hw accleration that can added
+
+comb logic between regs
+
+cpu+acclerator sharing memory (regs, bram, ddr)
+   ex. regs could be writing stream elements into fifo, reading from fifo
+
+accelrator direct memory access 
+  incldues own local memories
+  SRB handles handles arbitration between managers
+
+dataflow network of multiple blocks
+ just hdl more wiring between modules
+
+mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
+
+[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+
+[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
+
+
+goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
+autopipelining helps create high throughput datapaths
+
+
+# StreamSoC: Implementation Details
+
 ## Directory Structure
 
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
@@ -136,23 +199,6 @@ Read RegFile[14] = 5
 SW: addr = 268435456 + 0 = 268435456, mem[0x10000000] <- 5 
 Write Mem[0x10000000] = 5
 ```
-
-
-## Dataflow Nodes
-
-A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
-
-- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
-- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
-- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
-- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
-- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
-
-Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
-A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
-
-
-# StreamSoC: Implementation Details
 
 ## Memory Mapped Peripherals
 
@@ -325,54 +371,6 @@ TODO after maybe rename files see example vga and dvp devices with board config 
 ### Dev Board Migration
 
 When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
-
-
-
-
-# Software Prototyping
-
-StreamSoC designs benefit from following a workflow that is hopefully already familiar to many:
-
-1. Desktop prototype: 
-   Write and validate the algorithm in any software language. C is an easy choice given eventually moving to PipelineC, but Python is also popular.
-   Generate test inputs, run software prototypes, debug results, etc before touching any hardware.
-
-2. Embedded C:
-   Create a 'plain C' version of the algorithm that can be compiled for the baremetal management CPU.
-   The StreamSoC CPU with its memory mapped connection to shared DDR3 memory (or registers, BRAMs, etc) makes a good staging area for preparing data to move to/from hardware accelerated dataflow nodes.
-   At this point the algorithm is expected to be working correctly on device, just far too slowly.
-
-3. Incremental hardware acceleration:
-   Using types and functions shared with the embedded C software version, portions of the algorithm can easily be moved piece by piece into hardware described in PipelineC.
-   It is typical to make a bit accurate software model of that hardware that can be 'simulated' by just running a C program.
-   Can verify and test incrementally, adjusting to finding new bottlenecks in the implementation.
-   
-
-# Hardware Acceleration
-
-TODO overview of types of hw accleration that can added
-
-comb logic between regs
-
-cpu+acclerator sharing memory (regs, bram, ddr)
-   ex. regs could be writing stream elements into fifo, reading from fifo
-
-accelrator direct memory access 
-  incldues own local memories
-  SRB handles handles arbitration between managers
-
-dataflow network of multiple blocks
- just hdl more wiring between modules
-
-mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
-
-[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
-
-[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
-
-
-goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
-autopipelining helps create high throughput datapaths
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
