@@ -45,7 +45,7 @@ It's not about C. C is the initial target because it is simple and familiar to b
 ([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?). The core idea applies to any software-style language:
 Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
 
-# StreamSoC Overview
+# StreamSoC: Overview
 
 StreamSoC is a RISC-V CPU surrounded by hardware dataflow nodes designed to process streaming data. 
 The CPU acts as management orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
@@ -116,15 +116,15 @@ NEXT_PC / WRITE_BACK
 * All instructions make use of the FETCH, DECODE, EXECUTE, WRITE_BACK states.  
 * Can pass through multiple FSM states in a single cycle.
   * Red lines in diagram represent single cycle register delays.
-* Data Memory RAM block ram access takes an extra clock cycle.
-* Data Memory RAM AXI access takes variable amounts of time.
+* Memory mapped registers and block ram takes an extra clock cycle.
+* Memory mapped AXI access takes variable amounts of time.
 
-Having a few iterations of the core CPU design has resulted in a small 'library' of helper macros, types, and functions for creating RISC-V cores: [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v). If changes to the CPU are required, chances are that a helper of some kind exists to make that easier, see later sections on memory mapping etc.
+Having a few iterations of the core CPU design has resulted in a small 'library' of helper macros, types, and functions for creating RISC-V cores: [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v). If changes to the CPU are required, chances are that a helper of some kind exists to make that easier, see later detail sections on memory mapping etc.
 
 
 ### Simulation
 
-The core CPU design was simulated and tested independent of this final SoC setup with all peripheral devices etc. The RISC-V CPU example page discusses how [simulations](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#simulation) can be run. Simulations done using [built in GHDL and cocotb support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) will show `printf`'s in the simulation console, for ex.:
+The core CPU design was simulated and tested independent of this final SoC setup with all peripheral devices etc. The RISC-V CPU example page discusses how [simulations](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#simulation) can be run. Simulations done using [built-in GHDL and cocotb support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) will show `printf`'s in the simulation console, for ex.:
 ```
 Clock: 348
 PC = 0x000001B8
@@ -138,7 +138,7 @@ Write Mem[0x10000000] = 5
 ```
 
 
-## Dataflow Node Types
+## Dataflow Nodes
 
 A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
 
@@ -152,16 +152,7 @@ Currently the flow data between these nodes is fully configurable: it is just mo
 A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
 
 
-## Board Files and Top-Level IO
-
-PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
-
-TODO after maybe rename files see example vga and dvp devices with board config .h and io.c
-
-### Dev Board Migration
-
-When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
-
+# StreamSoC: Implementation Details
 
 ## Memory Space
 
@@ -307,6 +298,7 @@ In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core i
 PipelineC does not support internal tri-state signals (only unidirectional I,O,T tristate buffer signals can be used if required).
 For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper.
 
+
 # Build Flow
 
 ## Building Software
@@ -319,6 +311,20 @@ currently baked into fpga bitstream
 
 TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target and for the pico-ice (iCE40) target,
 mention final vivado step for xilinx ip compile, artty .xpr project and board.vhd final vhdl synthesis, bit gen
+
+
+
+### Board Files and Top-Level IO
+
+PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
+
+TODO after maybe rename files see example vga and dvp devices with board config .h and io.c
+
+### Dev Board Migration
+
+When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
+
+
 
 
 # Software Prototyping
