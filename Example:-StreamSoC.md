@@ -6,7 +6,7 @@
 TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
 This page describes StreamSoC - a RISC-V based System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
-It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of audio streamed between two dev boards, and basic video signal processing using a camera as input.
+It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of basic video signal processing using a camera as input, and audio streamed between two dev boards.
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
 TODO regenerate TOC at end...
@@ -85,19 +85,23 @@ StreamSoC designs benefit from following a workflow that is hopefully already fa
 
 ## Hardware Acceleration
 
-TODO overview of types of hw acceleration that can added
+Hardware acceleration can cover a larger spectrum of throughput and latency requirements which often stem from how data is required to move throughout the system. 
 
-Depends on data movement/throughput latency requirements
+The goal is to take advantage of what FPGA/ASIC custom hardware is intended for: low latency / high throughput data streams. PipelineC's autopipelining often helps meet these high throughput requirements.
 
-goal is take advantage of FPGA/ASIC custom hardware is intended for: low latnecy / high throughput data streams
-autopipelining helps create high throughput datapaths
 
 ### CPU Memory Mapped Registers
 
-comb logic between regs, pipeline w/flow control between regs
+![reg comb logic reg](https://github.com/user-attachments/assets/7c37a01d-d933-42e2-b148-8fc0e3b5d8b5)
+
+Taking a pure C function and putting that comb. logic between two registers is the simplest way of moving some functionality into hardware. The CPU writes an input into a register and then reads the output one or more cycles later. 
+
+It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
+
 
 ### CPU Shared RAMs
 
+TODO
 CPU writes some data, waits reads some data out
 
 cpu+acclerator sharing memory (regs, bram, ddr)
@@ -107,6 +111,8 @@ cpu+acclerator sharing memory (regs, bram, ddr)
 
 ### Accelerator Direct Memory Access
 
+TODO
+
 accelrator direct memory access
   incldues own local memories
   SRB handles handles arbitration between managers
@@ -114,6 +120,8 @@ accelrator direct memory access
 one accel can send data to another through shared memory
 
 ### Chaining Accelerator Dataflow Blocks
+
+TODO
 
 data direct from IO instead of through RAMs
 
