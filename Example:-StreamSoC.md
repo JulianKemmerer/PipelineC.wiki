@@ -156,20 +156,96 @@ A new algorithm can be prototyped in software on the CPU first, then incremental
 
 PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
 
-TODO see example vga and dvp devices with board config .h and io.c
+TODO after maybe rename files see example vga and dvp devices with board config .h and io.c
 
 ### Dev Board Migration
 
 When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
 
 
+## Memory Space
+
+TODO memory map layout with mmio in upper addr range, mmio gets dispatched to user provided memory mapping module/function
+
+fsm_riscv.c declares fsm_riscv_dmem and fsm_riscv_imem via helper header #include "risc-v/mem_decl.h"
+
+IMEM is loaded with text section, DMEM with data seciton in linker script
+
+
 ## Memory Mapped Peripherals
 
-TODO sketch of func signature for mm module
+Mapping something hardware to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device/peripheral. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
+
+```c
+// User signals to be memory mapped
+//   Inputs from outside world into CPU
+typedef struct my_mem_map_inputs_t
+{
+   uint4_t buttons;
+}my_mem_map_inputs_t;
+//   Outputs from CPU to external world
+typedef struct my_mem_map_outputs_t
+{
+   uint4_t leds;
+}my_mem_map_inputs_t;
+
+// Outputs from the memory map module
+typedef struct riscv_mem_map_mod_out_t
+{
+  uint1_t addr_is_mapped;
+  uint32_t rd_data;
+  uint1_t valid;
+  uint1_t ready_for_inputs;
+  my_mem_map_outputs_t outputs;
+}riscv_mem_map_mod_out_t;
+riscv_mem_map_mod_out_t my_memory_map_module(
+  // Inputs to the memory mapped module
+  uint32_t addr,
+  uint32_t wr_data, uint1_t wr_byte_ens[4],
+  uint1_t rd_byte_ens[4],
+  uint1_t valid,
+  uint1_t ready_for_outputs,
+  my_mem_map_inputs_t inputs
+){
+
+  ...
+  
+  // Example decoding logic
+  if(addr==LEDS_ADDR){
+    o.addr_is_mapped = 1;
+    o.rd_data = leds;
+    if(wr_en){
+      leds = wr_data;
+    }
+  }
+
+  ...
+
+}
+```
+
+In the above code notice the following:
+* Primary inputs are memory write signals: write data, byte enables, and address
+* Primary outputs are memory read signals: the read data
+* Address is compared to constants to select an output read data or enable writin
+* User specific signals can be put into structs like `my_mem_map_inputs_t`, `my_mem_map_outputs_t`
+  * Or directly wired via the global namespace, avoids routing signals through hierarchy levels
+* Has input and output valid-ready handshaking: used to support variable delay memory operations
+
+The [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) file has helper macros for working with types and functions like those shown above.
+
+[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) declares `my_mem_map_module` the memory mapping module in use for the current StreamSoc design. It supports memory mapping registers, block RAMs, and AXI-lite like devices.
 
 ### Registers
 
+TODO cpu software mem map .h defines mm_regs_t 
+
+As opposed to manually defining new memory mapped addresses for every new register, all register definitions are combined into one `struct` type. A single manually chosen base address for the memory mapped register struct instance is all that's required. All other addresses are defined by the structure's byte alignment that is shared between software C and PipelineC (little endian).
+
+
 TODO simple pseudo code of mem map addr compare then mention macrod for use with include/risc-v dir, link to mention include/risc-v dir
+
+Inside the CPUs memory map `cpu/hardware/mem_map.c` there is an include for the declaration 
 
 TODO point to files in tree, 
 
@@ -199,7 +275,7 @@ TODO show current macros for how LEDs are mapped?
 
 ### Block RAM
 
-TODO currently unused but similar to register
+TODO currently unused but similar to register and axi
 
 
 
