@@ -101,23 +101,17 @@ It requires at least one clock cycle for the data to be available at the output 
 
 ### CPU Shared RAMs
 
-TODO
-CPU writes some data, waits reads some data out
+A next common practice is to dedicate some chunk of RAM for inputs and outputs. Ex. CPU writes input data into RAM local to processing element, then tells hits 'go', accelerator uses RAM to do some compute, putting result in the same shared RAM to read out by CPU when 'done' is signaled.
 
-cpu+acclerator sharing memory (regs, bram, ddr)
-   ex. regs could be writing stream elements into fifo, reading from fifo
+The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
-[Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus)
 
 ### Accelerator Direct Memory Access
 
 TODO
 
-accelrator direct memory access
-  incldues own local memories
-  SRB handles handles arbitration between managers
+As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the same memory? The CPU can simply pass a pointer to the accelerator for where to put inputs and outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
-one accel can send data to another through shared memory
 
 ### Chaining Accelerator Dataflow Blocks
 
