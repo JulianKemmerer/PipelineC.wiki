@@ -242,7 +242,7 @@ riscv_mem_map_mod_out_t my_memory_map_module(
 
   ...
   
-  // Example decoding logic
+  // Example decoding logic handled for you
   if(addr==LEDS_ADDR){
     o.addr_is_mapped = 1;
     o.rd_data = leds;
@@ -288,7 +288,7 @@ Which typically takes the form of adding includes to [cpu/hardware/devices_mm_re
 led_output = mm_regs.led; // register driving wire
 ```
 
-`cpu/hardware/mem_map.c` includes the address decoding logic for the `static mm_regs_t mm_regs;` register structure already.
+`cpu/hardware/mem_map.c` includes the address compare decoding logic for the `static mm_regs_t mm_regs;` register structure already.
 
 3) Use it in software. See the definition of the pointer the memory mapped register struct in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h).
 ```c
@@ -335,10 +335,21 @@ The data memory module declared via the `include/risc-v/mem_decl.h` helper inclu
 
 ## Dataflow Devices
 
-TODO how to add dataflow device like gpu/video pipeline like info
+TODO
+
+trying to be easy to add devices and connect together, Extendable across dev boards, ETH networking 
+
+
+directory structure of devices/ with expected set of `.c` and `.h` files to define the device.
+
+
+how to add dataflow device like gpu/video pipeline like info
+
+is combination or mm regs, brams(uused), and shared res bus
+
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
 
-Extendable across dev boards, ETH networking 
+
 
 
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
