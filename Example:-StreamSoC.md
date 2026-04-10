@@ -300,12 +300,17 @@ mm_regs->leds = 1; // Set leds memory mapped register
 
 ### Block RAM
 
-TODO currently unused but similar to register and axi
+Similar to the Shared Resource Busses discussed below, the CPU's memory read and write signals can be decoded and connected to block RAM enable signals etc. This is not currently used in the StreamSoc design, but has been used in past versions of the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) and original [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V) design.
+
+[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine for handling the block RAM extra cycle for read data (or any latency memory operation: FSM uses variable latency valid ready handshaking).
 
 
 ### Shared Resource Busses (AXI)
 
+
 TODO how cpu connects to bus in mem map
+
+[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request transaction and then waits for the response.
 
 how devices attached to to from host dev wires 
 
