@@ -335,22 +335,22 @@ The data memory module declared via the `include/risc-v/mem_decl.h` helper inclu
 
 ## Dataflow Devices
 
+The StreamSoC design is trying to demonstrate one easy way of being able to connect streaming dataflow blocks. The Lattice ice40 pico-ice partner dev board connected over Ethernet to the main SoC is even the first hints that these streams should be extendable across dev boards, across networks even.
+
+The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory has a structure of devices included into the SoC via a set of `.c` and `.h` files which define the block's software and hardware.
+
+Generally, adding a new dataflow block into the SoC is some combination of new memory mappings (registers, RAMs, etc) and new dataflow wiring streams into, out of, and between blocks. It consists of one or more of these steps:
+
+
+1) 
+
 TODO
 
-trying to be easy to add devices and connect together, Extendable across dev boards, ETH networking 
+like gpu/video pipeline like info
+but dont need to make demo specific
 
-
-directory structure of devices/ with expected set of `.c` and `.h` files to define the device.
-
-
-how to add dataflow device like gpu/video pipeline like info
-
-is combination or mm regs, brams(uused), and shared res bus
 
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
-
-
-
 
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
 
