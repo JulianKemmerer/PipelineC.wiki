@@ -274,7 +274,7 @@ As opposed to manually defining new memory mapped addresses for every new regist
 
 For example, memory mapping an LED, with a flow built around the helpers found in [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v) looks like so:
 
-1) Add a field to the memory mapped registers struct `mm_regs_t`
+1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h)
 
 Which typically takes the form of adding includes to [cpu/software/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/devices_mm_regs.h).
 ```c
