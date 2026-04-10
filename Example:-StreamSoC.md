@@ -305,18 +305,18 @@ Similar to the Shared Resource Busses discussed below, the CPU's memory read and
 [cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine for handling the block RAM extra cycle for read data (or any latency memory operation: FSM uses variable latency valid ready handshaking).
 
 
-### Shared Resource Busses (AXI)
+### Shared Resource Busses (AXI-like)
 
+The arbitration of managers (M) / 'hosts' making requests to and receiving responses from subordinates (S) / 'devices' is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides a handshaking based infrastructure for connecting multiple hosts and devices.
+
+One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Lite). PipelineC's [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) defines helper macros and functions for instantiating and connecting these busses.
+
+[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
 
 TODO how cpu connects to bus in mem map
-
-[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request transaction and then waits for the response.
-
 how devices attached to to from host dev wires 
-
-TODO make easier
-
-TODO how to add AXI mux, maybe show demo of uart
+make easier
+how to add AXI mux / axi decoder, maybe show demo of uart
 
 
 ## Memory Space
