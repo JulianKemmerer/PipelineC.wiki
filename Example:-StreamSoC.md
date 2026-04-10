@@ -316,20 +316,25 @@ One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wi
 TODO how cpu connects to bus in mem map
 how devices attached to to from host dev wires 
 make easier
-how to add AXI mux / axi decoder, maybe show demo of uart
+how to add AXI mux / axi addr decoder, maybe show demo of uart
 
 
 ## Memory Space
 
-TODO memory map layout with mmio in upper addr range, mmio gets dispatched to user provided memory mapping module/function
+The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h)
 
-cpu software mem_map.h
+* `address[31]` - upper half of address range given to MMIO
+* `address[30]` - upper half of remaining addresses are data memory, lower half instruction memory
+
+Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler.
+
+TODO 
 
 fsm_riscv.c declares fsm_riscv_dmem and fsm_riscv_imem via helper header #include "risc-v/mem_decl.h"
 
 the data memory module includes instantiating the users custom memory mapping module 
 
-IMEM is loaded with text section, DMEM with data seciton in linker script
+mmio gets dispatched to user provided memory mapping module/function
 
 
 ## Dataflow Devices
