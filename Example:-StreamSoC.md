@@ -309,6 +309,8 @@ Similar to the Shared Resource Busses discussed below, the CPU's memory read and
 
 The arbitration of managers (M) / 'hosts' making requests to and receiving responses from subordinates (S) / 'devices' is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides a handshaking based infrastructure for connecting multiple hosts and devices.
 
+TODO handles CDC for you
+
 One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Lite). PipelineC's [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) defines helper macros and functions for instantiating and connecting these busses.
 
 [cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
@@ -349,12 +351,15 @@ TODO
 like gpu/video pipeline like info
 but dont need to make demo specific
 
+clock domains derived from device MAIN funcs
 
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
 
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
 
 [asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+
+mention shared res bus
 
 
 
