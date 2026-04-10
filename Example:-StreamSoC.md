@@ -313,28 +313,24 @@ One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wi
 
 [cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
 
-TODO how cpu connects to bus in mem map
+TODO make easier how cpu connects to bus in mem map
 how devices attached to to from host dev wires 
-make easier
 how to add AXI mux / axi addr decoder, maybe show demo of uart
 
 
 ## Memory Space
 
-The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h)
+The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
 
+Upper bits of address are used for decoding:
 * `address[31]` - upper half of address range given to MMIO
 * `address[30]` - upper half of remaining addresses are data memory, lower half instruction memory
 
-Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler.
+Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/bin2vhdl.py).
 
-TODO 
+The instance of the multi-cycle CPU FSM in [cpu/hardware/fsm_riscv.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with optional `my_mem_map_inputs/outputs_t` types), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
 
-fsm_riscv.c declares fsm_riscv_dmem and fsm_riscv_imem via helper header #include "risc-v/mem_decl.h"
-
-the data memory module includes instantiating the users custom memory mapping module 
-
-mmio gets dispatched to user provided memory mapping module/function
+The data memory module declared via the `include/risc-v/mem_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
 
 
 ## Dataflow Devices
@@ -356,8 +352,8 @@ mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource
 PipelineC primarily supports using VHDL for including existing IP. More experimental VHDL->Verilog based conversions exist as well.
 See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
 In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper.
-PipelineC does not support internal tri-state signals (only unidirectional I,O,T tristate buffer signals can be used if required).
-For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper.
+PipelineC does not support internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required).
+For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
 
 
 # Build Flow
