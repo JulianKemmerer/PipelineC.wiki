@@ -101,9 +101,9 @@ It requires at least one clock cycle for the data to be available at the output 
 
 ### CPU Shared RAMs
 
-A next common practice is to dedicate some chunk of RAM for inputs and outputs. Ex. CPU writes input data into RAM local to processing element, then tells hits 'go', accelerator uses RAM to do some compute, putting result in the same shared RAM to read out by CPU when 'done' is signaled.
+A next common practice is to dedicate some chunk of RAM local to the accelerator for inputs and outputs. Ex. CPU writes input data into processing element RAM, then tells hits 'go', accelerator uses RAM to do some compute, putting result in the same shared RAM to read out by CPU when 'done' is signaled.
 
-The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
+The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a system memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
 
 ### Accelerator Direct Memory Access
@@ -270,39 +270,32 @@ The [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/
 
 ### Registers
 
-TODO cpu software mem map .h defines mm_regs_t 
-
 As opposed to manually defining new memory mapped addresses for every new register, all register definitions are combined into one `struct` type. A single manually chosen base address for the memory mapped register struct instance is all that's required. All other addresses are defined by the structure's byte alignment that is shared between software C and PipelineC (little endian).
 
+For example, memory mapping an LED, with a flow built around the helpers found in [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v) looks like so:
 
-TODO simple pseudo code of mem map addr compare then mention macrod for use with include/risc-v dir, link to mention include/risc-v dir
+1) Add a field to the memory mapped registers struct `mm_regs_t`
 
-Inside the CPUs memory map `cpu/hardware/mem_map.c` there is an include for the declaration 
-
-TODO point to files in tree, 
-
-[RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#blinking-leds-demo) blinking LEDs demo:
-
+Which typically takes the form of adding includes to [cpu/software/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/devices_mm_regs.h).
 ```c
-// In mem_map.h:
-#define LEDS_ADDR 0x10000004
-static volatile uint32_t* LEDS = (uint32_t*)LEDS_ADDR;
-
-// In mem_map.c mem_map_module():
-if(addr==LEDS_ADDR){
-  o.addr_is_mapped = 1;
-  o.rd_data = leds;
-  if(wr_en){ leds = wr_data; }
-}
+uint32_t led; // new struct member
 ```
 
-From C software, you then simply write `*LEDS = value;`. 
+2) Connect it in hardware as needed in [cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c)
 
-The `mem_map_module()` function inside the CPU's `mem_map.c` file is the central switchboard connecting software load/store instructions to hardware registers and accelerator modules. 
-Each new dataflow node you add to the design will need one or more entries in this module. 
-The `mem_map.h` header provides a collection of helper macros to reduce the boilerplate - see the [RISC-V integration summary](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#risc-v--pipelinec-integration-summary) for the full pattern.
+Which typically takes the form of adding includes to [cpu/hardware/devices_mm_regs.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices_mm_regs.c).
+```c
+led_output = mm_regs.led; // register driving wire
+```
 
-TODO show current macros for how LEDs are mapped?
+`cpu/hardware/mem_map.c` includes the address decoding logic for the `static mm_regs_t mm_regs;` register structure already.
+
+3) Use it in software. See the definition of the pointer the memory mapped register struct in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h).
+```c
+static volatile mm_regs_t* mm_regs = (mm_regs_t*)MM_REGS_ADDR;
+...
+mm_regs->leds = 1; // Set leds memory mapped register
+```
 
 
 ### Block RAM
