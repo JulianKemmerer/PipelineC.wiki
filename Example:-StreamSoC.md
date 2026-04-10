@@ -108,23 +108,14 @@ The shared RAM can take the form of FPGA block RAMs directly (maybe even as part
 
 ### Accelerator Direct Memory Access
 
-TODO
-
-As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the same memory? The CPU can simply pass a pointer to the accelerator for where to put inputs and outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
+As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the CPU's memory? The CPU can simply pass a pointer to the accelerator for where to get inputs and put outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
 
 ### Chaining Accelerator Dataflow Blocks
 
-TODO
+Finally, most efficient is to never require data to be moved through a shared memory at all. For example: instead of sending some input stream of data into a shared memory, and then reading that data stream out of memory later for processing, just send the stream of data directly to the hardware processing element. Similarly, instead of having blocks exchange data via shared memory, simply interconnect the blocks to stream data to each other directly. 
 
-data direct from IO instead of through RAMs
-
-dataflow network of multiple blocks
- just hdl more wiring between modules
-
-mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
-
-[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+In PipelineC this custom dataflow network wiring is just more plain HDL - connecting some streaming interfaces. Built-in valid-ready handshaking and clock domain crossing FIFOs make stiching things together easy.
 
 
 # StreamSoC: Implementation Details
@@ -349,6 +340,12 @@ TODO how to add dataflow device like gpu/video pipeline like info
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
 
 Extendable across dev boards, ETH networking 
+
+
+mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
+
+[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
+
 
 
 ## Using Raw HDL / IP
