@@ -345,21 +345,28 @@ Generally, adding a new dataflow block into the SoC is some combination of new m
 
 Software types often end up in `<device>/software/mem_map.h` but a `<device>/types.h` file is common as well.
 
-2) Define the hardware device
+2) Define the memory mapped interface using types shared between software and hardware
+
+`<device>/software/mm_regs.h` is used to list the new memory mapped registers (adding members to the `mm_regs_t` struct). If specific address constants are required a `<device>/software/mm_addrs.h` is also common.
+
+3) Define the hardware device
 
 The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` and `<device>/hardware/io.c` are also common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires that the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc).
 
+4) Connect the hardware device to the SoC via memory mappings
 
-3) Connect the hardware device to the SoC via memory mappings
+`<device>/hardware/mm_regs.c` is the hardware description of how the device memory mapped registers connect to the rest of the SoC.
 
+TODO plain CSRs style
 
+TODO streaming FIFO etc
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
 
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
 
 [asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
 
-mention shared res bus
+TODO mention shared res bus
 
 
 4) Use the new device from software
@@ -368,19 +375,6 @@ Typically a `<device>/software/device.h` file is used to hold any software funct
 
 TODO helper software macros for streams
 
-
-TODO
-
-```
-├── <device name>              | device specific files
-│   ├── hardware               | hardware portion of device
-
-│   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
-│   ├── software               | software portion of the device
-│   │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
-│   │   ├── mm_addrs.h         | memory map address constants for the device
-
-```
 
 
 ## Using Raw HDL / IP
