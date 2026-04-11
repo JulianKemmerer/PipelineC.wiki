@@ -375,6 +375,8 @@ TODO #include "multi_host_clk_shared_resource_bus_decl.h" add how to increase pa
 
 Often in addition to exchanging data with the management CPU, blocks are directly connected from board level IO or to each other to form a dataflow network.
 
+TODO link to devices.c where MAIN funcs are
+
 If connecting streams of data in the same clock domain then can use simple assignment to connect signals as normal:
 ```c
 // Pass through stream(type_t) stream_in -> stream(type_t) stream_out
