@@ -349,7 +349,7 @@ Software types often end up in `<device>/software/mem_map.h` but a `<device>/typ
 
 `<device>/software/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants are required a `<device>/software/mm_addrs.h` is also common.
 
-TODO MM_STREAM helper 
+The `MM_STREAM` helper macro from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to define registers that will connect to a hardware [valid-ready stream handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
 
 3) Define the hardware device
 
@@ -365,26 +365,19 @@ led_output = mm_regs.led; // register driving wire
 mm_regs.buttons = buttons_input; // wire driving register
 ```
 
-Another common case is using memory mapped registers to write into or read from a hardware valid-ready interface (ex. a FIFO). 
+Another common case is using memory mapped registers to write into or read from a hardware [valid-ready](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) streaming handshake interface (ex. a FIFO). The `HANDSHAKE_MM_WRITE` and `HANDSHAKE_MM_READ` macros from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to connect CPU register writes into the device or read device data out into CPU registers (one streaming element at a time).
 
-`stream(type_t)` based valid-ready handshake
-
-HANDSHAKE_MM_WRITE   HANDSHAKE_MM_READ
-
-TODO streaming FIFO etc
-Streaming dataflow nodes are connected using the 
-
-mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
-
-[asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
-
-
-TODO mention shared res bus
-
+Finally, some devices can directly access memory using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). All that is typically needed is configuring there to be another port on the bus arbiter to connect to, and sometimes enabling a new clock domain crossing if a new one has been added. See above sections on how these busses are memory mapped and connected in hardware.
 
 5) Connect the device to other dataflow blocks
 
+Often in addition to exchanging data with the management CPU, blocks are directly connected to each other to form a dataflow network. 
+
 TODO cpu devices dataflow wiring
+simple assign code for same clock domain
+can use built in clock crossing fifos https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings 
+
+
 
 6) Use the new device from software
 
