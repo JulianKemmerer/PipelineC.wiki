@@ -347,34 +347,50 @@ Software types often end up in `<device>/software/mem_map.h` but a `<device>/typ
 
 2) Define the memory mapped interface using types shared between software and hardware
 
-`<device>/software/mm_regs.h` is used to list the new memory mapped registers (adding members to the `mm_regs_t` struct). If specific address constants are required a `<device>/software/mm_addrs.h` is also common.
+`<device>/software/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants are required a `<device>/software/mm_addrs.h` is also common.
+
+TODO MM_STREAM helper 
 
 3) Define the hardware device
 
-The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` and `<device>/hardware/io.c` are also common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires that the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc).
+The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` and `<device>/hardware/io.c` are also common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires for 'ports'. These wires are what the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc) or what the device will use to connect to other dataflow blocks (streaming data busses, etc).
 
 4) Connect the hardware device to the SoC via memory mappings
 
 `<device>/hardware/mm_regs.c` is the hardware description of how the device memory mapped registers connect to the rest of the SoC.
 
-TODO plain CSRs style
+If the memory mapped registers are simple control and status bits, often it's just assigning the register to a wire connection, for ex:
+```c
+led_output = mm_regs.led; // register driving wire
+mm_regs.buttons = buttons_input; // wire driving register
+```
+
+Another common case is using memory mapped registers to write into or read from a hardware valid-ready interface (ex. a FIFO). 
+
+`stream(type_t)` based valid-ready handshake
+
+HANDSHAKE_MM_WRITE   HANDSHAKE_MM_READ
 
 TODO streaming FIFO etc
-Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
+Streaming dataflow nodes are connected using the 
 
 mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource bus
 
 [asynchronous FIFOs](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings#flow-controlled-clock-crossings--ie-async-fifos) 
 
+
 TODO mention shared res bus
 
 
-4) Use the new device from software
+5) Connect the device to other dataflow blocks
+
+TODO cpu devices dataflow wiring
+
+6) Use the new device from software
 
 Typically a `<device>/software/device.h` file is used to hold any software functions for utilizing the hardware via memory mappings.
 
-TODO helper software macros for streams
-
+TODO helper software macros for streams, try_ variants , etc
 
 
 ## Using Raw HDL / IP
@@ -419,6 +435,8 @@ MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 TODO diagram for pico ice eth path somewhere on discord?
 
 how was simulated? 
+
+mention DMA aspect of i2s samples and power result into DDR
 
 A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
 Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
