@@ -307,9 +307,7 @@ Similar to the Shared Resource Busses discussed below, the CPU's memory read and
 
 ### Shared Resource Busses (AXI-like)
 
-The arbitration of managers (M) / 'hosts' making requests to and receiving responses from subordinates (S) / 'devices' is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides a handshaking based infrastructure for connecting multiple hosts and devices.
-
-TODO handles CDC for you
+The arbitration of managers (M) / 'hosts' making requests to and receiving responses from subordinates (S) / 'devices' is common in SoC design. PipelineC's [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) provides a handshaking based infrastructure for connecting multiple hosts and devices, even across multiple clock domains.
 
 One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Lite). PipelineC's [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) defines helper macros and functions for instantiating and connecting these busses.
 
@@ -343,15 +341,17 @@ The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/example
 
 Generally, adding a new dataflow block into the SoC is some combination of new memory mappings (registers, RAMs, etc) and new dataflow wiring streams into, out of, and between blocks. It consists of one or more of these steps:
 
+1) Define any types, macros, etc shared between software and hardware.
 
-1) 
+Software types often end up in `<device>/software/mem_map.h` but a `<device>/types.h` file is common as well.
 
-TODO
+2) Define the hardware device
 
-like gpu/video pipeline like info
-but dont need to make demo specific
+The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` and `<device>/hardware/io.c` are also common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires that the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc).
 
-clock domains derived from device MAIN funcs
+
+3) Connect the hardware device to the SoC via memory mappings
+
 
 Streaming dataflow nodes are connected using the `stream(type_t)` based valid-ready handshake
 
@@ -361,6 +361,26 @@ mention handshakes, stream cdc fifos `GLOBAL_STREAM_FIFO`. , and shared resource
 
 mention shared res bus
 
+
+4) Use the new device from software
+
+Typically a `<device>/software/device.h` file is used to hold any software functions for utilizing the hardware via memory mappings.
+
+TODO helper software macros for streams
+
+
+TODO
+
+```
+├── <device name>              | device specific files
+│   ├── hardware               | hardware portion of device
+
+│   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
+│   ├── software               | software portion of the device
+│   │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
+│   │   ├── mm_addrs.h         | memory map address constants for the device
+
+```
 
 
 ## Using Raw HDL / IP
@@ -459,6 +479,8 @@ That design demonstrates that the same SoC structure works equally well for netw
 
 TODO runtime load CPU program imem dmem
 allow imem/dmem to be in larger ddr3 off chip
+
+convert more things to device/ style organization, ex. leds etc
 
 add bursting support to axi SRB
 
