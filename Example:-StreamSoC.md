@@ -139,7 +139,7 @@ stream_soc/                    | top level directory for project
 │   └── software               | software portion of CPU
 │       ├── bin2vhdl.py        | script for converting gcc `.bin` files to PipelineC VHDL strings to init IMEM and DMEM
 │       ├── bootstrap.S        | bootstrap assembly for setting stack pointer and jumping to main
-│       ├── devices_mem_map.h  | TODO rename devices_types.h? includes of device specific mem map types
+│       ├── devices_mem_map.h  | includes of device specific things needed to define memory mappings, types, constants etc
 │       ├── devices_mm_addrs.h | includes of device specific mm_addrs.h files
 │       ├── devices_mm_regs.h  | includes of device specific mm_regs.h files
 │       ├── link.ld            | linker script describing IMEM and DMEM location
@@ -156,7 +156,7 @@ stream_soc/                    | top level directory for project
 │   │   ├── device.h           | software functions for using the device via memory mappings
 │   │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
 │   │   ├── mm_addrs.h         | memory map address constants for the device
-│   │   └── mem_map.h          | constants and types for the device TODO rename/same as types.h?
+│   │   └── mem_map.h          | constants and types for the device
 |   └── types.h                | more shared constants and types for the device
 ```
 
@@ -521,7 +521,3 @@ would open up higher-level software stacks for configuration and data logging wh
 Network-on-Chip (NoC): The best path to scaling StreamSoC to larger and more flexible dataflow networks is replacing the current point-to-point shared bus topology with an on-chip network (NoC). 
 A NoC allows any node to communicate with any other node without adding dedicated wires, 
 making it practical to instantiate many more dataflow nodes and distribute them across a larger FPGA or multiple FPGAs without a combinatorial explosion in routing complexity.
-
-
-
-
