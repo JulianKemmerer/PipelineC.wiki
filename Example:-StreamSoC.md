@@ -389,27 +389,32 @@ Typically a `<device>/software/device.h` file is used to hold any software funct
 
 ## Using Raw HDL / IP
 
-PipelineC primarily supports using VHDL for including existing IP. More experimental VHDL->Verilog based conversions exist as well.
+PipelineC primarily supports using VHDL for including existing IP. More experimental VHDL->Verilog based conversions exist as well. See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
 
-See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
+In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper. See the `xil_temac` function in [eth/hardware/xil_temac.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.h).
 
-In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper. TODO link to code
-
-PipelineC does not support internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required). For that reason the Xilinx DDR3 controller IP in this demo is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
+PipelineC does not support bidirectional / internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required). For that reason the Xilinx DDR3 controller IP in this demo is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
 
 
 # Build Flow
 
 ## Building Software
 
-TODO - include commands for compiling the embedded C software with the RISC-V GCC toolchain (similar to the `make hex` flow shown in 
-the [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) page) and how the resulting `mem_init.h` is linked into the hardware build.
-currently baked into fpga bitstream
+The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to previously documented `make hex` flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) design. Just make sure to have your `riscv32-unknown-elf` `/bin` directory in your `PATH` and to `CFLAGS` `-I` include your local PipelineC repo `PipelineC/include` directory.
+
+The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` contain VHDL strings to be used when instantiating instruction and data memories. IMEM is a ROM that is only loaded by RAM initialization values set during FPGA bitstream generation. See future work sections for related improvements.
+
 
 ## Building Hardware
 
-TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target and for the pico-ice (iCE40) target,
-mention final vivado step for xilinx ip compile, artty .xpr project and board.vhd final vhdl synthesis, bit gen
+The top level PipelineC file for the SoC design is [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c). As such the command to build from within the `PipelineC` repo looks like:
+```sh
+PipelineC$ ./src/pipelinec ./examples/stream_soc/cpu/hardware/top.c
+```
+
+Autopipelining for the Xilinx FPGA in this design requires having `Vivado` [installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
+
+Eventually the PipelineC tool produces the final list of generated output VHDL files in a helpful Vivado TCL script: `pipelinec_output/read_vhdl.tcl`. That TCL file is combined with a wrapper project top level [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) and Vivado project [arty_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr) to produce the final bitstream.
 
 
 ### Board Files and Top-Level IO
@@ -428,6 +433,8 @@ When moving a StreamSoC design from one dev board to another a few things need t
 MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
 
 TODO diagram for pico ice eth path somewhere on discord?
+
+list build command / directory for pico ice example, the pico-ice (iCE40) target,
 
 how was simulated? 
 
