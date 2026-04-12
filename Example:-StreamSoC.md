@@ -367,15 +367,11 @@ mm_regs.buttons = buttons_input; // wire driving register
 
 Another common case is using memory mapped registers to write into or read from a hardware [valid-ready](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) streaming handshake interface (ex. a FIFO). The `HANDSHAKE_MM_WRITE` and `HANDSHAKE_MM_READ` macros from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to connect CPU register writes into the device or read device data out into CPU registers (one streaming element at a time).
 
-Finally, some devices can directly access memory using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). All that is typically needed is configuring there to be another port on the bus arbiter to connect to, and sometimes enabling a new clock domain crossing if a new one has been added. 
-
-TODO #include "multi_host_clk_shared_resource_bus_decl.h" add how to increase param for AND see above sections on how these busses are memory mapped and connected in hardware.
+Finally, some devices can directly access memory using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). All that is typically needed is configuring use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info. See above sections on how these busses are memory mapped and connected in hardware.
 
 5) Connect the device to other dataflow blocks
 
-Often in addition to exchanging data with the management CPU, blocks are directly connected from board level IO or to each other to form a dataflow network.
-
-TODO link to devices.c where MAIN funcs are
+Often in addition to exchanging data with the management CPU, blocks are directly connected from board level IO or to each other to form a dataflow network. [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) is where devices are instantiated and where connections between devices can be made.
 
 If connecting streams of data in the same clock domain then can use simple assignment to connect signals as normal:
 ```c
@@ -384,22 +380,22 @@ stream_out = stream_in; // type_t .data and uint1_t .valid forward dataflow
 ready_for_stream_in = ready_for_stream_out; // uint1_t feedback flow control ready
 ```
 
-If the streams need to [cross clock domains](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) then built in helper macros from [include/global_fifo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_fifo.h) like `GLOBAL_STREAM_FIFO` are one easy way to create a async FIFO to bridge the two domains.
+If the streams need to [cross clock domains](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) then built in helper macros from [include/global_fifo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_fifo.h) like `GLOBAL_STREAM_FIFO` are one easy way to create async FIFOs to bridge the two domains.
 
 6) Use the new device from software
 
-Typically a `<device>/software/device.h` file is used to hold any software functions for utilizing the hardware via memory mappings.
-
-TODO helper software macros for _ for streams, try_ variants , etc
+Typically a `<device>/software/device.h` file is used to hold any software functions for utilizing the hardware via memory mappings. For reading and writing memory mapped streaming registers macros like `mm_handshake_read` and `mm_handshake_write` from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used.
 
 
 ## Using Raw HDL / IP
 
 PipelineC primarily supports using VHDL for including existing IP. More experimental VHDL->Verilog based conversions exist as well.
+
 See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
-In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper.
-PipelineC does not support internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required).
-For that reason in this demo the Xilinx DDR3 controller IP is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
+
+In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper. 
+
+PipelineC does not support internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required). For that reason the Xilinx DDR3 controller IP in this demo is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
 
 
 # Build Flow
