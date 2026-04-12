@@ -393,7 +393,7 @@ PipelineC primarily supports using VHDL for including existing IP. More experime
 
 See the [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) wiki page for more information.
 
-In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper. 
+In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core is instantiated via a PipelineC function signature wrapper. TODO link to code
 
 PipelineC does not support internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required). For that reason the Xilinx DDR3 controller IP in this demo is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
 
@@ -412,7 +412,6 @@ TODO - include the PipelineC tool invocation(s) for the Arty (Artix-7) target an
 mention final vivado step for xilinx ip compile, artty .xpr project and board.vhd final vhdl synthesis, bit gen
 
 
-
 ### Board Files and Top-Level IO
 
 PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
@@ -421,7 +420,7 @@ TODO after maybe rename files see example vga and dvp devices with board config 
 
 ### Dev Board Migration
 
-When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the actual work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
+When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the majority of work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
@@ -468,7 +467,9 @@ The combination of a live camera feed with an FFT spectrum overlay produces a re
 
 For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
 
-TODO include specs on ex. FFT samples per sec, eth link rates, audio sample rate, video rate, etc
+TODO include specs on ex. FFT samples per sec, eth link rates, audio sample rate, video rate, etc list all clock domains
+
+include utilization information per block as much as possible
 
 TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
 
