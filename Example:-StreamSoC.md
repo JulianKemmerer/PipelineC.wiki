@@ -105,11 +105,13 @@ A next common practice is to dedicate some chunk of RAM local to the accelerator
 
 The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a system memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
+TODO diagram
 
 ### Accelerator Direct Memory Access
 
 As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the CPU's memory? The CPU can simply pass a pointer to the accelerator for where to get inputs and put outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
+TODO diagram
 
 ### Chaining Accelerator Dataflow Blocks
 
@@ -117,6 +119,7 @@ Finally, most efficient is to never require data to be moved through a shared me
 
 In PipelineC this custom dataflow network wiring is just more plain HDL - connecting some streaming interfaces. Built-in valid-ready handshaking and clock domain crossing FIFOs make stiching things together easy.
 
+TODO diagram
 
 # StreamSoC: Implementation Details
 
