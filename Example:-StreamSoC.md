@@ -134,32 +134,32 @@ stream_soc/                    | top level directory for project
 ├── cpu                        | special management CPU device files
 │   ├── hardware               | hardware portion of CPU
 │   │   ├── devices.c          | includes of device instantiation `.c` files, and wiring of dataflow network
+│   │   ├── devices_board_config.h | TODO
 │   │   ├── devices_mm_regs.c  | includes of device specific mm_regs.c files
 │   │   ├── fsm_riscv.c        | definition of the multi-cycle RV32I CPU
 │   │   ├── mem_map.c          | definition of the CPU's logic for doing mem map operations (R/W regs,BRAM,AXI, etc)
 │   │   ├── top.c              | top level PipelineC file for entire SoC, instance of RV32I CPU with memory map
 │   │   └── top.h              | top level hardware config, mostly dev board IO etc
-│   └── software               | software portion of CPU
-│       ├── bin2vhdl.py        | script for converting gcc `.bin` files to PipelineC VHDL strings to init IMEM and DMEM
-│       ├── bootstrap.S        | bootstrap assembly for setting stack pointer and jumping to main
-│       ├── devices_mem_map.h  | includes of device specific things needed to define memory mappings, types, constants etc
-│       ├── devices_mm_addrs.h | includes of device specific mm_addrs.h files
-│       ├── devices_mm_regs.h  | includes of device specific mm_regs.h files
-│       ├── link.ld            | linker script describing IMEM and DMEM location
-│       ├── main.c             | top level entry point for CPU software
-│       ├── Makefile           | for running gcc and bin2vhdl.py
-│       └── mem_map.h          | entire software memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
+│   ├── software               | software portion of CPU
+│   |   ├── bin2vhdl.py        | script for converting gcc `.bin` files to PipelineC VHDL strings to init IMEM and DMEM
+│   |   ├── bootstrap.S        | bootstrap assembly for setting stack pointer and jumping to main
+│   |   ├── link.ld            | linker script describing IMEM and DMEM location
+│   |   ├── main.c             | top level entry point for CPU software
+│   |   └── Makefile           | for running gcc and bin2vhdl.py
+│   ├── mem_map.h          | entire software memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
+|   ├── devices_mem_map.h  | includes of device specific things needed to define memory mappings, types, constants etc
+|   ├── devices_mm_addrs.h | includes of device specific mm_addrs.h files
+|   └── devices_mm_regs.h  | includes of device specific mm_regs.h files
 ├── <device name>              | device specific files
 │   ├── hardware               | hardware portion of device
 │   │   ├── board_config.h     | top level IO config, dev board info, specific to this device
 │   │   ├── device.c           | instance of the device hardware
 │   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
 │   ├── software               | software portion of the device
-│   │   ├── device.h           | software functions for using the device via memory mappings
-│   │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
-│   │   ├── mm_addrs.h         | memory map address constants for the device
-│   │   └── mem_map.h          | constants and types for the device
-|   └── types.h                | more shared constants and types for the device
+│   │   └── device.h           | software functions for using the device via memory mappings
+│   ├── mm_regs.h          | list memory mapped fields for this device, names and types
+│   ├── mm_addrs.h         | memory map address constants for the device
+│   └── mem_map.h          | constants and types for the device
 ```
 
 ## The Management CPU
