@@ -153,7 +153,6 @@ stream_soc/                    | top level directory for project
 │   ├── hardware               | hardware portion of device
 │   │   ├── board_config.h     | top level IO config, dev board info, specific to this device
 │   │   ├── device.c           | instance of the device hardware
-│   │   ├── io.c               | top level IO wires, specific to this device TODO combine with device.c?
 │   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
 │   ├── software               | software portion of the device
 │   │   ├── device.h           | software functions for using the device via memory mappings
@@ -422,9 +421,10 @@ Eventually the PipelineC tool produces the final list of generated output VHDL f
 
 ### Board Files and Top-Level IO
 
-PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
+PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. Devices can configure the board via `device/hardware/board_config.h` files.
 
-TODO after maybe rename files see example vga and dvp devices with board config .h and io.c
+For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different `board_config.h` macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
+
 
 ### Dev Board Migration
 
