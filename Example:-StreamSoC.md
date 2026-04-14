@@ -212,17 +212,14 @@ Write Mem[0x10000000] = 5
 Mapping some peripheral to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
 
 ```c
-// User signals to be memory mapped
-//   Inputs from outside world into CPU
-typedef struct my_mem_map_inputs_t
-{
-   uint32_t buttons;
-}my_mem_map_inputs_t;
-//   Outputs from CPU to external world
-typedef struct my_mem_map_outputs_t
+// Code like this is handled for you via helper macros and functions
+// But this is what those macros are doing for you...
+
+// User memory mapped registers
+typedef struct mm_regs_t
 {
    uint32_t leds;
-}my_mem_map_inputs_t;
+}mm_regs_t;
 
 // Outputs from the memory map module
 typedef struct riscv_mem_map_mod_out_t
@@ -231,7 +228,7 @@ typedef struct riscv_mem_map_mod_out_t
   uint32_t rd_data;
   uint1_t valid;
   uint1_t ready_for_inputs;
-  my_mem_map_outputs_t outputs;
+  mm_regs_t mm_regs_out;
 }riscv_mem_map_mod_out_t;
 riscv_mem_map_mod_out_t my_memory_map_module(
   // Inputs to the memory mapped module
@@ -240,22 +237,19 @@ riscv_mem_map_mod_out_t my_memory_map_module(
   uint1_t rd_byte_ens[4],
   uint1_t valid,
   uint1_t ready_for_outputs,
-  my_mem_map_inputs_t inputs
+  mm_regs_t mm_regs_in
 ){
-
-  ...
-  
   // Example decoding logic handled for you
+  // (handshake logic omitted)
+  riscv_mem_map_mod_out_t o;
   if(addr==LEDS_ADDR){
     o.addr_is_mapped = 1;
-    o.rd_data = leds;
+    o.rd_data = mm_regs_in.leds;
     if(wr_en){
-      leds = wr_data;
+      o.mm_regs_out.leds = wr_data;
     }
   }
-
-  ...
-
+  return o;
 }
 ```
 
@@ -263,9 +257,10 @@ In the above code notice the following:
 * Primary inputs are memory write signals: write data, byte enables, and address
 * Primary outputs are memory read signals: the read data
 * Address is compared to constants to select an output read data or enable writing
-* User specific signals can be put into structs like `my_mem_map_inputs_t`, `my_mem_map_outputs_t`
-  * Or directly wired via the global namespace, avoids routing signals through hierarchy levels
-* Has input and output valid-ready handshaking: used to support variable delay memory operations
+* User specific memory mapped registers are put into a struct like `mm_regs_t`
+* Connections from the registers to peripherals could be routed through convenient global variable wires
+  * Or more traditionally manually through hierarchy levels via `mm_regs_in` and `mm_regs_out` inputs and outputs
+* Has input and output valid-ready handshaking signals: used to support variable delay memory operations
 
 The [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) file has helper macros for working with types and functions like those shown above.
 
@@ -331,7 +326,7 @@ Upper bits of address are used for decoding:
 
 Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/bin2vhdl.py).
 
-The instance of the multi-cycle CPU FSM in [cpu/hardware/fsm_riscv.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with optional `my_mem_map_inputs/outputs_t` types), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
+The instance of the multi-cycle CPU FSM in [cpu/hardware/fsm_riscv.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
 
 The data memory module declared via the `include/risc-v/mem_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
 
