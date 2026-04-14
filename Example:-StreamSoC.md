@@ -85,7 +85,7 @@ StreamSoC designs benefit from following a workflow that is hopefully already fa
 
 ## Hardware Acceleration
 
-Hardware acceleration can cover a larger spectrum of throughput and latency requirements which often stem from how data is required to move throughout the system. 
+Hardware acceleration can cover a large spectrum of throughput and latency performance which often stems from how data is required to move throughout the system. 
 
 The goal is to take advantage of what FPGA/ASIC custom hardware is intended for: low latency / high throughput data streams. PipelineC's autopipelining often helps meet these high throughput requirements.
 
@@ -98,6 +98,7 @@ Taking a pure C function and putting that comb. logic between two registers is t
 
 It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
 
+TODO pipeline diagram
 
 ### CPU Shared RAMs
 
@@ -128,27 +129,27 @@ TODO diagram
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
 
 ```
-FILES                          | DESCRIPTION
+FILES                              | DESCRIPTION
                                
-stream_soc/                    | top level directory for project
-├── cpu                        | special management CPU device files
-│   ├── hardware               | hardware portion of CPU
-│   │   ├── devices.c          | includes of device instantiation `.c` files, and wiring of dataflow network
-│   │   ├── devices_board_config.h | TODO
-│   │   ├── devices_mm_regs.c  | includes of device specific mm_regs.c files
-│   │   ├── fsm_riscv.c        | definition of the multi-cycle RV32I CPU
-│   │   ├── mem_map.c          | definition of the CPU's logic for doing mem map operations (R/W regs,BRAM,AXI, etc)
-│   │   ├── top.c              | top level PipelineC file for entire SoC, instance of RV32I CPU with memory map
-│   │   └── top.h              | top level hardware config, mostly dev board IO etc
-│   ├── software               | software portion of CPU
-│   |   ├── bin2vhdl.py        | script for converting gcc `.bin` files to PipelineC VHDL strings to init IMEM and DMEM
-│   |   ├── bootstrap.S        | bootstrap assembly for setting stack pointer and jumping to main
-│   |   ├── link.ld            | linker script describing IMEM and DMEM location
-│   |   ├── main.c             | top level entry point for CPU software
-│   |   └── Makefile           | for running gcc and bin2vhdl.py
-│   ├── mem_map.h          | entire software memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
-|   ├── devices_mem_map.h  | includes of device specific things needed to define memory mappings, types, constants etc
-|   ├── devices_mm_addrs.h | includes of device specific mm_addrs.h files
+stream_soc/                        | top level directory for project
+├── cpu                            | special management CPU device files
+│   ├── hardware                   | hardware portion of CPU
+│   │   ├── devices.c              | includes of device specific .c files, and wiring of dataflow network
+│   │   ├── devices_board_config.h | includes of device specific board_config.h files
+│   │   ├── devices_mm_regs.c      | includes of device specific mm_regs.c files
+│   │   ├── fsm_riscv.c            | definition of the multi-cycle RV32I CPU (with IMEM,DMEM,MMIO)
+│   │   ├── mem_map.c              | definition of user's custom module for doing mem map operations (regs,BRAM,AXI, etc)
+│   │   ├── top.c                  | top level PipelineC file for entire SoC: instances CPU,mem map,devices, etc
+│   │   └── top.h                  | board top level hardware config, mostly dev board IO
+│   ├── software                   | software portion of CPU
+│   |   ├── bin2vhdl.py            | script for converting gcc `.bin` files to PipelineC VHDL mem init strings
+│   |   ├── bootstrap.S            | bootstrap assembly for setting stack pointer and jumping to main
+│   |   ├── link.ld                | linker script describing IMEM and DMEM location
+│   |   ├── main.c                 | top level entry point for CPU software
+│   |   └── Makefile               | for running gcc and bin2vhdl.py
+│   ├── mem_map.h                  | entire memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
+|   ├── devices_mem_map.h          | includes of device specific mem_map.h files
+|   ├── devices_mm_addrs.h         | includes of device specific mm_addrs.h files
 |   └── devices_mm_regs.h  | includes of device specific mm_regs.h files
 ├── <device name>              | device specific files
 │   ├── hardware               | hardware portion of device
@@ -159,7 +160,7 @@ stream_soc/                    | top level directory for project
 │   │   └── device.h           | software functions for using the device via memory mappings
 │   ├── mm_regs.h          | list memory mapped fields for this device, names and types
 │   ├── mm_addrs.h         | memory map address constants for the device
-│   └── mem_map.h          | constants and types for the device
+│   └── mem_map.h          | things needed to define memory mappings, types, constants etc TODO constants and types for the device
 ```
 
 ## The Management CPU
