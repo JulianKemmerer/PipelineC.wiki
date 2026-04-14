@@ -163,6 +163,12 @@ stream_soc/                        | top level directory for project
 │   └── mm_addrs.h                 | memory map address constants for the device defined relative to other devices
 ```
 
+### Template Directory
+
+TODO make template directory
+make empty tempalte stream soc dir to for copying?
+make easy to rename with find replace for conflicts with og streamsoc
+
 ## The Management CPU
 
 ![cpu part of overview diagram](https://imgur.com/g2LAHKe.png)
