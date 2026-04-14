@@ -134,7 +134,7 @@ FILES                              | DESCRIPTION
 stream_soc/                        | top level directory for project
 ├── cpu                            | special management CPU device files
 │   ├── hardware                   | hardware portion of CPU
-│   │   ├── devices.c              | includes of device specific .c files, and wiring of dataflow network
+│   │   ├── devices.c              | includes of device specific device.c files, and wiring of dataflow network
 │   │   ├── devices_board_config.h | includes of device specific board_config.h files
 │   │   ├── devices_mm_regs.c      | includes of device specific mm_regs.c files
 │   │   ├── fsm_riscv.c            | definition of the multi-cycle RV32I CPU (with IMEM,DMEM,MMIO)
@@ -147,20 +147,20 @@ stream_soc/                        | top level directory for project
 │   |   ├── link.ld                | linker script describing IMEM and DMEM location
 │   |   ├── main.c                 | top level entry point for CPU software
 │   |   └── Makefile               | for running gcc and bin2vhdl.py
-│   ├── mem_map.h                  | entire memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
+│   ├── mem_map.h                  | entire shared memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
 |   ├── devices_mem_map.h          | includes of device specific mem_map.h files
 |   ├── devices_mm_addrs.h         | includes of device specific mm_addrs.h files
-|   └── devices_mm_regs.h  | includes of device specific mm_regs.h files
-├── <device name>              | device specific files
-│   ├── hardware               | hardware portion of device
-│   │   ├── board_config.h     | top level IO config, dev board info, specific to this device
-│   │   ├── device.c           | instance of the device hardware
-│   │   └── mm_regs.c          | hardware description of connecting CPU memory mapped regs to device
-│   ├── software               | software portion of the device
-│   │   └── device.h           | software functions for using the device via memory mappings
-│   ├── mm_regs.h          | list memory mapped fields for this device, names and types
-│   ├── mm_addrs.h         | memory map address constants for the device
-│   └── mem_map.h          | things needed to define memory mappings, types, constants etc TODO constants and types for the device
+|   └── devices_mm_regs.h          | includes of device specific mm_regs.h files
+├── <device name>                  | device specific files
+│   ├── hardware                   | hardware portion of device
+│   │   ├── board_config.h         | top level IO config, dev board info, specific to this device
+│   │   ├── device.c               | instance of the device hardware
+│   │   └── mm_regs.c              | hardware description of connecting CPU memory mapped regs to-from device
+│   ├── software                   | software portion of the device
+│   │   └── device.h               | software functions for using the device via memory mappings
+|   ├── mem_map.h                  | things needed to define memory mappings, types, absolute address constants etc
+│   ├── mm_regs.h                  | list of memory mapped registers for this device, names and types
+│   └── mm_addrs.h                 | memory map address constants for the device defined relative to other devices
 ```
 
 ## The Management CPU
