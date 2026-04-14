@@ -277,9 +277,9 @@ As opposed to manually defining new memory mapped addresses for every new regist
 
 For example, memory mapping an LED, with a flow built around the helpers found in [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v) looks like so:
 
-1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h)
+1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h)
 
-Which typically takes the form of adding includes to [cpu/software/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/devices_mm_regs.h).
+Which typically takes the form of adding includes to [cpu/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/devices_mm_regs.h).
 ```c
 uint32_t led; // new struct member
 ```
@@ -293,7 +293,7 @@ led_output = mm_regs.led; // register driving wire
 
 `cpu/hardware/mem_map.c` includes the address compare decoding logic for the `static mm_regs_t mm_regs;` register structure already.
 
-3) Use it in software. See the definition of the pointer the memory mapped register struct in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h).
+3) Use it in software. See the definition of the pointer the memory mapped register struct in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h).
 ```c
 static volatile mm_regs_t* mm_regs = (mm_regs_t*)MM_REGS_ADDR;
 ...
@@ -323,7 +323,7 @@ how to add AXI mux / axi addr decoder, maybe show demo of uart
 
 ## Memory Space
 
-The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/software/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
+The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
 
 Upper bits of address are used for decoding:
 * `address[31]` - upper half of address range given to MMIO
@@ -346,11 +346,11 @@ Generally, adding a new dataflow block into the SoC is some combination of new m
 
 1) Define any types, macros, etc shared between software and hardware.
 
-Software types often end up in `<device>/software/mem_map.h` but a `<device>/types.h` file is common as well.
+Shared types and constants end up in `<device>/mem_map.h`.
 
 2) Define the memory mapped interface using types shared between software and hardware
 
-`<device>/software/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants are required a `<device>/software/mm_addrs.h` is also common.
+`<device>/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants relative to other devices are required a `<device>/mm_addrs.h` is also common.
 
 The `MM_STREAM` helper macro from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to define registers that will connect to a hardware [valid-ready stream handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
 
