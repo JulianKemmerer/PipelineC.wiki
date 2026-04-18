@@ -55,9 +55,9 @@ maybe multiple DDR like things, multiple mgmt like things? generic dataflow node
 A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
 
 - CPUs: ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
-- Memory access nodes: direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
-- Compute pipeline nodes: often based on purely combinatorial autopipelined compute blocks (DSP ex., the FFT butterfly pipeline, power spectrum `sqrt(I^2+Q^2)` unit, video transform blocks ex. crop, scale, position-in-frame-buffer.
-- I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
+- Memory access nodes: direct DMA-style writers and readers using AXI-lite like shared resource bus (ex. shared DDR3).
+- Compute pipeline nodes: often based on purely combinatorial autopipelined compute blocks (DSP ex., the FFT butterfly pipeline, power spectrum `sqrt(I^2+Q^2)` unit, video transform blocks ex. crop, scale, position-in-frame-buffer).
+- I/O source/sink nodes: hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
 
 Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
 A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
@@ -84,9 +84,9 @@ StreamSoC designs benefit from following a workflow that is hopefully already fa
 
 ## Hardware Acceleration
 
-Hardware acceleration can cover a large spectrum of throughput and latency performance which often stems from how data is required to move throughout the system. 
+Hardware acceleration can cover a large spectrum of throughput and latency performance which often stems from how data is required to move through the system. 
 
-The goal is to take advantage of what FPGA/ASIC custom hardware is intended for: low latency / high throughput data streams. PipelineC's autopipelining often helps meet these high throughput requirements.
+The goal is to take advantage of what FPGA/ASIC custom hardware is intended for: low latency / high throughput data streams. PipelineC's autopipelining often helps meet these requirements.
 
 
 ### CPU Memory Mapped Registers
