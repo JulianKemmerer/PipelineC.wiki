@@ -129,38 +129,30 @@ TODO diagram
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory contains the source files for the SoC's software and hardware. In PipelineC `.h` files tend to be use for definitions and `.c` files used to instantiate hardware.
 
 ```
-FILES                              | DESCRIPTION
+FILES                      | DESCRIPTION
                                
-stream_soc/                        | top level directory for project
-├── cpu                            | special management CPU device files
-│   ├── hardware                   | hardware portion of CPU
-│   │   ├── devices.c              | includes of device specific device.c files, and wiring of dataflow network
-│   │   ├── devices_board_config.h | includes of device specific board_config.h files
-│   │   ├── devices_mm_regs.c      | includes of device specific mm_regs.c files
-│   │   ├── fsm_riscv.c            | definition of the multi-cycle RV32I CPU (with IMEM,DMEM,MMIO)
-│   │   ├── mem_map.c              | definition of user's custom module for doing mem map operations (regs,BRAM,AXI, etc)
-│   │   ├── top.c                  | top level PipelineC file for entire SoC: instances CPU,mem map,devices, etc
-│   │   └── top.h                  | board top level hardware config, mostly dev board IO
-│   ├── software                   | software portion of CPU
-│   |   ├── bin2vhdl.py            | script for converting gcc `.bin` files to PipelineC VHDL mem init strings
-│   |   ├── bootstrap.S            | bootstrap assembly for setting stack pointer and jumping to main
-│   |   ├── link.ld                | linker script describing IMEM and DMEM location
-│   |   ├── main.c                 | top level entry point for CPU software
-│   |   └── Makefile               | for running gcc and bin2vhdl.py
-│   ├── mem_map.h                  | entire shared memory map, includes of devices_mem_map.h, _mm_regs.h, and _mm_addrs.h
-|   ├── devices_mem_map.h          | includes of device specific mem_map.h files
-|   ├── devices_mm_addrs.h         | includes of device specific mm_addrs.h files
-|   └── devices_mm_regs.h          | includes of device specific mm_regs.h files
-├── <device name>                  | device specific files
-│   ├── hardware                   | hardware portion of device
-│   │   ├── board_config.h         | top level IO config, dev board info, specific to this device
-│   │   ├── device.c               | instance of the device hardware
-│   │   └── mm_regs.c              | hardware description of connecting CPU memory mapped regs to-from device
-│   ├── software                   | software portion of the device
-│   │   └── device.h               | software functions for using the device via memory mappings
-|   ├── mem_map.h                  | things needed to define memory mappings, types, absolute address constants etc
-│   ├── mm_regs.h                  | list of memory mapped registers for this device, names and types
-│   └── mm_addrs.h                 | memory map address constants for the device defined relative to other devices
+stream_soc/                | top level directory for project
+├── cpu                    | special management CPU device files
+│   ├── hardware           | hardware portion of CPU
+│   │   ├── devices.c      | includes of device files, memory map module, and wiring of dataflow network
+│   │   ├── top.c          | top level PipelineC file for entire SoC: instances CPU,mem map,devices, etc
+│   │   └── top.h          | board top level hardware config, mostly dev board IO
+│   ├── software           | software portion of CPU
+│   |   ├── bootstrap.S    | bootstrap assembly for setting stack pointer and jumping to main
+│   |   ├── link.ld        | linker script describing IMEM and DMEM location
+│   |   ├── main.c         | top level entry point for CPU software
+│   |   └── Makefile       | for running gcc and generating IMEM and DMEM memory init files
+│   └── mem_map.h          | shared memory map, includes of device/ mem_map.h, mm_regs.h, and mm_addrs.h files
+├── <device name>          | device specific files
+│   ├── hardware           | hardware portion of device
+│   │   ├── board_config.h | top level IO config, dev board info, specific to this device
+│   │   ├── device.c       | instance of the device hardware
+│   │   └── mm_regs.c      | hardware description of connecting CPU memory mapped regs to-from device
+│   ├── software           | software portion of the device
+│   │   └── device.h       | software functions for using the device via memory mappings
+|   ├── mem_map.h          | things needed to define memory mappings, types, absolute address constants etc
+│   ├── mm_regs.h          | list of memory mapped registers for this device, names and types
+│   └── mm_addrs.h         | memory map address constants for the device defined relative to other devices
 ```
 
 ### Template Directory
@@ -175,7 +167,7 @@ make easy to rename with find replace for conflicts with og streamsoc
 
 ### Design
 
-The MGMT CPU in this design is the same one from the [previous FFT SoC design](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The CPU top level `.c` file for this FSM based design is [fsm_risc-v.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c).
+The MGMT CPU in this design is the same one from the [previous FFT SoC design](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The module for the CPU is declared using the helper header [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h) inside the top level `.c` file [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c).
 
 As seen in the diagram above, the CPU has the following states:
 ```
@@ -270,7 +262,7 @@ In the above code notice the following:
 
 The [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) file has helper macros for working with types and functions like those shown above.
 
-[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) declares `my_mem_map_module` the memory mapping module in use for the current StreamSoc design. It supports memory mapping registers, block RAMs, and AXI-lite like devices.
+[cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) declares `my_mem_map_module` the memory mapping module in use for the current StreamSoc design. It supports memory mapping registers, block RAMs, and AXI-lite like devices.
 
 ### Registers
 
@@ -280,19 +272,19 @@ For example, memory mapping an LED, with a flow built around the helpers found i
 
 1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h)
 
-Which typically takes the form of adding includes to [cpu/devices_mm_regs.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/devices_mm_regs.h).
+Which typically takes the form of adding includes to the `<device>/mm_regs.h` section of [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h).
 ```c
 uint32_t led; // new struct member
 ```
 
-2) Connect it in hardware as needed in [cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c)
+2) Connect it in hardware as needed in [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c)
 
-Which typically takes the form of adding includes to [cpu/hardware/devices_mm_regs.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices_mm_regs.c).
+Which typically takes the form of adding includes to the memory map module portion of [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c).
 ```c
 led_output = mm_regs.led; // register driving wire
 ```
 
-`cpu/hardware/mem_map.c` includes the address compare decoding logic for the `static mm_regs_t mm_regs;` register structure already.
+`cpu/hardware/devices.c` memory map module includes the address compare decoding logic for the `static mm_regs_t mm_regs;` register structure already.
 
 3) Use it in software. See the definition of the pointer the memory mapped register struct in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h).
 ```c
@@ -306,7 +298,7 @@ mm_regs->leds = 1; // Set leds memory mapped register
 
 Similar to the Shared Resource Busses discussed below, the CPU's memory read and write signals can be decoded and connected to block RAM enable signals etc. This is not currently used in the StreamSoc design, but has been used in past versions of the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) and original [RISC-V CPU](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V) design.
 
-[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine for handling the block RAM extra cycle for read data (or any latency memory operation: FSM uses variable latency valid ready handshaking).
+The memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine for handling the block RAM extra cycle for read data (or any latency memory operation: FSM uses variable latency valid ready handshaking).
 
 
 ### Shared Resource Busses (AXI-like)
@@ -315,7 +307,7 @@ The arbitration of managers (M) / 'hosts' making requests to and receiving respo
 
 One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Lite). PipelineC's [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) defines helper macros and functions for instantiating and connecting these busses.
 
-[cpu/hardware/mem_map.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/mem_map.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
+The memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
 
 TODO make easier how cpu connects to bus in mem map
 how devices attached to to from host dev wires 
@@ -330,9 +322,9 @@ Upper bits of address are used for decoding:
 * `address[31]` - upper half of address range given to MMIO
 * `address[30]` - upper half of remaining addresses are data memory, lower half instruction memory
 
-Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/bin2vhdl.py).
+Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [include/risc-v/bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/bin2vhdl.py).
 
-The instance of the multi-cycle CPU FSM in [cpu/hardware/fsm_riscv.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/fsm_riscv.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
+The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
 
 The data memory module declared via the `include/risc-v/mem_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
 
@@ -357,7 +349,7 @@ The `MM_STREAM` helper macro from [include/risc-v/mem_map.h](https://github.com/
 
 3) Define the hardware device
 
-The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` and `<device>/hardware/io.c` are also common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires for 'ports'. These wires are what the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc) or what the device will use to connect to other dataflow blocks (streaming data busses, etc).
+The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` is common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires for 'ports'. These wires are what the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc) or what the device will use to connect to other dataflow blocks (streaming data busses, etc).
 
 4) Connect the hardware device to the SoC via memory mappings
 
