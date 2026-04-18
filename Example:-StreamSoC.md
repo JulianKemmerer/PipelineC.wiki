@@ -54,10 +54,9 @@ maybe multiple DDR like things, multiple mgmt like things? generic dataflow node
 
 A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
 
-- CPUs - ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
-- Memory access nodes - direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
-- DSP pipeline nodes - often based on purely combinatorial autopipelined compute blocks (ex., the FFT butterfly pipeline, the power spectrum `sqrt(I^2+Q^2)` unit).
-- Video pipeline nodes - video transform blocks (ex. crop, scale, position-in-frame-buffer)
+- CPUs: ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
+- Memory access nodes: direct DMA-style writers and readers using AXI-lite like shared resource bus DDR3 (ex. I2S sample -> DDR, DDR -> VGA pixel stream).
+- Compute pipeline nodes: often based on purely combinatorial autopipelined compute blocks (DSP ex., the FFT butterfly pipeline, power spectrum `sqrt(I^2+Q^2)` unit, video transform blocks ex. crop, scale, position-in-frame-buffer.
 - I/O source/sink nodes - hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
 
 Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
@@ -323,9 +322,9 @@ Upper bits of address are used for decoding:
 
 Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [include/risc-v/bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/bin2vhdl.py).
 
-The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring RISC-V memories [include/risc-v/mem_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_decl.h).
+The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring a RISC-V multi cycle CPU [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h).
 
-The data memory module declared via the `include/risc-v/mem_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
+The data memory module declared via the `include/risc-v/fsm_riscv_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
 
 
 ## Dataflow Devices
@@ -499,6 +498,10 @@ convert more things to device/ style organization, ex. leds etc
 add bursting support to axi SRB
 
 add waterfall to FFT display
+
+improve memory mapping to support bitfields and unaligned access
+
+video feedback left right flight, rotation module? top-bottom flip?
 
 CPU improvements: The current management CPU's memory-mapped IO address decode logic is on the critical timing path. 
 higher latency decode continue to use more ready valid
