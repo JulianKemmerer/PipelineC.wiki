@@ -157,9 +157,8 @@ stream_soc/                | top level directory for project
 
 ### Template Directory
 
-TODO make template directory
-make empty tempalte stream soc dir to for copying?
-make easy to rename with find replace for conflicts with og streamsoc
+If wanting to start from a fresh and empty version of the StreamSoC design the [stream_soc/TEMPLATE](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/TEMPLATE) directory contains just the management CPU and two simple devices: clock, and LEDs.
+
 
 ## The Management CPU
 
