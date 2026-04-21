@@ -425,11 +425,7 @@ When moving a StreamSoC design from one dev board to another a few things need t
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
-MERGING IN SOME EXPANDED LANGUAGE WITH LLM HELP
-
-TODO diagram for pico ice eth path somewhere on discord?
-
-list build command / directory for pico ice example, the pico-ice (iCE40) target,
+TODO
 
 how was simulated? 
 
@@ -475,7 +471,13 @@ include utilization information per block as much as possible
 
 TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
 
----
+
+## pico-ice Audio -> Ethernet
+
+TODO diagram for pico ice eth path somewhere on discord?
+
+list build command / directory for pico ice example, the pico-ice (iCE40) target,
+
 
 # Other Applications
 
