@@ -5,8 +5,8 @@
 
 TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-This page describes StreamSoC - a RISC-V based System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
-It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of basic video signal processing using a camera as input, and audio streamed between two dev boards.
+This page describes StreamSoC - a System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language.
+It extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) design with a demonstration of basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
 TODO regenerate TOC at end...
@@ -43,7 +43,7 @@ Pure functions describe combinatorial logic dataflow graphs, stateful 'static' l
 
 # StreamSoC: Overview
 
-StreamSoC is a RISC-V CPU surrounded by hardware dataflow nodes designed to process streaming data. 
+StreamSoC is a small management CPU surrounded by hardware dataflow nodes designed to process streaming data. 
 The CPU acts as management orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
 TODO make empty/generic version of audio/video demo streamsoc diagram,
@@ -54,7 +54,7 @@ maybe multiple DDR like things, multiple mgmt like things? generic dataflow node
 
 A StreamSoC dataflow network is made up of nodes that each consume and/or produce streams of data. For ex.:
 
-- CPUs: ex. the RV32I management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
+- CPUs: ex. the small management core; reads/writes to other nodes via memory-mapped registers, or over an AXI-lite like shared resource bus.
 - Memory access nodes: direct DMA-style writers and readers using AXI-lite like shared resource bus (ex. shared DDR3).
 - Compute pipeline nodes: often based on purely combinatorial autopipelined compute blocks (DSP ex., the FFT butterfly pipeline, power spectrum `sqrt(I^2+Q^2)` unit, video transform blocks ex. crop, scale, position-in-frame-buffer).
 - I/O source/sink nodes: hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
@@ -167,7 +167,7 @@ As an additional template design reference: [examples/pico-ice](https://github.c
 
 ### Design
 
-The MGMT CPU in this design is the same one from the [previous FFT SoC design](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The module for the CPU is declared using the helper header [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h) inside the top level `.c` file [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c).
+The management CPU in this design is the same `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The module for the CPU is declared using the helper header [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h) inside the top level `.c` file [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c).
 
 As seen in the diagram above, the CPU has the following states:
 ```
