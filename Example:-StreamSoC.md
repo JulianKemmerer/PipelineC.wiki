@@ -43,7 +43,7 @@ Pure functions describe combinatorial logic dataflow graphs, stateful 'static' l
 
 # StreamSoC: Overview
 
-StreamSoC is a small management CPU surrounded by hardware dataflow nodes designed to process streaming data. 
+StreamSoC is a small CPU surrounded by peripheral hardware dataflow nodes designed to process streaming data. 
 The CPU acts as management orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
 TODO make empty/generic version of audio/video demo streamsoc diagram,
@@ -351,11 +351,7 @@ The instance of the device is put into a `<device>/hardware/device.c` file. If b
 
 `<device>/hardware/mm_regs.c` is the hardware description of how the device memory mapped registers connect to the rest of the SoC.
 
-If the memory mapped registers are simple control and status bits, often it's just assigning the register to a wire connection, for ex:
-```c
-led_output = mm_regs.led; // register driving wire
-mm_regs.buttons = buttons_input; // wire driving register
-```
+If the memory mapped registers are simple control and status bits, often it's just assigning the register to a wire connection in one line of HDL.
 
 Another common case is using memory mapped registers to write into or read from a hardware [valid-ready](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) streaming handshake interface (ex. a FIFO). The `HANDSHAKE_MM_WRITE` and `HANDSHAKE_MM_READ` macros from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to connect CPU register writes into the device or read device data out into CPU registers (one streaming element at a time).
 
@@ -392,7 +388,11 @@ PipelineC does not support bidirectional / internal tri-state signals (only unid
 
 ## Building Software
 
-The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to previously documented `make hex` flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) design. Just make sure to have your `riscv32-unknown-elf` `/bin` directory in your `PATH` and your `PIPELINEC_REPO` local PipelineC repo directory specified.
+The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to previously documented
+```
+maike hex
+```
+flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) design. Just make sure to have your `riscv32-unknown-elf` `/bin` directory in your `PATH` and your `PIPELINEC_REPO` local PipelineC repo directory specified.
 
 The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` contain VHDL strings to be used when instantiating instruction and data memories. IMEM is a ROM that is only loaded by RAM initialization values set during FPGA bitstream generation. See future work sections for related improvements.
 
@@ -401,7 +401,7 @@ The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` c
 
 The top level PipelineC file for the SoC design is [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c). As such the command to build from within the `PipelineC` repo looks like:
 ```sh
-PipelineC$ ./src/pipelinec ./examples/stream_soc/cpu/hardware/top.c
+./src/pipelinec ./examples/stream_soc/cpu/hardware/top.c
 ```
 
 Autopipelining for the Xilinx FPGA in this design requires having `Vivado` [installed](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool).
