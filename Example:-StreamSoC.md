@@ -270,16 +270,12 @@ As opposed to manually defining new memory mapped addresses for every new regist
 
 For example, memory mapping an LED, with a flow built around the helpers found in [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v) looks like so:
 
-1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h)
-
-Which typically takes the form of adding includes to the `<device>/mm_regs.h` section of [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h).
+1) Add a field to the memory mapped registers struct `mm_regs_t` in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) (which typically takes the form of adding includes to the `<device>/mm_regs.h` section).
 ```c
 uint32_t led; // new struct member
 ```
 
-2) Connect it in hardware as needed in [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c)
-
-Which typically takes the form of adding includes to the memory map module portion of [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c).
+2) Connect it in hardware as needed in [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) (which typically takes the form of adding includes inside the memory map module).
 ```c
 led_output = mm_regs.led; // register driving wire
 ```
