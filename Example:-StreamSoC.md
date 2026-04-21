@@ -158,6 +158,8 @@ stream_soc/                | top level directory for project
 
 If wanting to start from a fresh and empty version of the StreamSoC design the [stream_soc/TEMPLATE](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/TEMPLATE) directory contains just the management CPU and two simple devices: clock, and LEDs.
 
+As an additional template design reference: [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains a `Makefile` based flow for the [pico-ice](https://pico-ice.tinyvision.ai/) small Lattice ice40 dev.
+
 
 ## The Management CPU
 
@@ -421,6 +423,8 @@ For example: moving the VGA PMOD in this design to a different PMOD connector on
 ### Dev Board Migration
 
 When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the majority of work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
+
+[examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains an instance of the small template StreamSoC design. It uses a `BOARD` macro to select different `board/` `.h` files and can be a helpful to reference for configuring [platform specific clocks and resets](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/clock/hardware/device.c) that might be configured by a preexisting build flow.
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
