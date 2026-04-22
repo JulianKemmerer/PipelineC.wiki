@@ -521,7 +521,7 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 
 # Other Applications
 
-TODO link to Sphery vs shapes? (didnt need CPU?)
+TODO pipelinec generic links: sphery and sdr fm demod demo, talk about streams of pixels and samples
 
 The StreamSoC dataflow architecture is general enough to host a variety of accelerators beyond audio/video.
 As one example, the [ChaCha20-Poly1305 for WireGuard](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) page
@@ -532,7 +532,15 @@ That design demonstrates that the same SoC structure works equally well for netw
 
 # Future Work
 
-TODO runtime load CPU program imem dmem
+TODO mostly just bullet points
+
+There are several avenues to explore if looking to continue work on this StreamSoc design:
+
+
+
+
+
+runtime load CPU program imem dmem
 allow imem/dmem to be in larger ddr3 off chip
 
 convert more things to device/ style organization, ex. leds etc
