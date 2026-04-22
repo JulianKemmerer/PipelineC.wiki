@@ -425,9 +425,13 @@ When moving a StreamSoC design from one dev board to another a few things need t
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
-TODO
+TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
 
-how was simulated? 
+few sentences summary of entire SoC function
+
+
+---
+
 
 mention DMA aspect of i2s samples and power result into DDR
 
@@ -465,18 +469,54 @@ The combination of a live camera feed with an FFT spectrum overlay produces a re
 
 For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
 
-TODO include specs on ex. FFT samples per sec, eth link rates, audio sample rate, video rate, etc list all clock domains
 
-include utilization information per block as much as possible
+## DDR3 Memory
 
-TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
+## Camera Input
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## Video Pipeline
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
 ## pico-ice Audio -> Ethernet
 
-TODO diagram for pico ice eth path somewhere on discord?
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+diagram for pico ice eth path somewhere on discord?
 
 list build command / directory for pico ice example, the pico-ice (iCE40) target,
+
+## Ethernet Input
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## Audio Pipeline
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+ bytes to samples from eth
+
+### FFT and Power Spectrum
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## Drawing Accelerator
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## VGA Output
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## Management CPU
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+ mangement cpu does drawing and button switches control, video param adjustment, camera init
 
 
 # Other Applications
