@@ -521,14 +521,19 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 
 # Other Applications
 
-TODO 
-sphery higher level diagramand sdr diagram too
-pipelinec generic links: sphery and sdr fm demod demo, talk about streams of pixels and samples
+PipelineC has been used for several example designs, many of which do not include a CPU like the StreamSoC.
 
-The StreamSoC dataflow architecture is general enough to host a variety of accelerators beyond audio/video.
-As one example, the [ChaCha20-Poly1305 for WireGuard](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) page
-documents a crypto dataflow pipeline that follows the same design patterns - pure C functions auto-pipelined by the tool, connected to the CPU via memory-mapped registers, and integrated into the shared resource bus. 
-That design demonstrates that the same SoC structure works equally well for network security workloads as for DSP.
+<img alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
+
+[Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is a interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
+
+![sdr diagram](https://imgur.com/gnZvzMr.png)
+
+[FM Radio Demodulation with an SDR](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FM-Radio-Demodulation) is another example  that worked with a software prototype in C (and Python) before moving to hardware implemented in PipelineC. The FFT from the StreamSoC design could be integrated to make an RF spectrum analyzer or other more advanced hardware accelerated SDR application. [GNU Radio](https://www.gnuradio.org/)-like streaming blocks stitched together in a dataflow can be easily implemented in hardware.
+
+![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
+
+The [Chili.CHIPS WireGuard FPGA](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) is a perfect example of a entire existing SoC that maps very well to a StreamSoC architecture. A management RISC-V CPU controls a dataplane of blocks that exchange streaming data. PipelineC was used for deep pipelines needs for high throughput ChaCha20‐Poly1305 cryptography.
 
 ---
 
