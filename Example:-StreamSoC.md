@@ -432,6 +432,8 @@ few sentences summary of entire SoC function
 
 ---
 
+TODO move notes/sentences into sections below
+
 
 mention DMA aspect of i2s samples and power result into DDR
 
@@ -533,7 +535,7 @@ PipelineC has been used for several example designs, many of which do not includ
 
 ![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
 
-The [Chili.CHIPS WireGuard FPGA](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) is a perfect example of a entire existing SoC that maps very well to a StreamSoC architecture. A management RISC-V CPU controls a dataplane of blocks that exchange streaming data. PipelineC was used for deep pipelines needs for high throughput ChaCha20‐Poly1305 cryptography.
+The [Chili.CHIPS WireGuard FPGA](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) is a perfect example of a entire existing SoC that maps very well to a StreamSoC architecture. A management RISC-V CPU controls a dataplane of blocks that exchange streaming data. PipelineC was used for the deep pipelines needed for high throughput ChaCha20‐Poly1305 cryptography.
 
 ---
 
