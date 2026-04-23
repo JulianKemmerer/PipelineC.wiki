@@ -36,7 +36,7 @@ But from an outside perspective these features were very helpful:
 * Support for launching simulations, can use printf for debugging even
 * Automatic pipelining that is helpful for math-y datapath design, DSP etc.
 
-RTL designs rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
+Custom hardware rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
 ([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?). The core idea applies to any software-style language:
 Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
@@ -532,41 +532,21 @@ That design demonstrates that the same SoC structure works equally well for netw
 
 # Future Work
 
-TODO mostly just bullet points
+There are several avenues to explore if looking to continue work with StreamSoc designs:
 
-There are several avenues to explore if looking to continue work on this StreamSoc design:
-
-
-
-
-
-runtime load CPU program imem dmem
-allow imem/dmem to be in larger ddr3 off chip
-
-convert more things to device/ style organization, ex. leds etc
-
-add bursting support to axi SRB
-
-add waterfall to FFT display
-
-improve memory mapping to support bitfields and unaligned access
-
-video feedback left right flight, rotation module? top-bottom flip?
-
-CPU improvements: The current management CPU's memory-mapped IO address decode logic is on the critical timing path. 
-higher latency decode continue to use more ready valid
-Improving the MMIO decode would directly raise FMAX and reduce execution time for software routines that remain on the CPU.
-
-improve pipelinec compile time / strategy for larger designs
-
-Component improvements:
-- Better 2D GPU with more drawing primitives and hardware-accelerated compositing.
-- More reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
-- Higher-quality FFT implementation or a drop-in `sqrt` hardware unit to replace the fake power approximation `abs(re) + abs(im)`.
-
-Linux on the management CPU: Investigating running a lightweight Linux on the management CPU (potentially in cooperation with [LiteX](https://github.com/enjoy-digital/litex))
-would open up higher-level software stacks for configuration and data logging while keeping the low-latency dataflow hardware unchanged.
-
-Network-on-Chip (NoC): The best path to scaling StreamSoC to larger and more flexible dataflow networks is replacing the current point-to-point shared bus topology with an on-chip network (NoC). 
-A NoC allows any node to communicate with any other node without adding dedicated wires, 
-making it practical to instantiate many more dataflow nodes and distribute them across a larger FPGA or multiple FPGAs without a combinatorial explosion in routing complexity.
+* CPU Memory:
+  * Runtime loading of CPU instruction and data memory. Currently the CPU memory is initialized with the loading of the FPGA bitstream.
+  * Improve memory mapped address decoding logic, can make multi cycle. This is currently CPU critical path, improve helper RISC-V include dir macros.
+  * Larger CPU instruction and data memory (ex. off chip memory). Currently limited on-chip block RAMs are used.
+  * Improve memory mappings to support bit fields and unaligned access. Currently all memory mapped fields have not required any unaligned accesses due to using nice round size fields like full int32's.
+* Add multiple data word burst support to AXI-like shared resource bus infrastructure. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
+* More generic reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
+* Improve drawing accelerator 'GPU'. Currently only supports drawing single color rectangles.
+* Output Display
+  * Add waterfall display below spectrum. Seeing spectrum is nice, but seeing it over time would be cool too.
+  * More video processing blocks for better video feedback control, ex. left/right (top/bottom?) flip and image rotation.
+* Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
+* Linux on management CPU?
+  * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration 
+* Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
+* Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
