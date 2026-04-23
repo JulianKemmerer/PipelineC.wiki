@@ -521,7 +521,9 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 
 # Other Applications
 
-TODO pipelinec generic links: sphery and sdr fm demod demo, talk about streams of pixels and samples
+TODO 
+sphery higher level diagramand sdr diagram too
+pipelinec generic links: sphery and sdr fm demod demo, talk about streams of pixels and samples
 
 The StreamSoC dataflow architecture is general enough to host a variety of accelerators beyond audio/video.
 As one example, the [ChaCha20-Poly1305 for WireGuard](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) page
@@ -532,7 +534,7 @@ That design demonstrates that the same SoC structure works equally well for netw
 
 # Future Work
 
-There are several avenues to explore if looking to continue work with StreamSoc designs:
+There are many avenues to explore if looking to continue work with StreamSoc designs, here are some ideas:
 
 * CPU Memory:
   * Runtime loading of CPU instruction and data memory. Currently the CPU memory is initialized with the loading of the FPGA bitstream.
@@ -547,6 +549,7 @@ There are several avenues to explore if looking to continue work with StreamSoc 
   * More video processing blocks for better video feedback control, ex. left/right (top/bottom?) flip and image rotation.
 * Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
 * Linux on management CPU?
-  * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration 
+  * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration
+* Multiple CPUs interconnected as dataflow blocks not just as management.
 * Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
 * Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
