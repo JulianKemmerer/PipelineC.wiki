@@ -104,11 +104,11 @@ Note that movement of data through these memory mapped registers is limited to t
 
 ### CPU Shared RAMs
 
-A next common practice is to dedicate some chunk of RAM local to the accelerator for inputs and outputs. Ex. CPU writes input data into processing element RAM, then tells hits 'go', accelerator uses RAM to do some compute, putting result in the same shared RAM to read out by CPU when 'done' is signaled.
+A next common practice is to dedicate some chunk of RAM local to the accelerator for inputs and outputs. Ex. CPU writes input data into processing element RAM, then 'hits go', accelerator uses RAM to do some compute, putting result in shared RAM to read out by CPU when 'done' is signaled.
 
 The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a system memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
-<img alt="sahred rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
+<img alt="shared rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
 
 Again, applications should not rely on the limited memory bandwidth between the slow MGMT CPU and the RAMs, is better for compute bound jobs that do not require lots of data movement through the CPU.
 
@@ -119,7 +119,7 @@ As opposed to the management CPU first moving data into some memory local to the
 
 <img alt="shared dma mem diagram" src="https://github.com/user-attachments/assets/90ca3d8d-4c17-4f61-8b3b-b8670c632467" />
 
-Unlike above, it is not the limited slow CPU memory bus being used to exchanged data with the processing elements (assuming the data already exists in CPU memory somehow). Instead the blocks can directly access the same shared memory (only limited by memory controller arbitration and underlying memory bandwidth).
+Unlike above, it is not the limited slow CPU memory bus being used to exchanged data with the processing elements (assuming the data already exists in CPU memory somehow). Instead the blocks can directly access the same shared memory, only limited by memory controller arbitration and underlying memory bandwidth.
 
 
 ### Chaining Accelerator Dataflow Blocks
@@ -154,7 +154,7 @@ For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/
 
 ## DDR3 Memory
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/etc
 
 talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
 
@@ -162,7 +162,7 @@ uses xilinx ddr3
 
 ## Camera Input
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
  A Camera PMOD (OV2640 DVP) feeds a pixel stream
 
@@ -170,7 +170,7 @@ An OV2640 DVP camera PMOD streams pixels
 
 ## Video Pipeline
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 through a crop -> scale -> position pipeline into a DDR3 frame buffer.
 
@@ -179,7 +179,7 @@ three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stag
 
 ## pico-ice Audio -> Ethernet
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 diagram for pico ice eth path somewhere on discord?
 
@@ -190,11 +190,11 @@ A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and se
 
 ## Ethernet Input
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 ## Audio Pipeline
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
  bytes to samples from eth
 
@@ -206,7 +206,7 @@ mention DMA aspect of i2s samples into DDR
 
 ### FFT and Power Spectrum
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 The FFT hardware accelerator (N=2048 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page)
 
@@ -217,13 +217,13 @@ mention DMA aspect of power result into DDR
 
 ## Drawing Accelerator
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
 
 ## VGA Output
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
 A VGA PMOD continuously reads the frame buffer and outputs the display.
 
@@ -231,7 +231,7 @@ A VGA PMOD continuously reads the frame buffer and outputs the display.
 
 ## Management CPU
 
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
 
  mangement cpu does drawing waveform and spectrum using gpu , and button switches control, video param adjustment, camera init
 
