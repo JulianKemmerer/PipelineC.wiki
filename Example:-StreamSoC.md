@@ -99,6 +99,8 @@ It requires at least one clock cycle for the data to be available at the output 
 
 TODO pipeline diagram
 
+TODO note CPU clock rate and 32b access to regs at a time is data throughput limit, dont want to me data movement bound
+
 ### CPU Shared RAMs
 
 A next common practice is to dedicate some chunk of RAM local to the accelerator for inputs and outputs. Ex. CPU writes input data into processing element RAM, then tells hits 'go', accelerator uses RAM to do some compute, putting result in the same shared RAM to read out by CPU when 'done' is signaled.
@@ -107,11 +109,15 @@ The shared RAM can take the form of FPGA block RAMs directly (maybe even as part
 
 TODO diagram
 
+TODO note CPU clock rate and 32b access to regs at a time is data throughput limit, dont want to me data movement bound
+
 ### Accelerator Direct Memory Access
 
 As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the CPU's memory? The CPU can simply pass a pointer to the accelerator for where to get inputs and put outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
 TODO diagram
+
+TODO note memory clock rate and bus width (and arb sharing among others) is data throughput limit
 
 ### Chaining Accelerator Dataflow Blocks
 
@@ -120,6 +126,8 @@ Finally, most efficient is to never require data to be moved through a shared me
 In PipelineC this custom dataflow network wiring is just more plain HDL - connecting some streaming interfaces. Built-in valid-ready handshaking and clock domain crossing FIFOs make stiching things together easy.
 
 TODO diagram
+
+TODO note only limited by throughput of on chip streaming data busses
 
 # StreamSoC: Implementation Details
 
@@ -448,6 +456,8 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 
 talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
 
+uses xilinx ddr3
+
 ## Camera Input
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
@@ -564,3 +574,5 @@ There are many avenues to explore if looking to continue work with StreamSoc des
 * Multiple CPUs interconnected as dataflow blocks not just as management.
 * Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
 * Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
+* Replace the Xilinx MIG DDR3 memory controller IP core with a custom/open source one.
+* Replace the Xilinx Eth MAC IP core with a custom/open source one.
