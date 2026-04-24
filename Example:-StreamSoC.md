@@ -95,11 +95,12 @@ The goal is to take advantage of what FPGA/ASIC custom hardware is intended for:
 
 Taking a pure C function and putting that comb. logic between two registers is the simplest way of moving some functionality into hardware. The CPU writes an input into a register and then reads the output one or more cycles later. 
 
-It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
+It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers, not show in diagram) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
 
-TODO pipeline diagram
+<img alt="pipeline diagram" src="https://github.com/user-attachments/assets/ec74cd1c-ab97-4f9a-b182-f28eb57d4559" />
 
-TODO note CPU clock rate and 32b access to regs at a time is data throughput limit, dont want to me data movement bound
+Note that movement of data through these memory mapped registers is limited to the CPU clock rate * 32bit wide bus total bandwidth. This is unlikely to be high performing if relying on the CPU rapidly move data in and out of these registers (i.e. don't want to do a memory bound computation via this style).
+
 
 ### CPU Shared RAMs
 
@@ -107,17 +108,19 @@ A next common practice is to dedicate some chunk of RAM local to the accelerator
 
 The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a system memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
-TODO diagram
+<img alt="sahred rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
 
-TODO note CPU clock rate and 32b access to regs at a time is data throughput limit, dont want to me data movement bound
+Again, applications should not rely on the limited memory bandwidth between the slow MGMT CPU and the RAMs, is better for compute bound jobs that do not require lots of data movement through the CPU.
+
 
 ### Accelerator Direct Memory Access
 
 As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the CPU's memory? The CPU can simply pass a pointer to the accelerator for where to get inputs and put outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
-TODO diagram
+<img alt="shared dma mem diagram" src="https://github.com/user-attachments/assets/90ca3d8d-4c17-4f61-8b3b-b8670c632467" />
 
-TODO note memory clock rate and bus width (and arb sharing among others) is data throughput limit
+Unlike above, it is not the limited slow CPU memory bus being used to exchanged data with the processing elements (assuming the data already exists in CPU memory somehow). Instead the blocks can directly access the same shared memory (only limited by memory controller arbitration and underlying memory bandwidth).
+
 
 ### Chaining Accelerator Dataflow Blocks
 
@@ -125,9 +128,9 @@ Finally, most efficient is to never require data to be moved through a shared me
 
 In PipelineC this custom dataflow network wiring is just more plain HDL - connecting some streaming interfaces. Built-in valid-ready handshaking and clock domain crossing FIFOs make stiching things together easy.
 
-TODO diagram
+<img alt="generic dataflow network" src="https://github.com/user-attachments/assets/d54e60d7-8da3-4940-b380-ebff6ba13ca3" />
 
-TODO note only limited by throughput of on chip streaming data busses
+This point to point wiring of blocks directly together allows for the highest possible data movement throughput with on chip streaming busses able to transfer huge amounts of data.
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
