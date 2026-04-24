@@ -129,7 +129,154 @@ TODO diagram
 
 TODO note only limited by throughput of on chip streaming data busses
 
-# StreamSoC: Implementation Details
+
+# Application Example: FFT Visualizer and Video Feedback Experiment
+
+TODO repeat stream soc diagram from top of page?
+
+TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+
+list all clock domains
+
+few sentences summary of entire SoC function
+
+mention DMA read/writer, other node types, sorta summarize sections up to now
+
+This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
+
+The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
+
+For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
+
+
+## DDR3 Memory
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
+
+uses xilinx ddr3
+
+## Camera Input
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+ A Camera PMOD (OV2640 DVP) feeds a pixel stream
+
+An OV2640 DVP camera PMOD streams pixels
+
+## Video Pipeline
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+through a crop -> scale -> position pipeline into a DDR3 frame buffer.
+
+three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page.
+
+
+## pico-ice Audio -> Ethernet
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+diagram for pico ice eth path somewhere on discord?
+
+list build command / directory for pico ice example, the pico-ice (iCE40) target,
+
+- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
+A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
+
+## Ethernet Input
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+## Audio Pipeline
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+ bytes to samples from eth
+
+On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
+
+The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples,
+
+mention DMA aspect of i2s samples into DDR
+
+### FFT and Power Spectrum
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+The FFT hardware accelerator (N=2048 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page)
+
+A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
+Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
+
+mention DMA aspect of power result into DDR
+
+## Drawing Accelerator
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
+
+## VGA Output
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+A VGA PMOD continuously reads the frame buffer and outputs the display.
+
+ A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
+
+## Management CPU
+
+TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+ mangement cpu does drawing waveform and spectrum using gpu , and button switches control, video param adjustment, camera init
+
+The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
+
+# Other Applications
+
+PipelineC has been used for several example designs, many of which do not include a CPU like the StreamSoC.
+
+<img alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
+
+[Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is a interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
+
+![sdr diagram](https://imgur.com/gnZvzMr.png)
+
+[FM Radio Demodulation with an SDR](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FM-Radio-Demodulation) is another example  that worked with a software prototype in C (and Python) before moving to hardware implemented in PipelineC. The FFT from the StreamSoC design could be integrated to make an RF spectrum analyzer or other more advanced hardware accelerated SDR application. [GNU Radio](https://www.gnuradio.org/)-like streaming blocks stitched together in a dataflow can be easily implemented in hardware.
+
+![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
+
+The [Chili.CHIPS WireGuard FPGA](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) is a perfect example of a entire existing SoC that maps very well to a StreamSoC architecture. A management RISC-V CPU controls a dataplane of blocks that exchange streaming data. PipelineC was used for the deep pipelines needed for high throughput ChaCha20‐Poly1305 cryptography.
+
+
+# Future Work
+
+There are many avenues to explore if looking to continue work with StreamSoc designs, here are some ideas:
+
+* CPU Memory:
+  * Runtime loading of CPU instruction and data memory. Currently the CPU memory is initialized with the loading of the FPGA bitstream.
+  * Improve memory mapped address decoding logic, can make multi cycle. This is currently CPU critical path, improve helper RISC-V include dir macros.
+  * Larger CPU instruction and data memory (ex. off chip memory). Currently limited on-chip block RAMs are used.
+  * Improve memory mappings to support bit fields and unaligned access. Currently all memory mapped fields have not required any unaligned accesses due to using nice round size fields like full int32's.
+* Add multiple data word burst support to AXI-like shared resource bus infrastructure. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
+* More generic reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
+* Improve drawing accelerator 'GPU'. Currently only supports drawing single color rectangles.
+* Output Display
+  * Add waterfall display below spectrum. Seeing spectrum is nice, but seeing it over time would be cool too.
+  * More video processing blocks for better video feedback control, ex. left/right (top/bottom?) flip and image rotation.
+* Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
+* Linux on management CPU?
+  * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration
+* Multiple CPUs interconnected as dataflow blocks not just as management.
+* Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
+* Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
+* Replace the Xilinx MIG DDR3 memory controller IP core with a custom/open source one.
+* Replace the Xilinx Eth MAC IP core with a custom/open source one.
+
+
+# StreamSoC: User Guide
 
 ## Directory Structure
 
@@ -430,149 +577,3 @@ When moving a StreamSoC design from one dev board to another a few things need t
 
 [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains an instance of the small template StreamSoC design. It uses a `BOARD` macro to select different `board/` `.h` files and can be a helpful to reference for configuring [platform specific clocks and resets](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/clock/hardware/device.c) that might be configured by a preexisting build flow.
 
-
-# Application Example: FFT Visualizer and Video Feedback Experiment
-
-TODO repeat stream soc diagram from top of page?
-
-TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
-
-list all clock domains
-
-few sentences summary of entire SoC function
-
-mention DMA read/writer, other node types, sorta summarize sections up to now
-
-This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
-
-The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
-
-For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
-
-
-## DDR3 Memory
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
-
-uses xilinx ddr3
-
-## Camera Input
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
- A Camera PMOD (OV2640 DVP) feeds a pixel stream
-
-An OV2640 DVP camera PMOD streams pixels
-
-## Video Pipeline
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-through a crop -> scale -> position pipeline into a DDR3 frame buffer.
-
-three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page.
-
-
-## pico-ice Audio -> Ethernet
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-diagram for pico ice eth path somewhere on discord?
-
-list build command / directory for pico ice example, the pico-ice (iCE40) target,
-
-- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
-A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
-
-## Ethernet Input
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-## Audio Pipeline
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
- bytes to samples from eth
-
-On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
-
-The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples,
-
-mention DMA aspect of i2s samples into DDR
-
-### FFT and Power Spectrum
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-The FFT hardware accelerator (N=2048 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page)
-
-A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
-Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
-
-mention DMA aspect of power result into DDR
-
-## Drawing Accelerator
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
-
-## VGA Output
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
-A VGA PMOD continuously reads the frame buffer and outputs the display.
-
- A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
-
-## Management CPU
-
-TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
-
- mangement cpu does drawing waveform and spectrum using gpu , and button switches control, video param adjustment, camera init
-
-The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
-
-# Other Applications
-
-PipelineC has been used for several example designs, many of which do not include a CPU like the StreamSoC.
-
-<img alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
-
-[Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is a interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
-
-![sdr diagram](https://imgur.com/gnZvzMr.png)
-
-[FM Radio Demodulation with an SDR](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FM-Radio-Demodulation) is another example  that worked with a software prototype in C (and Python) before moving to hardware implemented in PipelineC. The FFT from the StreamSoC design could be integrated to make an RF spectrum analyzer or other more advanced hardware accelerated SDR application. [GNU Radio](https://www.gnuradio.org/)-like streaming blocks stitched together in a dataflow can be easily implemented in hardware.
-
-![chilichips wireguard fpga top level diagram](https://github.com/chili-chips-ba/wireguard-fpga/raw/main/0.doc/Wireguard/wireguard-fpga-muxed-Architecture-HW-SW-Partitioning.webp)
-
-The [Chili.CHIPS WireGuard FPGA](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-ChaCha20%E2%80%90Poly1305-for-WireGuard) is a perfect example of a entire existing SoC that maps very well to a StreamSoC architecture. A management RISC-V CPU controls a dataplane of blocks that exchange streaming data. PipelineC was used for the deep pipelines needed for high throughput ChaCha20‐Poly1305 cryptography.
-
----
-
-# Future Work
-
-There are many avenues to explore if looking to continue work with StreamSoc designs, here are some ideas:
-
-* CPU Memory:
-  * Runtime loading of CPU instruction and data memory. Currently the CPU memory is initialized with the loading of the FPGA bitstream.
-  * Improve memory mapped address decoding logic, can make multi cycle. This is currently CPU critical path, improve helper RISC-V include dir macros.
-  * Larger CPU instruction and data memory (ex. off chip memory). Currently limited on-chip block RAMs are used.
-  * Improve memory mappings to support bit fields and unaligned access. Currently all memory mapped fields have not required any unaligned accesses due to using nice round size fields like full int32's.
-* Add multiple data word burst support to AXI-like shared resource bus infrastructure. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
-* More generic reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
-* Improve drawing accelerator 'GPU'. Currently only supports drawing single color rectangles.
-* Output Display
-  * Add waterfall display below spectrum. Seeing spectrum is nice, but seeing it over time would be cool too.
-  * More video processing blocks for better video feedback control, ex. left/right (top/bottom?) flip and image rotation.
-* Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
-* Linux on management CPU?
-  * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration
-* Multiple CPUs interconnected as dataflow blocks not just as management.
-* Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
-* Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
-* Replace the Xilinx MIG DDR3 memory controller IP core with a custom/open source one.
-* Replace the Xilinx Eth MAC IP core with a custom/open source one.
