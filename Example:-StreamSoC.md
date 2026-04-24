@@ -160,6 +160,15 @@ talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_reso
 
 uses xilinx ddr3
 
+The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported).
+
+The AXI4 interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) declares the bus, makes an instance of it, and connects an arbitration module to allow multiple host 'M' manager ports to talk to the subordinate 'S' DDR3 device.
+
+
+
+
+
+
 ## Camera Input
 
 TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
