@@ -425,47 +425,17 @@ When moving a StreamSoC design from one dev board to another a few things need t
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
+TODO repeat stream soc diagram from top of page?
+
 TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+
+list all clock domains
 
 few sentences summary of entire SoC function
 
-
----
-
-TODO move notes/sentences into sections below
-
-
-mention DMA aspect of i2s samples and power result into DDR
-
-talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
-
-A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
-Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
-
-
-The block diagram below summarizes the full audio/video demo configuration (see image at the top of this page for the hardware photo):
-
-- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
-- The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples, passes those into the FFT hardware pipeline, and computes the power spectrum.
-- A Camera PMOD (OV2640 DVP) feeds a pixel stream through a crop -> scale -> position pipeline into a DDR3 frame buffer.
-- A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
-- A VGA PMOD continuously reads the frame buffer and outputs the display.
-- The RV32I Management CPU ties it all together: it receives power spectrum results, controls the GPU, and handles any housekeeping logic not yet pushed into hardware.
+mention DMA read/writer, other node types, sorta summarize sections up to now
 
 This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
-
-The full design is the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) extended with a camera video pipeline and a second FPGA board for audio capture:
-
-Audio path (pico-ice -> Arty):
-- A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
-- On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
-- The FFT hardware accelerator (N=1024 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page) reads samples from DDR3 and streams out FFT results.
-- A `Power Spectrum` node computes `sqrt(P²+Q²)` for each frequency bin and writes the result to DDR3.
-
-Video path (Camera PMOD -> frame buffer -> VGA PMOD):
-- An OV2640 DVP camera PMOD streams pixels into a three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page. The output is a positioned, scaled camera image written directly into the DDR3 VGA frame buffer.
-- The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
-- A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
 
 The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
 
@@ -476,13 +446,24 @@ For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
+talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
+
 ## Camera Input
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
+ A Camera PMOD (OV2640 DVP) feeds a pixel stream
+
+An OV2640 DVP camera PMOD streams pixels
+
 ## Video Pipeline
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+through a crop -> scale -> position pipeline into a DDR3 frame buffer.
+
+three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page.
+
 
 ## pico-ice Audio -> Ethernet
 
@@ -491,6 +472,9 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 diagram for pico ice eth path somewhere on discord?
 
 list build command / directory for pico ice example, the pico-ice (iCE40) target,
+
+- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
+A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
 
 ## Ethernet Input
 
@@ -502,24 +486,44 @@ TODO for all: design file links, descriptions, simulation?, resources/timing/clo
 
  bytes to samples from eth
 
+On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
+
+The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples,
+
+mention DMA aspect of i2s samples into DDR
+
 ### FFT and Power Spectrum
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+The FFT hardware accelerator (N=2048 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page)
+
+A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
+Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
+
+mention DMA aspect of power result into DDR
 
 ## Drawing Accelerator
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
+A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
+
 ## VGA Output
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
+
+A VGA PMOD continuously reads the frame buffer and outputs the display.
+
+ A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
 
 ## Management CPU
 
 TODO for all: design file links, descriptions, simulation?, resources/timing/clocks info, specs rates/etc
 
- mangement cpu does drawing and button switches control, video param adjustment, camera init
+ mangement cpu does drawing waveform and spectrum using gpu , and button switches control, video param adjustment, camera init
 
+The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
 
 # Other Applications
 
