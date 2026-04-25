@@ -209,14 +209,12 @@ make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_AR
 
 ## Ethernet Input
 
-On the [Arty dev board a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) IP core is used to receive the frames of audio sample data from the pico-ice. [eth/hardware/xil_temac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.c) is where the instance of the 25MHz clock domain IP core is connected to top level IO and some globally visible bus wires to connect downstream processing of received frames.
+Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) used with an external VHDL IP core, this design on the [Arty dev board uses a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) IP core to receive the frames of audio sample data from the pico-ice. [eth/hardware/xil_temac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.c) is where the instance of the 25MHz clock domain IP core is connected to top level IO and some globally visible bus wires to connect downstream processing of received frames.
 
 
 ## Audio Pipeline
 
-In the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second is wired up to a globally visible bus for the downstream FFT to process.
-
-The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h).
+In the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory and the module takes care of doing writes over AXI-like bus to move the input stream there.
 
 
 ### FFT and Power Spectrum
