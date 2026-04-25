@@ -192,18 +192,24 @@ A series of [basic video processing blocks](https://github.com/JulianKemmerer/Pi
 
 ## pico-ice Audio -> Ethernet
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+<img alt="pico-ice audio to eth diagram" src="https://github.com/user-attachments/assets/fa4fbaa0-d2de-4820-bc2f-5547260fc664" />
 
-diagram for pico ice eth path somewhere on discord?
+Mostly for fun, and sorta to save PMOD connectors on the main Arty board: a small [pico-ice](https://pico-ice.tinyvision.ai/) Lattice ice40 dev board is used to stream audio over Ethernet. The ice40 connects to two interfaces: an [I2S audio pmod](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) and a [RMII](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/rmii_eth_mac.h) LAN8720 Ethernet PMOD.
 
-list build command / directory for pico ice example, the pico-ice (iCE40) target,
+The design running on the ice40 can be found in the [i2s_rx_eth_tx](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L17) portion of the pico-ice example design mostly in [i2s_rx_eth_tx_top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/i2s_rx_eth_tx/i2s_rx_eth_tx_top.c).
 
-- A pico-ice (Lattice iCE40 FPGA) board with an I2S PMOD captures audio and streams byte data over Ethernet to the main board.
-A Lattice iCE40 pico-ice board with an I2S PMOD captures microphone audio and sends a byte stream over Ethernet to the Arty board.
+```sh
+make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_ARGS="--pre-pack eth/eth_clocks.py"
+```
+
+Digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
+
 
 ## Ethernet Input
 
 TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+
+https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet
 
 ## Audio Pipeline
 
@@ -329,7 +335,7 @@ stream_soc/                | top level directory for project
 
 If wanting to start from a fresh and empty version of the StreamSoC design the [stream_soc/TEMPLATE](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/TEMPLATE) directory contains just the management CPU and two simple devices: clock, and LEDs.
 
-As an additional template design reference: [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains a `Makefile` based flow for the [pico-ice](https://pico-ice.tinyvision.ai/) small Lattice ice40 dev.
+As an additional template design reference: [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains a `Makefile` based flow for the [pico-ice](https://pico-ice.tinyvision.ai/) small Lattice ice40 dev board.
 
 
 ## The Management CPU
