@@ -166,12 +166,12 @@ In addition to a standard N hosts -> one device equal priority arbitration, the 
 * Hosts:
   * 4 hosts on 62.5 MHz CPU clock:
     * The MGMT CPU itself reading and writing RAM
-    * Video stream of pixels written into RAM
+    * Camera video stream of pixels written into RAM
     * 'GPU' pixels written into RAM
     * Power spectrum result from FFT written into RAM
   * 1 host on 25.0 MHz Xilinx Ethernet MAC IP core:
     * Audio samples from Ethernet written into RAM
-  * 1 host priority over others on 25.0 MHz VGA clock, pixels read from RAM
+  * 1 host priority over others on fastest 83.33 MHz clock, VGA frame buffer pixels read from RAM
 
 
 ## Camera Input
