@@ -176,11 +176,14 @@ In addition to a standard N hosts -> one device equal priority arbitration, the 
 
 ## Camera Input
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+An [OV2640 DVP camera PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) is used as video input. 
 
- A Camera PMOD (OV2640 DVP) feeds a pixel stream
+The SCCB bus top level IO and bus controller is instantiated and connected to memory mapped FIFOs in [sccb/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/sccb/hardware/device.c). The FIFOs contain SCCB read/write requests from the CPU and bus response data back to the CPU.
 
-An OV2640 DVP camera PMOD streams pixels
+Once configured over SCCB, the digital video port (DVP) begins transmitting video frames. In [dvp/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/dvp/hardware/device.c) top level IO and a video signal decoding module are instantiated and connected to a globally visible streaming data bus (to be connected to other dataflow blocks).
+
+This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz clock pixel clock.
+
 
 ## Video Pipeline
 
