@@ -156,7 +156,7 @@ For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/
 
 The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported) in some top level wrapper VHDL.
 
-The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this).
+The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this). Additionally, for working with streaming interfaces [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) provides: `u32_stream_to_axi_writes` and `axi_reads_to_u32_stream` which can DMA style source/sink streams of data and drive the AXI shared resource bus to DDR3. The 'write' module has two primary inputs: the stream of data to write, and a address+size descriptor of where in memory to put the data (typically supplied by the MGMT CPU). The 'read' module outputs a stream of data from memory given a descriptor of where in memory to read from (also typically supplied by MGMT CPU).
 
 ![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
 
@@ -204,7 +204,7 @@ The design running on the ice40 can be found in the [i2s_rx_eth_tx](https://gith
 make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_ARGS="--pre-pack eth/eth_clocks.py"
 ```
 
-Digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
+44.1KHz 24-bit stereo digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
 
 
 ## Ethernet Input
@@ -214,19 +214,10 @@ On the [Arty dev board a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.co
 
 ## Audio Pipeline
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+In the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second is wired up to a globally visible bus for the downstream FFT to process.
 
+The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h).
 
-Frames received from the TEMAC are parsed and samples recovered in the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device. 
-
-
- bytes to samples from eth
-
-On the Arty, a `Bytes to Audio Samples` dataflow node unpacks the byte stream into fixed-point audio samples and writes them into a DDR3 circular buffer.
-
-The Arty (Xilinx Artix-7 FPGA) board receives the byte stream, converts it to audio samples,
-
-mention DMA aspect of i2s samples into DDR
 
 ### FFT and Power Spectrum
 
