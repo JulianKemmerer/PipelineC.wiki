@@ -16,7 +16,7 @@ Contents:
 ...
 
 
-Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat.
+Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat. Always happy to help!
 
 New to PipelineC? Start with [Getting Started / Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup).
 
