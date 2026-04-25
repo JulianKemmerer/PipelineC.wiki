@@ -187,11 +187,7 @@ This design uses the SCCB bus with a 24MHz system clock to configure a video sig
 
 ## Video Pipeline
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
-
-through a crop -> scale -> position pipeline into a DDR3 frame buffer.
-
-three-stage pipeline: Crop -> Size Scale -> Position In Frame Buffer. These stages are described in detail on the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page.
+A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files. The final writes of pixels into the frame buffer are done using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
 
 
 ## pico-ice Audio -> Ethernet
