@@ -214,19 +214,27 @@ Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer
 
 ## Audio Pipeline
 
-In the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory and the module takes care of doing writes over AXI-like bus to move the input stream there.
+<img alt="bytes to samples into memory diagram" src="https://github.com/user-attachments/assets/3c59167a-505c-4aa1-acb6-41961700494f" />
+
+In [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory and the module takes care of doing writes over AXI-like bus to move the input stream there.
 
 
 ### FFT and Power Spectrum
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+The FFT hardware accelerator (NFFT=1024 via Cooley-Tukey iterations with 2-point butterfly pipeline) has been fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#data-directly-to-fft-compute-unit) page.
 
-The FFT hardware accelerator (N=2048 Cooley-Tukey butterfly pipeline, fully described on the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) page)
+![fft block diagram of 2x and 1x domains with ram fsm and pipeline](https://github.com/user-attachments/assets/8f724ec9-4588-43c5-8d89-ea448aa19c75)
 
-A pure combinatorial C function (no feedback, no state) can be made into a hardware pipeline at arbitrary FMAX. 
-Ex. The FFT butterfly `fft_2pt_w_omega_lut` function at 100MHz requires 3-4 pipeline stages automatically, and a `GLOBAL_VALID_READY_PIPELINE_INST` macro wraps the result in a valid-ready stream interface with no additional hand-written logic.
+* FFT Compute Clock = 100MHz, RAM Clock = 200MHz
+* fft_2pt_w_omega_lut 3 cycle pipeline (4 stages)
+* At NFFT=1024 supports ~18.9 MSPS ideal sustained input rate
 
-mention DMA aspect of power result into DDR
+In summary: samples are loaded into a RAM, an FSM iterates over the samples and computes using a 2-point FFT butterfly auto-pipelined unit, the result is streamed out at the end of iterations.
+
+New to this StreamSoC design the final computation of the power spectrum based on the FFT result has also been moved into hardware. Using a very [lazily copied software implementation of `sqrt`](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/software/power.h) [power/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/hardware/device.c) shows the instance of the `sample_power_pipeline` auto-pipelined function for computing the `sqrt(I^2+Q^2)` as needed for a proper spectrum display on screen.
+
+The MGMT CPU receives this power result again by use the helper function `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put the power result in memory and the module takes care of doing writes over the AXI-like bus to move the input stream there.
+
 
 ## Drawing Accelerator
 
