@@ -515,21 +515,21 @@ The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/example
 
 Generally, adding a new dataflow block into the SoC is some combination of new memory mappings (registers, RAMs, etc) and new dataflow wiring streams into, out of, and between blocks. It consists of one or more of these steps:
 
-1) Define any types, macros, etc shared between software and hardware.
+**1) Define any types, macros, etc shared between software and hardware.**
 
 Shared types and constants end up in `<device>/mem_map.h`.
 
-2) Define the memory mapped interface using types shared between software and hardware
+**2) Define the memory mapped interface using types shared between software and hardware**
 
 `<device>/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants relative to other devices are required a `<device>/mm_addrs.h` is also common.
 
 The `MM_STREAM` helper macro from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to define registers that will connect to a hardware [valid-ready stream handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
 
-3) Define the hardware device
+**3) Define the hardware device**
 
 The instance of the device is put into a `<device>/hardware/device.c` file. If board top level IO is needed for this device a `device/hardware/board_config.h` is common to see. The device instance will typically have one or more [#pragma MAIN](https://github.com/JulianKemmerer/PipelineC/wiki/Modules,-Hierarchy,-Composability) functions that define the clock domains for the device, as well as globally visible wires for 'ports'. These wires are what the SoC will use to connect to the device (ex. control and status register wires, shared resource bus wires, etc) or what the device will use to connect to other dataflow blocks (streaming data busses, etc).
 
-4) Connect the hardware device to the SoC via memory mappings
+**4) Connect the hardware device to the SoC via memory mappings**
 
 `<device>/hardware/mm_regs.c` is the hardware description of how the device memory mapped registers connect to the rest of the SoC.
 
@@ -539,7 +539,7 @@ Another common case is using memory mapped registers to write into or read from 
 
 Finally, some devices can directly access memory using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). All that is typically needed is configuring use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info. See above sections on how these busses are memory mapped and connected in hardware.
 
-5) Connect the device to other dataflow blocks
+**5) Connect the device to other dataflow blocks**
 
 Often in addition to exchanging data with the management CPU, blocks are directly connected from board level IO or to each other to form a dataflow network. [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) is where devices are instantiated and where connections between devices can be made.
 
@@ -552,7 +552,7 @@ ready_for_stream_in = ready_for_stream_out; // uint1_t feedback flow control rea
 
 If the streams need to [cross clock domains](https://github.com/JulianKemmerer/PipelineC/wiki/Main-Function-Clock-Crossings) then built in helper macros from [include/global_fifo.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/global_fifo.h) like `GLOBAL_STREAM_FIFO` are one easy way to create async FIFOs to bridge the two domains.
 
-6) Use the new device from software
+**6) Use the new device from software**
 
 Typically a `<device>/software/device.h` file is used to hold any software functions for utilizing the hardware via memory mappings. For reading and writing memory mapped streaming registers macros like `mm_handshake_read` and `mm_handshake_write` from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used.
 
