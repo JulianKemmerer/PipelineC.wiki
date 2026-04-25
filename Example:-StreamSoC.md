@@ -154,19 +154,24 @@ For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/
 
 ## DDR3 Memory
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/etc
+The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported) in some top level wrapper VHDL.
 
-talk about shared_ddr/hardware/device.c and #include "multi_host_clk_shared_resource_bus_decl.h"
+The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this).
 
-uses xilinx ddr3
+![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
 
-The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported).
+In addition to a standard N hosts -> one device equal priority arbitration, the port for VGA frame buffer is an additional host that is given highest priority over others. This shared resource bus instance is configured to support two clock domains for host ports and in total six hosts share the DDR3 device:
 
-The AXI4 interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) declares the bus, makes an instance of it, and connects an arbitration module to allow multiple host 'M' manager ports to talk to the subordinate 'S' DDR3 device.
-
-
-
-
+* Device: 83.33 MHz 32b AXI Xilinx DDR3 memory controller IP core.
+* Hosts:
+  * 4 hosts on 62.5 MHz CPU clock:
+    * The MGMT CPU itself reading and writing RAM
+    * Video stream of pixels written into RAM
+    * 'GPU' pixels written into RAM
+    * Power spectrum result from FFT written into RAM
+  * 1 host on 25.0 MHz Xilinx Ethernet MAC IP core:
+    * Audio samples from Ethernet written into RAM
+  * 1 host priority over others on 25.0 MHz VGA clock, pixels read from RAM
 
 
 ## Camera Input
