@@ -187,6 +187,8 @@ This design uses the SCCB bus with a 24MHz system clock to configure a video sig
 
 ## Video Pipeline
 
+<img alt="video pipeline three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
+
 A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files. The final writes of pixels into the frame buffer are done using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
 
 
@@ -207,13 +209,16 @@ Digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC
 
 ## Ethernet Input
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+On the [Arty dev board a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) IP core is used to receive the frames of audio sample data from the pico-ice. [eth/hardware/xil_temac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.c) is where the instance of the 25MHz clock domain IP core is connected to top level IO and some globally visible bus wires to connect downstream processing of received frames.
 
-https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet
 
 ## Audio Pipeline
 
 TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+
+
+Frames received from the TEMAC are parsed and samples recovered in the [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) device. 
+
 
  bytes to samples from eth
 
