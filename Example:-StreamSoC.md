@@ -240,9 +240,8 @@ The MGMT CPU receives this power result again by use the helper function `u32_st
 
 ## Drawing Accelerator
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+A very basic 2D drawing accelerator ("GPU") renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangles' commands to the GPU to draw the time domain audio waveform and output power spectrum on screen.
 
-A 2D Drawing Accelerator ("GPU") renders FFT spectrum bars into the same frame buffer.
 
 ## VGA Output
 
