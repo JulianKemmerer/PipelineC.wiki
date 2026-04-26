@@ -250,13 +250,19 @@ The device for providing [VGA output via a PMOD](https://github.com/JulianKemmer
 
 ## Management CPU
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+TODO : design file links, descriptions,
 
- mangement cpu does drawing waveform and spectrum using gpu , and button switches control, video param adjustment, camera init
+The management CPU running at 62.5 MHz in this design is the same small `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). See the below user guide for more information.
+
+In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws results to the screen using the "GPU".
+
+
+ mangement cpu does drawing waveform and spectrum using gpu , and button switches control top level io, video param adjustment, camera init
 
 TODO descriptor init/management for i2s and power circular buffer s
 
 The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
+
 
 # Other Applications
 
