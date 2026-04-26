@@ -141,7 +141,7 @@ TODO - show Artix-7 resource utilization / even placement table broken down by m
 
 list all clock domains
 
-few sentences summary of entire SoC function
+TODO few sentences summary of entire SoC function
 
 mention DMA read/writer, other node types, sorta summarize sections up to now
 
@@ -245,11 +245,8 @@ A very basic 2D drawing accelerator ("GPU") renders single color rectangles by w
 
 ## VGA Output
 
-TODO for all: design file links, descriptions, simulation?, top level IO? IP cores? resources/timing/clocks info, specs rates/et
+The device for providing [VGA output via a PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) can be found in [vga/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/vga/hardware/device.c). It contains an instance of the VGA PMOD connection compatible with [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) `.h` header files, and a request response setup for getting pixels from the frame buffer in shared DDR3. The request side maintains a continuous chasing the beam style iteration over screen x,y positions and issues reads from memory to retrieve the corresponding pixel data. The shared resource bus arbitration instance for the DDR3 memory exposes a priority port for these read requests to maintain a consistent VGA signal output regardless of bus activity by other hosts. The response side receives a stream of pixels from memory and stores them in a FIFO before being streamed out of the VGA PMOD at 640x480 60FPS 25MHz pixel clock.
 
-A VGA PMOD continuously reads the frame buffer and outputs the display.
-
- A `VGA Read From Frame Buffer` node continuously streams pixels from DDR3 to the VGA PMOD output.
 
 ## Management CPU
 
@@ -263,7 +260,7 @@ The RV32I Management CPU reads power spectrum results from DDR3 and issues draw 
 
 # Other Applications
 
-PipelineC has been used for several example designs, many of which do not include a CPU like the StreamSoC.
+PipelineC has been used for [several other designs](https://github.com/JulianKemmerer/PipelineC/wiki/Examples), many of which do not include a CPU like the StreamSoC.
 
 <img alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
 
