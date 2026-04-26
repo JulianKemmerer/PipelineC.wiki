@@ -158,7 +158,7 @@ The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7
 
 The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this). 
 
-Additionally, for working with streaming interfaces [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) provides: `u32_stream_to_axi_writes` and `axi_reads_to_u32_stream` which can DMA style source/sink streams of data and drive the AXI shared resource bus to DDR3. The 'write' module has two primary inputs: the stream of data to write, and a address+size descriptor of where in memory to put the data. The 'read' module outputs a stream of data from memory given an input descriptor of where in memory to read from. Both modules output a descriptor of the memory just read from or written to. It's typically the MGMT CPU which is supplying / reading back these descriptors to know when chunks of memory are being used or has become available while maintaining circular buffers.
+For working with streaming interfaces [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) provides: `u32_stream_to_axi_writes` and `axi_reads_to_u32_stream` which can DMA style source/sink streams of data and drive the AXI shared resource bus to DDR3. The 'write' module has two primary inputs: the stream of data to write, and a address+size descriptor of where in memory to put the data. The 'read' module outputs a stream of data from memory given an input descriptor of where in memory to read from. Both modules output a descriptor of the memory just read from or written to. It's typically the MGMT CPU which is supplying / reading back these descriptors to know when chunks of memory are being used or has become available while maintaining circular buffers.
 
 ![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
 
@@ -175,8 +175,8 @@ In addition to a standard N hosts -> one device equal priority arbitration, the 
     * Audio samples from Ethernet written into RAM
   * 1 host priority over others on fastest 83.33 MHz clock, VGA frame buffer pixels read from RAM
 
+The user memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) is where 32b wide memory mapped accesses get translated into shared resource bus transactions. That means the CPU software side of reading and writing the DDR3 appears the same as using memory mapped registers, just dereferencing a specific address volatile pointer.
 
-TODO software for using this device?
 
 ## Camera Input
 
