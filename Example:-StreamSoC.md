@@ -154,7 +154,7 @@ For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/
 
 ## DDR3 Memory
 
-The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported) in some top level wrapper VHDL.
+The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported) in some top level wrapper VHDL. See later user guide sections on using raw HDL with IP cores and the top level wrapper Vivado project for the Arty dev board.
 
 The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this). 
 
@@ -243,7 +243,7 @@ The FFT hardware accelerator (NFFT=1024 via Cooley-Tukey iterations with 2-point
 * fft_2pt_w_omega_lut 3 cycle pipeline (4 stages)
 * At NFFT=1024 supports ~18.9 MSPS ideal sustained input rate
 
-In summary: samples are loaded into a RAM, an FSM iterates over the samples and computes using a 2-point FFT butterfly auto-pipelined unit, the result is streamed out at the end of iterations.
+In summary of [fft/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/fft/hardware/device.c): samples are loaded into a RAM, an FSM iterates over the samples and computes using a 2-point FFT butterfly auto-pipelined unit, the result is streamed out at the end of iterations.
 
 New to this StreamSoC design the final computation of the power spectrum based on the FFT result has also been moved into hardware. Using a very [lazily copied software implementation of `sqrt`](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/software/power.h) [power/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/hardware/device.c) shows the instance of the `sample_power_pipeline` auto-pipelined function for computing the `sqrt(I^2+Q^2)` as needed for a proper spectrum display on screen.
 
@@ -267,7 +267,7 @@ TODO software for using this device?
 
 ## Management CPU
 
-The management CPU running at 62.5 MHz in this design is the same small `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). See the below user guide for more information.
+The management CPU running at 62.5 MHz in this design is the same small `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). The top level file for the CPU is found in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c). See the below user guide for more information.
 
 In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws audio spectrum results to the screen using the "GPU". [cpu/software/main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/main.c) contains the main thread running on the MGMT CPU, it does several things:
 
@@ -378,7 +378,7 @@ As an additional template design reference: [examples/pico-ice](https://github.c
 
 ### Design
 
-The management CPU in this design is the same `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The module for the CPU is declared using the helper header [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h) inside the top level `.c` file [top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c).
+The management CPU in this design is the same `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). In this case the CPU is not pipelined, is a finite state machine with one instruction in flight at a time. The module for the CPU is declared using the helper header [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h) inside the top level `.c` file [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c).
 
 As seen in the diagram above, the CPU has the following states:
 ```
