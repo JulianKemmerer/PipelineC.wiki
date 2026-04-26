@@ -176,6 +176,8 @@ In addition to a standard N hosts -> one device equal priority arbitration, the 
   * 1 host priority over others on fastest 83.33 MHz clock, VGA frame buffer pixels read from RAM
 
 
+TODO software for using this device?
+
 ## Camera Input
 
 An [OV2640 DVP camera PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) is used as video input. 
@@ -186,12 +188,16 @@ Once configured over SCCB, the digital video port (DVP) begins transmitting vide
 
 This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz clock pixel clock.
 
+TODO software for using this device?
+
 
 ## Video Pipeline
 
 <img alt="video pipeline three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
 
 A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files. The final writes of pixels into the frame buffer are done using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
+
+TODO software for using this device?
 
 
 ## pico-ice Audio -> Ethernet
@@ -208,10 +214,14 @@ make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_AR
 
 44.1KHz 24-bit stereo digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
 
+TODO software for using this device?
+
 
 ## Ethernet Input
 
 Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) used with an external VHDL IP core, this design on the [Arty dev board uses a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) IP core to receive the frames of audio sample data from the pico-ice. [eth/hardware/xil_temac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.c) is where the instance of the 25MHz clock domain IP core is connected to top level IO and some globally visible bus wires to connect downstream processing of received frames.
+
+TODO software for using this device?
 
 
 ## Audio Pipeline
@@ -219,6 +229,8 @@ Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer
 <img alt="bytes to samples into memory diagram" src="https://github.com/user-attachments/assets/3c59167a-505c-4aa1-acb6-41961700494f" />
 
 In [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory and the module takes care of doing writes over AXI-like bus to move the input stream there.
+
+TODO software for using this device?
 
 
 ### FFT and Power Spectrum
@@ -237,24 +249,27 @@ New to this StreamSoC design the final computation of the power spectrum based o
 
 The MGMT CPU receives this power result again by use the helper function `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put the power result in memory and the module takes care of doing writes over the AXI-like bus to move the input stream there.
 
+TODO software for using this device?
 
 ## Drawing Accelerator
 
 A very basic 2D drawing accelerator ("GPU") renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangles' commands to the GPU to draw the time domain audio waveform and output power spectrum on screen.
+
+TODO software for using this device?
 
 
 ## VGA Output
 
 The device for providing [VGA output via a PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) can be found in [vga/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/vga/hardware/device.c). It contains an instance of the VGA PMOD connection compatible with [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) `.h` header files, and a request response setup for getting pixels from the frame buffer in shared DDR3. The request side maintains a continuous chasing the beam style iteration over screen x,y positions and issues reads from memory to retrieve the corresponding pixel data. The shared resource bus arbitration instance for the DDR3 memory exposes a priority port for these read requests to maintain a consistent VGA signal output regardless of bus activity by other hosts. The response side receives a stream of pixels from memory and stores them in a FIFO before being streamed out of the VGA PMOD at 640x480 60FPS 25MHz pixel clock.
 
+TODO software for using this device?
+
 
 ## Management CPU
 
-TODO : design file links, descriptions,
-
 The management CPU running at 62.5 MHz in this design is the same small `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). See the below user guide for more information.
 
-In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws results to the screen using the "GPU". [cpu/software/main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/main.c) contains the main thread running on the MGMT CPU, it does several things:
+In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws audio spectrum results to the screen using the "GPU". [cpu/software/main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/main.c) contains the main thread running on the MGMT CPU, it does several things:
 
 * Initialize the video processing pipeline
   * Just sets some control register values
