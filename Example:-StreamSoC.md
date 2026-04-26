@@ -186,9 +186,7 @@ The SCCB bus top level IO and bus controller is instantiated and connected to me
 
 Once configured over SCCB, the digital video port (DVP) begins transmitting video frames. In [dvp/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/dvp/hardware/device.c) top level IO and a video signal decoding module are instantiated and connected to a globally visible streaming data bus (to be connected to other dataflow blocks).
 
-This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz clock pixel clock.
-
-TODO software for using this device?
+This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz clock pixel clock. [sccb/software/sccb.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/sccb/software/sccb.h) shows the `sccb_write` write function used to implement `ov2640_cam_init` in [cam/ov2640/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cam/ov2640/software/device.h) which is a copy of some example initialization code from the camera software user guide.
 
 
 ## Video Pipeline
