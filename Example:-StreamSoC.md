@@ -193,9 +193,7 @@ This design uses the SCCB bus with a 24MHz system clock to configure a video sig
 
 <img alt="video pipeline three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
 
-A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files. The final writes of pixels into the frame buffer are done using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
-
-TODO software for using this device?
+A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files: primarily the three blocks of crop, scale, and position and also the software for controlling those blocks in [video/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/device.h). The hardware streams pixels into the frame buffer by using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
 
 
 ## pico-ice Audio -> Ethernet
@@ -211,8 +209,6 @@ make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_AR
 ```
 
 44.1KHz 24-bit stereo digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
-
-TODO software for using this device?
 
 
 ## Ethernet Input
