@@ -254,14 +254,25 @@ TODO : design file links, descriptions,
 
 The management CPU running at 62.5 MHz in this design is the same small `RISC-V` `rv32i` core from the [previous FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC#cpu-summary). See the below user guide for more information.
 
-In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws results to the screen using the "GPU".
+In this audio visualizer + video feedback demo application the CPU orchestrates the realtime audio and video processing and draws results to the screen using the "GPU". [cpu/software/main.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/main.c) contains the main thread running on the MGMT CPU, it does several things:
 
-
- mangement cpu does drawing waveform and spectrum using gpu , and button switches control top level io, video param adjustment, camera init
-
-TODO descriptor init/management for i2s and power circular buffer s
-
-The RV32I Management CPU reads power spectrum results from DDR3 and issues draw commands to the 2D Drawing Accelerator ("GPU"), which renders the FFT spectrum histogram bars into the same frame buffer.
+* Initialize the video processing pipeline
+  * Just sets some control register values
+* Initialize the OV2460 camera over SCCB bus
+  * Many sccb_write() calls copied from camera user guide docs
+  * Uses SCCB controller memory mapped interface for making requests and receiving responses
+* Clear the output frame buffer ('GPU' draws single rectangle)
+* Configure buffer of I2S audio samples buffers inside shared DDR3 memory
+  * Writes descriptors of memory 'address,size' into `eth_to_i2s` block
+* Configure buffer of FFT power spectrum results inside shared DDR3 memory
+  * Writes descriptors of memory 'address,size' into `power` block
+* Main Loop `while(1)`:
+  * Check for switch and button presses, adjust video pipeline control registers
+  * Check for I2S samples from hardware, polls for a response memory 'address,size' descriptor from `eth_to_i2s` block
+    * If samples were received, draw the time domain waveform to screen
+  * Check for FFT power spectrum result from hardware, polls for a response descriptor from `power` block
+    * If power result was received, draw the frequency domain spectrum to screen
+  * After response descriptors are received from blocks indicating they have data in shared DDR3, the CPU can signal it has consumed that data by re-enqueueing the descriptor back into the block so memory can be filled with data again.
 
 
 # Other Applications
