@@ -249,7 +249,7 @@ A very basic 2D drawing accelerator ("GPU") renders single color rectangles by w
 
 The device for providing [VGA output via a PMOD](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics) can be found in [vga/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/vga/hardware/device.c). It contains an instance of the VGA PMOD connection compatible with [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) `.h` header files, and a request response setup for getting pixels from the frame buffer in shared DDR3. The request side maintains a continuous chasing the beam style iteration over screen x,y positions and issues reads from memory to retrieve the corresponding pixel data. The shared resource bus arbitration instance for the DDR3 memory exposes a priority port for these read requests to maintain a consistent VGA signal output regardless of bus activity by other hosts. The response side receives a stream of pixels from memory and stores them in a FIFO before being streamed out of the VGA PMOD at 640x480 60FPS 25MHz pixel clock.
 
-TODO software for using this device?
+It is preferred for devices to write pixels directly into the frame buffer via the shared resource bus (ex. the GPU drawing rectangles, and the camera video pixels). But is also possible to have the CPU read and write the frame buffer using `frame_buf_read` and `frame_buf_write` from [frame_buffers/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/frame_buffers/software/device.h).
 
 
 ## Management CPU
