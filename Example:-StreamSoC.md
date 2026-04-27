@@ -139,11 +139,13 @@ TODO repeat stream soc diagram from top of page?
 
 TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
 
-list all clock domains
+TODO list all clock domains
 
 TODO few sentences summary of entire SoC function
 
-mention DMA read/writer, other node types, sorta summarize sections up to now
+sorta summarize main points from below sections
+
+mention DMA read/writer, other node types, streams for easy hardware dataflow, easy connection to cpu for software
 
 This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
 
