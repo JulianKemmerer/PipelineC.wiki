@@ -38,8 +38,9 @@ But from an outside perspective these features were very helpful:
 
 Custom hardware rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
-([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline? next?). The core idea applies to any software-style language:
+([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline?, PipelineSV? next?). The core idea applies to any almost any language:
 Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
+
 
 # StreamSoC: Overview
 
@@ -137,21 +138,41 @@ This point to point wiring of blocks directly together allows for the highest po
 
 TODO repeat stream soc diagram from top of page?
 
-TODO - show Artix-7 resource utilization / even placement table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+TODO - show Artix-7 resource utilization table broken down by module (CPU, FFT pipeline, video pipeline, GPU, memory bus).
+/ even placement device diagram too
 
-TODO list all clock domains
+TODO list all clock domains in table?
 
 TODO few sentences summary of entire SoC function
 
+The primary demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs 24/7 in my basement studio for fun. But from an outside perspective eye-candy aside, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
+
+
+
 sorta summarize main points from below sections
+DDR3 Memory
+Camera Input
+Video Pipeline
+pico-ice Audio -> Ethernet
+Ethernet Input
+Audio Pipeline
+FFT and Power Spectrum
+VGA Output
+Management CPU
 
 mention DMA read/writer, other node types, streams for easy hardware dataflow, easy connection to cpu for software
 
-This is the primary demo for StreamSoC. It is an audio frequency visualizer and video feedback experiment - a hobby project motivated by a love of computer architecture and a desire to demonstrate that non-trivial real-time signal processing is achievable in PipelineC at the hobbyist level.
+
 
 The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
 
 For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
+
+
+
+
+
+
 
 
 ## DDR3 Memory
@@ -244,7 +265,7 @@ The MGMT CPU receives this power result by use the helper function `u32_stream_t
 
 ## Drawing Accelerator
 
-A very basic 2D drawing accelerator ("GPU") renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangle' commands to the GPU using the `drawRect` function from [gpu/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/software/device.h) to draw the time domain audio waveform and output power spectrum on screen.
+A very basic 2D drawing accelerator "GPU" renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangle' commands to the GPU using the `drawRect` function from [gpu/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/software/device.h) to draw the time domain audio waveform and output power spectrum on screen.
 
 
 ## VGA Output
@@ -272,10 +293,10 @@ In this audio visualizer + video feedback demo application the CPU orchestrates 
   * Writes descriptors of memory 'address,size' into `power` block
 * Main Loop `while(1)`:
   * Check for switch and button presses, adjust video pipeline control registers
-  * Check for I2S samples from hardware, polls for a response memory 'address,size' descriptor from `eth_to_i2s` block
-    * If samples were received, draw the time domain waveform to screen
+  * Check for I2S audio samples from hardware, polls for a response memory 'address,size' descriptor from `eth_to_i2s` block
+    * If samples were received, draw the time domain waveform to screen using the 'GPU'
   * Check for FFT power spectrum result from hardware, polls for a response descriptor from `power` block
-    * If power result was received, draw the frequency domain spectrum to screen
+    * If power result was received, draw the frequency domain spectrum to screen using the 'GPU'
   * After response descriptors are received from blocks indicating they have data in shared DDR3, the CPU can signal it has consumed that data by re-enqueueing the descriptor back into the block so memory can be filled with data again.
 
 
