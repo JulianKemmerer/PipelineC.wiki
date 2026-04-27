@@ -215,16 +215,12 @@ make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_AR
 
 Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer/PipelineC/wiki/Raw-HDL-Insertion) used with an external VHDL IP core, this design on the [Arty dev board uses a Xilinx Tri-Mode Ethernet MAC (TEMAC)](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet) IP core to receive the frames of audio sample data from the pico-ice. [eth/hardware/xil_temac.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth/hardware/xil_temac.c) is where the instance of the 25MHz clock domain IP core is connected to top level IO and some globally visible bus wires to connect downstream processing of received frames.
 
-TODO software for using this device?
-
 
 ## Audio Pipeline
 
 <img alt="bytes to samples into memory diagram" src="https://github.com/user-attachments/assets/3c59167a-505c-4aa1-acb6-41961700494f" />
 
-In [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory and the module takes care of doing writes over AXI-like bus to move the input stream there.
-
-TODO software for using this device?
+In [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory using the `i2s_rx_enq_write` function from [i2s/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/i2s/software/device.h) and the module takes care of doing writes over AXI-like bus to move the input stream there.
 
 
 ### FFT and Power Spectrum
@@ -241,15 +237,12 @@ In summary of [fft/hardware/device.c](https://github.com/JulianKemmerer/Pipeline
 
 New to this StreamSoC design the final computation of the power spectrum based on the FFT result has also been moved into hardware. Using a very [lazily copied software implementation of `sqrt`](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/software/power.h) [power/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/hardware/device.c) shows the instance of the `sample_power_pipeline` auto-pipelined function for computing the `sqrt(I^2+Q^2)` as needed for a proper spectrum display on screen.
 
-The MGMT CPU receives this power result again by use the helper function `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put the power result in memory and the module takes care of doing writes over the AXI-like bus to move the input stream there.
+The MGMT CPU receives this power result by use the helper function `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put the power result in memory using the `fft_config_power_result` function from [power/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/power/software/device.h) and the module takes care of doing writes over the AXI-like bus to move the input stream there.
 
-TODO software for using this device?
 
 ## Drawing Accelerator
 
-A very basic 2D drawing accelerator ("GPU") renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangles' commands to the GPU to draw the time domain audio waveform and output power spectrum on screen.
-
-TODO software for using this device?
+A very basic 2D drawing accelerator ("GPU") renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangle' commands to the GPU using the `drawRect` function from [gpu/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/software/device.h) to draw the time domain audio waveform and output power spectrum on screen.
 
 
 ## VGA Output
