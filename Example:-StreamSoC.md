@@ -145,7 +145,7 @@ TODO list all clock domains in table?
 
 TODO few sentences summary of entire SoC function
 
-The primary demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs 24/7 in my basement studio for fun. But from an outside perspective eye-candy aside, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
+The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
 
 
