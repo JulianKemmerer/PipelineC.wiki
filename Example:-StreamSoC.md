@@ -147,32 +147,9 @@ TODO few sentences summary of entire SoC function
 
 The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
+A core aspect of the SoC is sharing the Arty dev board's DDR3 memory among multiple places in the design. A camera provides an input video stream that is processed and ultimately written into a frame buffer in DDR3. Audio samples received over Ethernet are also stored in the DDR3 memory. The audio samples are sent through FFT and power spectrum computation blocks, where the result of that along with the original audio samples are stored in DDR3 as well. Finally the management CPU uses a primitive "GPU" to draw the audio spectrum results to the screen. VGA is used for display output, where DDR3 is read from in order to stream pixels out to the monitor.
 
-
-sorta summarize main points from below sections
-DDR3 Memory
-Camera Input
-Video Pipeline
-pico-ice Audio -> Ethernet
-Ethernet Input
-Audio Pipeline
-FFT and Power Spectrum
-VGA Output
-Management CPU
-
-mention DMA read/writer, other node types, streams for easy hardware dataflow, easy connection to cpu for software
-
-
-
-The combination of a live camera feed with an FFT spectrum overlay produces a real-time audio visualizer with a video feedback aesthetic - by pointing the camera at the VGA monitor output, the displayed spectrum becomes part of the next frame's input.
-
-For reference, the [Camera example](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera) page documents the OV2640 DVP interface, and the [Video Pipelines](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) page documents the crop/scale/position hardware in depth.
-
-
-
-
-
-
+PipelineC provides many helper macros/types/functions/'libraries' of various sorts for working with StreamSoC essentials in both software and hardware: easy memory mappings, DMA style data movement, and streaming flows of data. Check out details on each part of the demo in below sections.
 
 
 ## DDR3 Memory
