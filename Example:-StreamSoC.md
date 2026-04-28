@@ -5,7 +5,7 @@
 
 TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-This page describes StreamSoC - a System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language. The first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with a demonstration of basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
+This page describes StreamSoC - a System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language. The first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
 TODO regenerate TOC at end...
@@ -46,8 +46,8 @@ Pure functions describe combinatorial logic dataflow graphs, stateful 'static' l
 StreamSoC is a small CPU surrounded by peripheral hardware dataflow nodes designed to process streaming data. 
 The CPU acts as management orchestrating data movement, issuing control signals, and running any algorithm that hasn't yet been moved into a hardware accelerator.
 
-TODO make empty/generic version of audio/video demo streamsoc diagram,
-maybe multiple DDR like things, multiple mgmt like things? generic dataflow nodes types like listed below
+What happens if you ask an LLM for a generic StreamSoC diagram? Perfectly generic.
+<img alt="generic streamsoc" src="https://github.com/user-attachments/assets/de10907b-ec9f-49ae-8b86-0e5576086163" />
 
 
 ## Dataflow Nodes
