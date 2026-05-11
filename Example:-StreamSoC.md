@@ -351,7 +351,7 @@ stream_soc/                | top level directory for project
 
 ### Template Directory
 
-If wanting to start from a fresh and empty version of the StreamSoC design the [stream_soc/TEMPLATE](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/TEMPLATE) directory contains just the management CPU and two simple devices: clock, and LEDs.
+If wanting to start from a fresh and empty version of the StreamSoC design the [stream_soc/TEMPLATE](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/TEMPLATE) directory contains just the management CPU and a few simple devices: clock, and LEDs.
 
 As an additional template design reference: [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains a `Makefile` based flow for the [pico-ice](https://pico-ice.tinyvision.ai/) small Lattice ice40 dev board.
 
@@ -498,9 +498,25 @@ The arbitration of managers (M) / 'hosts' making requests to and receiving respo
 
 One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wiki/Advanced_eXtensible_Interface#AXI-Lite). PipelineC's [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) defines helper macros and functions for instantiating and connecting these busses.
 
-The memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`.
+The CPU's memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`. The `axi_shared_bus_t_write_start_logic` or `axi_shared_bus_t_read_start_logic` FSM is used to initiate the bus transaction and a simple state waiting for a valid read or write response is used (only one transfer in flight from CPU at a time). The memory address map from [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) is used to decode which AXI shared bus subordinate (S) device the FSMs are communicating with.
 
-TODO make easier how cpu connects to bus in mem map
+#### Adding AXI Shared Resource Bus Device
+
+Two examples exist references for making simple shared AXI bus peripheral (S) devices:
+
+* buttons GPIO input for the audio-video demo in [buttons/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/buttons/hardware/device.c)
+* [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) has the blue LED memory mapped in [led_b_axi_lite/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/led_b_axi_lite/hardware/device.c).
+
+Both example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) to define an AXI-Lite (S) device that simply maps some control and status registers onto the bus. 
+
+These devices expose global variable shared bus wires to connect to/from the host CPU. The CPU's memory map in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) defines the 
+
+
+TODO more
+
+ +   and simply wait for either read or write resp back
+
+make easier how cpu connects to bus in mem map
 how devices attached to to from host dev wires 
 how to add AXI mux / axi addr decoder, maybe show demo of uart
 
