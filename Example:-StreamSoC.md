@@ -336,7 +336,7 @@ stream_soc/                | top level directory for project
 │   |   ├── link.ld        | linker script describing IMEM and DMEM location
 │   |   ├── main.c         | top level entry point for CPU software
 │   |   └── Makefile       | for running gcc and generating IMEM and DMEM memory init files
-│   └── mem_map.h          | shared memory map, includes of device/ mem_map.h, mm_regs.h, and mm_addrs.h files
+│   └── mem_map.h          | shared memory map, includes of device/ mem_map.h, and mm_regs.h. files, defines constants
 ├── <device name>          | device specific files
 │   ├── hardware           | hardware portion of device
 │   │   ├── board_config.h | top level IO config, dev board info, specific to this device
@@ -345,8 +345,7 @@ stream_soc/                | top level directory for project
 │   ├── software           | software portion of the device
 │   │   └── device.h       | software functions for using the device via memory mappings
 |   ├── mem_map.h          | things needed to define memory mappings, types, absolute address constants etc
-│   ├── mm_regs.h          | list of memory mapped registers for this device, names and types
-│   └── mm_addrs.h         | memory map address constants for the device defined relative to other devices
+│   └── mm_regs.h          | list of memory mapped registers for this device, names and types
 ```
 
 ### Template Directory
@@ -500,25 +499,23 @@ One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wi
 
 The CPU's memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`. The `axi_shared_bus_t_write_start_logic` or `axi_shared_bus_t_read_start_logic` FSM is used to initiate the bus transaction and a simple state waiting for a valid read or write response is used (only one transfer in flight from CPU at a time). The memory address map from [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) is used to decode which AXI shared bus subordinate (S) device the FSMs are communicating with.
 
-#### Adding AXI Shared Resource Bus Device
-
 Two examples exist references for making simple shared AXI bus peripheral (S) devices:
 
 * buttons GPIO input for the audio-video demo in [buttons/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/buttons/hardware/device.c)
-* [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) has the blue LED memory mapped in [led_b_axi_lite/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/led_b_axi_lite/hardware/device.c).
+* [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) has the blue LED GPIO output memory mapped in [led_b_axi_lite/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/led_b_axi_lite/hardware/device.c).
 
-Both example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) to define an AXI-Lite (S) device that simply maps some control and status registers onto the bus. 
+
+#### Define Device
+
+Both example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) to define an AXI-Lite (S) device that simply maps some control and status registers onto the bus. Similar to plain non-AXI memory mapped registers: a simple shared C type is used to define the registers to be mapped.
+
+
+#### Connect Device
 
 These devices expose global variable shared bus wires to connect to/from the host CPU. The CPU's memory map in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) defines the 
+start and end address bounds for peripherals attached to the CPU. 
 
-
-TODO more
-
- +   and simply wait for either read or write resp back
-
-make easier how cpu connects to bus in mem map
-how devices attached to to from host dev wires 
-how to add AXI mux / axi addr decoder, maybe show demo of uart
+The memory map module is implemented inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) where the helper macro `MM_SHARED_AXI_TO_FROM_HOST` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) is used to connect memory mapped address regions to device specific bus global variable port wires.
 
 
 ## Memory Space
@@ -550,7 +547,7 @@ Shared types and constants end up in `<device>/mem_map.h`.
 
 **2) Define the memory mapped interface using types shared between software and hardware**
 
-`<device>/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants relative to other devices are required a `<device>/mm_addrs.h` is also common.
+`<device>/mm_regs.h` is used to list the new memory mapped registers (is adding members to the `mm_regs_t` struct). If specific address constants relative to other devices are required the are included in the shared CPU memory map [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h).
 
 The `MM_STREAM` helper macro from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to define registers that will connect to a hardware [valid-ready stream handshake](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes).
 
