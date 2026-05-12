@@ -135,7 +135,7 @@ This point to point wiring of blocks directly together allows for the highest po
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
-TODO repeat stream soc diagram from top of page?
+TODO repeat stream soc diagram from top of page? maybe also include full size picture from corner of diagram?
 
 The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
@@ -330,12 +330,20 @@ There are many avenues to explore if looking to continue work with StreamSoc des
 * Output Display
   * Add waterfall display below spectrum. Seeing spectrum is nice, but seeing it over time would be cool too.
   * More video processing blocks for better video feedback control, ex. left/right (top/bottom?) flip and image rotation.
-* Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
+* Dataflow topologies:
+  * Runtime reconfigurable dataflow networks: instead of configuring dataflow network via HDL, describe some fixed but configurable topology of interconnected blocks that can change the behavior of how data flows between nodes from software.
+  * Networks on Chip (NoCs): If wanting to scale to a programmable network of many interconnected dataflow nodes, then replacing the current point-to-point topology with an on-chip network is one option.
+* Revive old basic handwritten digit image processing [MNIST neural net demo](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Basic-Neural-Network) to use real live camera.
+  * Maybe can even do entire training process in hardware too not just inference? Get sorta ~realtime learning?
+* Move more computation into companion pico-ice Lattice ice40 board, ex. maybe small FSM version of `sqrt` for power spectrum
 * Linux on management CPU?
   * Maybe some kind of [LiteX](https://github.com/enjoy-digital/litex) integration
 * Multiple CPUs interconnected as dataflow blocks not just as management.
+  * Allow scheduling of CPUs to run specific threads
+  * Many CPUs could share off chip DDR3 and other devices
 * Improve PipelineC tool compile times/strategies for larger SoC with many components, especially if many auto-pipelines.
 * Power spectrum `sqrt` implementation is likely overkill. Currently is large lazily put together auto-pipeline copied from some software implementation.
+* Support RISC-V interrupts in MGMT CPU
 * Replace the Xilinx MIG DDR3 memory controller IP core with a custom/open source one.
 * Replace the Xilinx Eth MAC IP core with a custom/open source one.
 
