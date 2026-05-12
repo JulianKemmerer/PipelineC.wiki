@@ -523,15 +523,18 @@ One type of of shared resource bus is 32b [AXI-Lite](https://en.wikipedia.org/wi
 
 The CPU's memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) contains a small state machine that issues a read or write request and then waits for the response using helper FSMs from `include/axi/axi_shared_bus.h`. The `axi_shared_bus_t_write_start_logic` or `axi_shared_bus_t_read_start_logic` FSM is used to initiate the bus transaction and a simple state waiting for a valid read or write response is used (only one transfer in flight from CPU at a time). The memory address map from [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) is used to decode which AXI shared bus subordinate (S) device the FSMs are communicating with.
 
-Two examples exist references for making simple shared AXI bus peripheral (S) devices:
+Three examples exist as references for making simple shared AXI bus peripheral (S) devices:
 
-* buttons GPIO input for the audio-video demo in [buttons/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/buttons/hardware/device.c)
+* Buttons GPIO input for the audio-video demo in [buttons/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/buttons/hardware/device.c)
 * [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) has the blue LED GPIO output memory mapped in [led_b_axi_lite/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/led_b_axi_lite/hardware/device.c).
+* Demo plain few 32b registers. Also pico-ice based in [axi_lite_demo/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/axi_lite_demo/hardware/device.c). Unconnect to anything, mostly for showing how to write an shared AXI bus device.
 
 
 #### Define Device
 
-Both example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) to define an AXI-Lite (S) device that simply maps some control and status registers onto the bus. Similar to plain non-AXI memory mapped registers: a simple shared C type is used to define the registers to be mapped.
+The first two example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) to define an AXI-Lite (S) device that simply maps some control and status registers onto the bus. Similar to plain non-AXI memory mapped registers: a simple shared C type is used to define the registers to be mapped.
+
+The final example `axi_lite_demo` device shows how `DECL_AXI_SHARED_BUS_CSR_DEV` is implemented without hiding behind helper macros. Useful if wanting to make a more custom peripheral that needs to do specific AXI handshaking things.
 
 
 #### Connect Device
