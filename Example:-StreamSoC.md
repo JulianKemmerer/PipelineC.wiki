@@ -140,6 +140,7 @@ TODO repeat stream soc diagram from top of page?
 <img alt="utilization table" src="https://github.com/user-attachments/assets/a41df006-c020-46f9-a0c8-43e5dc9a5700" />
 
 <img alt="device view" src="https://github.com/user-attachments/assets/e86f1021-415b-4a3a-9b7e-00cc8ff3798a" />
+
 * Red: The Xilinx DDR3 controller IP and related Shared Resource Bus arbitration, FIFOs, etc for primary memory interconnect
 * Yellow: Audio FFT Power computation `sqrt` pipeline (overkill)
 * Orange: Ethernet->Audio->FFT->Power datapath (minus the `sqrt` pipeline)
@@ -147,6 +148,7 @@ TODO repeat stream soc diagram from top of page?
 * Purple: Video manipulation datapath
 
 The SoC has eight clock domains in use:
+
 * MGMT CPU clock 62.5MHz, sorta arbitrary
 * FFT compute clock 100MHz, trying to be as fast as possible
 * FFT memory clock 200MHz (double compute)
