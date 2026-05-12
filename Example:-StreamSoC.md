@@ -3,7 +3,7 @@
 
 ***
 
-TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
+<img alt="streamsoc av demo diagram" src="https://github.com/user-attachments/assets/05052359-b63c-44d3-8ab5-ecabf34106b9" />
 
 This page describes StreamSoC - a System on Chip (SoC) implemented in FPGA, focused on streaming data processing, and built using the PipelineC hardware description language. This first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
@@ -97,7 +97,7 @@ Taking a pure C function and putting that comb. logic between two registers is t
 
 It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers, not show in diagram) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
 
-<img alt="pipeline diagram" src="https://github.com/user-attachments/assets/ec74cd1c-ab97-4f9a-b182-f28eb57d4559" />
+<img width="1080" alt="pipeline diagram" src="https://github.com/user-attachments/assets/ec74cd1c-ab97-4f9a-b182-f28eb57d4559" />
 
 Note that movement of data through these memory mapped registers is limited to the CPU clock rate * 32bit wide bus total bandwidth. This is unlikely to be high performing if relying on the CPU rapidly move data in and out of these registers (i.e. don't want to do a memory bound computation via this style).
 
@@ -108,7 +108,7 @@ A next common practice is to dedicate some chunk of RAM local to the accelerator
 
 The shared RAM can take the form of FPGA block RAMs directly (maybe even as part of a FIFO) or by having a system memory bus to talk to a RAM (ex. AXI). See later sections describing 'shared resource busses'.
 
-<img alt="shared rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
+<img width="1080" alt="shared rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
 
 Again, applications should not rely on the limited memory bandwidth between the slow MGMT CPU and the RAMs, is better for compute bound jobs that do not require lots of data movement through the CPU.
 
@@ -117,7 +117,7 @@ Again, applications should not rely on the limited memory bandwidth between the 
 
 As opposed to the management CPU first moving data into some memory local to the accelerator processing element block, why not just have the block able to directly access the CPU's memory? The CPU can simply pass a pointer to the accelerator for where to get inputs and put outputs. The hardware can manage the DMA of its own data without involving the CPU. 'Shared resource busses' are one way of sharing access to a resource like a RAM, see later sections. Blocks can use this shared memory to communicate, similar to with the CPU, pointers to locations in the shared memory can be passed from block to block instead of moving the actual data.
 
-<img alt="shared dma mem diagram" src="https://github.com/user-attachments/assets/90ca3d8d-4c17-4f61-8b3b-b8670c632467" />
+<img width="1080" alt="shared dma mem diagram" src="https://github.com/user-attachments/assets/90ca3d8d-4c17-4f61-8b3b-b8670c632467" />
 
 Unlike above, it is not the limited slow CPU memory bus being used to exchanged data with the processing elements (assuming the data already exists in CPU memory somehow). Instead the blocks can directly access the same shared memory, only limited by memory controller arbitration and underlying memory bandwidth.
 
@@ -128,14 +128,16 @@ Finally, most efficient is to never require data to be moved through a shared me
 
 In PipelineC this custom dataflow network wiring is just more plain HDL - connecting some streaming interfaces. Built-in valid-ready handshaking and clock domain crossing FIFOs make stiching things together easy.
 
-<img alt="generic dataflow network" src="https://github.com/user-attachments/assets/d54e60d7-8da3-4940-b380-ebff6ba13ca3" />
+<img width="1080" alt="generic dataflow network" src="https://github.com/user-attachments/assets/d54e60d7-8da3-4940-b380-ebff6ba13ca3" />
 
 This point to point wiring of blocks directly together allows for the highest possible data movement throughput with on chip streaming busses able to transfer huge amounts of data.
 
 
 # Application Example: FFT Visualizer and Video Feedback Experiment
 
-TODO repeat stream soc diagram from top of page? maybe also include full size picture from corner of diagram?
+<img width="1080" alt="streamsoc av demo diagram" src="https://github.com/user-attachments/assets/05052359-b63c-44d3-8ab5-ecabf34106b9" />
+
+<img width="1080" alt="streamsoc dev board setup" src="https://github.com/user-attachments/assets/f6888ba7-5803-46a2-b9c3-86604be4b4a6" />
 
 The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
@@ -183,14 +185,14 @@ This design uses the SCCB bus with a 24MHz system clock to configure a video sig
 
 ## Video Pipeline
 
-<img alt="video pipeline three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
+<img width="1080" alt="video pipeline three module chain" src="https://github.com/user-attachments/assets/47657e8e-5764-4de9-bab5-eca4f945e9e0" />
 
 A series of [basic video processing blocks](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) is used to crop, scale, and position an image in the output VGA frame buffer. [stream_soc/video](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/video) contains the related files: primarily the three blocks of crop, scale, and position and also the software for controlling those blocks in [video/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/video/software/device.h). The hardware streams pixels into the frame buffer by using a port on the AXI-like shared resource bus being used by devices to access DDR3 memory.
 
 
 ## pico-ice Audio -> Ethernet
 
-<img alt="pico-ice audio to eth diagram" src="https://github.com/user-attachments/assets/fa4fbaa0-d2de-4820-bc2f-5547260fc664" />
+<img width="1080" alt="pico-ice audio to eth diagram" src="https://github.com/user-attachments/assets/fa4fbaa0-d2de-4820-bc2f-5547260fc664" />
 
 Mostly for fun, and sorta to save PMOD connectors on the main Arty board: a small [pico-ice](https://pico-ice.tinyvision.ai/) Lattice ice40 dev board is used to stream audio over Ethernet. The ice40 connects to two interfaces: an [I2S audio pmod](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) and a [RMII](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/rmii_eth_mac.h) LAN8720 Ethernet PMOD.
 
@@ -210,7 +212,7 @@ Mostly for wanting to show [Raw HDL Insertion](https://github.com/JulianKemmerer
 
 ## Audio Pipeline
 
-<img alt="bytes to samples into memory diagram" src="https://github.com/user-attachments/assets/3c59167a-505c-4aa1-acb6-41961700494f" />
+<img width="1080" alt="bytes to samples into memory diagram" src="https://github.com/user-attachments/assets/3c59167a-505c-4aa1-acb6-41961700494f" />
 
 In [eth_to_i2s/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/eth_to_i2s/hardware/device.c) frames received from the TEMAC are [parsed in a 32b wide datapath](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_32.c) and I2S samples recovered. Samples split into two paths: the first path goes into the shared DDR3 memory for the CPU to later draw out the time domain waveform on screen, second path is wired up to a globally visible bus for the downstream FFT to consume. The writes to shared DDR3 use the helper module `u32_stream_to_axi_writes` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h): the MGMT CPU provides where to put samples in memory using the `i2s_rx_enq_write` function from [i2s/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/i2s/software/device.h) and the module takes care of doing writes over AXI-like bus to move the input stream there.
 
@@ -273,7 +275,7 @@ In this audio visualizer + video feedback demo application the CPU orchestrates 
 
 The design fills around half of the `Xilinx Artix 7 100t` on the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board.
 
-<img alt="utilization table" src="https://github.com/user-attachments/assets/a41df006-c020-46f9-a0c8-43e5dc9a5700" />
+<img width="1080" alt="utilization table" src="https://github.com/user-attachments/assets/a41df006-c020-46f9-a0c8-43e5dc9a5700" />
 
 The SoC has eight clock domains in use:
 
@@ -286,7 +288,7 @@ The SoC has eight clock domains in use:
 * VGA pixel clock. 480p 25MHz
 * Ethernet 25MHz from Xilinx TEMAC
 
-<img alt="device view" src="https://github.com/user-attachments/assets/e86f1021-415b-4a3a-9b7e-00cc8ff3798a" />
+<img width="1080" alt="device view" src="https://github.com/user-attachments/assets/e86f1021-415b-4a3a-9b7e-00cc8ff3798a" />
 
 * Red: The Xilinx DDR3 controller IP and related Shared Resource Bus arbitration, FIFOs, etc for primary memory interconnect
 * Yellow: Audio FFT Power computation `sqrt` pipeline (overkill)
@@ -299,7 +301,7 @@ The SoC has eight clock domains in use:
 
 PipelineC has been used for [several other designs](https://github.com/JulianKemmerer/PipelineC/wiki/Examples), many of which do not include a CPU like the StreamSoC.
 
-<img alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
+<img width="1080" alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
 
 [Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is a interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
 
