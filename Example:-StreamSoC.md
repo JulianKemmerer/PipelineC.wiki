@@ -538,13 +538,7 @@ The data memory module declared via the `include/risc-v/fsm_riscv_decl.h` helper
 
 ### Device Memory Mappings
 
-TODO
-[cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) contains a table of 
-
-30b addr sent to device
-
-add to memory space section about entires and stat end addrs
-mention how addresses are relative to mmio base all bits other than [31]
+[cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) contains a table of the start and end addresses for devices the MMIO region. Relative to base MMIO address of `1<<31`, the LSB address range of 31 bits `address[30:0]` is available for decoding device specific ranges. Full 31b address values are distributed to devices, but it is expected that devices will simply look at only the LSBs of their address bus as needed.
 
 
 ## Dataflow Devices
