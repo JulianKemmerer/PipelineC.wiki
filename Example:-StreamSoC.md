@@ -303,6 +303,7 @@ There are many avenues to explore if looking to continue work with StreamSoc des
 * More/improved AXI-like shared resource bus infrastructure:
   * Add multiple data word burst support. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
   * Make 1 host <-> many device standalone decoder. Already have many hosts <-> 1 device arbitration.
+  * Add guide for using external raw VHDL or Verilog AXI-Lite modules.
 * More generic reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
 * Improve drawing accelerator 'GPU'. Currently only supports drawing single color rectangles.
 * Output Display
@@ -522,9 +523,6 @@ The memory map module is implemented inside [cpu/hardware/devices.c](https://git
 
 ## Memory Space
 
-TODO add to memory space section about entires and stat end addrs
-mention how addresses are relative to mmio base all bits other than [31]
-
 The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
 
 Upper bits of address are used for decoding:
@@ -536,6 +534,17 @@ Instruction and data memory are two separate (block) RAM instances initialized w
 The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring a RISC-V multi cycle CPU [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h).
 
 The data memory module declared via the `include/risc-v/fsm_riscv_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
+
+
+### Device Memory Mappings
+
+TODO
+[cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) contains a table of 
+
+30b addr sent to device
+
+add to memory space section about entires and stat end addrs
+mention how addresses are relative to mmio base all bits other than [31]
 
 
 ## Dataflow Devices
