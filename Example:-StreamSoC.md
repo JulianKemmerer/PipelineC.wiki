@@ -199,7 +199,7 @@ Mostly for fun, and sorta to save PMOD connectors on the main Arty board: a smal
 The design running on the ice40 can be found in the [i2s_rx_eth_tx](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L17) portion of the pico-ice example design mostly in [i2s_rx_eth_tx_top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/i2s_rx_eth_tx/i2s_rx_eth_tx_top.c).
 
 ```sh
-make clean all PIPELINEC_TOP_FILE=eth/ethernet_top.c PLL_CLK_MHZ=16.0 NEXTPNR_ARGS="--pre-pack eth/eth_clocks.py"
+make clean all PIPELINEC_TOP_FILE=i2s_rx_eth_tx/i2s_rx_eth_tx_top.c PLL_CLK_MHZ=22.579 NEXTPNR_ARGS="--pre-pack i2s_rx_eth_tx/i2s_rx_eth_tx_clocks.py"
 ```
 
 44.1KHz 24-bit stereo digital audio from the [I2S decoder](https://github.com/JulianKemmerer/PipelineC/blob/master/include/i2s/i2s_mac.c) 22.579MHz clock domain is moved over to the [8b wide Ethernet](https://github.com/JulianKemmerer/PipelineC/blob/master/include/net/eth_8.h) 50MHz domain and transmitted to the main Arty board as the payload content of simple unrouted frames over a point to point direct connection.
