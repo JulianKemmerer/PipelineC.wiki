@@ -5,7 +5,7 @@
 
 TODO updated diagram ![StreamSoC hardware photo with PMODs, dev boards and monitor](streamsoc.png)
 
-This page describes StreamSoC - a System on Chip (SoC) focused on streaming data processing and built using the PipelineC hardware description language. The first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
+This page describes StreamSoC - a System on Chip (SoC) implemented in FPGA, focused on streaming data processing, and built using the PipelineC hardware description language. This first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
 TODO regenerate TOC at end...
@@ -300,7 +300,9 @@ There are many avenues to explore if looking to continue work with StreamSoc des
   * Improve memory mapped address decoding logic, can make multi cycle. This is currently CPU critical path, improve helper RISC-V include dir macros.
   * Larger CPU instruction and data memory (ex. off chip memory). Currently limited on-chip block RAMs are used.
   * Improve memory mappings to support bit fields and unaligned access. Currently all memory mapped fields have not required any unaligned accesses due to using nice round size fields like full int32's.
-* Add multiple data word burst support to AXI-like shared resource bus infrastructure. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
+* More/improved AXI-like shared resource bus infrastructure:
+  * Add multiple data word burst support. Currently only single words (ex. 32b AXI-Lite like) are exchanged over the bus.
+  * Make 1 host <-> many device standalone decoder. Already have many hosts <-> 1 device arbitration.
 * More generic reusable video pipeline blocks (color space conversion, blur, edge detect, etc.).
 * Improve drawing accelerator 'GPU'. Currently only supports drawing single color rectangles.
 * Output Display
@@ -513,12 +515,15 @@ Both example devices show using the `DECL_AXI_SHARED_BUS_CSR_DEV` macro from [in
 #### Connect Device
 
 These devices expose global variable shared bus wires to connect to/from the host CPU. The CPU's memory map in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) defines the 
-start and end address bounds for peripherals attached to the CPU. 
+start and end address bounds for these `SHARED_AXI` type peripherals attached to the CPU.
 
 The memory map module is implemented inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) where the helper macro `MM_SHARED_AXI_TO_FROM_HOST` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) is used to connect memory mapped address regions to device specific bus global variable port wires.
 
 
 ## Memory Space
+
+TODO add to memory space section about entires and stat end addrs
+mention how addresses are relative to mmio base all bits other than [31]
 
 The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
 
@@ -563,7 +568,8 @@ If the memory mapped registers are simple control and status bits, often it's ju
 
 Another common case is using memory mapped registers to write into or read from a hardware [valid-ready](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) streaming handshake interface (ex. a FIFO). The `HANDSHAKE_MM_WRITE` and `HANDSHAKE_MM_READ` macros from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to connect CPU register writes into the device or read device data out into CPU registers (one streaming element at a time).
 
-Finally, some devices can directly access memory using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). All that is typically needed is configuring use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info. See above sections on how these busses are memory mapped and connected in hardware.
+Using using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) is another common practice for connecting things in the SoC. Above sections detail how to use the CPU as host (M) side of the bus and map simple control and status registers for the (S) device. The CPU demonstrates having one host able to talk to many devices. However, it is also possible to share one (S) device among many host (M) side users. The AXI DDR3 IP core in this design shared among many dataflow devices to directly access memory is an example of this. All that is typically needed for such configurations is use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info.
+
 
 **5) Connect the device to other dataflow blocks**
 
