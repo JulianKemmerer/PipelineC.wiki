@@ -1,19 +1,43 @@
-
-**WORK IN PROGRESS**
-
-***
-
 <img alt="streamsoc av demo diagram" src="https://github.com/user-attachments/assets/05052359-b63c-44d3-8ab5-ecabf34106b9" />
 
 This page describes StreamSoC - a System on Chip (SoC) implemented in FPGA, focused on streaming data processing, and built using the PipelineC hardware description language. This first demonstration design is built from smaller examples that also have their own (now several years old) documentation like: [blinking LEDs](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs), [VGA graphics](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-VGA-Graphics), and [using an AXI DDR3 IP core](https://github.com/JulianKemmerer/PipelineC/wiki/Example%3A-DDR3-Memory-Buffer-UART-Loopback/). This StreamSoC design extends the [FFT SoC](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-FFT-SoC) with basic [video signal processing](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Video-Pipelines) using a [camera as input](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Camera), and [audio](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-I2S-Audio) streamed between two dev boards over [Ethernet](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Ethernet).
 The design serves as both a fun demo and as a reference architecture for building your own streaming dataflow SoC in PipelineC.
 
-TODO regenerate TOC at end...
-
 Contents:
-- [Why PipelineC?](#intro-why-pipelinec)
-...
-
+- [Why PipelineC?](#why-pipelinec)
+- [StreamSoC: Overview](#streamsoc-overview)
+  - [Dataflow Nodes](#dataflow-nodes)
+  - [Software Prototyping](#software-prototyping)
+  - [Hardware Acceleration](#hardware-acceleration)
+- [Application Example: FFT Visualizer and Video Feedback Experiment](#application-example-fft-visualizer-and-video-feedback-experiment)
+  - [DDR3 Memory](#ddr3-memory)
+  - [Camera Input](#camera-input)
+  - [Video Pipeline](#video-pipeline)
+  - [pico-ice Audio -> Ethernet](#pico-ice-audio---ethernet)
+  - [Ethernet Input](#ethernet-input)
+  - [Audio Pipeline](#audio-pipeline)
+    - [FFT and Power Spectrum](#fft-and-power-spectrum)
+  - [Drawing Accelerator](#drawing-accelerator)
+  - [VGA Output](#vga-output)
+  - [Management CPU](#management-cpu)
+  - [FPGA Implementation](#fpga-implementation)
+- [Other Applications](#other-applications)
+- [Future Work](#future-work)
+- [StreamSoC: User Guide](#streamsoc-user-guide)
+  - [Directory Structure](#directory-structure)
+  - [The Management CPU](#the-management-cpu)
+  - [Memory Space](#memory-space)
+  - [Memory Mapped Peripherals](#memory-mapped-peripherals)
+    - [Registers](#registers)
+    - [Block RAM](#block-ram)
+    - [Shared Resource Busses (AXI-like)](#shared-resource-busses-axi-like)
+  - [Dataflow Devices](#dataflow-devices)
+  - [Using Raw HDL / IP](#using-raw-hdl--ip)
+  - [Build Flow](#build-flow)
+    - [Building Software](#building-software)
+    - [Building Hardware](#building-hardware)
+      - [Board Files and Top-Level IO](#board-files-and-top-level-io)
+      - [Dev Board Migration](#dev-board-migration)
 
 Questions? Comments? Stop by the [PipelineC Discord](https://discord.gg/9sWgH8gARY) to chat. Always happy to help!
 
@@ -433,6 +457,22 @@ SW: addr = 268435456 + 0 = 268435456, mem[0x10000000] <- 5
 Write Mem[0x10000000] = 5
 ```
 
+
+## Memory Space
+
+The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
+
+Upper bits of address are used for decoding:
+* `address[31]` - upper half of address range given to MMIO
+* `address[30]` - upper half of remaining addresses are data memory, lower half instruction memory
+
+Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [include/risc-v/bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/bin2vhdl.py).
+
+The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring a RISC-V multi cycle CPU [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h).
+
+The data memory module declared via the `include/risc-v/fsm_riscv_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
+
+
 ## Memory Mapped Peripherals
 
 Mapping some peripheral to memory means that software writes and read to/from selected addresses correspond to specific functionality of some physical device. As such, the hardware for doing this memory mapping takes the form of a decoder on write and read signals from the CPU:
@@ -555,21 +595,6 @@ start and end address bounds for these `SHARED_AXI` type peripherals attached to
 The memory map module is implemented inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) where the helper macro `MM_SHARED_AXI_TO_FROM_HOST` from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) is used to connect memory mapped address regions to device specific bus global variable port wires.
 
 
-## Memory Space
-
-The management CPU 32b `address[31:0]` address range is broken up as follows in [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) and the [linker script](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/software/link.ld):
-
-Upper bits of address are used for decoding:
-* `address[31]` - upper half of address range given to MMIO
-* `address[30]` - upper half of remaining addresses are data memory, lower half instruction memory
-
-Instruction and data memory are two separate (block) RAM instances initialized with output from the software C compiler via helper script [include/risc-v/bin2vhdl.py](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/bin2vhdl.py).
-
-The instance of the multi-cycle CPU FSM in [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c) is where compiled software RAM initializations, user custom memory mapping modules (ex. `my_mem_map_module` function with `mm_regs_t` type), and some other config (like if RAMs should be 1 cycle block RAM or 0 cycle comb. for reads) all come together to be used with the helper header for declaring a RISC-V multi cycle CPU [include/risc-v/fsm_riscv_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/fsm_riscv_decl.h).
-
-The data memory module declared via the `include/risc-v/fsm_riscv_decl.h` helper includes decoding the memory map as specified above. Accesses to data memory that are in the `address[31]` MMIO region are handled by an instance of the users custom memory map module. A small FSM uses valid-ready handshaking to know when memory operation requests start and when responses are returned.
-
-
 ### Device Memory Mappings
 
 [cpu/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/mem_map.h) contains a table of the start and end addresses for devices the MMIO region. Relative to base MMIO address of `1<<31`, the LSB address range of 31 bits `address[30:0]` is available for decoding device specific ranges. Full 31b address values are distributed to devices, but it is expected that devices will simply look at only the LSBs of their address bus as needed.
@@ -635,9 +660,9 @@ In this demo on the Arty board, a Xilinx Tri-mode Ethernet MAC (TEMAC) IP core i
 PipelineC does not support bidirectional / internal tri-state signals (only unidirectional `In,Out,Tri-state enable` tristate buffer signals can be used if required). For that reason the Xilinx DDR3 controller IP in this demo is instantiated outside of PipelineC in the SoC's final top level VHDL wrapper (the memory controller unidirectional AXI signals are IO for the PipelineC design).
 
 
-# Build Flow
+## Build Flow
 
-## Building Software
+### Building Software
 
 The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to previously documented
 ```sh
@@ -648,7 +673,7 @@ flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/
 The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` contain VHDL strings to be used when instantiating instruction and data memories. IMEM is a ROM that is only loaded by RAM initialization values set during FPGA bitstream generation. See future work sections for related improvements.
 
 
-## Building Hardware
+### Building Hardware
 
 The top level PipelineC file for the SoC design is [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c). As such the command to build from within the `PipelineC` repo looks like:
 ```sh
@@ -660,14 +685,14 @@ Autopipelining for the Xilinx FPGA in this design requires having `Vivado` [inst
 Eventually the PipelineC tool produces the final list of generated output VHDL files in a helpful Vivado TCL script: `pipelinec_output/read_vhdl.tcl`. That TCL file is combined with a wrapper project top level [board.vhd](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/board.vhd) and Vivado project [arty_100t.xpr](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/arty/arty_100t.xpr) to produce the final bitstream.
 
 
-### Board Files and Top-Level IO
+#### Board Files and Top-Level IO
 
 PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. Devices can configure the board via `device/hardware/board_config.h` files.
 
 For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different `board_config.h` macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
 
 
-### Dev Board Migration
+#### Dev Board Migration
 
 When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the majority of work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
 
