@@ -59,10 +59,10 @@ But from an outside perspective these features were very helpful:
 * Support for launching simulations, can use printf for debugging even
 * Automatic pipelining that is helpful for math-y datapath design, DSP etc.
 
-Custom hardware rarely sit alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
+Custom hardware rarely sits alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
-([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline?, PipelineSV? next?). The core idea applies to any almost any language:
-Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
+([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline?, PipelineSV? next?). The core idea applies to almost any language:
+Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, and invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
 
 
 # StreamSoC: Overview
@@ -83,7 +83,7 @@ A StreamSoC dataflow network is made up of nodes that each consume and/or produc
 - Compute pipeline nodes: often based on purely combinatorial autopipelined compute blocks (DSP ex., the FFT butterfly pipeline, power spectrum `sqrt(I^2+Q^2)` unit, video transform blocks ex. crop, scale, position-in-frame-buffer).
 - I/O source/sink nodes: hardware interfaces that produce or consume streams (ex. DVP camera input, I2S audio input, VGA output, Ethernet MAC).
 
-Currently the flow data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
+Currently the flow of data between these nodes is fully configurable: it is just more PipelineC HDL connecting wires between modules.
 A new algorithm can be prototyped in software on the CPU first, then incrementally moved into reconfigurable hardware.
 
 
@@ -98,7 +98,7 @@ StreamSoC designs benefit from following a workflow that is hopefully already fa
 2. Embedded C:
    Create a 'plain C' version of the algorithm that can be compiled for the baremetal management CPU.
    The StreamSoC CPU with its memory mapped connection to shared DDR3 memory (or registers, BRAMs, etc) makes a good staging area for preparing data to move to/from hardware accelerated dataflow nodes.
-   At this point the algorithm is expected to be working correctly on device, just far too slowly.
+   At this point the algorithm is expected to be working correctly on device, just too slowly.
 
 3. Incremental hardware acceleration:
    Using types and functions shared with the embedded C software version, portions of the algorithm can easily be moved piece by piece into hardware described in PipelineC.
@@ -119,11 +119,11 @@ The goal is to take advantage of what FPGA/ASIC custom hardware is intended for:
 
 Taking a pure C function and putting that comb. logic between two registers is the simplest way of moving some functionality into hardware. The CPU writes an input into a register and then reads the output one or more cycles later. 
 
-It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers, not show in diagram) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs of the pipeline.
+It requires at least one clock cycle for the data to be available at the output register. That is, the combinatorial delay of the logic must fit into one clock cycle of time. If more time is required it is possible to instruct timing analysis tools to allow for a multi-cycle path. However, an alternative is to use PipelineC's autopipelining to convert the comb. logic into a pipeline of some number of stages to meet the timing requirement. This pipeline can come with flow control signals (also exposed via CPU memory mapped registers, not shown in diagram) allowing the CPU to async issue back to back inputs into the pipeline, and later receive back to back outputs from the pipeline.
 
 <img width="1080" alt="pipeline diagram" src="https://github.com/user-attachments/assets/ec74cd1c-ab97-4f9a-b182-f28eb57d4559" />
 
-Note that movement of data through these memory mapped registers is limited to the CPU clock rate * 32bit wide bus total bandwidth. This is unlikely to be high performing if relying on the CPU rapidly move data in and out of these registers (i.e. don't want to do a memory bound computation via this style).
+Note that movement of data through these memory mapped registers is limited to the CPU clock rate * 32bit wide bus total bandwidth at theoretical maximum. Relying on the CPU to rapidly move data in and out of these registers as a method of data transfer is unlikely to be high performing (i.e. don't want to do a memory bound computation via this style).
 
 
 ### CPU Shared RAMs
