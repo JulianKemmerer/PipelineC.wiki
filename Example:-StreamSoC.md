@@ -161,7 +161,9 @@ This point to point wiring of blocks directly together allows for the highest po
 
 <img width="1080" alt="streamsoc av demo diagram" src="https://github.com/user-attachments/assets/05052359-b63c-44d3-8ab5-ecabf34106b9" />
 
-<img width="1080" alt="streamsoc dev board setup" src="https://github.com/user-attachments/assets/f6888ba7-5803-46a2-b9c3-86604be4b4a6" />
+Demo Video:
+
+[![streamsoc dev board setup video](https://img.youtube.com/vi/dzF3okigyog/0.jpg)](https://www.youtube.com/watch?v=dzF3okigyog)
 
 The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
