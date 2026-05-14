@@ -134,7 +134,7 @@ The shared RAM can take the form of FPGA block RAMs directly (maybe even as part
 
 <img width="1080" alt="shared rams diagram" src="https://github.com/user-attachments/assets/1063c8ff-5c62-497c-a8bd-96e42eb28f60" />
 
-Again, applications should not rely on the limited memory bandwidth between the slow MGMT CPU and the RAMs, is better for compute bound jobs that do not require lots of data movement through the CPU.
+Again, applications should not rely on the limited memory bandwidth between the slow MGMT CPU and the RAMs, is better for compute bound jobs that do not require lots of data movement through CPU.
 
 
 ### Accelerator Direct Memory Access
@@ -165,9 +165,9 @@ Demo Video:
 
 [![streamsoc dev board setup video](https://img.youtube.com/vi/dzF3okigyog/0.jpg)](https://www.youtube.com/watch?v=dzF3okigyog)
 
-The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But from aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
+The first demo for StreamSoC is an audio spectrum visualizer and camera video feedback experiment. A hobby project that runs in my basement studio for fun. But aside from being fun eye-candy, the demo of real-time stream processing in custom hardware has some interesting technical aspects:
 
-A core aspect of the SoC is sharing the Arty dev board's DDR3 memory among multiple places in the design. A camera PMOD provides an input video stream that is processed and ultimately written into a frame buffer in DDR3. Audio samples received over Ethernet (from a separate small ice40 dev board with I2S PMOD, mostly for fun) are also stored in the DDR3 memory. The audio samples are sent through FFT and power spectrum computation blocks, where that result is stored in DDR3 as well. Finally the management CPU uses a primitive "GPU" to draw the audio spectrum results to the screen, writing pixels into the the DDR3 frame buffer. A VGA PMOD is used for display output, where DDR3 is continuously read from in order to stream pixels out to the monitor.
+A core part of the SoC is sharing the Arty dev board's DDR3 memory among multiple places in the design. A camera PMOD provides an input video stream that is processed and ultimately written into a frame buffer in DDR3. Audio samples received over Ethernet (from a separate small ice40 dev board with I2S PMOD, mostly for fun) are also stored in the DDR3 memory. The audio samples are sent through FFT and power spectrum computation blocks, where that result is stored in DDR3 as well. Finally the management CPU uses a primitive "GPU" to draw the audio spectrum results to the screen, writing pixels into the the DDR3 frame buffer. A VGA PMOD is used for display output, where DDR3 is continuously read from in order to stream pixels out to the monitor.
 
 PipelineC provides many helper macros/types/functions/'libraries' of various sorts for working with StreamSoC essentials in both software and hardware: easy memory mappings, DMA style data movement, and streaming flows of data. Check out details on each part of the demo in below sections.
 
@@ -176,13 +176,13 @@ PipelineC provides many helper macros/types/functions/'libraries' of various sor
 
 The DDR3 included with the [Arty](https://digilent.com/shop/arty-a7-100t-artix-7-fpga-development-board/) dev board is made available to the SoC via an instance of a Xilinx DDR3 MIG memory controller IP core with an AXI interface. Because of the bidirectional ports on the IP core needed for the DDR3 physical interface, it must be instantiated outside of PipelineC (only unidirectional wires supported) in some top level wrapper VHDL. See later user guide sections on using raw HDL with IP cores and the top level wrapper Vivado project for the Arty dev board.
 
-The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus (not like AXI-Lite, uses AXI ID for this). 
+The AXI interface for the DDR3 is shared via an instance of a [Shared Resource Bus](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus). Using shared resource bus helper libraries like [include/multi_host_clk_shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/multi_host_clk_shared_resource_bus_decl.h) the [shared_ddr/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/shared_ddr/hardware/device.c) file shows the `axi_shared_bus_t` AXI-Lite-like bus type, makes an instance of it called `axi_xil_mem`, and connects an arbitration module to allow multiple `host` 'M' manager ports to talk to the subordinate 'S' DDR3 `device`. Each host can have multiple in flight 32b reads/writes going across the bus.
 
-For working with streaming interfaces [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) provides: `u32_stream_to_axi_writes` and `axi_reads_to_u32_stream` which can DMA style source/sink streams of data and drive the AXI shared resource bus to DDR3. The 'write' module has two primary inputs: the stream of data to write, and a address+size descriptor of where in memory to put the data. The 'read' module outputs a stream of data from memory given an input descriptor of where in memory to read from. Both modules output a descriptor of the memory just read from or written to. It's typically the MGMT CPU which is supplying / reading back these descriptors to know when chunks of memory are being used or has become available while maintaining circular buffers.
+For working with streaming interfaces [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h) provides: `u32_stream_to_axi_writes` and `axi_reads_to_u32_stream` which can DMA style source/sink streams of data and drive the AXI shared resource bus to DDR3. The 'write' module has two primary inputs: the stream of data to write, and an address+size descriptor of where in memory to put the data. The 'read' module outputs a stream of data from memory given an input descriptor of where in memory to read from. Both modules output a descriptor of the memory just read from or written to. It's typically the MGMT CPU which is supplying / reading back these descriptors to know when chunks of memory are being used or has become available while maintaining circular buffers.
 
 ![axi like shared resource bus](https://imgur.com/xxJlLcb.png)
 
-In addition to a standard N hosts -> one device equal priority arbitration, the port for VGA frame buffer is an additional host that is given highest priority over others. This shared resource bus instance is configured to support two clock domains for host ports and in total six hosts share the DDR3 device:
+In addition to a standard N hosts -> one device equal priority arbitration, the port for the VGA frame buffer is an additional host that is given highest priority over others. This shared resource bus instance is configured to support two clock domains for host ports and in total six hosts share the DDR3 device:
 
 * Device: 83.33 MHz 32b AXI Xilinx DDR3 memory controller IP core.
 * Hosts:
@@ -193,7 +193,7 @@ In addition to a standard N hosts -> one device equal priority arbitration, the 
     * Power spectrum result from FFT written into RAM
   * 1 host on 25.0 MHz Xilinx Ethernet MAC IP core:
     * Audio samples from Ethernet written into RAM
-  * 1 host priority over others on fastest 83.33 MHz clock, VGA frame buffer pixels read from RAM
+  * 1 host priority over others on fastest 83.33 MHz device clock, VGA frame buffer pixels read from RAM
 
 The user memory map module inside [cpu/hardware/devices.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/devices.c) is where 32b wide memory mapped accesses get translated into shared resource bus transactions. That means the CPU software side of reading and writing the DDR3 appears the same as using memory mapped registers, just dereferencing a specific address volatile pointer.
 
@@ -206,7 +206,7 @@ The SCCB bus top level IO and bus controller is instantiated and connected to me
 
 Once configured over SCCB, the digital video port (DVP) begins transmitting video frames. In [dvp/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/dvp/hardware/device.c) top level IO and a video signal decoding module are instantiated and connected to a globally visible streaming data bus (to be connected to other dataflow blocks).
 
-This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz clock pixel clock. [sccb/software/sccb.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/sccb/software/sccb.h) shows the `sccb_write` write function used to implement `ov2640_cam_init` in [cam/ov2640/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cam/ov2640/software/device.h) which is a copy of some example initialization code from the camera software user guide.
+This design uses the SCCB bus with a 24MHz system clock to configure a video signal of 800x600@15FPS with ~25MHz pixel clock. [sccb/software/sccb.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/sccb/software/sccb.h) shows the `sccb_write` write function used to implement `ov2640_cam_init` in [cam/ov2640/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cam/ov2640/software/device.h) which is a copy of some example initialization code from the camera software user guide.
 
 
 ## Video Pipeline
@@ -250,8 +250,8 @@ The FFT hardware accelerator (NFFT=1024 via Cooley-Tukey iterations with 2-point
 ![fft block diagram of 2x and 1x domains with ram fsm and pipeline](https://github.com/user-attachments/assets/8f724ec9-4588-43c5-8d89-ea448aa19c75)
 
 * FFT Compute Clock = 100MHz, RAM Clock = 200MHz
-* fft_2pt_w_omega_lut 3 cycle pipeline (4 stages)
-* At NFFT=1024 supports ~18.9 MSPS ideal sustained input rate
+* `fft_2pt_w_omega_lut` 3 cycle pipeline (4 stages)
+* At `NFFT=1024` supports ~`18.9 MSPS` ideal sustained input rate
 
 In summary of [fft/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/fft/hardware/device.c): samples are loaded into a RAM, an FSM iterates over the samples and computes using a 2-point FFT butterfly auto-pipelined unit, the result is streamed out at the end of iterations.
 
@@ -262,7 +262,7 @@ The MGMT CPU receives this power result by using the helper function `u32_stream
 
 ## Drawing Accelerator
 
-A very basic 2D drawing accelerator "GPU" renders single color rectangles by writing individual pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangle' commands to the GPU using the `drawRect` function from [gpu/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/software/device.h) to draw the time domain audio waveform and output power spectrum on screen.
+A very basic 2D drawing accelerator "GPU" renders single color rectangles by writing pixels into the frame buffer. [gpu/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/hardware/device.c) shows the GPU device which consists of the `gpu_rect_iter_fsm` state machine for iterating over rectangle bounds one pixel at a time, and the connection to a `axi_shared_bus_t_write_start_logic` shared resource bus helper FSM instance from [include/axi/axi_shared_bus.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/axi/axi_shared_bus.h). The helper FSM allows multiple writes to be started back to back which is much faster than having the CPU do it via its slow memory mapped connection with only one write in flight at a time. The management CPU issues 'draw rectangle' commands to the GPU using the `drawRect` function from [gpu/software/device.h](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/gpu/software/device.h) to draw the time domain audio waveform and output power spectrum on screen.
 
 
 ## VGA Output
