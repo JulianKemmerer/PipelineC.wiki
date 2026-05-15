@@ -281,7 +281,7 @@ In this audio visualizer + video feedback demo application the CPU orchestrates 
 * Initialize the video processing pipeline
   * Just sets some control register values
 * Initialize the OV2460 camera over SCCB bus
-  * Many sccb_write() calls copied from camera user guide docs
+  * Many `sccb_write()` calls copied from camera user guide docs
   * Uses SCCB controller memory mapped interface for making requests and receiving responses
 * Clear the output frame buffer ('GPU' draws single rectangle)
 * Configure buffer of I2S audio samples buffers inside shared DDR3 memory
@@ -329,7 +329,7 @@ PipelineC has been used for [several other designs](https://github.com/JulianKem
 
 <img width="1080" alt="sphery diagram" src="https://github.com/user-attachments/assets/a3211e62-3d8e-412f-8088-615780fbad81" />
 
-[Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is a interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
+[Sphery vs. Shapes](https://github.com/JulianKemmerer/PipelineC-Graphics) is an interactive raytraced game written in C++ and translated to hardware via PipelineC. It primarily features a very deep fixed graphics pipeline for the rendering of pixels. Adapting this design for StreamSoC could feature multiple graphics pipelines (programmable even?) as dataflow blocks orchestrated by the CPU that is running a more complex game engine.
 
 ![sdr diagram](https://imgur.com/gnZvzMr.png)
 
@@ -441,12 +441,12 @@ NEXT_PC / WRITE_BACK
 * Memory mapped registers and block ram takes an extra clock cycle.
 * Memory mapped AXI access takes variable amounts of time.
 
-Having a few iterations of the core CPU design has resulted in a small 'library' of helper macros, types, and functions for creating RISC-V cores: [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v). If changes to the CPU are required, chances are that a helper of some kind exists to make that easier, see later detail sections on memory mapping etc.
+Having a few iterations of the CPU core design has resulted in a small 'library' of helper macros, types, and functions for creating RISC-V cores: [include/risc-v](https://github.com/JulianKemmerer/PipelineC/tree/master/include/risc-v). If changes to the CPU are required, chances are that a helper of some kind exists to make that easier, see later detail sections on memory mapping etc.
 
 
 ### Simulation
 
-The core CPU design was simulated and tested independent of this final SoC setup with all peripheral devices etc. The RISC-V CPU example page discusses how [simulations](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#simulation) can be run. Simulations done using [built-in GHDL and cocotb support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) will show `printf`'s in the simulation console, for ex.:
+The CPU core design was simulated and tested independent of this final SoC setup with all peripheral devices etc. The RISC-V CPU example page discusses how [simulations](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#simulation) can be run. Simulations done using [built-in GHDL and cocotb support](https://github.com/JulianKemmerer/PipelineC/wiki/Running-the-Tool) will show `printf`'s in the simulation console, for ex.:
 ```
 Clock: 348
 PC = 0x000001B8
@@ -579,7 +579,7 @@ Three examples exist as references for making simple shared AXI bus peripheral (
 
 * Buttons GPIO input for the audio-video demo in [buttons/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/buttons/hardware/device.c)
 * [examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) has the blue LED GPIO output memory mapped in [led_b_axi_lite/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/led_b_axi_lite/hardware/device.c).
-* Demo plain few 32b registers. Also pico-ice based in [axi_lite_demo/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/axi_lite_demo/hardware/device.c). Unconnect to anything, mostly for showing how to write an shared AXI bus device.
+* Demo plain few 32b registers. Also pico-ice based in [axi_lite_demo/hardware/device.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/axi_lite_demo/hardware/device.c). Unconnect to anything, mostly for showing how to write a shared AXI bus device.
 
 
 #### Define Device
@@ -608,7 +608,7 @@ The StreamSoC design is trying to demonstrate one easy way of being able to conn
 
 The [stream_soc](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc) directory has a structure of devices included into the SoC via a set of `.c` and `.h` files which define the block's software and hardware.
 
-Generally, adding a new dataflow block into the SoC is some combination of new memory mappings (registers, RAMs, etc) and new dataflow wiring streams into, out of, and between blocks. It consists of one or more of these steps:
+Generally, adding a new dataflow block into the SoC is some combination of new memory mappings (registers, RAMs, etc) and new dataflow wiring of streams into, out of, and between blocks. It consists of one or more of these steps:
 
 **1) Define any types, macros, etc shared between software and hardware.**
 
@@ -632,7 +632,7 @@ If the memory mapped registers are simple control and status bits, often it's ju
 
 Another common case is using memory mapped registers to write into or read from a hardware [valid-ready](https://github.com/JulianKemmerer/PipelineC/wiki/Streams-and-Handshakes) streaming handshake interface (ex. a FIFO). The `HANDSHAKE_MM_WRITE` and `HANDSHAKE_MM_READ` macros from [include/risc-v/mem_map.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/risc-v/mem_map.h) can be used to connect CPU register writes into the device or read device data out into CPU registers (one streaming element at a time).
 
-Using using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) is another common practice for connecting things in the SoC. Above sections detail how to use the CPU as host (M) side of the bus and map simple control and status registers for the (S) device. The CPU demonstrates having one host able to talk to many devices. However, it is also possible to share one (S) device among many host (M) side users. The AXI DDR3 IP core in this design shared among many dataflow devices to directly access memory is an example of this. All that is typically needed for such configurations is use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info.
+Using AXI-like [Shared Resource Busses](https://github.com/JulianKemmerer/PipelineC/wiki/Shared-Resource-Bus) is another common practice for connecting things in the SoC. Above sections detail how to use the CPU as host (M) side of the bus and map simple control and status registers for the (S) device. The CPU demonstrates having one host able to talk to many devices. However, it is also possible to share one (S) device among many host (M) side users. The AXI DDR3 IP core in this design shared among many dataflow devices to directly access memory is an example of this. All that is typically needed for such configurations is use of the [include/shared_resource_bus_decl.h](https://github.com/JulianKemmerer/PipelineC/blob/master/include/shared_resource_bus_decl.h) header to declare more `PORTS` on the bus arbiter to connect to, and sometimes specifying new `CLK_MHZ` clock domain crossing info.
 
 
 **5) Connect the device to other dataflow blocks**
@@ -666,11 +666,13 @@ PipelineC does not support bidirectional / internal tri-state signals (only unid
 
 ### Building Software
 
-The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to previously documented
+The [stream_soc/cpu/software](https://github.com/JulianKemmerer/PipelineC/tree/master/examples/stream_soc/cpu/software) directory contains the files needed for building the SoC software. A standard `Makefile` based flow that uses `gcc` is invoked followed by a script to convert `.bin` files into RAM initialization strings. The flow is very similar to the previously documented
+
 ```sh
 make hex PIPELINEC_REPO=/path/to/PipelineC
 ```
-flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) design. Just make sure to have your `riscv32-unknown-elf` `/bin` directory in your `PATH` and your `PIPELINEC_REPO` local PipelineC repo directory environment variable specified.
+
+based flow shown in the original [RISC-V](https://github.com/JulianKemmerer/PipelineC/wiki/RISC-V#how-to-build-c---risc-v-binary) design. Just make sure to have your `riscv32-unknown-elf` `/bin` directory in your `PATH` and your `PIPELINEC_REPO` local PipelineC repo directory environment variable specified.
 
 The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` contain VHDL strings to be used when instantiating instruction and data memories. IMEM is a ROM that is only loaded by RAM initialization values set during FPGA bitstream generation. See future work sections for related improvements.
 
@@ -678,6 +680,7 @@ The generated RAM initialization files `text_mem_init.h` and `data_mem_init.h` c
 ### Building Hardware
 
 The top level PipelineC file for the SoC design is [cpu/hardware/top.c](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/stream_soc/cpu/hardware/top.c). As such the command to build from within the `PipelineC` repo looks like:
+
 ```sh
 ./src/pipelinec ./examples/stream_soc/cpu/hardware/top.c
 ```
@@ -691,12 +694,12 @@ Eventually the PipelineC tool produces the final list of generated output VHDL f
 
 PipelineC has some support for creating top level interfaces that retain the same name / can be easily swapped between development boards. This is discussed further in [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup). To summarize: [include/board](https://github.com/JulianKemmerer/PipelineC/tree/master/include/board) has `.h` header files that expose globally visible wires for connecting top level pins to named top level IO interfaces. Devices can configure the board via `device/hardware/board_config.h` files.
 
-For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different `board_config.h` macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
+For example: moving the VGA PMOD in this design to a different PMOD connector on the Arty board means only setting different `board_config.h` macros to configure `board/arty.h`. In the PipelineC code using the VGA signals nothing needs to change. Only the generated output VHDL has changed to use the different PMOD port pins. Similarly, re-using the VGA code on a different board with a different set of PMOD connectors is as easy as swapping in a different `board/` include. For ex. `board/pico_ice.h` is used for PMODs on the ice40 dev board. This helps eliminate the need for manually keeping constraints files with dev board specific pin locations/names in sync with signal names in the RTL.
 
 
 #### Dev Board Migration
 
-When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the majority of work required would be finding alternatives for the Xilinx IP cores (DDR + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
+When moving a StreamSoC design from one dev board to another a few things need to be considered: as mentioned above, some `board/` `.h` files make many interfaces easy to move to a new board. So the majority of work required would be finding alternatives for the Xilinx IP cores (DDR3 + Eth) used in the Arty board Artix 7 design and determining what operating frequencies are suitable for your new FPGA target.
 
-[examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains an instance of the small template StreamSoC design. It uses a `BOARD` macro to select different `board/` `.h` files and can be a helpful to reference for configuring [platform specific clocks and resets](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/clock/hardware/device.c) that might be configured by a preexisting build flow.
+[examples/pico-ice](https://github.com/JulianKemmerer/PipelineC/blob/14ddd280b10b91671f7087f0798a2517e0eca037/examples/pico-ice/ice_makefile_pipelinec/Makefile#L25) contains an instance of the small template StreamSoC design. It uses a `BOARD` macro to select different `board/` `.h` files and can be a helpful reference for configuring [platform specific clocks and resets](https://github.com/JulianKemmerer/PipelineC/blob/master/examples/pico-ice/ice_makefile_pipelinec/stream_soc/clock/hardware/device.c) that might be configured by a preexisting build flow.
 
