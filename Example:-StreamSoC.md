@@ -61,7 +61,7 @@ But from an outside perspective these features were very helpful:
 
 Custom hardware rarely sits alone without a companion CPU anymore so it's a huge benefit to have a language that can be compiled to run in software on the CPU and also be used to describe hardware.
 It's not about C. C is the initial target because it is simple and familiar to both software and hardware folks.
-([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), PYpeline?, PipelineSV? next?). The core idea applies to almost any language:
+([PipelineC++?](https://github.com/JulianKemmerer/PipelineC/discussions/32), [PYpeline](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/PY_TO_LOGIC_DESIGN.md)?, PipelineSV? next?). The core idea applies to almost any language:
 Pure functions describe combinatorial logic dataflow graphs, stateful 'static' local variables are registers, and invoking a function is instantiating a module. Reach out if interested in discussing language design choices and future directions.
 
 
