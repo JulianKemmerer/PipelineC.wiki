@@ -1,3 +1,13 @@
+# PypelineC
+
+Looking for `Pypeline` HDL? It's the new Python front-end to PypelineC. Check out [these docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md) instead.
+
+
+***
+
+
+Looking for `PipelineC` the older C front-end to PypelineC? Then you are in the right place:
+
 # PipelineC
 
 Try [blinking an LED](https://github.com/JulianKemmerer/PipelineC/wiki/Example:-Blink-LEDs):
@@ -12,13 +22,6 @@ pipelinec ./examples/blink.c
 ```
 Example console output: (final product is VHDL/Verilog files)
 ```
-██████╗ ██╗██████╗ ███████╗██╗     ██╗███╗   ██╗███████╗ ██████╗
-██╔══██╗██║██╔══██╗██╔════╝██║     ██║████╗  ██║██╔════╝██╔════╝
-██████╔╝██║██████╔╝█████╗  ██║     ██║██╔██╗ ██║█████╗  ██║     
-██╔═══╝ ██║██╔═══╝ ██╔══╝  ██║     ██║██║╚██╗██║██╔══╝  ██║     
-██║     ██║██║     ███████╗███████╗██║██║ ╚████║███████╗╚██████╗
-╚═╝     ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝╚═╝  ╚═══╝╚══════╝ ╚═════╝
-
 Output directory: ./pipelinec_output_blink.c_304105
 ...
 ...
@@ -36,26 +39,6 @@ Output VHDL files: ./pipelinec_output_blink.c_304105/vhdl_files.txt
 * Read over [digital logic basics](https://github.com/JulianKemmerer/PipelineC/wiki/Digital-Logic-Basics) common to all hardware description.
 * See the [examples](https://github.com/JulianKemmerer/PipelineC/wiki/Examples) page for more code.
 * Happy to help, reach out: [PipelineC Discord](https://discord.gg/Aupm3DDrK2), [Mastodon](http://fosstodon.org/@pipelinec), [BlueSky](https://bsky.app/profile/pipelinec.bsky.social), [Discussions](https://github.com/JulianKemmerer/PipelineC/discussions) :)
-
-Tools:
-```
-Currently Supported Tools (Linux only):
-Synthesis: 
-  Xilinx Vivado, 
-  Intel Quartus, 
-  Lattice Diamond, 
-  GHDL+Yosys+nextpnr,
-  Gowin EDA, 
-  Efinix Efinity,
-  Cologne Chip Toolchain,
-  PyRTL Models
-Simulation: 
-  Modelsim, 
-  Verilator,
-  cocotb,
-  CXXRTL, 
-  EDAPlayground
-```
 
 # Quick Start
 
