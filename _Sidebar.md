@@ -1,6 +1,9 @@
 * [Home](Home)
-* [Getting Started](Dev-Board-Setup)
 * [Running the Tool](Running-the-Tool)
+* [Pypeline HDL Docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md)
+
+PipelineC Docs:
+* [Getting Started](Dev-Board-Setup)
 * [Basic Examples](Digital-Logic-Basics)
 * [All Examples](Examples)
 * [Hardware Description Specific](Automatically-Generated-Functionality)
