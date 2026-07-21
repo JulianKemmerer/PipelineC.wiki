@@ -2,7 +2,7 @@
 
 See [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/wiki/Dev-Board-Setup) for an intro to using PypelineC for the first time.
 
-**PypelineC is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PypelineC without specifying an FPGA part / without installing a synthesis tool, _however_ there will be no automatic pipelining or timing feedback provided for you (i.e. only basic VHDL is generated in this `--comb --no_synth` mode).
+**The PypelineC tool is pure Python** other than calls to the synthesis+simulation tools which need additional setup and configuration. It is possible to run PypelineC without specifying an FPGA part / without installing a synthesis tool, _however_ there will be no automatic pipelining or timing feedback provided for you (i.e. only basic VHDL is generated in this `--comb --no_synth` mode).
 
 [ghdl](https://github.com/ghdl/ghdl), [yosys](https://github.com/YosysHQ/yosys), and [ghdl-yosys-plugin](https://github.com/ghdl/ghdl-yosys-plugin) are required for `--verilog` and `--verilator` support.
 
