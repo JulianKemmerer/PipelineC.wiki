@@ -1,3 +1,15 @@
+# PypelineC
+
+Looking for `Pypeline` HDL? It's the new Python front-end to PypelineC. Check out [these docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#what-the-tool-does) instead.
+
+
+***
+
+
+Looking for `PipelineC` the older C front-end to PypelineC? Then you are in the right place:
+
+# PipelineC
+
 # / Did you write a paper?
 
 You should find at least one paper in [/docs](https://github.com/JulianKemmerer/PipelineC/tree/master/docs).
