@@ -1,3 +1,16 @@
+# PypelineC
+
+Looking for `Pypeline` HDL? It's the new Python front-end to PypelineC. Check out [these docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#getting-started-on-a-dev-board) instead.
+
+
+***
+
+
+Looking for `PipelineC` the older C front-end to PypelineC? Then you are in the right place:
+
+# PipelineC
+
+
 # Getting Started
 
 On this page you will find a getting started guide for two different development boards:
