@@ -1,9 +1,11 @@
 * [Home](Home)
-* [Running the Tool](Running-the-Tool)
 * [Pypeline HDL Docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md)
+* [Getting Started](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#quick-start)
+* [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#getting-started-on-a-dev-board)
+* [Running the Tool](Running-the-Tool)
+* [How does the compiler work?](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#what-the-tool-does)
 
 PipelineC Docs:
-* [Getting Started](Dev-Board-Setup)
 * [Basic Examples](Digital-Logic-Basics)
 * [All Examples](Examples)
 * [Hardware Description Specific](Automatically-Generated-Functionality)
@@ -14,4 +16,3 @@ PipelineC Docs:
 * [Finite State Machine Style Code](FSM-Style)
 * [Shared Resource Buses](Shared-Resource-Bus)
 * [Existing VHDL/IP Use](Raw-HDL-Insertion)
-* [How does the compiler work?](How-does-the-compiler-work%3F)
