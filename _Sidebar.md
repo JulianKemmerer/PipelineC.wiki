@@ -2,8 +2,9 @@
 * [Pypeline HDL Docs](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md)
 * [Getting Started](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#quick-start)
 * [Dev Board Setup](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#getting-started-on-a-dev-board)
-* [Running the Tool](Running-the-Tool)
 * [How does the compiler work?](https://github.com/JulianKemmerer/PipelineC/blob/master/docs/README.md#what-the-tool-does)
+* [Running the Tool](Running-the-Tool)
+
 
 PipelineC Docs:
 * [Basic Examples](Digital-Logic-Basics)
